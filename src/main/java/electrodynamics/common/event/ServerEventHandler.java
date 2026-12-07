@@ -16,13 +16,13 @@ import electrodynamics.common.reloadlistener.CoalGeneratorFuelRegister;
 import electrodynamics.common.reloadlistener.CombustionFuelRegister;
 import electrodynamics.common.reloadlistener.GasCollectorChromoCardsRegister;
 import electrodynamics.common.reloadlistener.ThermoelectricGeneratorHeatRegister;
-import electrodynamics.compatibility.mekanism.MekanismHandler;
+// PARKED: Mekanism - no 1.21.4+ build available.
+// import electrodynamics.compatibility.mekanism.MekanismHandler;
 import electrodynamics.registers.ElectrodynamicsItems;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.AddReloadListenerEvent;
+import net.neoforged.neoforge.event.AddServerReloadListenersEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingEquipmentChangeEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
@@ -31,7 +31,6 @@ import net.neoforged.neoforge.event.entity.player.AttackEntityEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.RightClickBlock;
 import net.neoforged.neoforge.event.server.ServerStartedEvent;
-import voltaic.Voltaic;
 import voltaic.api.item.IItemElectric;
 import voltaic.common.event.type.AbstractEquipmentChangeHandler;
 import voltaic.common.event.type.AbstractIncomingDamageHandler;
@@ -97,15 +96,18 @@ public class ServerEventHandler {
     }
 
     @SubscribeEvent
-    public static void addReloadListeners(AddReloadListenerEvent event) {
-	event.addListener(CombustionFuelRegister.INSTANCE);
-	event.addListener(CoalGeneratorFuelRegister.INSTANCE);
-	event.addListener(ThermoelectricGeneratorHeatRegister.INSTANCE);
-	event.addListener(GasCollectorChromoCardsRegister.INSTANCE);
+    public static void addReloadListeners(AddServerReloadListenersEvent event) {
+	event.addListener(Electrodynamics.rl("combustion_fuel_register"), CombustionFuelRegister.INSTANCE);
+	event.addListener(Electrodynamics.rl("coal_generator_fuel_register"), CoalGeneratorFuelRegister.INSTANCE);
+	event.addListener(Electrodynamics.rl("thermoelectric_generator_heat_register"),
+		ThermoelectricGeneratorHeatRegister.INSTANCE);
+	event.addListener(Electrodynamics.rl("gas_collector_chromo_cards_register"),
+		GasCollectorChromoCardsRegister.INSTANCE);
 
-	if (ModList.get().isLoaded(Voltaic.MEKANISM_ID)) {
-	    MekanismHandler.addDataListener(event);
-	}
+	// PARKED: Mekanism - no 1.21.4+ build available. Restored with the dependency.
+	// if (ModList.get().isLoaded(Voltaic.MEKANISM_ID)) {
+	// MekanismHandler.addDataListener(event);
+	// }
 
     }
 

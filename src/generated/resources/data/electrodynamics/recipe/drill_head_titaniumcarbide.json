@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "I": {
-      "tag": "c:ingots/titaniumcarbide"
-    },
-    "P": {
-      "tag": "c:plates/titaniumcarbide"
-    }
+    "I": "#c:ingots/titaniumcarbide",
+    "P": "#c:plates/titaniumcarbide"
   },
   "pattern": [
     " I ",

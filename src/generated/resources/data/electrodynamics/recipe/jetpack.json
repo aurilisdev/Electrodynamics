@@ -2,18 +2,10 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "C": {
-      "tag": "c:circuits/advanced"
-    },
-    "P": {
-      "item": "electrodynamics:gaspipeuninsulatedsteel"
-    },
-    "S": {
-      "tag": "c:plates/steel"
-    },
-    "T": {
-      "item": "electrodynamics:gastanksteel"
-    }
+    "C": "#c:circuits/advanced",
+    "P": "electrodynamics:gaspipeuninsulatedsteel",
+    "S": "#c:plates/steel",
+    "T": "electrodynamics:gastanksteel"
   },
   "pattern": [
     "CTC",

@@ -5,6 +5,7 @@ import electrodynamics.common.block.subtype.SubtypeGlass;
 import electrodynamics.common.item.subtype.SubtypeIngot;
 import electrodynamics.common.recipe.categories.item2item.specificmachines.EnergizedAlloyerRecipe;
 import electrodynamics.registers.ElectrodynamicsItems;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -31,10 +32,10 @@ public class ElectrodynamicsEnergizedAlloyerRecipes extends AbstractRecipeGenera
     }
 
     @Override
-    public void addRecipes(RecipeOutput output) {
+    public void addRecipes(RecipeOutput output, HolderLookup.Provider registries) {
 
 	newRecipe(new ItemStack(ElectrodynamicsItems.ITEMS_CUSTOMGLASS.getValue(SubtypeGlass.aluminum), 4), 0.5F, 50,
-		50.0, "aluminum_glass", modID)
+		50.0, "aluminum_glass", modID, registries)
 		//
 		.addItemTagInput(VoltaicTags.Items.INGOT_ALUMINUM, 1)
 		//
@@ -45,7 +46,7 @@ public class ElectrodynamicsEnergizedAlloyerRecipes extends AbstractRecipeGenera
 		.save(output);
 
 	newRecipe(new ItemStack(ElectrodynamicsItems.ITEMS_INGOT.getValue(SubtypeIngot.bronze), 5), 0.35F, 50, 50.0,
-		"ingot_bronze", modID)
+		"ingot_bronze", modID, registries)
 		//
 		.addItemTagInput(VoltaicTags.Items.INGOT_TIN, 1)
 		//
@@ -55,7 +56,7 @@ public class ElectrodynamicsEnergizedAlloyerRecipes extends AbstractRecipeGenera
 		//
 		.save(output);
 
-	newRecipe(new ItemStack(Items.NETHERITE_INGOT, 2), 1.0F, 50, 50.0, "ingot_netherite", modID)
+	newRecipe(new ItemStack(Items.NETHERITE_INGOT, 2), 1.0F, 50, 50.0, "ingot_netherite", modID, registries)
 		//
 		.addItemStackInput(new ItemStack(Items.NETHERITE_SCRAP))
 		//
@@ -65,7 +66,7 @@ public class ElectrodynamicsEnergizedAlloyerRecipes extends AbstractRecipeGenera
 		//
 		.save(output);
 
-	newRecipe(new ItemStack(ElectrodynamicsItems.ITEM_SLAG.get()), 0.0F, 50, 50.0, "slag", modID)
+	newRecipe(new ItemStack(ElectrodynamicsItems.ITEM_SLAG.get()), 0.0F, 50, 50.0, "slag", modID, registries)
 		//
 		.addItemTagInput(Tags.Items.INGOTS, 1)
 		//
@@ -74,7 +75,7 @@ public class ElectrodynamicsEnergizedAlloyerRecipes extends AbstractRecipeGenera
 		.save(output);
 
 	newRecipe(new ItemStack(ElectrodynamicsItems.ITEMS_INGOT.getValue(SubtypeIngot.stainlesssteel), 32), 0.4F, 50,
-		50.0, "ingot_stainless_steel", modID)
+		50.0, "ingot_stainless_steel", modID, registries)
 		//
 		.addItemTagInput(VoltaicTags.Items.INGOT_CHROMIUM, 1)
 		//
@@ -85,7 +86,7 @@ public class ElectrodynamicsEnergizedAlloyerRecipes extends AbstractRecipeGenera
 		.save(output);
 
 	newRecipe(new ItemStack(ElectrodynamicsItems.ITEMS_INGOT.getValue(SubtypeIngot.steel), 3), 0.3F, 50, 50.0,
-		"ingot_steel", modID)
+		"ingot_steel", modID, registries)
 		//
 		.addItemTagInput(Tags.Items.INGOTS_IRON, 2)
 		//
@@ -96,7 +97,7 @@ public class ElectrodynamicsEnergizedAlloyerRecipes extends AbstractRecipeGenera
 		.save(output);
 
 	newRecipe(new ItemStack(ElectrodynamicsItems.ITEMS_INGOT.getValue(SubtypeIngot.vanadiumsteel), 8), 0.3F, 50,
-		50.0, "ingot_vanadium_steel", modID)
+		50.0, "ingot_vanadium_steel", modID, registries)
 		//
 		.addItemTagInput(VoltaicTags.Items.INGOT_STEEL, 8)
 		//
@@ -109,9 +110,9 @@ public class ElectrodynamicsEnergizedAlloyerRecipes extends AbstractRecipeGenera
     }
 
     public Item2ItemBuilder<EnergizedAlloyerRecipe> newRecipe(ItemStack stack, float xp, int ticks, double usagePerTick,
-	    String name, String group) {
+	    String name, String group, HolderLookup.Provider registries) {
 	return new Item2ItemBuilder<>(EnergizedAlloyerRecipe::new, stack, BaseRecipeBuilder.RecipeCategory.ITEM_2_ITEM,
-		modID, "energized_alloyer/" + name, group, xp, ticks, usagePerTick);
+		modID, "energized_alloyer/" + name, group, xp, ticks, usagePerTick, registries);
     }
 
 }

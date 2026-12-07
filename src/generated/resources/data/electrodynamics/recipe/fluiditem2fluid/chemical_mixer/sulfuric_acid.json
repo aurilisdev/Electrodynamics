@@ -10,9 +10,7 @@
   "iteminputs": [
     {
       "count": 1,
-      "ingredient": {
-        "tag": "c:oxides/trisulfur"
-      }
+      "ingredient": "#c:oxides/trisulfur"
     }
   ],
   "output": {

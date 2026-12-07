@@ -8,7 +8,7 @@ import electrodynamics.registers.ElectrodynamicsBlocks;
 import mezz.jei.api.gui.drawable.IDrawableAnimated.StartDirection;
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.RecipeIngredientRole;
-import mezz.jei.api.recipe.RecipeType;
+import mezz.jei.api.recipe.types.IRecipeType;
 import net.minecraft.world.item.ItemStack;
 import voltaic.compatibility.jei.recipecategories.item2item.Item2ItemRecipeCategory;
 import voltaic.compatibility.jei.utils.gui.types.ArrowAnimatedObject;
@@ -49,7 +49,7 @@ public class EnergizedAlloyerRecipeCategory extends Item2ItemRecipeCategory<Ener
     public static ItemStack INPUT_MACHINE = new ItemStack(
 	    ElectrodynamicsBlocks.BLOCKS_MACHINE.getValue(SubtypeMachine.energizedalloyer));
 
-    public static final RecipeType<EnergizedAlloyerRecipe> RECIPE_TYPE = RecipeType.create(Electrodynamics.ID,
+    public static final IRecipeType<EnergizedAlloyerRecipe> RECIPE_TYPE = IRecipeType.create(Electrodynamics.ID,
 	    EnergizedAlloyerRecipe.RECIPE_GROUP, EnergizedAlloyerRecipe.class);
 
     public EnergizedAlloyerRecipeCategory(IGuiHelper guiHelper) {

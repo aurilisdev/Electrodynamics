@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "N": {
-      "tag": "c:nuggets/titaniumcarbide"
-    }
+    "N": "#c:nuggets/titaniumcarbide"
   },
   "pattern": [
     "NNN",

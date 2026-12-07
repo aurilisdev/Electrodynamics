@@ -21,13 +21,16 @@ import electrodynamics.prefab.utilities.ElectricityUtils;
 import electrodynamics.registers.ElectrodynamicsItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
@@ -69,9 +72,10 @@ public class BlockWire extends AbstractRefreshingConnectBlock<GenericTileWire> {
 
     public final IWire wire;
 
-    public BlockWire(IWire wire) {
+    public BlockWire(IWire wire, ResourceLocation id) {
 	super(wire.getInsulation().getProperties().sound(wire.getInsulation().getSoundType()).strength(0.15f)
-		.dynamicShape().noOcclusion().randomTicks(), wire.getInsulation().wireRadius());
+		.dynamicShape().noOcclusion().randomTicks().setId(ResourceKey.create(Registries.BLOCK, id)),
+		wire.getInsulation().wireRadius());
 	this.wire = wire;
 	if (wire.getWireClass() != WireClass.LOGISTICAL) {
 	    WIRES.add(this);
@@ -98,10 +102,10 @@ public class BlockWire extends AbstractRefreshingConnectBlock<GenericTileWire> {
     }
 
     @Override
-    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
-	    Player player, InteractionHand hand, BlockHitResult hitResult) {
+    protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
+	    InteractionHand hand, BlockHitResult hitResult) {
 	if (stack.isEmpty())
-	    return ItemInteractionResult.FAIL;
+	    return InteractionResult.FAIL;
 
 	BlockPlaceContext context = new BlockPlaceContext(player, hand, stack, hitResult);
 
@@ -128,12 +132,12 @@ public class BlockWire extends AbstractRefreshingConnectBlock<GenericTileWire> {
 			    damageHeldItem(stack, player, hand);
 			}, SoundEvents.SHEEP_SHEAR);
 
-	    return ItemInteractionResult.FAIL;
+	    return InteractionResult.FAIL;
 	}
 
 	if (stack.is(ElectrodynamicsItems.ITEM_INSULATION.get())) {
 	    if (insulation != InsulationMaterial.BARE)
-		return ItemInteractionResult.FAIL;
+		return InteractionResult.FAIL;
 
 	    return replaceWire(
 		    SubtypeWire.getWire(material, InsulationMaterial.WOOL, WireClass.INSULATED, WireColor.BLACK), state,
@@ -163,13 +167,13 @@ public class BlockWire extends AbstractRefreshingConnectBlock<GenericTileWire> {
 	return super.useItemOn(stack, state, level, pos, player, hand, hitResult);
     }
 
-    private static ItemInteractionResult replaceWire(@Nullable BlockWire newWire, BlockState oldState, Level level,
+    private static InteractionResult replaceWire(@Nullable BlockWire newWire, BlockState oldState, Level level,
 	    BlockPos pos, Player player, BlockPlaceContext context, Runnable consume, SoundEvent dyeUse) {
 	if (!level.isClientSide && newWire != null) {
 	    BlockState newState = newWire.getStateForPlacement(context);
 
 	    if (newState == null)
-		return ItemInteractionResult.FAIL;
+		return InteractionResult.FAIL;
 
 	    replaceWirePreservingData(newState, level, pos, oldState);
 
@@ -180,7 +184,7 @@ public class BlockWire extends AbstractRefreshingConnectBlock<GenericTileWire> {
 	    level.playSound(null, pos, dyeUse, SoundSource.BLOCKS, 1.0F, 1.0F);
 	}
 
-	return ItemInteractionResult.CONSUME;
+	return InteractionResult.CONSUME;
     }
 
     private static void consumeHeldItem(ItemStack stack, Player player, InteractionHand hand) {

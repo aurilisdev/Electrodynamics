@@ -35,6 +35,11 @@ base {
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
+// MIGRATION DIAGNOSTIC: raise javac error cap so the full error list is visible (default stops at 100).
+tasks.withType(JavaCompile).configureEach {
+    options.compilerArgs.addAll(['-Xmaxerrs', '10000', '-Xmaxwarns', '10000'])
+}
+
 
 minecraft.accessTransformers.file rootProject.file('src/main/resources/META-INF/accesstransformer.cfg')
 
@@ -68,10 +73,24 @@ runs {
 
     }
 
-    data {
-
+    // MC 1.21.4 split data generation in two. The old 'data' run type no longer exists;
+    // it is replaced by clientData and serverData. NeoGradle infers the run type from the
+    // run name, so this exposes `gradlew runClientData`.
+    //
+    // Per the NeoForge 21.4 release notes, split datagen is supported but discouraged:
+    // it needs two runs and writes two output folders. The recommended setup is to
+    // generate BOTH client assets and server data from a single clientData run, which is
+    // what Electrodynamics does - DataGenerators registers every provider on
+    // GatherDataEvent.Client (same approach as the already-ported Voltaic).
+    //
+    // The program arguments are NOT optional. DatagenModLoader.begin() only fires
+    // GatherDataEvent for mod ids present in its own mod set, so without '--mod' the
+    // event never fires for electrodynamics and the run silently produces zero providers
+    // ("Initializing Data Gatherer for mods []" / "All providers took: 0 ms").
+    // '--all' alongside '--mod' keeps the historical behaviour of generating for every
+    // loaded mod, and '--existing' lets providers see resources already in the project.
+    clientData {
         arguments.addAll '--mod', project.mod_id, '--all', '--output', file('src/generated/resources/').getAbsolutePath(), '--existing', file('src/main/resources/').getAbsolutePath()
-
     }
 }
 
@@ -82,11 +101,12 @@ configurations {
 }
 
 dependencies {
-    implementation "voltaic:Voltaic:1.21.1-1.1.0"
+    implementation "voltaic:Voltaic:1.21.4-1.2.4"
     implementation libs.neo.neoforge
     compileOnly libs.bundles.jeiApi
     localRuntime libs.jei
-    compileOnly libs.mekanism
+    // PARKED: Mekanism - no 1.21.4+ build available. Will be restored when Mekanism ports.
+    // compileOnly libs.mekanism
     //localRuntime libs.mekanism
    
 }
@@ -149,6 +169,11 @@ publishing {
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8' // Use the UTF-8 charset for Java compilation
+}
+
+// Populate the IDE's NeoForge sources archive alongside normal build outputs.
+tasks.named('build') {
+    dependsOn "selectSourceArtifactNg_dummy_ng.net.neoforged_neoforge_${neo_version}"
 }
 
 idea {

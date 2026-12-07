@@ -6,6 +6,7 @@
     256
   ],
   "textures": {
+    "all": "electrodynamics:block/model/chemicalreactor",
     "0": "electrodynamics:block/model/chemicalreactor",
     "particle": "voltaic:block/steelcasing"
   },

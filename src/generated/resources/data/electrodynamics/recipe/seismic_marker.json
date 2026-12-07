@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "A": {
-      "tag": "c:gems/amethyst"
-    },
-    "P": {
-      "tag": "c:plates/steel"
-    }
+    "A": "#c:gems/amethyst",
+    "P": "#c:plates/steel"
   },
   "pattern": [
     " P ",

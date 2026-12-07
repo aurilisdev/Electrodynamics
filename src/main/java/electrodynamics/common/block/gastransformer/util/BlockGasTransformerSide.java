@@ -8,6 +8,7 @@ import electrodynamics.common.block.states.ElectrodynamicsBlockStates;
 import electrodynamics.common.tile.pipelines.gas.gastransformer.TileGasTransformerSideBlock;
 import electrodynamics.registers.ElectrodynamicsBlocks;
 import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -23,8 +24,8 @@ import voltaic.prefab.block.GenericMachineBlock;
 //Separate class so item isn't registered
 public class BlockGasTransformerSide extends GenericMachineBlock {
 
-    public BlockGasTransformerSide() {
-	super(TileGasTransformerSideBlock::new, VoxelShapeProvider.DEFAULT);
+    public BlockGasTransformerSide(ResourceLocation id) {
+	super(TileGasTransformerSideBlock::new, VoxelShapeProvider.DEFAULT, id);
 	registerDefaultState(stateDefinition.any().setValue(VoltaicBlockStates.LIT, false)
 		.setValue(ElectrodynamicsBlockStates.COMPRESSORSIDE_HAS_TOPTANK, false));
     }

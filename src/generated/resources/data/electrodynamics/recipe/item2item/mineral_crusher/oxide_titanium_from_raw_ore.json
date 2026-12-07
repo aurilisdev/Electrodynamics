@@ -14,9 +14,7 @@
   "iteminputs": [
     {
       "count": 1,
-      "ingredient": {
-        "tag": "c:raw_materials/titanium"
-      }
+      "ingredient": "#c:raw_materials/titanium"
     }
   ],
   "output": {

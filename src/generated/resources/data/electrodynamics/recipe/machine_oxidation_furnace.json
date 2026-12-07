@@ -2,21 +2,11 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "C": {
-      "tag": "c:circuits/advanced"
-    },
-    "F": {
-      "item": "electrodynamics:electricfurnace"
-    },
-    "G": {
-      "tag": "c:gears/steel"
-    },
-    "M": {
-      "item": "electrodynamics:motor"
-    },
-    "P": {
-      "tag": "c:plates/steel"
-    }
+    "C": "#c:circuits/advanced",
+    "F": "electrodynamics:electricfurnace",
+    "G": "#c:gears/steel",
+    "M": "electrodynamics:motor",
+    "P": "#c:plates/steel"
   },
   "pattern": [
     "PGP",

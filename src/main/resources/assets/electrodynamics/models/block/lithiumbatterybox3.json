@@ -7,6 +7,7 @@
 		64
 	],
 	"textures": {
+		"all": "electrodynamics:block/model/lithiumbatterybox3",
 		"0": "electrodynamics:block/model/lithiumbatterybox3",
 		"particle": "voltaic:block/steelcasing"
 	}

@@ -23,7 +23,8 @@ public class RenderHydroelectricGenerator extends AbstractTileRenderer<TileHydro
     @Override
     public void render(TileHydroelectricGenerator tileEntityIn, float partialTicks, PoseStack matrixStackIn,
 	    MultiBufferSource bufferIn, int combinedLightIn, int combinedOverlayIn) {
-	BakedModel ibakedmodel = getModel(ElectrodynamicsClientRegister.MODEL_HYDROELECTRICGENERATORBLADES);
+	BakedModel ibakedmodel = minecraft().getModelManager()
+		.getStandaloneModel(ElectrodynamicsClientRegister.MODEL_HYDROELECTRICGENERATORBLADES);
 	RenderingUtils.prepareRotationalTileModel(tileEntityIn, matrixStackIn);
 	float partial = (float) (partialTicks * tileEntityIn.rotationSpeed);
 	matrixStackIn

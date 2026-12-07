@@ -14,9 +14,7 @@
   "iteminputs": [
     {
       "count": 1,
-      "ingredient": {
-        "tag": "c:ingots/tin"
-      }
+      "ingredient": "#c:ingots/tin"
     }
   ],
   "output": {

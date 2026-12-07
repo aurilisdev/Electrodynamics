@@ -8,8 +8,8 @@ import electrodynamics.common.tile.machines.TileChemicalMixer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.renderer.Sheets;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -31,7 +31,8 @@ public class RenderChemicalMixer extends AbstractTileRenderer<TileChemicalMixer>
     public void render(TileChemicalMixer tileEntityIn, float partialTicks, PoseStack matrixStackIn,
 	    MultiBufferSource bufferIn, int combinedLightIn, int combinedOverlayIn) {
 
-	BakedModel ibakedmodel = getModel(ElectrodynamicsClientRegister.MODEL_CHEMICALMIXERBASE);
+	BakedModel ibakedmodel = minecraft().getModelManager()
+		.getStandaloneModel(ElectrodynamicsClientRegister.MODEL_CHEMICALMIXERBASE);
 	matrixStackIn.pushPose();
 	RenderingUtils.prepareRotationalTileModel(tileEntityIn, matrixStackIn);
 	matrixStackIn.translate(0, 1 / 16.0, 0);
@@ -40,7 +41,8 @@ public class RenderChemicalMixer extends AbstractTileRenderer<TileChemicalMixer>
 	matrixStackIn.popPose();
 
 	matrixStackIn.pushPose();
-	ibakedmodel = getModel(ElectrodynamicsClientRegister.MODEL_CHEMICALMIXERBLADES);
+	ibakedmodel = minecraft().getModelManager()
+		.getStandaloneModel(ElectrodynamicsClientRegister.MODEL_CHEMICALMIXERBLADES);
 	matrixStackIn.translate(0.5, 7.0 / 16.0, 0.5);
 
 	ComponentProcessor proc = tileEntityIn.requireComponent(IComponentType.Processor);
@@ -78,7 +80,7 @@ public class RenderChemicalMixer extends AbstractTileRenderer<TileChemicalMixer>
 	}
 	if (fluid != null) {
 	    AABB box = new AABB(2.0D / 16.0D, 7.0D / 16.0D, 2.0D / 16.0D, 14.0D / 16.0D, 10.0D / 16.0D, 14.0D / 16.0D);
-	    VertexConsumer builder = bufferIn.getBuffer(Sheets.translucentCullBlockSheet());
+	    VertexConsumer builder = bufferIn.getBuffer(RenderType.entityTranslucent(TextureAtlas.LOCATION_BLOCKS));
 	    RenderingUtils.renderFluidBox(matrixStackIn, Minecraft.getInstance(), builder, box, fluid, combinedLightIn,
 		    combinedOverlayIn, RenderingUtils.ALL_FACES);
 	}

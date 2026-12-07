@@ -11,7 +11,6 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtUtils;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -74,11 +73,13 @@ public class TileGasTransformerAddonTank extends GenericTile {
     }
 
     @Override
-    public ItemInteractionResult useWithItem(Level level, ItemStack used, Player player, InteractionHand hand,
+    public InteractionResult useWithItem(Level level, ItemStack used, Player player, InteractionHand hand,
 	    BlockHitResult hit) {
 	if (level.getBlockEntity(ownerPos) instanceof GenericTile compressor)
 	    return compressor.useWithItem(level, used, player, hand, hit);
-	return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+	// TRY_WITH_EMPTY_HAND so the click falls through to useWithoutItem (1.21.4
+	// fall-through semantics)
+	return InteractionResult.TRY_WITH_EMPTY_HAND;
     }
 
     @Override

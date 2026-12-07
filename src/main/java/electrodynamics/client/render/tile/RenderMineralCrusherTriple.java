@@ -45,7 +45,8 @@ public class RenderMineralCrusherTriple extends AbstractTileRenderer<TileMineral
 
 	matrixStackIn.translate(0, progress / 8.0 - 1 / 8.0, 0);
 
-	BakedModel ibakedmodel = getModel(ElectrodynamicsClientRegister.MODEL_MINERALCRUSHERTRIPLEHANDLE);
+	BakedModel ibakedmodel = minecraft().getModelManager()
+		.getStandaloneModel(ElectrodynamicsClientRegister.MODEL_MINERALCRUSHERTRIPLEHANDLE);
 
 	RenderingUtils.renderModel(ibakedmodel, RenderType.solid(), matrixStackIn, bufferIn, combinedLightIn,
 		combinedOverlayIn);

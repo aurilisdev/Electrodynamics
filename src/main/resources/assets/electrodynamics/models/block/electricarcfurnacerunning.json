@@ -2,6 +2,7 @@
   "credit": "aurilisdev",
   "parent": "block/cube_all",
   "textures": {
+    "all": "electrodynamics:block/model/electricarcfurnacerunning",
     "0": "electrodynamics:block/model/electricarcfurnacerunning",
     "2": "minecraft:block/lava_still",
     "particle": "voltaic:block/steelcasing"

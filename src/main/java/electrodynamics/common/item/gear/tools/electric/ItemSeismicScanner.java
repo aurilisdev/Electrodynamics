@@ -14,7 +14,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.Entity;
@@ -98,7 +97,7 @@ public class ItemSeismicScanner extends ItemElectric {
     }
 
     @Override
-    public InteractionResultHolder<ItemStack> use(final Level world, Player player, InteractionHand hand) {
+    public InteractionResult use(final Level world, Player player, InteractionHand hand) {
 	if (!world.isClientSide && !player.isShiftKeyDown()) {
 	    player.openMenu(getMenuProvider(world, player, player.getItemInHand(hand), hand));
 	}

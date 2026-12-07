@@ -2,21 +2,11 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "B": {
-      "item": "electrodynamics:battery"
-    },
-    "C": {
-      "tag": "c:circuits/basic"
-    },
-    "M": {
-      "item": "electrodynamics:motor"
-    },
-    "S": {
-      "tag": "c:plates/steel"
-    },
-    "b": {
-      "item": "minecraft:crossbow"
-    }
+    "B": "electrodynamics:battery",
+    "C": "#c:circuits/basic",
+    "M": "electrodynamics:motor",
+    "S": "#c:plates/steel",
+    "b": "minecraft:crossbow"
   },
   "pattern": [
     " S ",

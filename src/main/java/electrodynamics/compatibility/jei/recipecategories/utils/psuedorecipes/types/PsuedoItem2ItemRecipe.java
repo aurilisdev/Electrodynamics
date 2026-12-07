@@ -14,7 +14,7 @@ public class PsuedoItem2ItemRecipe {
     public PsuedoItem2ItemRecipe(List<ItemStack> inputs, ItemStack output) {
 	INPUTS = new ArrayList<>();
 	for (ItemStack stack : inputs) {
-	    INPUTS.add(Ingredient.of(stack));
+	    INPUTS.add(Ingredient.of(stack.getItem()));
 	}
 	OUTPUT = output;
     }

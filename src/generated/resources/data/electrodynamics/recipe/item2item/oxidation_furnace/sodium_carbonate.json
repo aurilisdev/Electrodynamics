@@ -5,15 +5,11 @@
   "iteminputs": [
     {
       "count": 1,
-      "ingredient": {
-        "tag": "c:dusts/salt"
-      }
+      "ingredient": "#c:dusts/salt"
     },
     {
       "count": 1,
-      "ingredient": {
-        "tag": "minecraft:coals"
-      }
+      "ingredient": "#minecraft:coals"
     }
   ],
   "output": {

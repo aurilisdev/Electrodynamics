@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "electrodynamics:raworeblocktin"
-    }
+    "electrodynamics:raworeblocktin"
   ],
   "result": {
     "count": 9,

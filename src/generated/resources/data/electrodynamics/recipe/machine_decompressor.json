@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "electrodynamics:compressor"
-    },
-    {
-      "item": "electrodynamics:mechanicalvalve"
-    }
+    "electrodynamics:compressor",
+    "electrodynamics:mechanicalvalve"
   ],
   "result": {
     "count": 1,

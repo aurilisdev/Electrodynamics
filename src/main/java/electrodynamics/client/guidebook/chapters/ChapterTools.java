@@ -50,9 +50,8 @@ public class ChapterTools extends Chapter {
     public void addData() {
 
 	// Kinetic Railgun
-	pageData.add(new TextWrapperObject(
-		ElectrodynamicsItems.ITEM_KINETICRAILGUN.get().getDescription().copy().withStyle(ChatFormatting.BOLD))
-		.setCentered().setSeparateStart());
+	pageData.add(new TextWrapperObject(ElectroTextUtils.itemName(ElectrodynamicsItems.ITEM_KINETICRAILGUN.get())
+		.copy().withStyle(ChatFormatting.BOLD)).setCentered().setSeparateStart());
 	pageData.add(new ItemWrapperObject(7 + ScreenGuidebook.TEXT_WIDTH / 2 - 16, 5, 32, 30, 30, 2.0F,
 		ElectrodynamicsItems.ITEM_KINETICRAILGUN.get()).onTooltip((graphics, xAxis, yAxis, screen) -> {
 		    if (JeiBuffer.isJeiInstalled()) {
@@ -77,14 +76,15 @@ public class ChapterTools extends Chapter {
 
 		}));
 	pageData.add(new TextWrapperObject(ElectroTextUtils.guidebook("chapter.tools.ammo")).setSeparateStart());
-	pageData.add(new TextWrapperObject(ElectrodynamicsItems.ITEMS_ROD.getValue(SubtypeRod.steel).getDescription())
+	pageData.add(new TextWrapperObject(
+		ElectroTextUtils.itemName(ElectrodynamicsItems.ITEMS_ROD.getValue(SubtypeRod.steel))).setIndentions(1)
+		.setSeparateStart());
+	pageData.add(new TextWrapperObject(
+		ElectroTextUtils.itemName(ElectrodynamicsItems.ITEMS_ROD.getValue(SubtypeRod.stainlesssteel)))
 		.setIndentions(1).setSeparateStart());
 	pageData.add(new TextWrapperObject(
-		ElectrodynamicsItems.ITEMS_ROD.getValue(SubtypeRod.stainlesssteel).getDescription()).setIndentions(1)
-		.setSeparateStart());
-	pageData.add(
-		new TextWrapperObject(ElectrodynamicsItems.ITEMS_ROD.getValue(SubtypeRod.hslasteel).getDescription())
-			.setIndentions(1).setSeparateStart());
+		ElectroTextUtils.itemName(ElectrodynamicsItems.ITEMS_ROD.getValue(SubtypeRod.hslasteel)))
+		.setIndentions(1).setSeparateStart());
 	pageData.add(new TextWrapperObject(ElectroTextUtils.guidebook("chapter.tools.damage")).setSeparateStart());
 	pageData.add(new TextWrapperObject(ElectroTextUtils.guidebook("chapter.tools.roddamage",
 		ElectroTextUtils.guidebook("chapter.tools.steel"), 16)).setIndentions(1).setSeparateStart());
@@ -103,9 +103,8 @@ public class ChapterTools extends Chapter {
 		.setNewPage());
 
 	// Plasma Railgun
-	pageData.add(new TextWrapperObject(
-		ElectrodynamicsItems.ITEM_PLASMARAILGUN.get().getDescription().copy().withStyle(ChatFormatting.BOLD))
-		.setCentered().setNewPage());
+	pageData.add(new TextWrapperObject(ElectroTextUtils.itemName(ElectrodynamicsItems.ITEM_PLASMARAILGUN.get())
+		.copy().withStyle(ChatFormatting.BOLD)).setCentered().setNewPage());
 	pageData.add(new ItemWrapperObject(7 + ScreenGuidebook.TEXT_WIDTH / 2 - 16, 5, 32, 30, 30, 2.0F,
 		ElectrodynamicsItems.ITEM_PLASMARAILGUN.get()).onTooltip((graphics, xAxis, yAxis, screen) -> {
 		    if (JeiBuffer.isJeiInstalled()) {
@@ -150,9 +149,8 @@ public class ChapterTools extends Chapter {
 		.setNewPage());
 
 	// Seismic Scanner
-	pageData.add(new TextWrapperObject(
-		ElectrodynamicsItems.ITEM_SEISMICSCANNER.get().getDescription().copy().withStyle(ChatFormatting.BOLD))
-		.setCentered().setNewPage());
+	pageData.add(new TextWrapperObject(ElectroTextUtils.itemName(ElectrodynamicsItems.ITEM_SEISMICSCANNER.get())
+		.copy().withStyle(ChatFormatting.BOLD)).setCentered().setNewPage());
 	pageData.add(new ItemWrapperObject(7 + ScreenGuidebook.TEXT_WIDTH / 2 - 16, 5, 32, 30, 30, 2.0F,
 		ElectrodynamicsItems.ITEM_SEISMICSCANNER.get()).onTooltip((graphics, xAxis, yAxis, screen) -> {
 		    if (JeiBuffer.isJeiInstalled()) {
@@ -180,9 +178,8 @@ public class ChapterTools extends Chapter {
 		.setSeparateStart());
 
 	// Electric Drill
-	pageData.add(new TextWrapperObject(
-		ElectrodynamicsItems.ITEM_ELECTRICDRILL.get().getDescription().copy().withStyle(ChatFormatting.BOLD))
-		.setCentered().setNewPage());
+	pageData.add(new TextWrapperObject(ElectroTextUtils.itemName(ElectrodynamicsItems.ITEM_ELECTRICDRILL.get())
+		.copy().withStyle(ChatFormatting.BOLD)).setCentered().setNewPage());
 	pageData.add(new ItemWrapperObject(7 + ScreenGuidebook.TEXT_WIDTH / 2 - 16, 10, 32, 32, 32, 2.0F,
 		ElectrodynamicsItems.ITEM_ELECTRICDRILL.get()).onTooltip((graphics, xAxis, yAxis, screen) -> {
 		    if (JeiBuffer.isJeiInstalled()) {

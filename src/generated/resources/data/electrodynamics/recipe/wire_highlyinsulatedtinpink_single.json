@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "c:wires/thick_tin"
-    },
-    {
-      "tag": "c:dyes/pink"
-    }
+    "#c:wires/thick_tin",
+    "#c:dyes/pink"
   ],
   "result": {
     "count": 1,

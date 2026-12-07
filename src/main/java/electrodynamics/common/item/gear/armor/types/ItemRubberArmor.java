@@ -2,41 +2,29 @@ package electrodynamics.common.item.gear.armor.types;
 
 import java.util.EnumMap;
 
-import javax.annotation.Nullable;
-
 import electrodynamics.Electrodynamics;
 import electrodynamics.registers.ElectrodynamicsArmorMaterials;
 import net.minecraft.Util;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.item.ArmorItem;
-import net.minecraft.world.item.ArmorMaterial;
 import net.minecraft.world.item.CreativeModeTab;
-import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.equipment.ArmorType;
 import voltaic.common.item.gear.ItemVoltaicArmor;
 
 public class ItemRubberArmor extends ItemVoltaicArmor {
 
-    public static final EnumMap<Type, Integer> DEFENSE_MAP = Util.make(new EnumMap<>(ArmorItem.Type.class), map -> {
-	map.put(Type.HELMET, 0);
-	map.put(Type.CHESTPLATE, 0);
-	map.put(Type.LEGGINGS, 0);
-	map.put(Type.BOOTS, 2);
+    public static final EnumMap<ArmorType, Integer> DEFENSE_MAP = Util.make(new EnumMap<>(ArmorType.class), map -> {
+	map.put(ArmorType.HELMET, 0);
+	map.put(ArmorType.CHESTPLATE, 0);
+	map.put(ArmorType.LEGGINGS, 0);
+	map.put(ArmorType.BOOTS, 2);
     });
 
     public static final ResourceLocation ARMOR_TEXTURE_LOCATION = Electrodynamics
 	    .rl("textures/model/armor/rubberarmor.png");
 
-    public ItemRubberArmor(ArmorItem.Type type, Properties properties, Holder<CreativeModeTab> creativeTab) {
+    public ItemRubberArmor(ArmorType type, Properties properties, Holder<CreativeModeTab> creativeTab) {
 	super(ElectrodynamicsArmorMaterials.RUBBER_BOOTS, type, properties, creativeTab);
-    }
-
-    @Override
-    public @Nullable ResourceLocation getArmorTexture(ItemStack stack, Entity entity, EquipmentSlot slot,
-	    ArmorMaterial.Layer layer, boolean innerModel) {
-	return ARMOR_TEXTURE_LOCATION;
     }
 
     /*

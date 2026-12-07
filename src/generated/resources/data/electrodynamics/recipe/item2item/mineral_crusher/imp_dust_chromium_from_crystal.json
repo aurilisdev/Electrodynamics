@@ -4,9 +4,7 @@
   "iteminputs": [
     {
       "count": 1,
-      "ingredient": {
-        "item": "electrodynamics:crystalchromium"
-      }
+      "ingredient": "electrodynamics:crystalchromium"
     }
   ],
   "output": {

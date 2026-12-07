@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "D": {
-      "tag": "c:dyes/light_gray"
-    },
-    "W": {
-      "tag": "c:wires/insulated_superconductive"
-    }
+    "D": "#c:dyes/light_gray",
+    "W": "#c:wires/insulated_superconductive"
   },
   "pattern": [
     "WWW",

@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "I": {
-      "tag": "c:ingots/iron"
-    },
-    "P": {
-      "tag": "c:plates/steel"
-    },
-    "S": {
-      "item": "electrodynamics:solarpanel"
-    }
+    "I": "#c:ingots/iron",
+    "P": "#c:plates/steel",
+    "S": "electrodynamics:solarpanel"
   },
   "pattern": [
     " S ",

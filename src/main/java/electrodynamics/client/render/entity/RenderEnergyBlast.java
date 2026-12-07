@@ -7,21 +7,42 @@ import electrodynamics.common.entity.projectile.types.EntityEnergyBlast;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider.Context;
+import net.minecraft.client.renderer.entity.state.EntityRenderState;
 import net.minecraft.resources.ResourceLocation;
 import voltaic.Voltaic;
 import voltaic.prefab.utilities.RenderingUtils;
 
-public class RenderEnergyBlast extends EntityRenderer<EntityEnergyBlast> {
+public class RenderEnergyBlast extends EntityRenderer<EntityEnergyBlast, RenderEnergyBlast.RenderEnergyBlastState> {
+
+    public static class RenderEnergyBlastState extends EntityRenderState {
+	public int tickCount;
+	public long gameTime;
+	public int distance;
+	public float partialTick;
+    }
 
     public RenderEnergyBlast(Context renderManager) {
 	super(renderManager);
     }
 
     @Override
-    public void render(EntityEnergyBlast entity, float entityYaw, float partialTicks, PoseStack matrixStack,
-	    MultiBufferSource buffer, int packedLight) {
+    public RenderEnergyBlastState createRenderState() {
+	return new RenderEnergyBlastState();
+    }
 
-	if (entity.tickCount < 1)
+    @Override
+    public void extractRenderState(EntityEnergyBlast entity, RenderEnergyBlastState state, float partialTick) {
+	super.extractRenderState(entity, state, partialTick);
+	state.partialTick = partialTick;
+	state.tickCount = entity.tickCount;
+	state.gameTime = entity.level().getGameTime();
+	state.distance = entity.level().getRandom().nextIntBetweenInclusive(1, 10);
+    }
+
+    @Override
+    public void render(RenderEnergyBlastState state, PoseStack matrixStack, MultiBufferSource buffer, int packedLight) {
+
+	if (state.tickCount < 1)
 	    return;
 
 	/*
@@ -61,27 +82,26 @@ public class RenderEnergyBlast extends EntityRenderer<EntityEnergyBlast> {
 	float blue = (245 - b) / 256.0F;
 	float alpha = 0.1F;
 
-	int distance = entity.level().getRandom().nextIntBetweenInclusive(1, 10);
+	int distance = state.distance;
 
-	long gameTime = entity.level().getGameTime();
+	long gameTime = state.gameTime;
 
-	float scale = (float) Math.abs(Math.sin((gameTime + partialTicks) / 40.0)) * 0.001f + 0.001f;
+	float scale = (float) Math.abs(Math.sin((gameTime + state.partialTick) / 40.0)) * 0.001f + 0.001f;
 	matrixStack.scale(scale, scale, scale);
 
-	RenderingUtils.renderStar(matrixStack, buffer, gameTime + partialTicks, 250 / distance, red, green, blue, alpha,
-		false);
-	RenderingUtils.renderStar(matrixStack, buffer, gameTime + 20f + partialTicks, 250 / distance, red, green, blue,
+	RenderingUtils.renderStar(matrixStack, buffer, gameTime + state.partialTick, 250 / distance, red, green, blue,
 		alpha, false);
-	RenderingUtils.renderStar(matrixStack, buffer, gameTime + 40f + partialTicks, 250 / distance, red, green, blue,
-		alpha, false);
+	RenderingUtils.renderStar(matrixStack, buffer, gameTime + 20f + state.partialTick, 250 / distance, red, green,
+		blue, alpha, false);
+	RenderingUtils.renderStar(matrixStack, buffer, gameTime + 40f + state.partialTick, 250 / distance, red, green,
+		blue, alpha, false);
 
-	RenderingUtils.renderStar(matrixStack, buffer, gameTime + 60f + partialTicks, 250 / distance, red, green, blue,
-		alpha, false);
+	RenderingUtils.renderStar(matrixStack, buffer, gameTime + 60f + state.partialTick, 250 / distance, red, green,
+		blue, alpha, false);
 
 	matrixStack.popPose();
     }
 
-    @Override
     public ResourceLocation getTextureLocation(EntityEnergyBlast entity) {
 	return Electrodynamics.rl("custom/plasmaorb");
     }

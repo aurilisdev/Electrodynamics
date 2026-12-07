@@ -9,7 +9,7 @@ import electrodynamics.registers.ElectrodynamicsBlocks;
 import mezz.jei.api.gui.drawable.IDrawableAnimated;
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.RecipeIngredientRole;
-import mezz.jei.api.recipe.RecipeType;
+import mezz.jei.api.recipe.types.IRecipeType;
 import net.minecraft.world.item.ItemStack;
 import voltaic.compatibility.jei.recipecategories.fluid2fluid.Fluid2FluidRecipeCategory;
 import voltaic.compatibility.jei.utils.gui.types.ArrowAnimatedObject;
@@ -43,7 +43,7 @@ public class ElectrolosisChamberRecipeCategory extends Fluid2FluidRecipeCategory
     public static ItemStack INPUT_MACHINE = new ItemStack(
 	    ElectrodynamicsBlocks.BLOCKS_MACHINE.getValue(SubtypeMachine.electrolosischamber));
 
-    public static final RecipeType<ElectrolosisChamberRecipe> RECIPE_TYPE = RecipeType.create(Electrodynamics.ID,
+    public static final IRecipeType<ElectrolosisChamberRecipe> RECIPE_TYPE = IRecipeType.create(Electrodynamics.ID,
 	    ElectrolosisChamberRecipe.RECIPE_GROUP, ElectrolosisChamberRecipe.class);
 
     public ElectrolosisChamberRecipeCategory(IGuiHelper guiHelper) {

@@ -4,9 +4,7 @@
   "iteminputs": [
     {
       "count": 1,
-      "ingredient": {
-        "item": "minecraft:quartz_block"
-      }
+      "ingredient": "minecraft:quartz_block"
     }
   ],
   "output": {

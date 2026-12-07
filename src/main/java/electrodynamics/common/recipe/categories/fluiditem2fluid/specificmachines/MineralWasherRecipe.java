@@ -5,9 +5,11 @@ import java.util.List;
 import electrodynamics.Electrodynamics;
 import electrodynamics.registers.ElectrodynamicsRecipes;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.neoforged.neoforge.fluids.FluidStack;
+import voltaic.common.recipe.VoltaicRecipe;
 import voltaic.common.recipe.categories.fluiditem2fluid.FluidItem2FluidRecipe;
 import voltaic.common.recipe.recipeutils.CountableIngredient;
 import voltaic.common.recipe.recipeutils.FluidIngredient;
@@ -28,12 +30,12 @@ public class MineralWasherRecipe extends FluidItem2FluidRecipe {
     }
 
     @Override
-    public RecipeSerializer<?> getSerializer() {
+    public RecipeSerializer<? extends Recipe<VoltaicRecipe>> getSerializer() {
 	return ElectrodynamicsRecipes.MINERAL_WASHER_SERIALIZER.get();
     }
 
     @Override
-    public RecipeType<?> getType() {
+    public RecipeType<? extends Recipe<VoltaicRecipe>> getType() {
 	return ElectrodynamicsRecipes.MINERAL_WASHER_TYPE.get();
     }
 

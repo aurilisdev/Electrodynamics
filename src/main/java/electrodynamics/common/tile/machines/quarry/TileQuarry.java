@@ -23,10 +23,12 @@ import electrodynamics.registers.ElectrodynamicsBlocks;
 import electrodynamics.registers.ElectrodynamicsTiles;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtUtils;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -35,6 +37,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Level;
@@ -369,7 +372,7 @@ public class TileQuarry extends GenericTile implements IPlayerStorable {
 	// loop until either the mining skip limit is reached or a non-skipable block is
 	// found
 	while (shouldSkip) {
-	    if (miningPos.getValue().getY() <= level.getMinBuildHeight()) {
+	    if (miningPos.getValue().getY() <= level.getMinY()) {
 		heightShiftMiner = 1;
 		isFinished.setValue(true);
 		progressCounter.setValue(0);
@@ -407,7 +410,7 @@ public class TileQuarry extends GenericTile implements IPlayerStorable {
 		if (widthReverse ? widthShiftMiner == 0 : widthShiftMiner == width) {
 		    widthReverse = !widthReverse;
 		    heightShiftMiner++;
-		    if (miningPos.getValue().getY() <= level.getMinBuildHeight()) {
+		    if (miningPos.getValue().getY() <= level.getMinY()) {
 			heightShiftMiner = 1;
 			isFinished.setValue(true);
 			progressCounter.setValue(0);
@@ -508,17 +511,23 @@ public class TileQuarry extends GenericTile implements IPlayerStorable {
 	}
     }
 
+    /**
+     * MC 1.21.4: vanilla Enchantment constants are ResourceKeys now, so a registry
+     * lookup yields the Holder.
+     */
+    private static Holder<Enchantment> enchantHolder(Level level, ResourceKey<Enchantment> key) {
+	return level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).get(key).orElseThrow();
+    }
+
     private boolean mineBlock(Level level, BlockPos pos, BlockState state, float strength, Level world,
 	    ItemStack drillHead, ComponentInventory inv, @Nullable Player player) {
 	BlockEntity blockEntity = world.getBlockEntity(pos);
 	// TODO make this work with custom mining tiers
 	ItemStack pickaxe = new ItemStack(Items.NETHERITE_PICKAXE);
 	if (silkTouchLevel.getValue() > 0) {
-	    pickaxe.enchant(level.registryAccess().registryOrThrow(Registries.ENCHANTMENT)
-		    .getHolderOrThrow(Enchantments.SILK_TOUCH), silkTouchLevel.getValue());
+	    pickaxe.enchant(enchantHolder(level, Enchantments.SILK_TOUCH), silkTouchLevel.getValue());
 	} else if (fortuneLevel.getValue() > 0) {
-	    pickaxe.enchant(level.registryAccess().registryOrThrow(Registries.ENCHANTMENT)
-		    .getHolderOrThrow(Enchantments.FORTUNE), fortuneLevel.getValue());
+	    pickaxe.enchant(enchantHolder(level, Enchantments.FORTUNE), fortuneLevel.getValue());
 	}
 	int xp = 0;
 	if (world instanceof ServerLevel serverLevel) {
@@ -950,7 +959,7 @@ public class TileQuarry extends GenericTile implements IPlayerStorable {
     }
 
     private boolean skipBlock(Level level, BlockState state) {
-	return state.isAir() || state.is(Blocks.BEDROCK) || miningPos.getValue().getY() == level.getMinBuildHeight()
+	return state.isAir() || state.is(Blocks.BEDROCK) || miningPos.getValue().getY() == level.getMinY()
 		|| state.getBlock() instanceof LiquidBlock || state.getBlock() instanceof BubbleColumnBlock;
     }
 

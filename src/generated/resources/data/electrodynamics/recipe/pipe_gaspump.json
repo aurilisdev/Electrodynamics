@@ -2,18 +2,10 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "C": {
-      "tag": "c:circuits/basic"
-    },
-    "M": {
-      "item": "electrodynamics:motor"
-    },
-    "P": {
-      "item": "electrodynamics:gaspipeuninsulatedsteel"
-    },
-    "V": {
-      "item": "electrodynamics:mechanicalvalve"
-    }
+    "C": "#c:circuits/basic",
+    "M": "electrodynamics:motor",
+    "P": "electrodynamics:gaspipeuninsulatedsteel",
+    "V": "electrodynamics:mechanicalvalve"
   },
   "pattern": [
     " C ",

@@ -2,21 +2,11 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "B": {
-      "item": "electrodynamics:battery"
-    },
-    "I": {
-      "item": "electrodynamics:wireiron"
-    },
-    "M": {
-      "item": "electrodynamics:motor"
-    },
-    "P": {
-      "tag": "c:plastic"
-    },
-    "S": {
-      "tag": "c:plates/steel"
-    }
+    "B": "electrodynamics:battery",
+    "I": "electrodynamics:wireiron",
+    "M": "electrodynamics:motor",
+    "P": "#c:plastic",
+    "S": "#c:plates/steel"
   },
   "pattern": [
     "SP ",

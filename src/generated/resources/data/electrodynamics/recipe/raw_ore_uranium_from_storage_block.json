@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "electrodynamics:raworeblockuranium"
-    }
+    "electrodynamics:raworeblockuranium"
   ],
   "result": {
     "count": 9,

@@ -4,9 +4,7 @@
   "cookingtime": 100,
   "experience": 0.0,
   "group": "electrodynamics",
-  "ingredient": {
-    "tag": "c:dusts/steel"
-  },
+  "ingredient": "#c:dusts/steel",
   "result": {
     "count": 1,
     "id": "electrodynamics:ingotsteel"

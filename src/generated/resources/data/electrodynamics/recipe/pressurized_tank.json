@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "C": {
-      "item": "minecraft:cauldron"
-    },
-    "S": {
-      "tag": "c:plates/steel"
-    }
+    "C": "minecraft:cauldron",
+    "S": "#c:plates/steel"
   },
   "pattern": [
     " S ",

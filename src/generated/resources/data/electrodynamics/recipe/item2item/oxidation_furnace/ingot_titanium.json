@@ -14,15 +14,11 @@
   "iteminputs": [
     {
       "count": 1,
-      "ingredient": {
-        "tag": "c:oxides/dititanium"
-      }
+      "ingredient": "#c:oxides/dititanium"
     },
     {
       "count": 1,
-      "ingredient": {
-        "tag": "c:dusts/salt"
-      }
+      "ingredient": "#c:dusts/salt"
     }
   ],
   "output": {

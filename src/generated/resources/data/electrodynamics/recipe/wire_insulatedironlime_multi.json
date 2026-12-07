@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "D": {
-      "tag": "c:dyes/lime"
-    },
-    "W": {
-      "tag": "c:wires/insulated_iron"
-    }
+    "D": "#c:dyes/lime",
+    "W": "#c:wires/insulated_iron"
   },
   "pattern": [
     "WWW",

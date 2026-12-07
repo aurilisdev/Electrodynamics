@@ -14,15 +14,11 @@
   "iteminputs": [
     {
       "count": 1,
-      "ingredient": {
-        "item": "minecraft:netherite_scrap"
-      }
+      "ingredient": "minecraft:netherite_scrap"
     },
     {
       "count": 1,
-      "ingredient": {
-        "tag": "c:ingots/gold"
-      }
+      "ingredient": "#c:ingots/gold"
     }
   ],
   "output": {

@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "c:wires/ceramic_superconductive"
-    },
-    {
-      "tag": "c:dyes/cyan"
-    }
+    "#c:wires/ceramic_superconductive",
+    "#c:dyes/cyan"
   ],
   "result": {
     "count": 1,

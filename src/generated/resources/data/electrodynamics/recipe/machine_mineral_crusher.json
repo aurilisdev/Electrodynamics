@@ -2,21 +2,11 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "C": {
-      "tag": "c:circuits/advanced"
-    },
-    "G": {
-      "tag": "c:gears/bronze"
-    },
-    "P": {
-      "tag": "c:plates/bronze"
-    },
-    "S": {
-      "tag": "c:plates/steel"
-    },
-    "W": {
-      "item": "electrodynamics:wirecopper"
-    }
+    "C": "#c:circuits/advanced",
+    "G": "#c:gears/bronze",
+    "P": "#c:plates/bronze",
+    "S": "#c:plates/steel",
+    "W": "electrodynamics:wirecopper"
   },
   "pattern": [
     "SCS",

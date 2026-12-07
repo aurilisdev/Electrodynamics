@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "C": {
-      "tag": "c:circuits/basic"
-    },
-    "D": {
-      "tag": "c:gems/diamond"
-    },
-    "Q": {
-      "tag": "c:gems/quartz"
-    }
+    "C": "#c:circuits/basic",
+    "D": "#c:gems/diamond",
+    "Q": "#c:gems/quartz"
   },
   "pattern": [
     "QQQ",

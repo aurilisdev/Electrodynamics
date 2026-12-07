@@ -4,9 +4,7 @@
   "iteminputs": [
     {
       "count": 1,
-      "ingredient": {
-        "item": "minecraft:glowstone"
-      }
+      "ingredient": "minecraft:glowstone"
     }
   ],
   "output": {

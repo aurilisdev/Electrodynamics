@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "c:wires/insulated_copper"
-    },
-    {
-      "tag": "c:dyes/yellow"
-    }
+    "#c:wires/insulated_copper",
+    "#c:dyes/yellow"
   ],
   "result": {
     "count": 1,

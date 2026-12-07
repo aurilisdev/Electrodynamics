@@ -6,8 +6,9 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import electrodynamics.common.tile.pipelines.fluid.tank.GenericTileFluidTank;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.Sheets;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -38,7 +39,7 @@ public class RenderTankGeneric extends AbstractTileRenderer<GenericTileFluidTank
 	    float yHeight = Mth.clamp((float) tank.getFluidAmount() / (float) tank.getCapacity(), MIN_Y + 0.065F,
 		    MAX_Y);
 	    AABB aabb = new AABB(MIN_X, MIN_Y, MIN_Z, MAX_X, yHeight, MAX_Z);
-	    VertexConsumer builder = source.getBuffer(Sheets.translucentCullBlockSheet());
+	    VertexConsumer builder = source.getBuffer(RenderType.entityTranslucent(TextureAtlas.LOCATION_BLOCKS));
 	    RenderingUtils.renderFluidBox(stack, Minecraft.getInstance(), builder, aabb, fluid, light, overlay,
 		    RenderingUtils.ALL_FACES);
 	}

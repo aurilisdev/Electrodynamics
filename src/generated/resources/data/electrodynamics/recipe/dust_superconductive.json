@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "#": {
-      "tag": "c:dusts/endereye"
-    },
-    "G": {
-      "tag": "c:dusts/gold"
-    },
-    "S": {
-      "tag": "c:dusts/silver"
-    }
+    "#": "#c:dusts/endereye",
+    "G": "#c:dusts/gold",
+    "S": "#c:dusts/silver"
   },
   "pattern": [
     "#S#",

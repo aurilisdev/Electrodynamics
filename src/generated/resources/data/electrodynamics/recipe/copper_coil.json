@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "I": {
-      "tag": "c:ingots/iron"
-    },
-    "W": {
-      "item": "electrodynamics:wirecopper"
-    }
+    "I": "#c:ingots/iron",
+    "W": "electrodynamics:wirecopper"
   },
   "pattern": [
     " W ",

@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "electrodynamics:resourceblocklead"
-    }
+    "electrodynamics:resourceblocklead"
   ],
   "result": {
     "count": 9,

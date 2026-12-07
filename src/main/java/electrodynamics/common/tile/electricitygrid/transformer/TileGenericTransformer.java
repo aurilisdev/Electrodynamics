@@ -11,7 +11,6 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -220,9 +219,9 @@ public abstract class TileGenericTransformer extends GenericTile implements ITic
 	}
 
 	@Override
-	public ItemInteractionResult useWithItem(Level level, ItemStack used, Player player, InteractionHand hand,
+	public InteractionResult useWithItem(Level level, ItemStack used, Player player, InteractionHand hand,
 		BlockHitResult hit) {
-	    return ItemInteractionResult.FAIL;
+	    return InteractionResult.FAIL;
 	}
 
     }
@@ -244,9 +243,9 @@ public abstract class TileGenericTransformer extends GenericTile implements ITic
 	}
 
 	@Override
-	public ItemInteractionResult useWithItem(Level level, ItemStack used, Player player, InteractionHand hand,
+	public InteractionResult useWithItem(Level level, ItemStack used, Player player, InteractionHand hand,
 		BlockHitResult hit) {
-	    return ItemInteractionResult.FAIL;
+	    return InteractionResult.FAIL;
 	}
 
     }

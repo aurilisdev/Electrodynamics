@@ -10,9 +10,7 @@
   "iteminputs": [
     {
       "count": 6,
-      "ingredient": {
-        "tag": "c:crops/carrot"
-      }
+      "ingredient": "#c:crops/carrot"
     }
   ],
   "output": {

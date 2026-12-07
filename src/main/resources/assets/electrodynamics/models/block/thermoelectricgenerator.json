@@ -3,6 +3,7 @@
 	"credit": "aurilisdev",
 	"ambientocclusion": "false",
 	"textures": {
+		"all": "electrodynamics:block/model/thermoelectricgenerator",
 		"0": "electrodynamics:block/model/thermoelectricgenerator",
 		"particle": "voltaic:block/steelcasing"
 	},

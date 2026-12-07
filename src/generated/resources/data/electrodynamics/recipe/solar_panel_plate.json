@@ -2,24 +2,12 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "B": {
-      "item": "minecraft:blue_stained_glass_pane"
-    },
-    "C": {
-      "tag": "c:ingots/copper"
-    },
-    "G": {
-      "item": "minecraft:gray_stained_glass_pane"
-    },
-    "I": {
-      "tag": "c:ingots/iron"
-    },
-    "R": {
-      "tag": "c:dusts/redstone"
-    },
-    "W": {
-      "item": "electrodynamics:wirecopper"
-    }
+    "B": "minecraft:blue_stained_glass_pane",
+    "C": "#c:ingots/copper",
+    "G": "minecraft:gray_stained_glass_pane",
+    "I": "#c:ingots/iron",
+    "R": "#c:dusts/redstone",
+    "W": "electrodynamics:wirecopper"
   },
   "pattern": [
     "BGB",

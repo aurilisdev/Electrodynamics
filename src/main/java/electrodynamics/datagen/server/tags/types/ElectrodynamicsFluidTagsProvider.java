@@ -10,14 +10,13 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.FluidTagsProvider;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import voltaic.common.tags.VoltaicTags;
 
 public class ElectrodynamicsFluidTagsProvider extends FluidTagsProvider {
 
-    public ElectrodynamicsFluidTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider,
-	    ExistingFileHelper existingFileHelper) {
-	super(output, lookupProvider, Electrodynamics.ID, existingFileHelper);
+    public ElectrodynamicsFluidTagsProvider(PackOutput output,
+	    CompletableFuture<HolderLookup.Provider> lookupProvider) {
+	super(output, lookupProvider, Electrodynamics.ID);
     }
 
     @Override

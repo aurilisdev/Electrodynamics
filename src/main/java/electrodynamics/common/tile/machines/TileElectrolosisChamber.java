@@ -11,6 +11,7 @@ import electrodynamics.common.block.subtype.SubtypeMachine;
 import electrodynamics.common.inventory.container.tile.ContainerElectrolosisChamber;
 import electrodynamics.common.recipe.categories.fluid2fluid.specificmachines.ElectrolosisChamberRecipe;
 import electrodynamics.common.settings.ElectrodynamicsConfig;
+import electrodynamics.prefab.utilities.RecipeUtils;
 import electrodynamics.registers.ElectrodynamicsRecipes;
 import electrodynamics.registers.ElectrodynamicsTiles;
 import net.minecraft.core.BlockPos;
@@ -19,7 +20,6 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
@@ -100,8 +100,8 @@ public class TileElectrolosisChamber extends TileMultiblockController {
 	outputToPipe();
 	ElectrolosisChamberRecipe recipe = currRecipe;
 	if (recipe == null) {
-	    for (RecipeHolder<ElectrolosisChamberRecipe> holder : level.getRecipeManager()
-		    .getAllRecipesFor(ElectrodynamicsRecipes.ELECTROLOSIS_CHAMBER_TYPE.get())) {
+	    for (RecipeHolder<ElectrolosisChamberRecipe> holder : RecipeUtils.getAllRecipes(level,
+		    ElectrodynamicsRecipes.ELECTROLOSIS_CHAMBER_TYPE.get())) {
 		ElectrolosisChamberRecipe candidate = holder.value();
 		if (testRecipe(candidate, fluidHandler.getInputTanks())) {
 		    recipe = candidate;
@@ -246,7 +246,7 @@ public class TileElectrolosisChamber extends TileMultiblockController {
     }
 
     @Override
-    public ItemInteractionResult useWithItem(Level level, ItemStack used, Player player, InteractionHand hand,
+    public InteractionResult useWithItem(Level level, ItemStack used, Player player, InteractionHand hand,
 	    BlockHitResult hit) {
 	if (level.isClientSide)
 	    return super.useWithItem(level, used, player, hand, hit);
@@ -258,7 +258,7 @@ public class TileElectrolosisChamber extends TileMultiblockController {
 	    } else {
 		destroyMultiblock(level);
 	    }
-	    return ItemInteractionResult.CONSUME;
+	    return InteractionResult.CONSUME;
 	}
 	return super.useWithItem(level, used, player, hand, hit);
 

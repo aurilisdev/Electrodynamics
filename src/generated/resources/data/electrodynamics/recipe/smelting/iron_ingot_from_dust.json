@@ -4,9 +4,7 @@
   "cookingtime": 200,
   "experience": 0.0,
   "group": "electrodynamics",
-  "ingredient": {
-    "tag": "c:dusts/iron"
-  },
+  "ingredient": "#c:dusts/iron",
   "result": {
     "count": 1,
     "id": "minecraft:iron_ingot"

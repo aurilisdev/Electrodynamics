@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "c:wires/thick_copper"
-    },
-    {
-      "tag": "c:dyes/brown"
-    }
+    "#c:wires/thick_copper",
+    "#c:dyes/brown"
   ],
   "result": {
     "count": 1,

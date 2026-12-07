@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "c:wires/ceramic_iron"
-    },
-    {
-      "tag": "c:dyes/magenta"
-    }
+    "#c:wires/ceramic_iron",
+    "#c:dyes/magenta"
   ],
   "result": {
     "count": 1,

@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "B": {
-      "tag": "c:storage_blocks/lapis"
-    },
-    "C": {
-      "tag": "c:circuits/advanced"
-    },
-    "G": {
-      "tag": "c:ingots/gold"
-    }
+    "B": "#c:storage_blocks/lapis",
+    "C": "#c:circuits/advanced",
+    "G": "#c:ingots/gold"
   },
   "pattern": [
     "GGG",

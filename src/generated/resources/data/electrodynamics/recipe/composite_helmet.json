@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "G": {
-      "item": "electrodynamics:glassaluminum"
-    },
-    "P": {
-      "item": "electrodynamics:compositeplating"
-    }
+    "G": "electrodynamics:glassaluminum",
+    "P": "electrodynamics:compositeplating"
   },
   "pattern": [
     "PPP",

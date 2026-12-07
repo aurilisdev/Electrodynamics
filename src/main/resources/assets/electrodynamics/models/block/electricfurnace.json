@@ -7,6 +7,7 @@
 		64
 	],
 	"textures": {
+		"all": "electrodynamics:block/model/electricfurnace",
 		"0": "electrodynamics:block/model/electricfurnace",
 		"particle": "voltaic:block/steelcasing"
 	},

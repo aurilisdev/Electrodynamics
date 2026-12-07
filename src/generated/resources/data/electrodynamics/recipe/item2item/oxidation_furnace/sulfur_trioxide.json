@@ -5,15 +5,11 @@
   "iteminputs": [
     {
       "count": 1,
-      "ingredient": {
-        "tag": "c:oxides/disulfur"
-      }
+      "ingredient": "#c:oxides/disulfur"
     },
     {
       "count": 1,
-      "ingredient": {
-        "tag": "c:oxides/vanadium"
-      }
+      "ingredient": "#c:oxides/vanadium"
     }
   ],
   "output": {

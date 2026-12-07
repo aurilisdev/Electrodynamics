@@ -4,9 +4,7 @@
   "cookingtime": 100,
   "experience": 0.1,
   "group": "electrodynamics",
-  "ingredient": {
-    "tag": "c:ores/molybdenum"
-  },
+  "ingredient": "#c:ores/molybdenum",
   "result": {
     "count": 1,
     "id": "electrodynamics:ingotmolybdenum"

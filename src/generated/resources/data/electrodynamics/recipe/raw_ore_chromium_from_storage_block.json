@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "electrodynamics:raworeblockchromium"
-    }
+    "electrodynamics:raworeblockchromium"
   ],
   "result": {
     "count": 9,

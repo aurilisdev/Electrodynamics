@@ -5,6 +5,7 @@ import electrodynamics.common.item.subtype.SubtypeNugget;
 import electrodynamics.common.item.subtype.SubtypeRod;
 import electrodynamics.common.recipe.categories.item2item.specificmachines.LatheRecipe;
 import electrodynamics.registers.ElectrodynamicsItems;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.world.item.ItemStack;
 import voltaic.common.recipe.recipeutils.ProbableItem;
@@ -29,10 +30,10 @@ public class ElectrodynamicsLatheRecipes extends AbstractRecipeGenerator {
     }
 
     @Override
-    public void addRecipes(RecipeOutput output) {
+    public void addRecipes(RecipeOutput output, HolderLookup.Provider registries) {
 
 	newRecipe(new ItemStack(ElectrodynamicsItems.ITEMS_ROD.getValue(SubtypeRod.hslasteel), 1), 0.1F, 200, 350.0,
-		"hsla_steel_rod", modID)
+		"hsla_steel_rod", modID, registries)
 		//
 		.addItemTagInput(VoltaicTags.Items.INGOT_HSLASTEEL, 2)
 		//
@@ -42,7 +43,7 @@ public class ElectrodynamicsLatheRecipes extends AbstractRecipeGenerator {
 		.save(output);
 
 	newRecipe(new ItemStack(ElectrodynamicsItems.ITEMS_ROD.getValue(SubtypeRod.stainlesssteel), 1), 0.1F, 200,
-		350.0, "stainless_steel_rod", modID)
+		350.0, "stainless_steel_rod", modID, registries)
 		//
 		.addItemTagInput(VoltaicTags.Items.INGOT_STAINLESSSTEEL, 2)
 		//
@@ -52,7 +53,7 @@ public class ElectrodynamicsLatheRecipes extends AbstractRecipeGenerator {
 		.save(output);
 
 	newRecipe(new ItemStack(ElectrodynamicsItems.ITEMS_ROD.getValue(SubtypeRod.steel), 1), 0.1F, 200, 350.0,
-		"steel_rod", modID)
+		"steel_rod", modID, registries)
 		//
 		.addItemTagInput(VoltaicTags.Items.INGOT_STEEL, 2)
 		//
@@ -62,7 +63,7 @@ public class ElectrodynamicsLatheRecipes extends AbstractRecipeGenerator {
 		.save(output);
 
 	newRecipe(new ItemStack(ElectrodynamicsItems.ITEMS_ROD.getValue(SubtypeRod.titaniumcarbide), 1), 0.1F, 200,
-		350.0, "titanium_carbide_rod", modID)
+		350.0, "titanium_carbide_rod", modID, registries)
 		//
 		.addItemTagInput(VoltaicTags.Items.INGOT_TITANIUMCARBIDE, 2)
 		//
@@ -74,9 +75,9 @@ public class ElectrodynamicsLatheRecipes extends AbstractRecipeGenerator {
     }
 
     public Item2ItemBuilder<LatheRecipe> newRecipe(ItemStack stack, float xp, int ticks, double usagePerTick,
-	    String name, String group) {
+	    String name, String group, HolderLookup.Provider registries) {
 	return new Item2ItemBuilder<>(LatheRecipe::new, stack, BaseRecipeBuilder.RecipeCategory.ITEM_2_ITEM, modID,
-		"lathe/" + name, group, xp, ticks, usagePerTick);
+		"lathe/" + name, group, xp, ticks, usagePerTick, registries);
     }
 
 }

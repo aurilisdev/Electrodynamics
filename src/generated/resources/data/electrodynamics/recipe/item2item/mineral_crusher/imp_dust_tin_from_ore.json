@@ -14,9 +14,7 @@
   "iteminputs": [
     {
       "count": 1,
-      "ingredient": {
-        "tag": "c:ores/tin"
-      }
+      "ingredient": "#c:ores/tin"
     }
   ],
   "output": {

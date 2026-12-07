@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "F": {
-      "item": "minecraft:furnace"
-    },
-    "M": {
-      "item": "electrodynamics:motor"
-    },
-    "S": {
-      "tag": "c:plates/steel"
-    }
+    "F": "minecraft:furnace",
+    "M": "electrodynamics:motor",
+    "S": "#c:plates/steel"
   },
   "pattern": [
     "SSS",

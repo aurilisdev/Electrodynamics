@@ -17,7 +17,6 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.Shapes;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import voltaic.api.multiblock.assemblybased.MultiblockSlaveNode;
 import voltaic.common.block.states.VoltaicBlockStates;
 import voltaic.datagen.utils.server.multiblock.BaseMultiblockProvider;
@@ -25,9 +24,9 @@ import voltaic.registers.VoltaicBlocks;
 
 public class ElectrodynamicsMultiblockProvider extends BaseMultiblockProvider {
 
-    public ElectrodynamicsMultiblockProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider,
-	    ExistingFileHelper existingFileHelper) {
-	super(output, lookupProvider, existingFileHelper, Electrodynamics.ID);
+    public ElectrodynamicsMultiblockProvider(PackOutput output,
+	    CompletableFuture<HolderLookup.Provider> lookupProvider) {
+	super(output, lookupProvider, Electrodynamics.ID);
     }
 
     @Override
@@ -65,7 +64,7 @@ public class ElectrodynamicsMultiblockProvider extends BaseMultiblockProvider {
 
 	addMultiblock(Electrodynamics.rl("testing"),
 		List.of(new MultiblockSlaveNode(slave, Blocks.OAK_LOG.defaultBlockState(), BlockTags.ACACIA_LOGS,
-			new Vec3i(0, 0, 1), Shapes.block(), ElectrodynamicsClientRegister.MODEL_BATTERYBOX.id())));
+			new Vec3i(0, 0, 1), Shapes.block(), ElectrodynamicsClientRegister.MODEL_BATTERYBOX)));
 
 	addMultiblock(TileElectrolosisChamber.ID, List.of(
 

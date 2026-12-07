@@ -113,21 +113,30 @@ public class ChapterElectricity extends Chapter {
 		Electrodynamics.rl("textures/screen/guidebook/120vmachines.png"))
 		.onTooltip((graphics, xAxis, yAxis, screen) -> {
 		    List<FormattedCharSequence> tooltips = new ArrayList<>();
-		    tooltips.add(ElectroTextUtils
-			    .guidebook("chapter.electricity.left",
-				    ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.mineralgrinder)
-					    .getDescription().copy().withStyle(ChatFormatting.DARK_GRAY))
-			    .withStyle(ChatFormatting.GRAY).getVisualOrderText());
-		    tooltips.add(ElectroTextUtils
-			    .guidebook("chapter.electricity.middle",
-				    ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.batterybox)
-					    .getDescription().copy().withStyle(ChatFormatting.DARK_GRAY))
-			    .withStyle(ChatFormatting.GRAY).getVisualOrderText());
-		    tooltips.add(ElectroTextUtils
-			    .guidebook("chapter.electricity.right",
-				    ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.electricfurnace)
-					    .getDescription().copy().withStyle(ChatFormatting.DARK_GRAY))
-			    .withStyle(ChatFormatting.GRAY).getVisualOrderText());
+		    tooltips.add(
+			    ElectroTextUtils
+				    .guidebook("chapter.electricity.left",
+					    ElectroTextUtils
+						    .itemName(ElectrodynamicsItems.ITEMS_MACHINE
+							    .getValue(SubtypeMachine.mineralgrinder))
+						    .copy().withStyle(ChatFormatting.DARK_GRAY))
+				    .withStyle(ChatFormatting.GRAY).getVisualOrderText());
+		    tooltips.add(
+			    ElectroTextUtils
+				    .guidebook("chapter.electricity.middle",
+					    ElectroTextUtils
+						    .itemName(ElectrodynamicsItems.ITEMS_MACHINE
+							    .getValue(SubtypeMachine.batterybox))
+						    .copy().withStyle(ChatFormatting.DARK_GRAY))
+				    .withStyle(ChatFormatting.GRAY).getVisualOrderText());
+		    tooltips.add(
+			    ElectroTextUtils
+				    .guidebook("chapter.electricity.right",
+					    ElectroTextUtils
+						    .itemName(ElectrodynamicsItems.ITEMS_MACHINE
+							    .getValue(SubtypeMachine.electricfurnace))
+						    .copy().withStyle(ChatFormatting.DARK_GRAY))
+				    .withStyle(ChatFormatting.GRAY).getVisualOrderText());
 
 		    graphics.renderTooltip(screen.getFontRenderer(), tooltips, xAxis, yAxis);
 		}));
@@ -140,20 +149,24 @@ public class ChapterElectricity extends Chapter {
 		.onTooltip((graphics, xAxis, yAxis, screen) -> {
 
 		    List<FormattedCharSequence> tooltips = new ArrayList<>();
-		    tooltips.add(ElectroTextUtils
-			    .guidebook("chapter.electricity.left",
-				    ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.chemicalmixer)
-					    .getDescription().copy().withStyle(ChatFormatting.DARK_GRAY))
-			    .withStyle(ChatFormatting.GRAY).getVisualOrderText());
-		    tooltips.add(ElectroTextUtils
-			    .guidebook("chapter.electricity.middle",
-				    ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.lathe).getDescription()
-					    .copy().withStyle(ChatFormatting.DARK_GRAY))
+		    tooltips.add(
+			    ElectroTextUtils
+				    .guidebook("chapter.electricity.left",
+					    ElectroTextUtils
+						    .itemName(ElectrodynamicsItems.ITEMS_MACHINE
+							    .getValue(SubtypeMachine.chemicalmixer))
+						    .copy().withStyle(ChatFormatting.DARK_GRAY))
+				    .withStyle(ChatFormatting.GRAY).getVisualOrderText());
+		    tooltips.add(ElectroTextUtils.guidebook("chapter.electricity.middle",
+			    ElectroTextUtils.itemName(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.lathe))
+				    .copy().withStyle(ChatFormatting.DARK_GRAY))
 			    .withStyle(ChatFormatting.GRAY).getVisualOrderText());
 		    tooltips.add(ElectroTextUtils
 			    .guidebook("chapter.electricity.right",
-				    ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.oxidationfurnace)
-					    .getDescription().copy().withStyle(ChatFormatting.DARK_GRAY))
+				    ElectroTextUtils
+					    .itemName(ElectrodynamicsItems.ITEMS_MACHINE
+						    .getValue(SubtypeMachine.oxidationfurnace))
+					    .copy().withStyle(ChatFormatting.DARK_GRAY))
 			    .withStyle(ChatFormatting.GRAY).getVisualOrderText());
 
 		    graphics.renderTooltip(screen.getFontRenderer(), tooltips, xAxis, yAxis);
@@ -165,20 +178,27 @@ public class ChapterElectricity extends Chapter {
 		Electrodynamics.rl("textures/screen/guidebook/480vmachines.png"))
 		.onTooltip((graphics, xAxis, yAxis, screen) -> {
 		    List<FormattedCharSequence> tooltips = new ArrayList<>();
-		    tooltips.add(ElectroTextUtils
-			    .guidebook("chapter.electricity.left",
-				    ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.mineralwasher)
-					    .getDescription().copy().withStyle(ChatFormatting.DARK_GRAY))
-			    .withStyle(ChatFormatting.GRAY).getVisualOrderText());
+		    tooltips.add(
+			    ElectroTextUtils
+				    .guidebook("chapter.electricity.left",
+					    ElectroTextUtils
+						    .itemName(ElectrodynamicsItems.ITEMS_MACHINE
+							    .getValue(SubtypeMachine.mineralwasher))
+						    .copy().withStyle(ChatFormatting.DARK_GRAY))
+				    .withStyle(ChatFormatting.GRAY).getVisualOrderText());
 		    tooltips.add(ElectroTextUtils
 			    .guidebook("chapter.electricity.middle",
-				    ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.energizedalloyer)
-					    .getDescription().copy().withStyle(ChatFormatting.DARK_GRAY))
+				    ElectroTextUtils
+					    .itemName(ElectrodynamicsItems.ITEMS_MACHINE
+						    .getValue(SubtypeMachine.energizedalloyer))
+					    .copy().withStyle(ChatFormatting.DARK_GRAY))
 			    .withStyle(ChatFormatting.GRAY).getVisualOrderText());
 		    tooltips.add(ElectroTextUtils
 			    .guidebook("chapter.electricity.right",
-				    ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.carbynebatterybox)
-					    .getDescription().copy().withStyle(ChatFormatting.DARK_GRAY))
+				    ElectroTextUtils
+					    .itemName(ElectrodynamicsItems.ITEMS_MACHINE
+						    .getValue(SubtypeMachine.carbynebatterybox))
+					    .copy().withStyle(ChatFormatting.DARK_GRAY))
 			    .withStyle(ChatFormatting.GRAY).getVisualOrderText());
 
 		    graphics.renderTooltip(screen.getFontRenderer(), tooltips, xAxis, yAxis);
@@ -192,13 +212,17 @@ public class ChapterElectricity extends Chapter {
 		    List<FormattedCharSequence> tooltips = new ArrayList<>();
 		    tooltips.add(ElectroTextUtils
 			    .guidebook("chapter.electricity.left",
-				    ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.reinforcedalloyer)
-					    .getDescription().copy().withStyle(ChatFormatting.DARK_GRAY))
+				    ElectroTextUtils
+					    .itemName(ElectrodynamicsItems.ITEMS_MACHINE
+						    .getValue(SubtypeMachine.reinforcedalloyer))
+					    .copy().withStyle(ChatFormatting.DARK_GRAY))
 			    .withStyle(ChatFormatting.GRAY).getVisualOrderText());
 		    tooltips.add(ElectroTextUtils
 			    .guidebook("chapter.electricity.middle",
-				    ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.mineralcrushertriple)
-					    .getDescription().copy().withStyle(ChatFormatting.DARK_GRAY))
+				    ElectroTextUtils
+					    .itemName(ElectrodynamicsItems.ITEMS_MACHINE
+						    .getValue(SubtypeMachine.mineralcrushertriple))
+					    .copy().withStyle(ChatFormatting.DARK_GRAY))
 			    .withStyle(ChatFormatting.GRAY).getVisualOrderText());
 
 		    graphics.renderTooltip(screen.getFontRenderer(), tooltips, xAxis, yAxis);
@@ -227,20 +251,24 @@ public class ChapterElectricity extends Chapter {
 		Electrodynamics.rl("textures/screen/guidebook/energyio.png"))
 		.onTooltip((graphics, xAxis, yAxis, screen) -> {
 		    List<FormattedCharSequence> tooltips = new ArrayList<>();
-		    tooltips.add(ElectroTextUtils
-			    .guidebook("chapter.electricity.left",
-				    ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.batterybox)
-					    .getDescription().copy().withStyle(ChatFormatting.DARK_GRAY))
-			    .withStyle(ChatFormatting.GRAY).getVisualOrderText());
-		    tooltips.add(ElectroTextUtils
-			    .guidebook("chapter.electricity.middle",
-				    ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.relay).getDescription()
-					    .copy().withStyle(ChatFormatting.DARK_GRAY))
+		    tooltips.add(
+			    ElectroTextUtils
+				    .guidebook("chapter.electricity.left",
+					    ElectroTextUtils
+						    .itemName(ElectrodynamicsItems.ITEMS_MACHINE
+							    .getValue(SubtypeMachine.batterybox))
+						    .copy().withStyle(ChatFormatting.DARK_GRAY))
+				    .withStyle(ChatFormatting.GRAY).getVisualOrderText());
+		    tooltips.add(ElectroTextUtils.guidebook("chapter.electricity.middle",
+			    ElectroTextUtils.itemName(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.relay))
+				    .copy().withStyle(ChatFormatting.DARK_GRAY))
 			    .withStyle(ChatFormatting.GRAY).getVisualOrderText());
 		    tooltips.add(ElectroTextUtils
 			    .guidebook("chapter.electricity.right",
-				    ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.downgradetransformer)
-					    .getDescription().copy().withStyle(ChatFormatting.DARK_GRAY))
+				    ElectroTextUtils
+					    .itemName(ElectrodynamicsItems.ITEMS_MACHINE
+						    .getValue(SubtypeMachine.downgradetransformer))
+					    .copy().withStyle(ChatFormatting.DARK_GRAY))
 			    .withStyle(ChatFormatting.GRAY).getVisualOrderText());
 
 		    graphics.renderTooltip(screen.getFontRenderer(), tooltips, xAxis, yAxis);
@@ -278,8 +306,8 @@ public class ChapterElectricity extends Chapter {
 
 	pageData.add(new TextWrapperObject(ElectroTextUtils.guidebook("chapter.electricity.l12.1")).setSeparateStart()
 		.setIndentions(1));
-	pageData.add(new TextWrapperObject(ElectroTextUtils.guidebook("chapter.electricity.l12.2",
-		ElectrodynamicsItems.ITEM_RUBBERBOOTS.get().getDescription().copy().withStyle(ChatFormatting.BOLD)))
+	pageData.add(new TextWrapperObject(ElectroTextUtils.guidebook("chapter.electricity.l12.2", ElectroTextUtils
+		.itemName(ElectrodynamicsItems.ITEM_RUBBERBOOTS.get()).copy().withStyle(ChatFormatting.BOLD)))
 		.setSeparateStart().setIndentions(1));
 
 	pageData.add(new TextWrapperObject(ElectroTextUtils.guidebook("chapter.electricity.l13.1")).setSeparateStart()
@@ -385,9 +413,8 @@ public class ChapterElectricity extends Chapter {
 	pageData.add(new TextWrapperObject(ElectroTextUtils.guidebook("chapter.electricity.l19.1")).setSeparateStart()
 		.setIndentions(1));
 
-	pageData.add(new TextWrapperObject(
-		ElectrodynamicsItems.ITEM_MULTIMETER.get().getDescription().copy().withStyle(ChatFormatting.BOLD))
-		.setCentered().setNewPage());
+	pageData.add(new TextWrapperObject(ElectroTextUtils.itemName(ElectrodynamicsItems.ITEM_MULTIMETER.get()).copy()
+		.withStyle(ChatFormatting.BOLD)).setCentered().setNewPage());
 	pageData.add(new ItemWrapperObject(7 + ScreenGuidebook.TEXT_WIDTH / 2 - 16, 5, 32, 30, 30, 2.0F,
 		ElectrodynamicsItems.ITEM_MULTIMETER.get()).onTooltip((graphics, xAxis, yAxis, screen) -> {
 		    if (JeiBuffer.isJeiInstalled()) {
@@ -421,8 +448,10 @@ public class ChapterElectricity extends Chapter {
 
 	// block multimeter
 
-	pageData.add(new TextWrapperObject(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.multimeterblock)
-		.getDescription().copy().withStyle(ChatFormatting.BOLD)).setCentered().setNewPage());
+	pageData.add(new TextWrapperObject(
+		ElectroTextUtils.itemName(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.multimeterblock))
+			.copy().withStyle(ChatFormatting.BOLD))
+		.setCentered().setNewPage());
 	pageData.add(new ItemWrapperObject(7 + ScreenGuidebook.TEXT_WIDTH / 2 - 16, 5, 32, 30, 30, 2.0F,
 		ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.multimeterblock))
 		.onTooltip((graphics, xAxis, yAxis, screen) -> {
@@ -454,8 +483,10 @@ public class ChapterElectricity extends Chapter {
 
 	// relay
 
-	pageData.add(new TextWrapperObject(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.relay)
-		.getDescription().copy().withStyle(ChatFormatting.BOLD)).setCentered().setNewPage());
+	pageData.add(new TextWrapperObject(
+		ElectroTextUtils.itemName(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.relay)).copy()
+			.withStyle(ChatFormatting.BOLD))
+		.setCentered().setNewPage());
 	pageData.add(new ItemWrapperObject(7 + ScreenGuidebook.TEXT_WIDTH / 2 - 16, 5, 32, 30, 30, 2.0F,
 		ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.relay))
 		.onTooltip((graphics, xAxis, yAxis, screen) -> {
@@ -492,8 +523,10 @@ public class ChapterElectricity extends Chapter {
 
 	// circuit breaker
 
-	pageData.add(new TextWrapperObject(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.circuitbreaker)
-		.getDescription().copy().withStyle(ChatFormatting.BOLD)).setCentered().setNewPage());
+	pageData.add(new TextWrapperObject(
+		ElectroTextUtils.itemName(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.circuitbreaker))
+			.copy().withStyle(ChatFormatting.BOLD))
+		.setCentered().setNewPage());
 	pageData.add(new ItemWrapperObject(7 + ScreenGuidebook.TEXT_WIDTH / 2 - 16, 5, 32, 30, 30, 2.0F,
 		ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.circuitbreaker))
 		.onTooltip((graphics, xAxis, yAxis, screen) -> {
@@ -530,8 +563,10 @@ public class ChapterElectricity extends Chapter {
 
 	// current regulator
 
-	pageData.add(new TextWrapperObject(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.currentregulator)
-		.getDescription().copy().withStyle(ChatFormatting.BOLD)).setCentered().setNewPage());
+	pageData.add(new TextWrapperObject(
+		ElectroTextUtils.itemName(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.currentregulator))
+			.copy().withStyle(ChatFormatting.BOLD))
+		.setCentered().setNewPage());
 	pageData.add(new ItemWrapperObject(7 + ScreenGuidebook.TEXT_WIDTH / 2 - 16, 5, 32, 30, 30, 2.0F,
 		ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.currentregulator))
 		.onTooltip((graphics, xAxis, yAxis, screen) -> {
@@ -563,8 +598,10 @@ public class ChapterElectricity extends Chapter {
 
 	// circuit monitor
 
-	pageData.add(new TextWrapperObject(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.circuitmonitor)
-		.getDescription().copy().withStyle(ChatFormatting.BOLD)).setCentered().setNewPage());
+	pageData.add(new TextWrapperObject(
+		ElectroTextUtils.itemName(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.circuitmonitor))
+			.copy().withStyle(ChatFormatting.BOLD))
+		.setCentered().setNewPage());
 	pageData.add(new ItemWrapperObject(7 + ScreenGuidebook.TEXT_WIDTH / 2 - 16, 5, 32, 30, 30, 2.0F,
 		ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.circuitmonitor))
 		.onTooltip((graphics, xAxis, yAxis, screen) -> {
@@ -610,8 +647,10 @@ public class ChapterElectricity extends Chapter {
 
 	// Potentiometer
 
-	pageData.add(new TextWrapperObject(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.potentiometer)
-		.getDescription().copy().withStyle(ChatFormatting.BOLD)).setCentered().setNewPage());
+	pageData.add(new TextWrapperObject(
+		ElectroTextUtils.itemName(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.potentiometer))
+			.copy().withStyle(ChatFormatting.BOLD))
+		.setCentered().setNewPage());
 	pageData.add(new ItemWrapperObject(7 + ScreenGuidebook.TEXT_WIDTH / 2 - 16, 5, 32, 30, 30, 2.0F,
 		ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.potentiometer))
 		.onTooltip((graphics, xAxis, yAxis, screen) -> {

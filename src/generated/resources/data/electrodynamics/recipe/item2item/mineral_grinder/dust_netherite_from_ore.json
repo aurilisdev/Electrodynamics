@@ -14,9 +14,7 @@
   "iteminputs": [
     {
       "count": 1,
-      "ingredient": {
-        "tag": "c:ores/netherite_scrap"
-      }
+      "ingredient": "#c:ores/netherite_scrap"
     }
   ],
   "output": {

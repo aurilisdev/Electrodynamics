@@ -17,19 +17,16 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.SlotAccess;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ClickAction;
 import net.minecraft.world.inventory.Slot;
-import net.minecraft.world.item.ArmorItem;
-import net.minecraft.world.item.ArmorMaterial;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.level.Level;
 import voltaic.api.electricity.formatting.ChatFormatter;
 import voltaic.api.electricity.formatting.DisplayUnits;
@@ -41,11 +38,11 @@ import voltaic.registers.VoltaicDataComponentTypes;
 
 public class ItemNightVisionGoggles extends ItemVoltaicArmor implements IItemElectric {
 
-    public static final EnumMap<Type, Integer> DEFENSE_MAP = Util.make(new EnumMap<>(ArmorItem.Type.class), map -> {
-	map.put(Type.HELMET, 1);
-	map.put(Type.CHESTPLATE, 0);
-	map.put(Type.LEGGINGS, 0);
-	map.put(Type.BOOTS, 0);
+    public static final EnumMap<ArmorType, Integer> DEFENSE_MAP = Util.make(new EnumMap<>(ArmorType.class), map -> {
+	map.put(ArmorType.HELMET, 1);
+	map.put(ArmorType.CHESTPLATE, 0);
+	map.put(ArmorType.LEGGINGS, 0);
+	map.put(ArmorType.BOOTS, 0);
     });
 
     private final ElectricItemProperties properties;
@@ -53,13 +50,13 @@ public class ItemNightVisionGoggles extends ItemVoltaicArmor implements IItemEle
     public static final int JOULES_PER_TICK = 5;
     public static final int DURATION_SECONDS = 12;
 
-    private static final ResourceLocation ARMOR_TEXTURE_OFF = Electrodynamics
+    public static final ResourceLocation ARMOR_TEXTURE_OFF = Electrodynamics
 	    .rl("textures/model/armor/nightvisiongogglesoff.png");
-    private static final ResourceLocation ARMOR_TEXTURE_ON = Electrodynamics
+    public static final ResourceLocation ARMOR_TEXTURE_ON = Electrodynamics
 	    .rl("textures/model/armor/nightvisiongoggleson.png");
 
     public ItemNightVisionGoggles(ElectricItemProperties properties, Holder<CreativeModeTab> creativeTab) {
-	super(ElectrodynamicsArmorMaterials.NVGS, Type.HELMET, properties, creativeTab);
+	super(ElectrodynamicsArmorMaterials.NVGS, ArmorType.HELMET, properties, creativeTab);
 	this.properties = properties;
     }
 
@@ -84,16 +81,6 @@ public class ItemNightVisionGoggles extends ItemVoltaicArmor implements IItemEle
     @Override
     public ElectricItemProperties getElectricProperties() {
 	return properties;
-    }
-
-    @Override
-    public boolean isEnchantable(ItemStack p_41456_) {
-	return false;
-    }
-
-    @Override
-    public boolean isRepairable(ItemStack stack) {
-	return false;
     }
 
     @Override
@@ -156,14 +143,6 @@ public class ItemNightVisionGoggles extends ItemVoltaicArmor implements IItemEle
     @Override
     public boolean shouldCauseReequipAnimation(ItemStack oldStack, ItemStack newStack, boolean slotChanged) {
 	return !oldStack.is(newStack.getItem());
-    }
-
-    @Override
-    public @Nullable ResourceLocation getArmorTexture(ItemStack stack, Entity entity, EquipmentSlot slot,
-	    ArmorMaterial.Layer layer, boolean innerModel) {
-	if (stack.getOrDefault(VoltaicDataComponentTypes.ON, false))
-	    return ARMOR_TEXTURE_ON;
-	return ARMOR_TEXTURE_OFF;
     }
 
     /*

@@ -5,6 +5,7 @@ import electrodynamics.common.block.subtype.SubtypeWire;
 import electrodynamics.common.item.subtype.SubtypeNugget;
 import electrodynamics.common.recipe.categories.item2item.specificmachines.WireMillRecipe;
 import electrodynamics.registers.ElectrodynamicsItems;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -31,10 +32,10 @@ public class ElectrodynamicsWireMillRecipes extends AbstractRecipeGenerator {
     }
 
     @Override
-    public void addRecipes(RecipeOutput output) {
+    public void addRecipes(RecipeOutput output, HolderLookup.Provider registries) {
 
 	newRecipe(new ItemStack(ElectrodynamicsItems.ITEMS_WIRE.getValue(SubtypeWire.copper)), 0.1F, 200, 125.0,
-		"copper_wire_from_ingot", modID)
+		"copper_wire_from_ingot", modID, registries)
 		//
 		.addItemTagInput(Tags.Items.INGOTS_COPPER, 1)
 		//
@@ -44,7 +45,7 @@ public class ElectrodynamicsWireMillRecipes extends AbstractRecipeGenerator {
 		.save(output);
 
 	newRecipe(new ItemStack(ElectrodynamicsItems.ITEMS_WIRE.getValue(SubtypeWire.gold)), 0.2F, 200, 125.0,
-		"gold_wire_from_ingot", modID)
+		"gold_wire_from_ingot", modID, registries)
 		//
 		.addItemTagInput(Tags.Items.INGOTS_GOLD, 1)
 		//
@@ -53,7 +54,7 @@ public class ElectrodynamicsWireMillRecipes extends AbstractRecipeGenerator {
 		.save(output);
 
 	newRecipe(new ItemStack(ElectrodynamicsItems.ITEMS_WIRE.getValue(SubtypeWire.iron)), 0.1F, 200, 125.0,
-		"iron_wire_from_ingot", modID)
+		"iron_wire_from_ingot", modID, registries)
 		//
 		.addItemTagInput(Tags.Items.INGOTS_IRON, 1)
 		//
@@ -62,7 +63,7 @@ public class ElectrodynamicsWireMillRecipes extends AbstractRecipeGenerator {
 		.save(output);
 
 	newRecipe(new ItemStack(ElectrodynamicsItems.ITEMS_WIRE.getValue(SubtypeWire.silver)), 0.1F, 200, 125.0,
-		"silver_wire_from_ingot", modID)
+		"silver_wire_from_ingot", modID, registries)
 		//
 		.addItemTagInput(VoltaicTags.Items.INGOT_SILVER, 1)
 		//
@@ -72,7 +73,7 @@ public class ElectrodynamicsWireMillRecipes extends AbstractRecipeGenerator {
 		.save(output);
 
 	newRecipe(new ItemStack(ElectrodynamicsItems.ITEMS_WIRE.getValue(SubtypeWire.superconductive)), 0.1F, 200,
-		125.0, "superconductive_wire_from_ingot", modID)
+		125.0, "superconductive_wire_from_ingot", modID, registries)
 		//
 		.addItemTagInput(VoltaicTags.Items.INGOT_SUPERCONDUCTIVE, 1)
 		//
@@ -82,7 +83,7 @@ public class ElectrodynamicsWireMillRecipes extends AbstractRecipeGenerator {
 		.save(output);
 
 	newRecipe(new ItemStack(ElectrodynamicsItems.ITEMS_WIRE.getValue(SubtypeWire.tin)), 0.1F, 200, 125.0,
-		"tin_wire_from_ingot", modID)
+		"tin_wire_from_ingot", modID, registries)
 		//
 		.addItemTagInput(VoltaicTags.Items.INGOT_TIN, 1)
 		//
@@ -92,7 +93,7 @@ public class ElectrodynamicsWireMillRecipes extends AbstractRecipeGenerator {
 		.save(output);
 
 	newRecipe(new ItemStack(ElectrodynamicsItems.ITEM_TITANIUM_COIL.get()), 0.1F, 200, 125.0, "titanium_coil",
-		modID)
+		modID, registries)
 		//
 		.addItemTagInput(VoltaicTags.Items.INGOT_TITANIUM, 9)
 		//
@@ -101,9 +102,9 @@ public class ElectrodynamicsWireMillRecipes extends AbstractRecipeGenerator {
     }
 
     public Item2ItemBuilder<WireMillRecipe> newRecipe(ItemStack stack, float xp, int ticks, double usagePerTick,
-	    String name, String group) {
+	    String name, String group, HolderLookup.Provider registries) {
 	return new Item2ItemBuilder<>(WireMillRecipe::new, stack, BaseRecipeBuilder.RecipeCategory.ITEM_2_ITEM, modID,
-		"wire_mill/" + name, group, xp, ticks, usagePerTick);
+		"wire_mill/" + name, group, xp, ticks, usagePerTick, registries);
     }
 
 }

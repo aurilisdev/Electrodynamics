@@ -6,6 +6,7 @@
 		128
 	],
 	"textures": {
+		"all": "electrodynamics:block/model/potentiometer",
 		"0": "electrodynamics:block/model/potentiometer",
 		"particle": "voltaic:block/steelcasing"
 	},

@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "D": {
-      "tag": "c:dyes/white"
-    },
-    "W": {
-      "tag": "c:wires/thick_iron"
-    }
+    "D": "#c:dyes/white",
+    "W": "#c:wires/thick_iron"
   },
   "pattern": [
     "WWW",

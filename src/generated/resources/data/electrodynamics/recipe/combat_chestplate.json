@@ -2,18 +2,10 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "C": {
-      "item": "electrodynamics:compositearmorchestplate"
-    },
-    "J": {
-      "item": "electrodynamics:jetpack"
-    },
-    "S": {
-      "tag": "c:plates/hslasteel"
-    },
-    "T": {
-      "tag": "c:plates/titaniumcarbide"
-    }
+    "C": "electrodynamics:compositearmorchestplate",
+    "J": "electrodynamics:jetpack",
+    "S": "#c:plates/hslasteel",
+    "T": "#c:plates/titaniumcarbide"
   },
   "pattern": [
     "TJT",

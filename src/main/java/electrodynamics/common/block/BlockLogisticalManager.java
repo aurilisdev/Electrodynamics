@@ -7,10 +7,14 @@ import com.mojang.serialization.MapCodec;
 import electrodynamics.common.tile.machines.quarry.TileLogisticalManager;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -40,9 +44,9 @@ public class BlockLogisticalManager extends GenericEntityBlockWaterloggable {
     int maxValue = 0b1000000;
     protected VoxelShape[] shapestates = new VoxelShape[maxValue];
 
-    public BlockLogisticalManager() {
+    public BlockLogisticalManager(ResourceLocation id) {
 	super(Properties.ofFullCopy(Blocks.IRON_BLOCK).strength(3.5F).sound(SoundType.METAL).noOcclusion()
-		.requiresCorrectToolForDrops());
+		.requiresCorrectToolForDrops().setId(ResourceKey.create(Registries.BLOCK, id)));
 	generateBoundingBoxes(3);
     }
 
@@ -101,7 +105,7 @@ public class BlockLogisticalManager extends GenericEntityBlockWaterloggable {
     }
 
     @Override
-    public boolean propagatesSkylightDown(BlockState state, BlockGetter reader, BlockPos pos) {
+    public boolean propagatesSkylightDown(BlockState state) {
 	return true;
     }
 
@@ -123,16 +127,16 @@ public class BlockLogisticalManager extends GenericEntityBlockWaterloggable {
     }
 
     @Override
-    public BlockState updateShape(BlockState stateIn, Direction facing, BlockState facingState, LevelAccessor world,
-	    BlockPos currentPos, BlockPos facingPos) {
-	stateIn = super.updateShape(stateIn, facing, facingState, world, currentPos, facingPos);
-	TileLogisticalManager tile = (TileLogisticalManager) world.getBlockEntity(currentPos);
+    protected BlockState updateShape(BlockState stateIn, LevelReader level, ScheduledTickAccess tickAccess,
+	    BlockPos currentPos, Direction facing, BlockPos facingPos, BlockState facingState, RandomSource random) {
+	stateIn = super.updateShape(stateIn, level, tickAccess, currentPos, facing, facingPos, facingState, random);
+	TileLogisticalManager tile = (TileLogisticalManager) level.getBlockEntity(currentPos);
 	EnumConnectType connection = EnumConnectType.NONE;
 	if (tile == null)
 	    return stateIn;
-	if (TileLogisticalManager.isQuarry(facingPos, world)) {
+	if (TileLogisticalManager.isQuarry(facingPos, level)) {
 	    connection = EnumConnectType.WIRE;
-	} else if (TileLogisticalManager.isValidInventory(facingPos, world, facing.getOpposite())) {
+	} else if (TileLogisticalManager.isValidInventory(facingPos, level, facing.getOpposite())) {
 	    connection = EnumConnectType.INVENTORY;
 	}
 	tile.writeConnection(facing, connection);

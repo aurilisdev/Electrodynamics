@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "c:wires/logistical_gold"
-    },
-    {
-      "tag": "c:dyes/red"
-    }
+    "#c:wires/logistical_gold",
+    "#c:dyes/red"
   ],
   "result": {
     "count": 1,

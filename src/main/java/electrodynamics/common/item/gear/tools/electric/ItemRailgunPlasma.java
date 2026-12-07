@@ -9,7 +9,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.Projectile;
@@ -39,7 +39,7 @@ public class ItemRailgunPlasma extends ItemRailgun {
     }
 
     @Override
-    public InteractionResultHolder<ItemStack> use(Level world, Player player, InteractionHand hand) {
+    public InteractionResult use(Level world, Player player, InteractionHand hand) {
 	ItemStack gunStack;
 
 	if (hand == InteractionHand.MAIN_HAND) {
@@ -49,7 +49,7 @@ public class ItemRailgunPlasma extends ItemRailgun {
 	}
 
 	if (world.isClientSide)
-	    return InteractionResultHolder.pass(gunStack);
+	    return InteractionResult.PASS;
 
 	ItemRailgunPlasma railgun = (ItemRailgunPlasma) gunStack.getItem();
 
@@ -57,7 +57,7 @@ public class ItemRailgunPlasma extends ItemRailgun {
 		|| IItemTemperate.getTemperature(gunStack) > OVERHEAT_TEMPERATURE - TEMPERATURE_PER_SHOT) {
 	    world.playSound(null, player.blockPosition(), ElectrodynamicsSounds.SOUND_RAILGUNKINETIC_NOAMMO.get(),
 		    SoundSource.PLAYERS, 1, 1);
-	    return InteractionResultHolder.pass(gunStack);
+	    return InteractionResult.PASS;
 	}
 
 	EntityCustomProjectile projectile = new EntityEnergyBlast(player, world);
@@ -81,7 +81,7 @@ public class ItemRailgunPlasma extends ItemRailgun {
 	    gunStack.set(VoltaicDataComponentTypes.FLUID_STACK, new FluidStackComponent(fluidStack.copy()));
 	}
 
-	return InteractionResultHolder.pass(gunStack);
+	return InteractionResult.PASS;
     }
 
     private static void shootNoY(Projectile projectile, Entity shooter, float xRot, float yRot, float zRot,

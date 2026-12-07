@@ -4,9 +4,7 @@
   "cookingtime": 100,
   "experience": 0.0,
   "group": "electrodynamics",
-  "ingredient": {
-    "tag": "c:dusts/vanadium"
-  },
+  "ingredient": "#c:dusts/vanadium",
   "result": {
     "count": 1,
     "id": "electrodynamics:ingotvanadium"

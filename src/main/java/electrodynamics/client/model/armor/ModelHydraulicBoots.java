@@ -1,8 +1,5 @@
 package electrodynamics.client.model.armor;
 
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
-
 import electrodynamics.Electrodynamics;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
@@ -12,10 +9,10 @@ import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
 import voltaic.client.model.armor.GenericArmorModel;
 
-public class ModelHydraulicBoots<T extends LivingEntity> extends GenericArmorModel<T> {
+public class ModelHydraulicBoots<T extends HumanoidRenderState> extends GenericArmorModel<T> {
 
     public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(
 	    Electrodynamics.rl("hydraulic_boots"), "main");
@@ -31,6 +28,21 @@ public class ModelHydraulicBoots<T extends LivingEntity> extends GenericArmorMod
 	parentRightLeg.visible = true;
 	parentLeftLeg.visible = true;
 
+    }
+
+    /**
+     * 1.21.4: the equipment renderer copies part visibility from the caller's model
+     * after the swap hook returns; re-apply the legs-only visibility that the
+     * pre-1.21.4 custom renderToBuffer used.
+     */
+    public void applyRenderVisibility() {
+	parentHat.visible = false;
+	parentHead.visible = false;
+	parentChest.visible = false;
+	parentRightArm.visible = false;
+	parentLeftArm.visible = false;
+	parentRightLeg.visible = true;
+	parentLeftLeg.visible = true;
     }
 
     public static LayerDefinition createBodyLayer() {
@@ -94,12 +106,5 @@ public class ModelHydraulicBoots<T extends LivingEntity> extends GenericArmorMod
 		PartPose.offset(1.9F, 12.0F, 0.0F));
 
 	return LayerDefinition.create(mesh, 64, 64);
-    }
-
-    @Override
-    public void renderToBuffer(PoseStack poseStack, VertexConsumer buffer, int packedLight, int packedOverlay,
-	    int light) {
-	parentRightLeg.render(poseStack, buffer, packedLight, packedOverlay);
-	parentLeftLeg.render(poseStack, buffer, packedLight, packedOverlay);
     }
 }

@@ -3,6 +3,7 @@
 	"parent": "block/cube_all",
 	"texture_size": [64, 64],
 	"textures": {
+		"all": "electrodynamics:block/model/electricpump",
 		"0": "electrodynamics:block/model/electricpump",
 		"particle": "voltaic:block/steelcasing"
 	},

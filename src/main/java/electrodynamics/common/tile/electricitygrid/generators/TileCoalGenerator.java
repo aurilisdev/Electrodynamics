@@ -72,7 +72,7 @@ public class TileCoalGenerator extends GenericGeneratorTile {
 	ComponentInventory inventory = requireComponent(IComponentType.Inventory);
 	ItemStack fuel = inventory.getItem(0);
 	if (burnTime.getValue() <= 0 && !fuel.isEmpty()) {
-	    burnTime.setValue(fuel.getBurnTime(null));
+	    burnTime.setValue(fuel.getBurnTime(null, level.fuelValues()));
 	    fuel.shrink(1);
 	    maxBurnTime.setValue(Math.max(burnTime.getValue(), 1));
 	}

@@ -10,9 +10,7 @@
   "iteminputs": [
     {
       "count": 9,
-      "ingredient": {
-        "item": "minecraft:sugar_cane"
-      }
+      "ingredient": "minecraft:sugar_cane"
     }
   ],
   "output": {

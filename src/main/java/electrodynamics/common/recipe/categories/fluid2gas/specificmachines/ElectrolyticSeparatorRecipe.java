@@ -5,9 +5,11 @@ import java.util.List;
 import electrodynamics.Electrodynamics;
 import electrodynamics.registers.ElectrodynamicsRecipes;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import voltaic.api.gas.GasStack;
+import voltaic.common.recipe.VoltaicRecipe;
 import voltaic.common.recipe.categories.fluid2gas.Fluid2GasRecipe;
 import voltaic.common.recipe.recipeutils.FluidIngredient;
 import voltaic.common.recipe.recipeutils.ProbableFluid;
@@ -28,12 +30,12 @@ public class ElectrolyticSeparatorRecipe extends Fluid2GasRecipe {
     }
 
     @Override
-    public RecipeSerializer<?> getSerializer() {
+    public RecipeSerializer<? extends Recipe<VoltaicRecipe>> getSerializer() {
 	return ElectrodynamicsRecipes.ELECTROLYTIC_SEPARATOR_SERIALIZER.get();
     }
 
     @Override
-    public RecipeType<?> getType() {
+    public RecipeType<? extends Recipe<VoltaicRecipe>> getType() {
 	return ElectrodynamicsRecipes.ELECTROLYTIC_SEPERATOR_TYPE.get();
     }
 

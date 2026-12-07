@@ -8,7 +8,7 @@ import electrodynamics.registers.ElectrodynamicsBlocks;
 import mezz.jei.api.gui.drawable.IDrawableAnimated.StartDirection;
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.RecipeIngredientRole;
-import mezz.jei.api.recipe.RecipeType;
+import mezz.jei.api.recipe.types.IRecipeType;
 import net.minecraft.world.item.ItemStack;
 import voltaic.compatibility.jei.recipecategories.item2item.Item2ItemRecipeCategory;
 import voltaic.compatibility.jei.utils.gui.types.ArrowAnimatedObject;
@@ -44,7 +44,7 @@ public class LatheRecipeCategory extends Item2ItemRecipeCategory<LatheRecipe> {
     public static ItemStack INPUT_MACHINE = new ItemStack(
 	    ElectrodynamicsBlocks.BLOCKS_MACHINE.getValue(SubtypeMachine.lathe));
 
-    public static final RecipeType<LatheRecipe> RECIPE_TYPE = RecipeType.create(Electrodynamics.ID,
+    public static final IRecipeType<LatheRecipe> RECIPE_TYPE = IRecipeType.create(Electrodynamics.ID,
 	    LatheRecipe.RECIPE_GROUP, LatheRecipe.class);
 
     public LatheRecipeCategory(IGuiHelper guiHelper) {

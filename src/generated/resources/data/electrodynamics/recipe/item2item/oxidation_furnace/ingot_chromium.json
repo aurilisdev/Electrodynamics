@@ -14,15 +14,11 @@
   "iteminputs": [
     {
       "count": 1,
-      "ingredient": {
-        "tag": "c:oxides/chromium"
-      }
+      "ingredient": "#c:oxides/chromium"
     },
     {
       "count": 1,
-      "ingredient": {
-        "tag": "c:oxides/calciumcarbonate"
-      }
+      "ingredient": "#c:oxides/calciumcarbonate"
     }
   ],
   "output": {

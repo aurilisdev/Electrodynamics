@@ -5,9 +5,7 @@
   "iteminputs": [
     {
       "count": 1,
-      "ingredient": {
-        "tag": "c:ingots/stainlesssteel"
-      }
+      "ingredient": "#c:ingots/stainlesssteel"
     }
   ],
   "output": {

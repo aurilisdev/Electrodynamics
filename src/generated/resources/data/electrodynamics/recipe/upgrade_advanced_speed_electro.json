@@ -2,21 +2,11 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "B": {
-      "item": "voltaic:upgradebasicspeed"
-    },
-    "C": {
-      "tag": "c:circuits/advanced"
-    },
-    "G": {
-      "tag": "c:gears/bronze"
-    },
-    "P": {
-      "tag": "c:plates/steel"
-    },
-    "W": {
-      "tag": "c:wires/insulated_copper"
-    }
+    "B": "voltaic:upgradebasicspeed",
+    "C": "#c:circuits/advanced",
+    "G": "#c:gears/bronze",
+    "P": "#c:plates/steel",
+    "W": "#c:wires/insulated_copper"
   },
   "pattern": [
     "PGP",

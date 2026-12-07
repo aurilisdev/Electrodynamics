@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "I": {
-      "tag": "c:ingots/stainlesssteel"
-    },
-    "P": {
-      "tag": "c:plates/stainlesssteel"
-    }
+    "I": "#c:ingots/stainlesssteel",
+    "P": "#c:plates/stainlesssteel"
   },
   "pattern": [
     " I ",

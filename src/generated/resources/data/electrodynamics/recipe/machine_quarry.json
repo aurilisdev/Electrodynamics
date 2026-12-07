@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "C": {
-      "tag": "c:circuits/elite"
-    },
-    "D": {
-      "item": "minecraft:diamond_pickaxe"
-    },
-    "P": {
-      "tag": "c:plates/steel"
-    }
+    "C": "#c:circuits/elite",
+    "D": "minecraft:diamond_pickaxe",
+    "P": "#c:plates/steel"
   },
   "pattern": [
     "PCP",

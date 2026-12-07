@@ -2,21 +2,11 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "C": {
-      "tag": "c:circuits/basic"
-    },
-    "D": {
-      "tag": "c:dusts/redstone"
-    },
-    "M": {
-      "item": "electrodynamics:multimeterblock"
-    },
-    "P": {
-      "tag": "c:plates/steel"
-    },
-    "R": {
-      "item": "minecraft:comparator"
-    }
+    "C": "#c:circuits/basic",
+    "D": "#c:dusts/redstone",
+    "M": "electrodynamics:multimeterblock",
+    "P": "#c:plates/steel",
+    "R": "minecraft:comparator"
   },
   "pattern": [
     "DRD",

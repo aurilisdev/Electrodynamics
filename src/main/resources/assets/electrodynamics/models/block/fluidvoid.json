@@ -7,6 +7,7 @@
 		128
 	],
 	"textures": {
+		"all": "electrodynamics:block/model/fluidvoid",
 		"0": "electrodynamics:block/model/fluidvoid",
 		"particle": "voltaic:block/steelcasing"
 	},

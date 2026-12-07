@@ -6,6 +6,7 @@
 		128
 	],
 	"textures": {
+		"all": "electrodynamics:block/model/relay",
 		"0": "electrodynamics:block/model/relay",
 		"particle": "voltaic:block/steelcasing"
 	},

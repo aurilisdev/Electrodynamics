@@ -2,21 +2,11 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "C": {
-      "tag": "c:circuits/ultimate"
-    },
-    "E": {
-      "item": "electrodynamics:electricpump"
-    },
-    "G": {
-      "tag": "c:gears/steel"
-    },
-    "P": {
-      "item": "electrodynamics:pipesteel"
-    },
-    "S": {
-      "tag": "c:plates/steel"
-    }
+    "C": "#c:circuits/ultimate",
+    "E": "electrodynamics:electricpump",
+    "G": "#c:gears/steel",
+    "P": "electrodynamics:pipesteel",
+    "S": "#c:plates/steel"
   },
   "pattern": [
     "SGS",

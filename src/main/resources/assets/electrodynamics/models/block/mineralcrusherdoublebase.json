@@ -3,6 +3,7 @@
 	"parent": "block/cube_all",
 	"texture_size": [64, 64],
 	"textures": {
+		"all": "electrodynamics:block/model/mineralcrusherdouble",
 		"0": "electrodynamics:block/model/mineralcrusherdouble",
 		"particle": "voltaic:block/steelcasing"
 	},

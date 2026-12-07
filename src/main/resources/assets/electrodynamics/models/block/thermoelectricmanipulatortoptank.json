@@ -6,6 +6,7 @@
     128
   ],
   "textures": {
+    "all": "electrodynamics:block/model/thermoelectricmanipulatortoptank",
     "0": "electrodynamics:block/model/thermoelectricmanipulatortoptank",
     "particle": "voltaic:block/steelcasing"
   },

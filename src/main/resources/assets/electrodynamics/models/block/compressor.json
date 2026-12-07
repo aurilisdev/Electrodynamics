@@ -6,6 +6,7 @@
     128
   ],
   "textures": {
+    "all": "electrodynamics:block/model/compressor",
     "0": "electrodynamics:block/model/compressor",
     "particle": "voltaic:block/steelcasing"
   },

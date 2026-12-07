@@ -4,9 +4,7 @@
   "cookingtime": 100,
   "experience": 0.1,
   "group": "electrodynamics",
-  "ingredient": {
-    "tag": "c:raw_materials/tin"
-  },
+  "ingredient": "#c:raw_materials/tin",
   "result": {
     "count": 1,
     "id": "electrodynamics:ingottin"

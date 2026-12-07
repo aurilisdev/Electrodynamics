@@ -4,9 +4,7 @@
   "iteminputs": [
     {
       "count": 1,
-      "ingredient": {
-        "item": "minecraft:netherite_scrap"
-      }
+      "ingredient": "minecraft:netherite_scrap"
     }
   ],
   "output": {

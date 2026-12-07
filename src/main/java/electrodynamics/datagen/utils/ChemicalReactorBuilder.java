@@ -6,10 +6,10 @@ import java.util.List;
 import com.mojang.datafixers.util.Pair;
 
 import electrodynamics.common.recipe.categories.chemicalreactor.ChemicalReactorRecipe;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.material.Fluid;
 import net.neoforged.neoforge.fluids.FluidStack;
 import voltaic.api.gas.Gas;
@@ -17,6 +17,7 @@ import voltaic.api.gas.GasStack;
 import voltaic.common.recipe.recipeutils.CountableIngredient;
 import voltaic.common.recipe.recipeutils.FluidIngredient;
 import voltaic.common.recipe.recipeutils.GasIngredient;
+import voltaic.datagen.utils.server.recipe.VoltaicRecipeIngredients;
 import voltaic.datagen.utils.server.recipe.builders.BaseRecipeBuilder;
 
 public class ChemicalReactorBuilder extends BaseRecipeBuilder<ChemicalReactorRecipe, ChemicalReactorBuilder> {
@@ -33,8 +34,8 @@ public class ChemicalReactorBuilder extends BaseRecipeBuilder<ChemicalReactorRec
     private final List<Pair<TagKey<Gas>, GasIngWrapper>> tagGasIngredients = new ArrayList<>();
 
     public ChemicalReactorBuilder(RecipeCategory category, String parent, String name, String group, double experience,
-	    int processTime, double usagePerTick) {
-	super(category, parent, name, group, experience, processTime, usagePerTick);
+	    int processTime, double usagePerTick, HolderLookup.Provider registries) {
+	super(category, parent, name, group, experience, processTime, usagePerTick, registries);
     }
 
     public ChemicalReactorBuilder setItemOutput(ItemStack stack) {
@@ -89,7 +90,8 @@ public class ChemicalReactorBuilder extends BaseRecipeBuilder<ChemicalReactorRec
 	    itemIngs.add(new CountableIngredient(item));
 	}
 	for (Pair<TagKey<Item>, Integer> pair : tagItemIngredients) {
-	    itemIngs.add(new CountableIngredient(Ingredient.of(pair.getFirst()), pair.getSecond()));
+	    itemIngs.add(new CountableIngredient(VoltaicRecipeIngredients.ofTag(pair.getFirst(), registries),
+		    pair.getSecond()));
 	}
 	List<FluidIngredient> fluidIngs = new ArrayList<>();
 	for (FluidStack fluid : fluidIngredients) {

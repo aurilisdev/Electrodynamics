@@ -23,20 +23,30 @@ import electrodynamics.common.item.subtype.SubtypeOxide;
 import electrodynamics.common.item.subtype.SubtypePlate;
 import electrodynamics.common.item.subtype.SubtypeRawOre;
 import electrodynamics.common.item.subtype.SubtypeRod;
+import com.google.gson.JsonArray;
+import com.google.gson.JsonObject;
+
 import electrodynamics.datagen.DataGenerators;
 import electrodynamics.registers.ElectrodynamicsBlocks;
 import electrodynamics.registers.ElectrodynamicsItems;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.level.material.Fluids;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import voltaic.datagen.utils.client.BaseItemModelsProvider;
 
 public class ElectrodynamicsItemModelsProvider extends BaseItemModelsProvider {
 
-    public ElectrodynamicsItemModelsProvider(PackOutput output, ExistingFileHelper existingFileHelper) {
-	super(output, existingFileHelper, Electrodynamics.ID);
+    public ElectrodynamicsItemModelsProvider(PackOutput output) {
+	super(output, Electrodynamics.ID);
+    }
+
+    // 1.21.4: BaseModelProvider declares getName() abstract, so every provider must
+    // supply one.
+    @Override
+    public String getName() {
+	return "Item Models: " + modID;
     }
 
     @Override
@@ -44,9 +54,9 @@ public class ElectrodynamicsItemModelsProvider extends BaseItemModelsProvider {
 
 	layeredItem(ElectrodynamicsItems.ITEM_COAL_COKE, Parent.GENERATED, itemLoc("coalcoke"));
 	layeredItem(ElectrodynamicsItems.ITEM_CERAMICINSULATION, Parent.GENERATED, itemLoc("insulationceramic"));
-	layeredBuilder(name(ElectrodynamicsItems.ITEM_COIL), Parent.GENERATED, itemLoc("coil")).transforms()
+	layeredBuilder(ElectrodynamicsItems.ITEM_COIL.get(), Parent.GENERATED, itemLoc("coil")).transforms()
 		.transform(ItemDisplayContext.GUI).scale(0.8F).end();
-	layeredBuilder(name(ElectrodynamicsItems.ITEM_LAMINATEDCOIL), Parent.GENERATED, itemLoc("laminatedcoil"))
+	layeredBuilder(ElectrodynamicsItems.ITEM_LAMINATEDCOIL.get(), Parent.GENERATED, itemLoc("laminatedcoil"))
 		.transforms().transform(ItemDisplayContext.GUI).scale(0.8F).end();
 	layeredItem(ElectrodynamicsItems.ITEM_INSULATION, Parent.GENERATED, itemLoc("insulation"));
 	layeredItem(ElectrodynamicsItems.ITEM_MOLYBDENUMFERTILIZER, Parent.GENERATED, itemLoc("molybdenumfertilizer"));
@@ -54,7 +64,7 @@ public class ElectrodynamicsItemModelsProvider extends BaseItemModelsProvider {
 	layeredItem(ElectrodynamicsItems.ITEM_RAWCOMPOSITEPLATING, Parent.GENERATED, itemLoc("compositeplatingraw"));
 	layeredItem(ElectrodynamicsItems.ITEM_SHEETPLASTIC, Parent.GENERATED, itemLoc("sheetplastic"));
 	layeredItem(ElectrodynamicsItems.ITEM_SLAG, Parent.GENERATED, itemLoc("slag"));
-	layeredBuilder(name(ElectrodynamicsItems.ITEM_SOLARPANELPLATE), Parent.GENERATED, itemLoc("solarpanelplate"))
+	layeredBuilder(ElectrodynamicsItems.ITEM_SOLARPANELPLATE.get(), Parent.GENERATED, itemLoc("solarpanelplate"))
 		.transforms().transform(ItemDisplayContext.GUI).scale(0.8F).end();
 	layeredItem(ElectrodynamicsItems.ITEM_TITANIUM_COIL, Parent.GENERATED, itemLoc("titaniumheatcoil"));
 	layeredItem(ElectrodynamicsItems.ITEM_PLASTIC_FIBERS, Parent.GENERATED, itemLoc("plasticfibers"));
@@ -79,12 +89,22 @@ public class ElectrodynamicsItemModelsProvider extends BaseItemModelsProvider {
 	layeredItem(ElectrodynamicsItems.ITEM_HYDRAULICBOOTS, Parent.GENERATED, itemLoc("armor/hydraulicboots"));
 	layeredItem(ElectrodynamicsItems.ITEM_RUBBERBOOTS, Parent.GENERATED, itemLoc("armor/rubberboots"));
 
-	getBucketModel(ElectrodynamicsItems.ITEM_CANISTERREINFORCED, Parent.FORGE_DEFAULT).fluid(Fluids.WATER)
-		.applyFluidLuminosity(true).applyTint(true).end().texture("base", itemLoc("canisterreinforced/base"))
+	// 1.21.4: DynamicFluidContainerModel tints by fluid unconditionally and its
+	// apply_fluid_luminosity property defaults to true, so the old
+	// .applyFluidLuminosity(true).applyTint(true) calls need no replacement.
+	fluidContainer(getBucketModel(ElectrodynamicsItems.ITEM_CANISTERREINFORCED), Fluids.WATER)
+		.texture("base", itemLoc("canisterreinforced/base"))
 		.texture("fluid", itemLoc("canisterreinforced/fluid"));
-	layeredBuilder(name(ElectrodynamicsItems.ITEM_MULTIMETER), Parent.GENERATED, itemLoc("multimeter")).transforms()
+
+	// 1.21.4: these four items have hand-authored element/block-style models in
+	// src/main/resources. Without a ClientItem definition they get no baked model
+	// and render as nothing - 1.21.1 did not need one.
+	models.clientItem("logisticalmanager", models.getExistingFile(modLoc("item/logisticalmanager")));
+	models.clientItem("railgunkinetic", models.getExistingFile(modLoc("item/railgunkinetic")));
+	models.clientItem("railgunplasma", models.getExistingFile(modLoc("item/railgunplasma")));
+	layeredBuilder(ElectrodynamicsItems.ITEM_MULTIMETER.get(), Parent.GENERATED, itemLoc("multimeter")).transforms()
 		.transform(ItemDisplayContext.GUI).scale(0.9F).end();
-	layeredBuilder(name(ElectrodynamicsItems.ITEM_SEISMICSCANNER), Parent.GENERATED, itemLoc("seismicscanner"))
+	layeredBuilder(ElectrodynamicsItems.ITEM_SEISMICSCANNER.get(), Parent.GENERATED, itemLoc("seismicscanner"))
 		.transforms().transform(ItemDisplayContext.GUI).scale(0.75F).end();
 	layeredItem(ElectrodynamicsItems.ITEM_BATTERY, Parent.GENERATED, itemLoc("battery"));
 	layeredItem(ElectrodynamicsItems.ITEM_LITHIUMBATTERY, Parent.GENERATED, itemLoc("lithiumbattery"));
@@ -102,7 +122,7 @@ public class ElectrodynamicsItemModelsProvider extends BaseItemModelsProvider {
 		new ResourceLocation[] { itemLoc("tools/electricdrilloffbase"), itemLoc("tools/electricdrilloffhead") },
 		new ResourceLocation[] { itemLoc("tools/electricdrillonbase"), itemLoc("tools/electricdrillonhead") });
 
-	layeredBuilder(name(ElectrodynamicsItems.ITEM_MECHANIZEDCROSSBOW), Parent.GENERATED,
+	layeredBuilder(ElectrodynamicsItems.ITEM_MECHANIZEDCROSSBOW.get(), Parent.GENERATED,
 		itemLoc("tools/mechanizedcrossbow")).transforms().transform(ItemDisplayContext.THIRD_PERSON_RIGHT_HAND)
 		.rotation(-90, 0, -60).translation(2F, 0.1F, -3F).scale(0.9F).end()
 		.transform(ItemDisplayContext.THIRD_PERSON_LEFT_HAND).rotation(-90, 0, 30).translation(2, 0.1F, -3)
@@ -152,7 +172,7 @@ public class ElectrodynamicsItemModelsProvider extends BaseItemModelsProvider {
 
 	/*
 	 * for (SubtypeItemUpgrade upgrade : SubtypeItemUpgrade.values()) {
-	 * layeredBuilder(name(ElectrodynamicsItems.ITEMS_UPGRADE.getValue(upgrade)),
+	 * layeredBuilder(ElectrodynamicsItems.ITEMS_UPGRADE.getValue(upgrade),
 	 * Parent.GENERATED, itemLoc("upgrade/" +
 	 * upgrade.tag())).transforms().transform(ItemDisplayContext.GUI).scale(0.8F).
 	 * end(); }
@@ -184,7 +204,7 @@ public class ElectrodynamicsItemModelsProvider extends BaseItemModelsProvider {
 	// bare
 	for (SubtypeWire wire : DataGenerators.getWires(WireMaterial.values(), InsulationMaterial.BARE, WireClass.BARE,
 		WireColor.NONE)) {
-	    layeredBuilder(name(ElectrodynamicsItems.ITEMS_WIRE.getValue(wire)), Parent.GENERATED,
+	    layeredBuilder(ElectrodynamicsItems.ITEMS_WIRE.getValue(wire), Parent.GENERATED,
 		    itemLoc("wire/" + wire.tag())).transforms().transform(ItemDisplayContext.GUI).scale(0.7F).end();
 	}
 
@@ -194,6 +214,7 @@ public class ElectrodynamicsItemModelsProvider extends BaseItemModelsProvider {
 	    layeredItem(ElectrodynamicsItems.ITEMS_WIRE.getValue(wire), Parent.GENERATED,
 		    itemLoc("wire/wireinsulated" + wire.getWireMaterial().toString()),
 		    itemLoc("wire/wireinsulatedcoil"));
+	    tintWireLayer1(ElectrodynamicsItems.ITEMS_WIRE.getValue(wire), wire);
 	}
 
 	// logistical
@@ -202,6 +223,7 @@ public class ElectrodynamicsItemModelsProvider extends BaseItemModelsProvider {
 	    layeredItem(ElectrodynamicsItems.ITEMS_WIRE.getValue(wire), Parent.GENERATED,
 		    itemLoc("wire/wirelogistics" + wire.getWireMaterial().toString()),
 		    itemLoc("wire/wirelogisticscoil"), itemLoc("wire/wirelogisticsredstone"));
+	    tintWireLayer1(ElectrodynamicsItems.ITEMS_WIRE.getValue(wire), wire);
 	}
 
 	// ceramic
@@ -210,6 +232,7 @@ public class ElectrodynamicsItemModelsProvider extends BaseItemModelsProvider {
 	    layeredItem(ElectrodynamicsItems.ITEMS_WIRE.getValue(wire), Parent.GENERATED,
 		    itemLoc("wire/wireceramicinsulated" + wire.getWireMaterial().toString()),
 		    itemLoc("wire/wireceramicinsulatedcolortips"), itemLoc("wire/wireceramicinsulatedcoil"));
+	    tintWireLayer1(ElectrodynamicsItems.ITEMS_WIRE.getValue(wire), wire);
 	}
 
 	// highly insulated
@@ -218,6 +241,7 @@ public class ElectrodynamicsItemModelsProvider extends BaseItemModelsProvider {
 	    layeredItem(ElectrodynamicsItems.ITEMS_WIRE.getValue(wire), Parent.GENERATED,
 		    itemLoc("wire/wirehighlyinsulated" + wire.getWireMaterial().toString()),
 		    itemLoc("wire/wirehighlyinsulatedcoil"));
+	    tintWireLayer1(ElectrodynamicsItems.ITEMS_WIRE.getValue(wire), wire);
 	}
 
 	for (SubtypeFluidPipe pipe : SubtypeFluidPipe.values()) {
@@ -280,6 +304,31 @@ public class ElectrodynamicsItemModelsProvider extends BaseItemModelsProvider {
 	simpleBlockItem(ElectrodynamicsBlocks.BLOCKS_MACHINE.getValue(SubtypeMachine.fluidpipepump),
 		existingBlock(blockLoc("fluidpipepumpitem")));
 
+    }
+
+    /**
+     * 1.21.4 replacement for the parked {@code RegisterColorHandlersEvent.Item}
+     * handler in {@code BlockItemWire}: MC tinted model layer <i>n</i> with the
+     * colour the handler returned for index <i>n</i>. Wire items kept layer 0
+     * white and coloured the second texture (the coil/colour-tips) with the wire
+     * colour, so the definition gets a constant-white tint at index 0 and a
+     * constant wire-colour tint at index 1. Vanilla's {@code minecraft:constant}
+     * tint source covers both; no custom {@code ItemTintSource} is needed.
+     */
+    private void tintWireLayer1(Item item, SubtypeWire wire) {
+	if (wire.getWireColor() == WireColor.NONE)
+	    return;
+	JsonArray tints = new JsonArray();
+	tints.add(constantTint(0xFFFFFF));
+	tints.add(constantTint(wire.getWireColor().getColor().color() & 0xFFFFFF));
+	models.clientItemTints(name(item), tints);
+    }
+
+    private static JsonObject constantTint(int rgb) {
+	JsonObject tint = new JsonObject();
+	tint.addProperty("type", "minecraft:constant");
+	tint.addProperty("value", rgb);
+	return tint;
     }
 
 }

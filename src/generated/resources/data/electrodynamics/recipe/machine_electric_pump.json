@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "M": {
-      "item": "electrodynamics:motor"
-    },
-    "P": {
-      "item": "minecraft:piston"
-    },
-    "S": {
-      "tag": "c:plates/steel"
-    }
+    "M": "electrodynamics:motor",
+    "P": "minecraft:piston",
+    "S": "#c:plates/steel"
   },
   "pattern": [
     "SSS",

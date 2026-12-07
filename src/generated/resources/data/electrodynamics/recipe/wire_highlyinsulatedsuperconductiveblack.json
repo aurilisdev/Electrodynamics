@@ -2,24 +2,12 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "c:wires/insulated_superconductive"
-    },
-    {
-      "tag": "c:wires/insulated_superconductive"
-    },
-    {
-      "tag": "c:wires/insulated_superconductive"
-    },
-    {
-      "item": "electrodynamics:insulation"
-    },
-    {
-      "item": "electrodynamics:insulation"
-    },
-    {
-      "item": "electrodynamics:insulation"
-    }
+    "#c:wires/insulated_superconductive",
+    "#c:wires/insulated_superconductive",
+    "#c:wires/insulated_superconductive",
+    "electrodynamics:insulation",
+    "electrodynamics:insulation",
+    "electrodynamics:insulation"
   ],
   "result": {
     "count": 1,

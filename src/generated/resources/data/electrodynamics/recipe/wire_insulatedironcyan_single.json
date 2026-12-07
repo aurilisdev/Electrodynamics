@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "c:wires/insulated_iron"
-    },
-    {
-      "tag": "c:dyes/cyan"
-    }
+    "#c:wires/insulated_iron",
+    "#c:dyes/cyan"
   ],
   "result": {
     "count": 1,

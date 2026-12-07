@@ -22,7 +22,8 @@ public class RenderWindmill extends AbstractTileRenderer<TileWindmill> {
     @Override
     public void render(TileWindmill tileEntityIn, float partialTicks, PoseStack matrixStackIn,
 	    MultiBufferSource bufferIn, int combinedLightIn, int combinedOverlayIn) {
-	BakedModel ibakedmodel = getModel(ElectrodynamicsClientRegister.MODEL_WINDMILLBLADES);
+	BakedModel ibakedmodel = minecraft().getModelManager()
+		.getStandaloneModel(ElectrodynamicsClientRegister.MODEL_WINDMILLBLADES);
 	RenderingUtils.prepareRotationalTileModel(tileEntityIn, matrixStackIn);
 	matrixStackIn.translate(0, 22.0 / 16.0, 0);
 	float partial = (float) (partialTicks * tileEntityIn.rotationSpeed

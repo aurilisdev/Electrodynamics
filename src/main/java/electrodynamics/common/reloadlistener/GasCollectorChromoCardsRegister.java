@@ -23,6 +23,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 
 import electrodynamics.common.packet.types.client.PacketSetClientGasCollectorCards;
+import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
@@ -36,8 +37,6 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.biome.Biome;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.OnDatapackSyncEvent;
@@ -111,7 +110,7 @@ public class GasCollectorChromoCardsRegister extends SimplePreparableReloadListe
 
 	    String item = set.get(ITEM_KEY).getAsString();
 	    Gas gas = VoltaicGases.GAS_REGISTRY.get(ResourceKey.create(VoltaicGases.GAS_REGISTRY_KEY,
-		    ResourceLocation.parse(set.get(GAS_KEY).getAsString())));
+		    ResourceLocation.parse(set.get(GAS_KEY).getAsString()))).map(Holder::value).orElse(null);
 	    int amount = set.get(AMOUNT_KEY).getAsInt();
 	    int temperature = set.get(TEMPERATURE_KEY).getAsInt();
 	    int pressure = set.get(PRESSURE_KEY).getAsInt();
@@ -149,7 +148,8 @@ public class GasCollectorChromoCardsRegister extends SimplePreparableReloadListe
 
 	    } else {
 
-		results.put(BuiltInRegistries.ITEM.get(ResourceLocation.parse(item)), result);
+		BuiltInRegistries.ITEM.get(ResourceLocation.parse(item))
+			.ifPresent(ref -> results.put(ref.value(), result));
 
 	    }
 
@@ -159,8 +159,8 @@ public class GasCollectorChromoCardsRegister extends SimplePreparableReloadListe
 
     public void generateTagValues() {
 	for (Map.Entry<TagKey<Item>, AtmosphericResult> entry : tags.entrySet()) {
-	    for (ItemStack item : Ingredient.of(entry.getKey()).getItems()) {
-		results.put(item.getItem(), entry.getValue());
+	    for (Holder<Item> holder : BuiltInRegistries.ITEM.getTagOrEmpty(entry.getKey())) {
+		results.put(holder.value(), entry.getValue());
 	    }
 	}
 	tags.clear();

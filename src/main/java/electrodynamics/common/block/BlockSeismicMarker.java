@@ -9,9 +9,11 @@ import com.mojang.serialization.MapCodec;
 import electrodynamics.common.tile.machines.quarry.TileSeismicMarker;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -46,8 +48,8 @@ public class BlockSeismicMarker extends GenericMachineBlock {
 	    //
 	    ).reduce(Shapes::or).get());
 
-    public BlockSeismicMarker() {
-	super(TileSeismicMarker::new, AABB);
+    public BlockSeismicMarker(ResourceLocation id) {
+	super(TileSeismicMarker::new, AABB, id);
     }
 
     @Override
@@ -62,10 +64,10 @@ public class BlockSeismicMarker extends GenericMachineBlock {
     }
 
     @Override
-    public BlockState updateShape(BlockState state, Direction dir, BlockState other, LevelAccessor world, BlockPos pos,
-	    BlockPos otherpos) {
-	return dir == Direction.DOWN && !canSurvive(state, world, pos) ? Blocks.AIR.defaultBlockState()
-		: super.updateShape(state, dir, other, world, pos, otherpos);
+    protected BlockState updateShape(BlockState state, LevelReader level, ScheduledTickAccess tickAccess,
+	    BlockPos currentPos, Direction dir, BlockPos facingPos, BlockState facingState, RandomSource random) {
+	return dir == Direction.DOWN && !canSurvive(state, level, currentPos) ? Blocks.AIR.defaultBlockState()
+		: super.updateShape(state, level, tickAccess, currentPos, dir, facingPos, facingState, random);
     }
 
     @Override

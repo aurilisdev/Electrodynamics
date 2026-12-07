@@ -3,7 +3,6 @@ package electrodynamics.common.blockitem;
 import java.util.HashSet;
 import java.util.List;
 
-import electrodynamics.Electrodynamics;
 import electrodynamics.common.block.connect.BlockWire;
 import electrodynamics.prefab.utilities.ElectroTextUtils;
 import net.minecraft.ChatFormatting;
@@ -12,14 +11,9 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import voltaic.api.electricity.formatting.ChatFormatter;
 import voltaic.api.electricity.formatting.DisplayUnits;
 import voltaic.common.blockitem.BlockItemDescriptable;
-import voltaic.prefab.utilities.math.Color;
 
 public class BlockItemWire extends BlockItemDescriptable {
 
@@ -60,18 +54,21 @@ public class BlockItemWire extends BlockItemDescriptable {
 	}
     }
 
-    @EventBusSubscriber(value = Dist.CLIENT, modid = Electrodynamics.ID)
-    private static class ColorHandler {
+// PARKED: RegisterColorHandlersEvent.Item was removed in NeoForge 21.4 (MC 1.21.4).
+// Replaced data-driven: the wire item ClientItem definitions carry constant
+// minecraft:tint sources (white on layer 0, the wire colour on layer 1), written
+// by ElectrodynamicsItemModelsProvider#tintWireLayer1 at datagen time.
+//    @EventBusSubscriber(value = Dist.CLIENT, modid = Electrodynamics.ID)
+//    private static class ColorHandler {
 
-	@SubscribeEvent
-	public static void registerColoredBlocks(RegisterColorHandlersEvent.Item event) {
-	    WIRES.forEach(item -> event.register((stack, index) -> {
-		if (index == 1)
-		    return item.wire.wire.getWireColor().getColor().color();
-		return Color.WHITE.color();
-	    }, item));
-	}
+//	@SubscribeEvent
+//	public static void registerColoredBlocks(RegisterColorHandlersEvent.Item event) {
+//	    WIRES.forEach(item -> event.register((stack, index) -> {
+//		if (index == 1)
+//		    return item.wire.wire.getWireColor().getColor().color();
+//		return Color.WHITE.color();
+//	    }, item));
+//	}
 
-    }
-
+//    }
 }

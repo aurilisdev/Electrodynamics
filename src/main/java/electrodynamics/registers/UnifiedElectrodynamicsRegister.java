@@ -27,7 +27,7 @@ public class UnifiedElectrodynamicsRegister {
 	ElectrodynamicsRuleTestTypes.RULE_TEST_TYPES.register(bus);
 	ElectrodynamicsRecipes.RECIPE_TYPES.register(bus);
 	ElectrodynamicsRecipes.RECIPE_SERIALIZER.register(bus);
-	ElectrodynamicsArmorMaterials.ARMOR_MATERIALS.register(bus);
+	// 1.21.4: ArmorMaterial is a plain value record now; nothing to register.
     }
 
     public static void addDescriptions() {

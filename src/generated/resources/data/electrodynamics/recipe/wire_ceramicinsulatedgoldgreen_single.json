@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "c:wires/ceramic_gold"
-    },
-    {
-      "tag": "c:dyes/green"
-    }
+    "#c:wires/ceramic_gold",
+    "#c:dyes/green"
   ],
   "result": {
     "count": 1,

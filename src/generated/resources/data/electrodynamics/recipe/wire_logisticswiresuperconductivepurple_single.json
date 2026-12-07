@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "c:wires/logistical_superconductive"
-    },
-    {
-      "tag": "c:dyes/purple"
-    }
+    "#c:wires/logistical_superconductive",
+    "#c:dyes/purple"
   ],
   "result": {
     "count": 1,

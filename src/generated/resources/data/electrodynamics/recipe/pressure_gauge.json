@@ -2,24 +2,12 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "C": {
-      "item": "electrodynamics:coil"
-    },
-    "D": {
-      "tag": "c:dusts/redstone"
-    },
-    "G": {
-      "tag": "c:gears/tin"
-    },
-    "I": {
-      "tag": "c:plates/iron"
-    },
-    "P": {
-      "tag": "c:glass_panes"
-    },
-    "R": {
-      "tag": "c:rods/steel"
-    }
+    "C": "electrodynamics:coil",
+    "D": "#c:dusts/redstone",
+    "G": "#c:gears/tin",
+    "I": "#c:plates/iron",
+    "P": "#c:glass_panes",
+    "R": "#c:rods/steel"
   },
   "pattern": [
     "IPI",

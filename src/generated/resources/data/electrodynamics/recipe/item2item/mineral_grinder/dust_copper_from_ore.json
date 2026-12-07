@@ -14,9 +14,7 @@
   "iteminputs": [
     {
       "count": 1,
-      "ingredient": {
-        "tag": "minecraft:copper_ores"
-      }
+      "ingredient": "#minecraft:copper_ores"
     }
   ],
   "output": {

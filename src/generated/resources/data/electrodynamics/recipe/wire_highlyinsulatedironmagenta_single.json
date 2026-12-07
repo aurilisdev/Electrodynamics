@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "c:wires/thick_iron"
-    },
-    {
-      "tag": "c:dyes/magenta"
-    }
+    "#c:wires/thick_iron",
+    "#c:dyes/magenta"
   ],
   "result": {
     "count": 1,

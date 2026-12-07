@@ -48,7 +48,8 @@ public class RenderLathe extends AbstractTileRenderer<TileLathe> {
 	// matrixStackIn.mulPose(new Quaternion(new Vector3f(0.0F, 1.0F, 0.0F),
 	// progressDegrees, true));
 
-	BakedModel lathe = getModel(ElectrodynamicsClientRegister.MODEL_LATHESHAFT);
+	BakedModel lathe = minecraft().getModelManager()
+		.getStandaloneModel(ElectrodynamicsClientRegister.MODEL_LATHESHAFT);
 
 	RenderingUtils.renderModel(lathe, RenderType.solid(), poseStack, bufferIn, combinedLightIn, combinedOverlayIn);
 

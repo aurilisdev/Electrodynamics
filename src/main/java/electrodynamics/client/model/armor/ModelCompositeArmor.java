@@ -1,10 +1,6 @@
 package electrodynamics.client.model.armor;
 
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
-
 import electrodynamics.Electrodynamics;
-import electrodynamics.common.item.gear.armor.types.ItemCompositeArmor;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
@@ -13,19 +9,27 @@ import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
 import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.entity.LivingEntity;
 import voltaic.client.model.armor.GenericArmorModel;
 
-public class ModelCompositeArmor<T extends LivingEntity> extends GenericArmorModel<T> {
+public class ModelCompositeArmor<T extends HumanoidRenderState> extends GenericArmorModel<T> {
 
     public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(
 	    Electrodynamics.rl("composite_armor"), "main");
 
     public ModelCompositeArmor(ModelPart root, EquipmentSlot slot) {
 	super(root);
+	applySlotVisibility(slot);
+    }
 
+    /**
+     * 1.21.4: the equipment renderer copies part visibility from the caller's model
+     * after the swap hook returns, so callers re-apply this after copying to keep
+     * the per-slot part selection (and the hidden hat) that pre-1.21.4 rendering
+     * used.
+     */
+    public void applySlotVisibility(EquipmentSlot slot) {
 	parentHat.visible = false;
 
 	switch (slot) {
@@ -285,26 +289,6 @@ public class ModelCompositeArmor<T extends LivingEntity> extends GenericArmorMod
 	}
 
 	return LayerDefinition.create(mesh, 128, 128);
-    }
-
-    @Override
-    // Call me a butcher, because I am hacking this game
-    public void renderToBuffer(PoseStack poseStack, VertexConsumer buffer, int packedLight, int packedOverlay,
-	    int light) {
-	if (parentHead.visible) {
-	    parentHead.render(poseStack,
-		    getCustomConsumer(RenderType.entityTranslucent(ItemCompositeArmor.ARMOR_TEXTURE_LOCATION)),
-		    packedLight, packedOverlay);
-	}
-	if (parentChest.visible) {
-	    parentChest.render(poseStack, buffer, packedLight, packedOverlay);
-	    parentRightArm.render(poseStack, buffer, packedLight, packedOverlay);
-	    parentLeftArm.render(poseStack, buffer, packedLight, packedOverlay);
-	}
-	if (parentRightLeg.visible) {
-	    parentRightLeg.render(poseStack, buffer, packedLight, packedOverlay);
-	    parentLeftLeg.render(poseStack, buffer, packedLight, packedOverlay);
-	}
     }
 
 }

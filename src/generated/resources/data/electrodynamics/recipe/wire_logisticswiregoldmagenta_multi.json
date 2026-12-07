@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "D": {
-      "tag": "c:dyes/magenta"
-    },
-    "W": {
-      "tag": "c:wires/logistical_gold"
-    }
+    "D": "#c:dyes/magenta",
+    "W": "#c:wires/logistical_gold"
   },
   "pattern": [
     "WWW",

@@ -10,9 +10,7 @@
   "iteminputs": [
     {
       "count": 1,
-      "ingredient": {
-        "tag": "c:ores/silver"
-      }
+      "ingredient": "#c:ores/silver"
     }
   ],
   "output": {

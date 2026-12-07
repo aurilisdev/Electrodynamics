@@ -14,9 +14,7 @@
   "iteminputs": [
     {
       "count": 1,
-      "ingredient": {
-        "item": "electrodynamics:plasticfibers"
-      }
+      "ingredient": "electrodynamics:plasticfibers"
     }
   ],
   "output": {

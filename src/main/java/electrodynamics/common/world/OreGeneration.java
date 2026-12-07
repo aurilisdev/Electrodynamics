@@ -31,7 +31,7 @@ public class OreGeneration {
 		continue;
 	    }
 
-	    BlockPos offset = pos.offset(direction.getNormal());
+	    BlockPos offset = pos.offset(direction.getStepX(), direction.getStepY(), direction.getStepZ());
 
 	    if (allowSulfur && level.getBlockState(pos).is(BlockTags.STONE_ORE_REPLACEABLES)) {
 

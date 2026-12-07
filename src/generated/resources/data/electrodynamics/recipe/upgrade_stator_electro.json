@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "C": {
-      "item": "electrodynamics:coil"
-    },
-    "P": {
-      "tag": "c:plates/steel"
-    },
-    "R": {
-      "tag": "c:dusts/redstone"
-    }
+    "C": "electrodynamics:coil",
+    "P": "#c:plates/steel",
+    "R": "#c:dusts/redstone"
   },
   "pattern": [
     "PCP",

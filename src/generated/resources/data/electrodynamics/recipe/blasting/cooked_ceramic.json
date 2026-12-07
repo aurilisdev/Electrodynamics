@@ -4,9 +4,7 @@
   "cookingtime": 300,
   "experience": 0.1,
   "group": "electrodynamics",
-  "ingredient": {
-    "item": "electrodynamics:ceramicwet"
-  },
+  "ingredient": "electrodynamics:ceramicwet",
   "result": {
     "count": 1,
     "id": "electrodynamics:ceramiccooked"

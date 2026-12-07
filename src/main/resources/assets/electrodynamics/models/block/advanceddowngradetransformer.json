@@ -6,6 +6,7 @@
 		64
 	],
 	"textures": {
+		"all": "electrodynamics:block/model/advanceddowngradetransformer",
 		"0": "electrodynamics:block/model/advanceddowngradetransformer",
 		"particle": "voltaic:block/steelcasing"
 	},

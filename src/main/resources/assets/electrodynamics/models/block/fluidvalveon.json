@@ -6,6 +6,7 @@
 		64
 	],
 	"textures": {
+		"all": "electrodynamics:block/model/fluidvalve",
 		"0": "electrodynamics:block/model/fluidvalve",
 		"particle": "voltaic:block/steelcasing"
 	},

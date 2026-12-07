@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "C": {
-      "tag": "c:circuits/basic"
-    },
-    "P": {
-      "item": "minecraft:piston"
-    },
-    "S": {
-      "tag": "c:plates/steel"
-    }
+    "C": "#c:circuits/basic",
+    "P": "minecraft:piston",
+    "S": "#c:plates/steel"
   },
   "pattern": [
     "SCS",

@@ -14,9 +14,7 @@
   "iteminputs": [
     {
       "count": 1,
-      "ingredient": {
-        "tag": "minecraft:redstone_ores"
-      }
+      "ingredient": "#minecraft:redstone_ores"
     }
   ],
   "output": {

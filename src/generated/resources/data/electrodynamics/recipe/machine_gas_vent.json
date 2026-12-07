@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "B": {
-      "item": "minecraft:iron_bars"
-    },
-    "C": {
-      "item": "minecraft:cactus"
-    },
-    "S": {
-      "tag": "c:plates/steel"
-    }
+    "B": "minecraft:iron_bars",
+    "C": "minecraft:cactus",
+    "S": "#c:plates/steel"
   },
   "pattern": [
     "SBS",

@@ -6,10 +6,10 @@ import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.ContainerData;
+import net.minecraft.world.inventory.SimpleContainerData;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.energy.IEnergyStorage;
-import net.minecraft.world.inventory.SimpleContainerData;
 import voltaic.prefab.inventory.container.slot.item.type.SlotCharging;
 import voltaic.prefab.inventory.container.slot.item.type.SlotRestricted;
 import voltaic.prefab.inventory.container.types.GenericContainerBlockEntity;
@@ -33,7 +33,8 @@ public class ContainerChargerGeneric extends GenericContainerBlockEntity<Generic
 		if (super.mayPlace(stack)) {
 		    return true;
 		}
-		return stack.getCapability(Capabilities.EnergyStorage.ITEM) instanceof IEnergyStorage storage && storage.canReceive();
+		return stack.getCapability(Capabilities.EnergyStorage.ITEM) instanceof IEnergyStorage storage
+			&& storage.canReceive();
 	    }
 	}.setIOColor(new Color(0, 240, 255, 255)));
 	addSlot(new SlotCharging(inv, nextIndex(), 95, 54));

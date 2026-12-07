@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "B": {
-      "item": "minecraft:iron_bars"
-    },
-    "P": {
-      "item": "electrodynamics:ceramicplate"
-    }
+    "B": "minecraft:iron_bars",
+    "P": "electrodynamics:ceramicplate"
   },
   "pattern": [
     "P P",

@@ -2,21 +2,11 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "B": {
-      "tag": "c:circuits/basic"
-    },
-    "C": {
-      "item": "minecraft:cauldron"
-    },
-    "F": {
-      "item": "minecraft:furnace"
-    },
-    "I": {
-      "tag": "c:plates/iron"
-    },
-    "M": {
-      "item": "electrodynamics:motor"
-    }
+    "B": "#c:circuits/basic",
+    "C": "minecraft:cauldron",
+    "F": "minecraft:furnace",
+    "I": "#c:plates/iron",
+    "M": "electrodynamics:motor"
   },
   "pattern": [
     "IMI",

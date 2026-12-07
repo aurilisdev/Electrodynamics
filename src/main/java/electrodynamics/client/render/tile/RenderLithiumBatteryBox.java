@@ -27,14 +27,21 @@ public class RenderLithiumBatteryBox extends AbstractTileRenderer<TileLithiumBat
 	ComponentElectrodynamic el = tileEntityIn.requireComponent(IComponentType.Electrodynamic);
 	int stored = (int) (el.getJoulesStored() / el.getMaxJoulesStored() * 6);
 	ibakedmodel = switch (stored) {
-	case 0 -> getModel(ElectrodynamicsClientRegister.MODEL_LITHIUMBATTERYBOX);
-	case 1 -> getModel(ElectrodynamicsClientRegister.MODEL_LITHIUMBATTERYBOX2);
-	case 2 -> getModel(ElectrodynamicsClientRegister.MODEL_LITHIUMBATTERYBOX3);
-	case 3 -> getModel(ElectrodynamicsClientRegister.MODEL_LITHIUMBATTERYBOX4);
-	case 4 -> getModel(ElectrodynamicsClientRegister.MODEL_LITHIUMBATTERYBOX5);
-	case 5 -> getModel(ElectrodynamicsClientRegister.MODEL_LITHIUMBATTERYBOX6);
-	case 6 -> getModel(ElectrodynamicsClientRegister.MODEL_LITHIUMBATTERYBOX7);
-	default -> getModel(ElectrodynamicsClientRegister.MODEL_BATTERYBOX);
+	case 0 ->
+	    minecraft().getModelManager().getStandaloneModel(ElectrodynamicsClientRegister.MODEL_LITHIUMBATTERYBOX);
+	case 1 ->
+	    minecraft().getModelManager().getStandaloneModel(ElectrodynamicsClientRegister.MODEL_LITHIUMBATTERYBOX2);
+	case 2 ->
+	    minecraft().getModelManager().getStandaloneModel(ElectrodynamicsClientRegister.MODEL_LITHIUMBATTERYBOX3);
+	case 3 ->
+	    minecraft().getModelManager().getStandaloneModel(ElectrodynamicsClientRegister.MODEL_LITHIUMBATTERYBOX4);
+	case 4 ->
+	    minecraft().getModelManager().getStandaloneModel(ElectrodynamicsClientRegister.MODEL_LITHIUMBATTERYBOX5);
+	case 5 ->
+	    minecraft().getModelManager().getStandaloneModel(ElectrodynamicsClientRegister.MODEL_LITHIUMBATTERYBOX6);
+	case 6 ->
+	    minecraft().getModelManager().getStandaloneModel(ElectrodynamicsClientRegister.MODEL_LITHIUMBATTERYBOX7);
+	default -> minecraft().getModelManager().getStandaloneModel(ElectrodynamicsClientRegister.MODEL_BATTERYBOX);
 	};
 
 	switch (tileEntityIn.getFacing()) {

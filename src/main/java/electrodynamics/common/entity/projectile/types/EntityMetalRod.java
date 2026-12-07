@@ -13,6 +13,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.ThrowableItemProjectile;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -33,11 +34,13 @@ public class EntityMetalRod extends EntityCustomProjectile {
     public EntityMetalRod(LivingEntity entity, Level world, int number) {
 	super(ElectrodynamicsEntities.ENTITY_METALROD.get(), entity, world);
 	this.number = number;
+	setItem(new ItemStack(getDefaultItem()));
     }
 
     public EntityMetalRod(double x, double y, double z, Level worldIn, int number) {
 	super(ElectrodynamicsEntities.ENTITY_METALROD.get(), x, y, z, worldIn);
 	this.number = number;
+	setItem(new ItemStack(getDefaultItem()));
     }
 
     @Override

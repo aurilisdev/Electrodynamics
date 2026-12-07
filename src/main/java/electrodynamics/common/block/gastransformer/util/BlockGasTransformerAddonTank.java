@@ -8,8 +8,8 @@ import electrodynamics.common.block.states.ElectrodynamicsBlockStates;
 import electrodynamics.common.tile.pipelines.gas.gastransformer.TileGasTransformerAddonTank;
 import electrodynamics.registers.ElectrodynamicsBlocks;
 import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.context.BlockPlaceContext;
-import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.BaseEntityBlock;
@@ -28,8 +28,8 @@ public class BlockGasTransformerAddonTank extends GenericMachineBlock {
     //
     );
 
-    public BlockGasTransformerAddonTank() {
-	super(TileGasTransformerAddonTank::new, SHAPE);
+    public BlockGasTransformerAddonTank(ResourceLocation id) {
+	super(TileGasTransformerAddonTank::new, SHAPE, id);
 	registerDefaultState(stateDefinition.any().setValue(ElectrodynamicsBlockStates.ADDONTANK_NEIGHBOR_STATUS,
 		ElectrodynamicsBlockStates.AddonTankNeighborType.NONE));
     }
@@ -82,7 +82,7 @@ public class BlockGasTransformerAddonTank extends GenericMachineBlock {
     }
 
     @Override
-    public boolean propagatesSkylightDown(BlockState pState, BlockGetter pLevel, BlockPos pPos) {
+    public boolean propagatesSkylightDown(BlockState pState) {
 	return true;
     }
 

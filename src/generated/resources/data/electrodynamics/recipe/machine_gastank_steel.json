@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "P": {
-      "item": "electrodynamics:compressoraddontank"
-    },
-    "S": {
-      "tag": "c:plates/steel"
-    },
-    "V": {
-      "item": "electrodynamics:mechanicalvalve"
-    }
+    "P": "electrodynamics:compressoraddontank",
+    "S": "#c:plates/steel",
+    "V": "electrodynamics:mechanicalvalve"
   },
   "pattern": [
     " V ",

@@ -2,6 +2,7 @@
 	"credit": "aurilisdev",
 	"parent": "block/cube_all",
 	"textures": {
+		"all": "electrodynamics:block/model/hydroelectricgenerator",
 		"1": "electrodynamics:block/model/hydroelectricgenerator",
 		"particle": "voltaic:block/steelcasing"
 	},

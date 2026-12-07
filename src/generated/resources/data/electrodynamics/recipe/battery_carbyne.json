@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "N": {
-      "tag": "c:dusts/netherite_scrap"
-    },
-    "S": {
-      "item": "electrodynamics:wiresuperconductive"
-    },
-    "T": {
-      "tag": "c:plates/titaniumcarbide"
-    }
+    "N": "#c:dusts/netherite_scrap",
+    "S": "electrodynamics:wiresuperconductive",
+    "T": "#c:plates/titaniumcarbide"
   },
   "pattern": [
     " S ",

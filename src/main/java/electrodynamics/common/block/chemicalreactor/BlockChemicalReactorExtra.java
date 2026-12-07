@@ -5,16 +5,13 @@ import java.util.List;
 
 import electrodynamics.common.tile.machines.chemicalreactor.TileChemicalReactorDummy;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.core.Vec3i;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.loot.LootParams;
-import net.minecraft.world.phys.BlockHitResult;
-import net.minecraft.world.phys.HitResult;
 import voltaic.common.block.voxelshapes.VoxelShapeProvider;
 import voltaic.prefab.block.GenericMachineBlock;
 
@@ -25,8 +22,8 @@ public class BlockChemicalReactorExtra extends GenericMachineBlock {
 
     public final Location loc;
 
-    public BlockChemicalReactorExtra(Location loc) {
-	super(TileChemicalReactorDummy::new, VoxelShapeProvider.DEFAULT);
+    public BlockChemicalReactorExtra(Location loc, ResourceLocation id) {
+	super(TileChemicalReactorDummy::new, VoxelShapeProvider.DEFAULT, id);
 	this.loc = loc;
     }
 
@@ -54,10 +51,10 @@ public class BlockChemicalReactorExtra extends GenericMachineBlock {
     }
 
     @Override
-    public ItemStack getCloneItemStack(BlockState state, HitResult target, LevelReader level, BlockPos pos,
-	    Player player) {
+    protected ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state,
+	    boolean includeComponents) {
+	// Picking the dummy middle/top sub-block should give the actual reactor below.
 	BlockPos offset = pos.offset(loc.offsetDownToParent);
-	return level.getBlockState(offset).getCloneItemStack(
-		new BlockHitResult(offset.getCenter(), Direction.DOWN, offset, false), level, offset, player);
+	return level.getBlockState(offset).getCloneItemStack(level, offset, includeComponents);
     }
 }

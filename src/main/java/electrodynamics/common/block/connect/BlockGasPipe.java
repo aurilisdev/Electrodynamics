@@ -11,6 +11,9 @@ import electrodynamics.common.tile.pipelines.gas.GenericTileGasPipe;
 import electrodynamics.common.tile.pipelines.gas.TileGasPipe;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
@@ -29,9 +32,9 @@ public class BlockGasPipe extends AbstractRefreshingConnectBlock<GenericTileGasP
 
     public final IGasPipe pipe;
 
-    public BlockGasPipe(IGasPipe pipe) {
-	super(pipe.getProperties().sound(pipe.getSoundType()).strength(0.15f).dynamicShape().noOcclusion(),
-		pipe.getRadius());
+    public BlockGasPipe(IGasPipe pipe, ResourceLocation id) {
+	super(pipe.getProperties().sound(pipe.getSoundType()).strength(0.15f).dynamicShape().noOcclusion()
+		.setId(ResourceKey.create(Registries.BLOCK, id)), pipe.getRadius());
 
 	this.pipe = pipe;
 

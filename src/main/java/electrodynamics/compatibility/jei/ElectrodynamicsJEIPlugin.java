@@ -58,6 +58,7 @@ import electrodynamics.compatibility.jei.recipecategories.thermomanipulator.Cond
 import electrodynamics.compatibility.jei.recipecategories.thermomanipulator.EvaporatingFluidRecipeCategory;
 import electrodynamics.compatibility.jei.recipecategories.utils.psuedorecipes.ElectrodynamicsPsuedoRecipes;
 import electrodynamics.prefab.utilities.ElectroTextUtils;
+import electrodynamics.prefab.utilities.RecipeUtils;
 import electrodynamics.prefab.utilities.object.CombustionFuelSource;
 import electrodynamics.registers.ElectrodynamicsBlocks;
 import electrodynamics.registers.ElectrodynamicsFluids;
@@ -80,8 +81,8 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
-import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.level.block.entity.FuelValues;
 import net.minecraft.world.level.material.Fluid;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -106,78 +107,68 @@ public class ElectrodynamicsJEIPlugin implements IModPlugin {
 
     @Override
     public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
-	registration.addRecipeCatalyst(ElectricFurnaceRecipeCategory.INPUT_MACHINE,
-		ElectricFurnaceRecipeCategory.RECIPE_TYPE);
-	registration.addRecipeCatalyst(
-		new ItemStack(ElectrodynamicsBlocks.BLOCKS_MACHINE.getValue(SubtypeMachine.electricfurnacedouble)),
-		ElectricFurnaceRecipeCategory.RECIPE_TYPE);
-	registration.addRecipeCatalyst(
-		new ItemStack(ElectrodynamicsBlocks.BLOCKS_MACHINE.getValue(SubtypeMachine.electricfurnacetriple)),
-		ElectricFurnaceRecipeCategory.RECIPE_TYPE);
-	registration.addRecipeCatalyst(WireMillRecipeCategory.INPUT_MACHINE, WireMillRecipeCategory.RECIPE_TYPE);
-	registration.addRecipeCatalyst(
-		new ItemStack(ElectrodynamicsBlocks.BLOCKS_MACHINE.getValue(SubtypeMachine.wiremilldouble)),
-		WireMillRecipeCategory.RECIPE_TYPE);
-	registration.addRecipeCatalyst(
-		new ItemStack(ElectrodynamicsBlocks.BLOCKS_MACHINE.getValue(SubtypeMachine.wiremilltriple)),
-		WireMillRecipeCategory.RECIPE_TYPE);
-	registration.addRecipeCatalyst(MineralCrusherRecipeCategory.INPUT_MACHINE,
-		MineralCrusherRecipeCategory.RECIPE_TYPE);
-	registration.addRecipeCatalyst(
-		new ItemStack(ElectrodynamicsBlocks.BLOCKS_MACHINE.getValue(SubtypeMachine.mineralcrusherdouble)),
-		MineralCrusherRecipeCategory.RECIPE_TYPE);
-	registration.addRecipeCatalyst(
-		new ItemStack(ElectrodynamicsBlocks.BLOCKS_MACHINE.getValue(SubtypeMachine.mineralcrushertriple)),
-		MineralCrusherRecipeCategory.RECIPE_TYPE);
-	registration.addRecipeCatalyst(MineralGrinderRecipeCategory.INPUT_MACHINE,
-		MineralGrinderRecipeCategory.RECIPE_TYPE);
-	registration.addRecipeCatalyst(
-		new ItemStack(ElectrodynamicsBlocks.BLOCKS_MACHINE.getValue(SubtypeMachine.mineralgrinderdouble)),
-		MineralGrinderRecipeCategory.RECIPE_TYPE);
-	registration.addRecipeCatalyst(
-		new ItemStack(ElectrodynamicsBlocks.BLOCKS_MACHINE.getValue(SubtypeMachine.mineralgrindertriple)),
-		MineralGrinderRecipeCategory.RECIPE_TYPE);
-	registration.addRecipeCatalyst(ElectricArcFurnaceRecipeCategory.INPUT_MACHINE,
-		ElectricArcFurnaceRecipeCategory.RECIPE_TYPE);
-	registration.addRecipeCatalyst(
-		new ItemStack(ElectrodynamicsBlocks.BLOCKS_MACHINE.getValue(SubtypeMachine.electricarcfurnacedouble)),
-		ElectricArcFurnaceRecipeCategory.RECIPE_TYPE);
-	registration.addRecipeCatalyst(
-		new ItemStack(ElectrodynamicsBlocks.BLOCKS_MACHINE.getValue(SubtypeMachine.electricarcfurnacetriple)),
-		ElectricArcFurnaceRecipeCategory.RECIPE_TYPE);
-	registration.addRecipeCatalyst(OxidationFurnaceRecipeCategory.INPUT_MACHINE,
-		OxidationFurnaceRecipeCategory.RECIPE_TYPE);
-	registration.addRecipeCatalyst(EnergizedAlloyerRecipeCategory.INPUT_MACHINE,
-		EnergizedAlloyerRecipeCategory.RECIPE_TYPE);
-	registration.addRecipeCatalyst(LatheRecipeCategory.INPUT_MACHINE, LatheRecipeCategory.RECIPE_TYPE);
-	registration.addRecipeCatalyst(MineralWasherRecipeCategory.INPUT_MACHINE,
-		MineralWasherRecipeCategory.RECIPE_TYPE);
-	registration.addRecipeCatalyst(ChemicalCrystallizerRecipeCategory.INPUT_MACHINE,
-		ChemicalCrystallizerRecipeCategory.RECIPE_TYPE);
-	registration.addRecipeCatalyst(ChemicalMixerRecipeCategory.INPUT_MACHINE,
-		ChemicalMixerRecipeCategory.RECIPE_TYPE);
-	registration.addRecipeCatalyst(FermentationPlantRecipeCategory.INPUT_MACHINE,
-		FermentationPlantRecipeCategory.RECIPE_TYPE);
-	registration.addRecipeCatalyst(ReinforcedAlloyerRecipeCategory.INPUT_MACHINE,
-		ReinforcedAlloyerRecipeCategory.RECIPE_TYPE);
-	registration.addRecipeCatalyst(ElectrolyticSeparatorRecipeCategory.INPUT_MACHINE,
-		ElectrolyticSeparatorRecipeCategory.RECIPE_TYPE);
-	registration.addRecipeCatalyst(CondensingGasRecipeCategory.INPUT_MACHINE,
-		CondensingGasRecipeCategory.RECIPE_TYPE);
-	registration.addRecipeCatalyst(
-		new ItemStack(ElectrodynamicsBlocks.BLOCK_ADVANCED_THERMOELECTRICMANIPULATOR.get()),
-		CondensingGasRecipeCategory.RECIPE_TYPE);
-	registration.addRecipeCatalyst(EvaporatingFluidRecipeCategory.INPUT_MACHINE,
-		EvaporatingFluidRecipeCategory.RECIPE_TYPE);
-	registration.addRecipeCatalyst(
-		new ItemStack(ElectrodynamicsBlocks.BLOCK_ADVANCED_THERMOELECTRICMANIPULATOR.get()),
-		EvaporatingFluidRecipeCategory.RECIPE_TYPE);
-	registration.addRecipeCatalyst(ChemicalReactorRecipeCategory.INPUT_MACHINE,
-		ChemicalReactorRecipeCategory.RECIPE_TYPE);
-	registration.addRecipeCatalyst(GasCollectorRecipeCategory.INPUT_MACHINE,
-		GasCollectorRecipeCategory.RECIPE_TYPE);
-	registration.addRecipeCatalyst(ElectrolosisChamberRecipeCategory.INPUT_MACHINE,
-		ElectrolosisChamberRecipeCategory.RECIPE_TYPE);
+	registration.addCraftingStation(ElectricFurnaceRecipeCategory.RECIPE_TYPE,
+		ElectricFurnaceRecipeCategory.INPUT_MACHINE);
+	registration.addCraftingStation(ElectricFurnaceRecipeCategory.RECIPE_TYPE,
+		new ItemStack(ElectrodynamicsBlocks.BLOCKS_MACHINE.getValue(SubtypeMachine.electricfurnacedouble)));
+	registration.addCraftingStation(ElectricFurnaceRecipeCategory.RECIPE_TYPE,
+		new ItemStack(ElectrodynamicsBlocks.BLOCKS_MACHINE.getValue(SubtypeMachine.electricfurnacetriple)));
+	registration.addCraftingStation(WireMillRecipeCategory.RECIPE_TYPE,
+		WireMillRecipeCategory.INPUT_MACHINE);
+	registration.addCraftingStation(WireMillRecipeCategory.RECIPE_TYPE,
+		new ItemStack(ElectrodynamicsBlocks.BLOCKS_MACHINE.getValue(SubtypeMachine.wiremilldouble)));
+	registration.addCraftingStation(WireMillRecipeCategory.RECIPE_TYPE,
+		new ItemStack(ElectrodynamicsBlocks.BLOCKS_MACHINE.getValue(SubtypeMachine.wiremilltriple)));
+	registration.addCraftingStation(MineralCrusherRecipeCategory.RECIPE_TYPE,
+		MineralCrusherRecipeCategory.INPUT_MACHINE);
+	registration.addCraftingStation(MineralCrusherRecipeCategory.RECIPE_TYPE,
+		new ItemStack(ElectrodynamicsBlocks.BLOCKS_MACHINE.getValue(SubtypeMachine.mineralcrusherdouble)));
+	registration.addCraftingStation(MineralCrusherRecipeCategory.RECIPE_TYPE,
+		new ItemStack(ElectrodynamicsBlocks.BLOCKS_MACHINE.getValue(SubtypeMachine.mineralcrushertriple)));
+	registration.addCraftingStation(MineralGrinderRecipeCategory.RECIPE_TYPE,
+		MineralGrinderRecipeCategory.INPUT_MACHINE);
+	registration.addCraftingStation(MineralGrinderRecipeCategory.RECIPE_TYPE,
+		new ItemStack(ElectrodynamicsBlocks.BLOCKS_MACHINE.getValue(SubtypeMachine.mineralgrinderdouble)));
+	registration.addCraftingStation(MineralGrinderRecipeCategory.RECIPE_TYPE,
+		new ItemStack(ElectrodynamicsBlocks.BLOCKS_MACHINE.getValue(SubtypeMachine.mineralgrindertriple)));
+	registration.addCraftingStation(ElectricArcFurnaceRecipeCategory.RECIPE_TYPE,
+		ElectricArcFurnaceRecipeCategory.INPUT_MACHINE);
+	registration.addCraftingStation(ElectricArcFurnaceRecipeCategory.RECIPE_TYPE,
+		new ItemStack(ElectrodynamicsBlocks.BLOCKS_MACHINE.getValue(SubtypeMachine.electricarcfurnacedouble)));
+	registration.addCraftingStation(ElectricArcFurnaceRecipeCategory.RECIPE_TYPE,
+		new ItemStack(ElectrodynamicsBlocks.BLOCKS_MACHINE.getValue(SubtypeMachine.electricarcfurnacetriple)));
+	registration.addCraftingStation(OxidationFurnaceRecipeCategory.RECIPE_TYPE,
+		OxidationFurnaceRecipeCategory.INPUT_MACHINE);
+	registration.addCraftingStation(EnergizedAlloyerRecipeCategory.RECIPE_TYPE,
+		EnergizedAlloyerRecipeCategory.INPUT_MACHINE);
+	registration.addCraftingStation(LatheRecipeCategory.RECIPE_TYPE,
+		LatheRecipeCategory.INPUT_MACHINE);
+	registration.addCraftingStation(MineralWasherRecipeCategory.RECIPE_TYPE,
+		MineralWasherRecipeCategory.INPUT_MACHINE);
+	registration.addCraftingStation(ChemicalCrystallizerRecipeCategory.RECIPE_TYPE,
+		ChemicalCrystallizerRecipeCategory.INPUT_MACHINE);
+	registration.addCraftingStation(ChemicalMixerRecipeCategory.RECIPE_TYPE,
+		ChemicalMixerRecipeCategory.INPUT_MACHINE);
+	registration.addCraftingStation(FermentationPlantRecipeCategory.RECIPE_TYPE,
+		FermentationPlantRecipeCategory.INPUT_MACHINE);
+	registration.addCraftingStation(ReinforcedAlloyerRecipeCategory.RECIPE_TYPE,
+		ReinforcedAlloyerRecipeCategory.INPUT_MACHINE);
+	registration.addCraftingStation(ElectrolyticSeparatorRecipeCategory.RECIPE_TYPE,
+		ElectrolyticSeparatorRecipeCategory.INPUT_MACHINE);
+	registration.addCraftingStation(CondensingGasRecipeCategory.RECIPE_TYPE,
+		CondensingGasRecipeCategory.INPUT_MACHINE);
+	registration.addCraftingStation(CondensingGasRecipeCategory.RECIPE_TYPE,
+		new ItemStack(ElectrodynamicsBlocks.BLOCK_ADVANCED_THERMOELECTRICMANIPULATOR.get()));
+	registration.addCraftingStation(EvaporatingFluidRecipeCategory.RECIPE_TYPE,
+		EvaporatingFluidRecipeCategory.INPUT_MACHINE);
+	registration.addCraftingStation(EvaporatingFluidRecipeCategory.RECIPE_TYPE,
+		new ItemStack(ElectrodynamicsBlocks.BLOCK_ADVANCED_THERMOELECTRICMANIPULATOR.get()));
+	registration.addCraftingStation(ChemicalReactorRecipeCategory.RECIPE_TYPE,
+		ChemicalReactorRecipeCategory.INPUT_MACHINE);
+	registration.addCraftingStation(GasCollectorRecipeCategory.RECIPE_TYPE,
+		GasCollectorRecipeCategory.INPUT_MACHINE);
+	registration.addCraftingStation(ElectrolosisChamberRecipeCategory.RECIPE_TYPE,
+		ElectrolosisChamberRecipeCategory.INPUT_MACHINE);
 
     }
 
@@ -185,75 +176,75 @@ public class ElectrodynamicsJEIPlugin implements IModPlugin {
     public void registerRecipes(IRecipeRegistration registration) {
 	Minecraft mc = Minecraft.getInstance();
 	ClientLevel world = Objects.requireNonNull(mc.level);
-	RecipeManager recipeManager = world.getRecipeManager();
 
 	ElectrodynamicsPsuedoRecipes.initRecipes();
 
 	// Electric Furnace
 	registration.addRecipes(ElectricFurnaceRecipeCategory.RECIPE_TYPE,
-		recipeManager.getAllRecipesFor(RecipeType.SMELTING).stream().map(RecipeHolder::value).toList());
+		RecipeUtils.getAllRecipes(world, RecipeType.SMELTING).stream().map(RecipeHolder::value).toList());
 
 	// Electric Arc Furnace
 	registration.addRecipes(ElectricArcFurnaceRecipeCategory.RECIPE_TYPE,
-		recipeManager.getAllRecipesFor(RecipeType.BLASTING).stream().map(RecipeHolder::value).toList());
+		RecipeUtils.getAllRecipes(world, RecipeType.BLASTING).stream().map(RecipeHolder::value).toList());
 
 	// Wire Mill
 	registration.addRecipes(WireMillRecipeCategory.RECIPE_TYPE,
-		recipeManager.getAllRecipesFor(ElectrodynamicsRecipes.WIRE_MILL_TYPE.get()).stream()
+		RecipeUtils.getAllRecipes(world, ElectrodynamicsRecipes.WIRE_MILL_TYPE.get()).stream()
 			.map(RecipeHolder::value).toList());
 
 	// Mineral Crusher
 	registration.addRecipes(MineralCrusherRecipeCategory.RECIPE_TYPE,
-		recipeManager.getAllRecipesFor(ElectrodynamicsRecipes.MINERAL_CRUSHER_TYPE.get()).stream()
+		RecipeUtils.getAllRecipes(world, ElectrodynamicsRecipes.MINERAL_CRUSHER_TYPE.get()).stream()
 			.map(RecipeHolder::value).toList());
 
 	// Mineral Grinder
 	registration.addRecipes(MineralGrinderRecipeCategory.RECIPE_TYPE,
-		recipeManager.getAllRecipesFor(ElectrodynamicsRecipes.MINERAL_GRINDER_TYPE.get()).stream()
+		RecipeUtils.getAllRecipes(world, ElectrodynamicsRecipes.MINERAL_GRINDER_TYPE.get()).stream()
 			.map(RecipeHolder::value).toList());
 
 	// Oxidation Furnace
 	registration.addRecipes(OxidationFurnaceRecipeCategory.RECIPE_TYPE,
-		recipeManager.getAllRecipesFor(ElectrodynamicsRecipes.OXIDATION_FURNACE_TYPE.get()).stream()
+		RecipeUtils.getAllRecipes(world, ElectrodynamicsRecipes.OXIDATION_FURNACE_TYPE.get()).stream()
 			.map(RecipeHolder::value).toList());
 
 	// Energized Alloyer
 	registration.addRecipes(EnergizedAlloyerRecipeCategory.RECIPE_TYPE,
-		recipeManager.getAllRecipesFor(ElectrodynamicsRecipes.ENERGIZED_ALLOYER_TYPE.get()).stream()
+		RecipeUtils.getAllRecipes(world, ElectrodynamicsRecipes.ENERGIZED_ALLOYER_TYPE.get()).stream()
 			.map(RecipeHolder::value).toList());
 
 	// Lathe
-	registration.addRecipes(LatheRecipeCategory.RECIPE_TYPE, recipeManager
-		.getAllRecipesFor(ElectrodynamicsRecipes.LATHE_TYPE.get()).stream().map(RecipeHolder::value).toList());
+	registration.addRecipes(LatheRecipeCategory.RECIPE_TYPE,
+		RecipeUtils.getAllRecipes(world, ElectrodynamicsRecipes.LATHE_TYPE.get()).stream()
+			.map(RecipeHolder::value).toList());
 
 	// Mineral Washer
 	registration.addRecipes(MineralWasherRecipeCategory.RECIPE_TYPE,
-		recipeManager.getAllRecipesFor(ElectrodynamicsRecipes.MINERAL_WASHER_TYPE.get()).stream()
+		RecipeUtils.getAllRecipes(world, ElectrodynamicsRecipes.MINERAL_WASHER_TYPE.get()).stream()
 			.map(RecipeHolder::value).toList());
 
 	// Chemical Crystallizer
 	registration.addRecipes(ChemicalCrystallizerRecipeCategory.RECIPE_TYPE,
-		recipeManager.getAllRecipesFor(ElectrodynamicsRecipes.CHEMICAL_CRYSTALIZER_TYPE.get()).stream()
+		RecipeUtils.getAllRecipes(world, ElectrodynamicsRecipes.CHEMICAL_CRYSTALIZER_TYPE.get()).stream()
 			.map(RecipeHolder::value).toList());
 
 	// Chemical Mixer
 	registration.addRecipes(ChemicalMixerRecipeCategory.RECIPE_TYPE,
-		recipeManager.getAllRecipesFor(ElectrodynamicsRecipes.CHEMICAL_MIXER_TYPE.get()).stream()
+		RecipeUtils.getAllRecipes(world, ElectrodynamicsRecipes.CHEMICAL_MIXER_TYPE.get()).stream()
 			.map(RecipeHolder::value).toList());
 
 	// Fermentation Chamber
 	registration.addRecipes(FermentationPlantRecipeCategory.RECIPE_TYPE,
-		recipeManager.getAllRecipesFor(ElectrodynamicsRecipes.FERMENTATION_PLANT_TYPE.get()).stream()
+		RecipeUtils.getAllRecipes(world, ElectrodynamicsRecipes.FERMENTATION_PLANT_TYPE.get()).stream()
 			.map(RecipeHolder::value).toList());
 
 	// Reinforced Alloyer
 	registration.addRecipes(ReinforcedAlloyerRecipeCategory.RECIPE_TYPE,
-		recipeManager.getAllRecipesFor(ElectrodynamicsRecipes.REINFORCED_ALLOYER_TYPE.get()).stream()
+		RecipeUtils.getAllRecipes(world, ElectrodynamicsRecipes.REINFORCED_ALLOYER_TYPE.get()).stream()
 			.map(RecipeHolder::value).toList());
 
 	// Electrolytic Separator
 	registration.addRecipes(ElectrolyticSeparatorRecipeCategory.RECIPE_TYPE,
-		recipeManager.getAllRecipesFor(ElectrodynamicsRecipes.ELECTROLYTIC_SEPERATOR_TYPE.get()).stream()
+		RecipeUtils.getAllRecipes(world, ElectrodynamicsRecipes.ELECTROLYTIC_SEPERATOR_TYPE.get()).stream()
 			.map(RecipeHolder::value).toList());
 
 	// Thermoelectric Manipulator Condensing
@@ -266,7 +257,7 @@ public class ElectrodynamicsJEIPlugin implements IModPlugin {
 
 	// Chemical Reactor
 	registration.addRecipes(ChemicalReactorRecipeCategory.RECIPE_TYPE,
-		recipeManager.getAllRecipesFor(ElectrodynamicsRecipes.CHEMICAL_REACTOR_TYPE.get()).stream()
+		RecipeUtils.getAllRecipes(world, ElectrodynamicsRecipes.CHEMICAL_REACTOR_TYPE.get()).stream()
 			.map(RecipeHolder::value).toList());
 
 	// Gas Collector
@@ -275,10 +266,10 @@ public class ElectrodynamicsJEIPlugin implements IModPlugin {
 
 	// Electrolosis Chamber
 	registration.addRecipes(ElectrolosisChamberRecipeCategory.RECIPE_TYPE,
-		recipeManager.getAllRecipesFor(ElectrodynamicsRecipes.ELECTROLOSIS_CHAMBER_TYPE.get()).stream()
+		RecipeUtils.getAllRecipes(world, ElectrodynamicsRecipes.ELECTROLOSIS_CHAMBER_TYPE.get()).stream()
 			.map(RecipeHolder::value).toList());
 
-	electrodynamicsInfoTabs(registration);
+	electrodynamicsInfoTabs(registration, world.fuelValues());
 
     }
 
@@ -367,13 +358,13 @@ public class ElectrodynamicsJEIPlugin implements IModPlugin {
 		ReinforcedAlloyerRecipeCategory.RECIPE_TYPE);
     }
 
-    private static void electrodynamicsInfoTabs(IRecipeRegistration registration) {
+    private static void electrodynamicsInfoTabs(IRecipeRegistration registration, FuelValues fuelValues) {
 	// Items
 	for (Item item : TileCoalGenerator.getValidItems()) {
 	    ItemStack fuelStack = new ItemStack(item);
-	    registration.addIngredientInfo(fuelStack, VanillaTypes.ITEM_STACK, ElectroTextUtils.jeiItemTranslated(
-		    "coalgeneratorfuelsource",
-		    ChatFormatter.getChatDisplayShort(fuelStack.getBurnTime(null) / 20.0, DisplayUnits.TIME_SECONDS)));
+	    registration.addIngredientInfo(fuelStack, VanillaTypes.ITEM_STACK,
+		    ElectroTextUtils.jeiItemTranslated("coalgeneratorfuelsource", ChatFormatter.getChatDisplayShort(
+			    fuelStack.getBurnTime(null, fuelValues) / 20.0, DisplayUnits.TIME_SECONDS)));
 	}
 
 	// Fluids

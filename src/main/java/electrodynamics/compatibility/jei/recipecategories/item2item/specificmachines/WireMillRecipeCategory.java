@@ -8,7 +8,7 @@ import electrodynamics.registers.ElectrodynamicsBlocks;
 import mezz.jei.api.gui.drawable.IDrawableAnimated.StartDirection;
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.RecipeIngredientRole;
-import mezz.jei.api.recipe.RecipeType;
+import mezz.jei.api.recipe.types.IRecipeType;
 import net.minecraft.world.item.ItemStack;
 import voltaic.compatibility.jei.recipecategories.item2item.Item2ItemRecipeCategory;
 import voltaic.compatibility.jei.utils.gui.types.ArrowAnimatedObject;
@@ -44,7 +44,7 @@ public class WireMillRecipeCategory extends Item2ItemRecipeCategory<WireMillReci
     public static ItemStack INPUT_MACHINE = new ItemStack(
 	    ElectrodynamicsBlocks.BLOCKS_MACHINE.getValue(SubtypeMachine.wiremill));
 
-    public static final RecipeType<WireMillRecipe> RECIPE_TYPE = RecipeType.create(Electrodynamics.ID,
+    public static final IRecipeType<WireMillRecipe> RECIPE_TYPE = IRecipeType.create(Electrodynamics.ID,
 	    WireMillRecipe.RECIPE_GROUP, WireMillRecipe.class);
 
     public WireMillRecipeCategory(IGuiHelper guiHelper) {

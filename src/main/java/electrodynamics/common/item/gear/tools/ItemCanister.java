@@ -11,7 +11,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.CreativeModeTab;
@@ -132,9 +132,9 @@ public class ItemCanister extends ItemVoltaic {
     }
 
     @Override
-    public InteractionResultHolder<ItemStack> use(Level worldIn, Player playerIn, InteractionHand handIn) {
+    public InteractionResult use(Level worldIn, Player playerIn, InteractionHand handIn) {
 	useCanister(worldIn, playerIn, handIn);
-	return InteractionResultHolder.pass(playerIn.getItemInHand(handIn));
+	return InteractionResult.PASS;
     }
 
     public void useCanister(Level world, Player player, InteractionHand hand) {

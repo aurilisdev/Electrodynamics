@@ -3,6 +3,7 @@
   "credit" : "aurilisdev",
   "texture_size" : [ 64, 64 ],
   "textures" : {
+    "all": "electrodynamics:block/model/tanksteel",
     "1" : "electrodynamics:block/model/tanksteel",
     "particle" : "voltaic:block/steelcasing"
   },

@@ -4,7 +4,8 @@ import javax.annotation.Nullable;
 
 import electrodynamics.common.inventory.container.tile.ContainerRotaryUnifier;
 import electrodynamics.common.settings.ElectrodynamicsConfig;
-import electrodynamics.compatibility.mekanism.MekanismHandler;
+// PARKED: Mekanism - no 1.21.4+ build available.
+// import electrodynamics.compatibility.mekanism.MekanismHandler;
 import electrodynamics.registers.ElectrodynamicsSounds;
 import electrodynamics.registers.ElectrodynamicsTiles;
 import net.minecraft.core.BlockPos;
@@ -17,7 +18,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
-import net.neoforged.fml.ModList;
 import voltaic.Voltaic;
 import voltaic.api.gas.GasAction;
 import voltaic.api.gas.GasStack;
@@ -43,7 +43,8 @@ public class TileRotaryUnifier extends GenericGasTile implements ITickableSound 
     public static final int MAX_GAS_AMOUNT = 1000;
     public static final int MAX_CHEM_AMOUNT = 1000;
 
-    private final boolean mekIsLoaded;
+    // PARKED: Mekanism - no 1.21.4+ build available.
+    // private final boolean mekIsLoaded;
     public final int chemStackIndex;
     public final SingleProperty<Boolean> conversionIsFlipped = property(
 	    new SingleProperty<>(getPropertyManager(), PropertyTypes.BOOLEAN, "conversionisflipped", false))
@@ -71,14 +72,19 @@ public class TileRotaryUnifier extends GenericGasTile implements ITickableSound 
 			requireComponent(IComponentType.Inventory), getCoordsArray())));
 	gasIO = BlockEntityUtils.getRelativeSide(getFacing(), BlockEntityUtils.MachineDirection.RIGHT.mappedDir);
 	chemicalIO = BlockEntityUtils.getRelativeSide(getFacing(), BlockEntityUtils.MachineDirection.LEFT.mappedDir);
-	mekIsLoaded = ModList.get().isLoaded(Voltaic.MEKANISM_ID);
-	if (mekIsLoaded) {
-	    chemStackIndex = MekanismHandler.addProperty(this);
-	    gasTank.setValidator(MekanismHandler.getTankPredicate());
-	} else {
-	    chemStackIndex = 0;
-	    gasTank.setValidator(stack -> false);
-	}
+	// PARKED: Mekanism - no 1.21.4+ build available. Restored with the dependency.
+	// The else-branch behaviour is kept unconditional, since Mekanism can never
+	// load.
+	// mekIsLoaded = ModList.get().isLoaded(Voltaic.MEKANISM_ID);
+	// if (mekIsLoaded) {
+	// chemStackIndex = MekanismHandler.addProperty(this);
+	// gasTank.setValidator(MekanismHandler.getTankPredicate());
+	// } else {
+	// chemStackIndex = 0;
+	// gasTank.setValidator(stack -> false);
+	// }
+	chemStackIndex = 0;
+	gasTank.setValidator(stack -> false);
     }
 
     private void tickClient(Level level, ComponentTickable tickable) {
@@ -120,17 +126,19 @@ public class TileRotaryUnifier extends GenericGasTile implements ITickableSound 
     }
 
     private void process(ComponentProcessor componentProcessor, Level level, int index) {
-	if (mekIsLoaded) {
-	    MekanismHandler.process(this, componentProcessor);
-	}
+	// PARKED: Mekanism - no 1.21.4+ build available.
+	// if (mekIsLoaded) {
+	// MekanismHandler.process(this, componentProcessor);
+	// }
 
     }
 
     private boolean canProcess(ComponentProcessor componentProcessor, Level level, int index) {
 	boolean update = false;
-	if (mekIsLoaded) {
-	    update = MekanismHandler.canProcess(this, componentProcessor);
-	}
+	// PARKED: Mekanism - no 1.21.4+ build available.
+	// if (mekIsLoaded) {
+	// update = MekanismHandler.canProcess(this, componentProcessor);
+	// }
 	if (BlockEntityUtils.isLit(this) ^ update) {
 	    BlockEntityUtils.updateLit(this, update);
 	}
@@ -228,8 +236,9 @@ public class TileRotaryUnifier extends GenericGasTile implements ITickableSound 
 
     @Override
     public InteractionResult useWithoutItem(Level level, Player player, BlockHitResult hit) {
-	if (mekIsLoaded)
-	    return super.useWithoutItem(level, player, hit);
+	// PARKED: Mekanism - no 1.21.4+ build available. Restored with the dependency.
+	// if (mekIsLoaded)
+	// return super.useWithoutItem(level, player, hit);
 	return InteractionResult.PASS;
     }
 

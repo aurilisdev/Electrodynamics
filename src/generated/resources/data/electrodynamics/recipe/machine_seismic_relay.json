@@ -2,18 +2,10 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "A": {
-      "tag": "c:gems/amethyst"
-    },
-    "C": {
-      "tag": "c:circuits/ultimate"
-    },
-    "M": {
-      "item": "electrodynamics:seismicmarker"
-    },
-    "P": {
-      "tag": "c:plates/steel"
-    }
+    "A": "#c:gems/amethyst",
+    "C": "#c:circuits/ultimate",
+    "M": "electrodynamics:seismicmarker",
+    "P": "#c:plates/steel"
   },
   "pattern": [
     "PAP",

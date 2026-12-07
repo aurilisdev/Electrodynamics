@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "c:wires/ceramic_tin"
-    },
-    {
-      "tag": "c:dyes/purple"
-    }
+    "#c:wires/ceramic_tin",
+    "#c:dyes/purple"
   ],
   "result": {
     "count": 1,

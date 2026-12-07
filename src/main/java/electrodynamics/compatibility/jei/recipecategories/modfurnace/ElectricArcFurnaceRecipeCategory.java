@@ -1,7 +1,5 @@
 package electrodynamics.compatibility.jei.recipecategories.modfurnace;
 
-import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 
 import electrodynamics.Electrodynamics;
@@ -12,11 +10,11 @@ import electrodynamics.registers.ElectrodynamicsBlocks;
 import mezz.jei.api.gui.drawable.IDrawableAnimated.StartDirection;
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.RecipeIngredientRole;
-import mezz.jei.api.recipe.RecipeType;
+import mezz.jei.api.recipe.types.IRecipeType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.BlastingRecipe;
-import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.Level;
 import voltaic.compatibility.jei.recipecategories.AbstractRecipeCategory;
 import voltaic.compatibility.jei.utils.gui.ScreenObject;
@@ -53,7 +51,7 @@ public class ElectricArcFurnaceRecipeCategory extends AbstractRecipeCategory<Bla
 
     public static final String RECIPE_GROUP = "blasting";
 
-    public static final RecipeType<BlastingRecipe> RECIPE_TYPE = RecipeType.create(Electrodynamics.ID, RECIPE_GROUP,
+    public static final IRecipeType<BlastingRecipe> RECIPE_TYPE = IRecipeType.create(Electrodynamics.ID, RECIPE_GROUP,
 	    BlastingRecipe.class);
 
     public ElectricArcFurnaceRecipeCategory(IGuiHelper guiHelper) {
@@ -68,11 +66,7 @@ public class ElectricArcFurnaceRecipeCategory extends AbstractRecipeCategory<Bla
 
     @Override
     public List<List<ItemStack>> getItemInputs(BlastingRecipe recipe) {
-	List<List<ItemStack>> inputs = new ArrayList<>();
-	for (Ingredient ing : recipe.getIngredients()) {
-	    inputs.add(Arrays.asList(ing.getItems()));
-	}
-	return inputs;
+	return List.of(recipe.input().items().map(holder -> new ItemStack(holder.value())).toList());
     }
 
     @Override
@@ -82,7 +76,8 @@ public class ElectricArcFurnaceRecipeCategory extends AbstractRecipeCategory<Bla
 	if (level == null)
 	    return List.of();
 
-	return List.of(recipe.getResultItem(level.registryAccess()));
+	return List.of(recipe.assemble(new SingleRecipeInput(ItemStack.EMPTY), level.registryAccess()));
+
     }
 
 }

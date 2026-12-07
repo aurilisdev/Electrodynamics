@@ -5,9 +5,7 @@
   "iteminputs": [
     {
       "count": 1,
-      "ingredient": {
-        "tag": "c:ores/salt"
-      }
+      "ingredient": "#c:ores/salt"
     }
   ],
   "output": {

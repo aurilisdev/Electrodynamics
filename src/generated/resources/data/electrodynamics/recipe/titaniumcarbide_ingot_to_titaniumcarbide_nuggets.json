@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "c:ingots/titaniumcarbide"
-    }
+    "#c:ingots/titaniumcarbide"
   ],
   "result": {
     "count": 9,

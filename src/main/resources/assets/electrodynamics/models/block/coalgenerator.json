@@ -7,6 +7,7 @@
 		64
 	],
 	"textures": {
+		"all": "electrodynamics:block/model/coalgenerator",
 		"0": "electrodynamics:block/model/coalgenerator",
 		"particle": "voltaic:block/steelcasing"
 	},

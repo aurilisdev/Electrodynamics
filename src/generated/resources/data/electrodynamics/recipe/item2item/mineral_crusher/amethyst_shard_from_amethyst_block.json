@@ -4,9 +4,7 @@
   "iteminputs": [
     {
       "count": 1,
-      "ingredient": {
-        "item": "minecraft:amethyst_block"
-      }
+      "ingredient": "minecraft:amethyst_block"
     }
   ],
   "output": {

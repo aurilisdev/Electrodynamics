@@ -6,6 +6,7 @@
 		128
 	],
 	"textures": {
+		"all": "electrodynamics:block/model/quarry",
 		"0": "electrodynamics:block/model/quarry",
 		"particle": "voltaic:block/steelcasing"
 	},

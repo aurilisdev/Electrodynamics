@@ -10,6 +10,7 @@ import electrodynamics.registers.ElectrodynamicsSounds;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.item.ItemStack;
@@ -45,9 +46,9 @@ public class ScreenComponentGasFilter extends ScreenComponentGeneric {
 	    ScreenComponentGasGauge.renderMercuryTexture(graphics, guiWidth + xLocation + 1, guiHeight + yLocation + 1,
 		    1);
 	ScreenComponentGasGauge.GasGaugeTextures texture = ScreenComponentGasGauge.GasGaugeTextures.LEVEL_DEFAULT;
-	graphics.blit(texture.getLocation(), guiWidth + xLocation, guiHeight + yLocation, texture.textureU(),
-		texture.textureV(), texture.textureWidth(), texture.textureHeight(), texture.imageWidth(),
-		texture.imageHeight());
+	graphics.blit(RenderType.GUI_TEXTURED, texture.getLocation(), guiWidth + xLocation, guiHeight + yLocation,
+		texture.textureU(), texture.textureV(), texture.textureWidth(), texture.textureHeight(),
+		texture.imageWidth(), texture.imageHeight());
     }
 
     @Override

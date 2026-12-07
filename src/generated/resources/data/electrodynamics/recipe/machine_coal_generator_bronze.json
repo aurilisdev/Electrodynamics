@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "B": {
-      "tag": "c:plates/bronze"
-    },
-    "F": {
-      "item": "minecraft:furnace"
-    },
-    "M": {
-      "item": "electrodynamics:motor"
-    }
+    "B": "#c:plates/bronze",
+    "F": "minecraft:furnace",
+    "M": "electrodynamics:motor"
   },
   "pattern": [
     "BBB",

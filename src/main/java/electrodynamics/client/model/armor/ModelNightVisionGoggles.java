@@ -1,8 +1,5 @@
 package electrodynamics.client.model.armor;
 
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
-
 import electrodynamics.Electrodynamics;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
@@ -12,10 +9,10 @@ import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
 import voltaic.client.model.armor.GenericArmorModel;
 
-public class ModelNightVisionGoggles<T extends LivingEntity> extends GenericArmorModel<T> {
+public class ModelNightVisionGoggles<T extends HumanoidRenderState> extends GenericArmorModel<T> {
 
     public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(
 	    Electrodynamics.rl("night_vision_goggles"), "main");
@@ -23,6 +20,21 @@ public class ModelNightVisionGoggles<T extends LivingEntity> extends GenericArmo
     public ModelNightVisionGoggles(ModelPart root) {
 	super(root);
 
+	parentHat.visible = false;
+	parentHead.visible = true;
+	parentChest.visible = false;
+	parentRightArm.visible = false;
+	parentLeftArm.visible = false;
+	parentRightLeg.visible = false;
+	parentLeftLeg.visible = false;
+    }
+
+    /**
+     * 1.21.4: the equipment renderer copies part visibility from the caller's model
+     * after the swap hook returns; re-apply the goggles-only visibility that the
+     * pre-1.21.4 custom renderToBuffer used.
+     */
+    public void applyRenderVisibility() {
 	parentHat.visible = false;
 	parentHead.visible = true;
 	parentChest.visible = false;
@@ -81,11 +93,5 @@ public class ModelNightVisionGoggles<T extends LivingEntity> extends GenericArmo
 	part.addOrReplaceChild(LEFT_LEG, CubeListBuilder.create(), PartPose.offset(0, 0, 0));
 
 	return LayerDefinition.create(mesh, 64, 64);
-    }
-
-    @Override
-    public void renderToBuffer(PoseStack poseStack, VertexConsumer buffer, int packedLight, int packedOverlay,
-	    int light) {
-	parentHead.render(poseStack, buffer, packedLight, packedOverlay);
     }
 }

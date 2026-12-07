@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "P": {
-      "item": "electrodynamics:compositeplating"
-    },
-    "S": {
-      "tag": "c:plastic"
-    }
+    "P": "electrodynamics:compositeplating",
+    "S": "#c:plastic"
   },
   "pattern": [
     "PSP",

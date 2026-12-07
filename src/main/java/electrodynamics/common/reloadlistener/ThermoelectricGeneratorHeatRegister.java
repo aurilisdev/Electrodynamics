@@ -112,7 +112,8 @@ public class ThermoelectricGeneratorHeatRegister extends SimplePreparableReloadL
 
 	    } else {
 
-		heatSources.put(BuiltInRegistries.FLUID.get(ResourceLocation.parse(key)), value);
+		BuiltInRegistries.FLUID.get(ResourceLocation.parse(key))
+			.ifPresent(ref -> heatSources.put(ref.value(), value));
 
 	    }
 
@@ -123,7 +124,7 @@ public class ThermoelectricGeneratorHeatRegister extends SimplePreparableReloadL
     public void generateTagValues() {
 
 	tags.forEach((tag, value) -> {
-	    BuiltInRegistries.FLUID.getTag(tag).get().forEach(fluid -> {
+	    BuiltInRegistries.FLUID.getTagOrEmpty(tag).forEach(fluid -> {
 
 		if (!heatSources.containsKey(fluid.value())) {
 		    heatSources.put(fluid.value(), value);

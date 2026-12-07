@@ -2,21 +2,11 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "B": {
-      "item": "electrodynamics:battery"
-    },
-    "D": {
-      "item": "electrodynamics:drillheadsteel"
-    },
-    "M": {
-      "item": "electrodynamics:motor"
-    },
-    "P": {
-      "tag": "c:plates/steel"
-    },
-    "R": {
-      "tag": "c:rods/steel"
-    }
+    "B": "electrodynamics:battery",
+    "D": "electrodynamics:drillheadsteel",
+    "M": "electrodynamics:motor",
+    "P": "#c:plates/steel",
+    "R": "#c:rods/steel"
   },
   "pattern": [
     "DMP",

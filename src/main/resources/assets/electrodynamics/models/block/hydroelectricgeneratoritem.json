@@ -3,6 +3,7 @@
 	"parent": "block/cube_all",
 	"texture_size": [64, 64],
 	"textures": {
+		"all": "electrodynamics:block/model/hydroelectricgenerator",
 		"1": "electrodynamics:block/model/hydroelectricgenerator",
 		"particle": "voltaic:block/steelcasing"
 	},

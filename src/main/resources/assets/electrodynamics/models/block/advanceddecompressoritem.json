@@ -6,6 +6,7 @@
 		128
 	],
 	"textures": {
+		"all": "electrodynamics:block/model/advanceddecompressor",
 		"0": "electrodynamics:block/model/advanceddecompressor",
 		"1": "electrodynamics:block/model/advanceddecompressordials",
 		"particle": "voltaic:block/steelcasing"

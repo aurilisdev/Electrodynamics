@@ -10,6 +10,9 @@ import electrodynamics.common.tile.pipelines.fluid.GenericTileFluidPipe;
 import electrodynamics.common.tile.pipelines.fluid.TileFluidPipe;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -27,9 +30,9 @@ public class BlockFluidPipe extends AbstractRefreshingConnectBlock<GenericTileFl
 
     public final IFluidPipe pipe;
 
-    public BlockFluidPipe(IFluidPipe pipe) {
+    public BlockFluidPipe(IFluidPipe pipe, ResourceLocation id) {
 	super(Properties.ofFullCopy(Blocks.IRON_BLOCK).sound(SoundType.METAL).strength(0.15f).dynamicShape()
-		.noOcclusion(), 3);
+		.noOcclusion().setId(ResourceKey.create(Registries.BLOCK, id)), 3);
 	this.pipe = pipe;
 	PIPESET.add(this);
     }

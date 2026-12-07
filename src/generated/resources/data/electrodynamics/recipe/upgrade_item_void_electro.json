@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "B": {
-      "tag": "c:circuits/basic"
-    },
-    "C": {
-      "item": "minecraft:cactus"
-    },
-    "P": {
-      "tag": "c:plates/steel"
-    }
+    "B": "#c:circuits/basic",
+    "C": "minecraft:cactus",
+    "P": "#c:plates/steel"
   },
   "pattern": [
     "C",

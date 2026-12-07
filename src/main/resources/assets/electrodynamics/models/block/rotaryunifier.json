@@ -6,6 +6,7 @@
     64
   ],
   "textures": {
+    "all": "electrodynamics:block/model/rotaryunifier",
     "0": "electrodynamics:block/model/rotaryunifier",
     "particle": "voltaic:block/steelcasing"
   },

@@ -4,9 +4,7 @@
   "cookingtime": 100,
   "experience": 0.0,
   "group": "electrodynamics",
-  "ingredient": {
-    "tag": "c:dusts/gold"
-  },
+  "ingredient": "#c:dusts/gold",
   "result": {
     "count": 1,
     "id": "minecraft:gold_ingot"

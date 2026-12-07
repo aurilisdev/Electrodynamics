@@ -7,10 +7,10 @@ import electrodynamics.common.tile.machines.chemicalreactor.TileChemicalReactor;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -73,7 +73,9 @@ public class RenderChemicalReactor extends AbstractTileRenderer<TileChemicalReac
 
 	poseStack.mulPose(MathUtils.rotVectorQuaternionDeg(progress * 90.0F, MathUtils.YP));
 
-	RenderingUtils.renderModel(getModel(ElectrodynamicsClientRegister.MODEL_CHEMICALREACTOR_ROTOR),
+	RenderingUtils.renderModel(
+		minecraft().getModelManager()
+			.getStandaloneModel(ElectrodynamicsClientRegister.MODEL_CHEMICALREACTOR_ROTOR),
 		RenderType.solid(), poseStack, bufferSource, packedLight, packedOverlay);
 
 	poseStack.popPose();
@@ -127,19 +129,19 @@ public class RenderChemicalReactor extends AbstractTileRenderer<TileChemicalReac
 
 		if (stack1.isEmpty() && !stack2.isEmpty()) {
 		    IClientFluidTypeExtensions attributes = IClientFluidTypeExtensions.of(stack2.getFluid());
-		    TextureAtlasSprite sprite = minecraft().getTextureAtlas(InventoryMenu.BLOCK_ATLAS)
+		    TextureAtlasSprite sprite = minecraft().getTextureAtlas(TextureAtlas.LOCATION_BLOCKS)
 			    .apply(attributes.getStillTexture());
 
 		    color = new Color(sprite.getPixelRGBA(0, 5, 5)).multiply(new Color(attributes.getTintColor()));
 		} else if (stack2.isEmpty() && !stack1.isEmpty() || Voltaic.RANDOM.nextBoolean() && !stack1.isEmpty()) {
 		    IClientFluidTypeExtensions attributes = IClientFluidTypeExtensions.of(stack1.getFluid());
-		    TextureAtlasSprite sprite = minecraft().getTextureAtlas(InventoryMenu.BLOCK_ATLAS)
+		    TextureAtlasSprite sprite = minecraft().getTextureAtlas(TextureAtlas.LOCATION_BLOCKS)
 			    .apply(attributes.getStillTexture());
 
 		    color = new Color(sprite.getPixelRGBA(0, 5, 5)).multiply(new Color(attributes.getTintColor()));
 		} else if (!stack2.isEmpty()) {
 		    IClientFluidTypeExtensions attributes = IClientFluidTypeExtensions.of(stack2.getFluid());
-		    TextureAtlasSprite sprite = minecraft().getTextureAtlas(InventoryMenu.BLOCK_ATLAS)
+		    TextureAtlasSprite sprite = minecraft().getTextureAtlas(TextureAtlas.LOCATION_BLOCKS)
 			    .apply(attributes.getStillTexture());
 
 		    color = new Color(sprite.getPixelRGBA(0, 5, 5)).multiply(new Color(attributes.getTintColor()));

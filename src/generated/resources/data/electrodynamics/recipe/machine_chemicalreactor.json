@@ -2,27 +2,13 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "A": {
-      "item": "electrodynamics:glassaluminum"
-    },
-    "C": {
-      "tag": "c:circuits/advanced"
-    },
-    "F": {
-      "item": "electrodynamics:gastanksteel"
-    },
-    "G": {
-      "tag": "c:gears/tin"
-    },
-    "M": {
-      "item": "electrodynamics:motor"
-    },
-    "P": {
-      "item": "electrodynamics:gastanksteel"
-    },
-    "W": {
-      "item": "electrodynamics:wiresilver"
-    }
+    "A": "electrodynamics:glassaluminum",
+    "C": "#c:circuits/advanced",
+    "F": "electrodynamics:gastanksteel",
+    "G": "#c:gears/tin",
+    "M": "electrodynamics:motor",
+    "P": "electrodynamics:gastanksteel",
+    "W": "electrodynamics:wiresilver"
   },
   "pattern": [
     "GFG",

@@ -9,6 +9,7 @@ import electrodynamics.common.packet.types.server.PacketSeismicScanner;
 import electrodynamics.prefab.utilities.ElectroTextUtils;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.InteractionHand;
@@ -194,8 +195,8 @@ public class ScreenSeismicScanner extends GenericScreen<ContainerSeismicScanner>
 
 	if (pattern == Blocks.AIR) {
 	    ScreenComponentSlot.IconType icon = ScreenComponentSlot.IconType.CUBE_OUTLINE;
-	    graphics.blit(icon.getLocation(), x, y, icon.textureU(), icon.textureV(), icon.textureWidth(),
-		    icon.textureHeight(), icon.imageWidth(), icon.imageHeight());
+	    graphics.blit(RenderType.GUI_TEXTURED, icon.getLocation(), x, y, icon.textureU(), icon.textureV(),
+		    icon.textureWidth(), icon.textureHeight(), icon.imageWidth(), icon.imageHeight());
 	} else {
 	    RenderingUtils.renderItemScaled(graphics, new ItemStack(pattern).getItem(), x, y, 1.0F);
 	}

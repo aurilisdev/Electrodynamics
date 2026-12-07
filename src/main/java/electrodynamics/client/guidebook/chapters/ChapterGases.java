@@ -202,21 +202,28 @@ public class ChapterGases extends Chapter {
 		Electrodynamics.rl("textures/screen/guidebook/gasio.png")).setNewPage()
 		.onTooltip((graphics, xAxis, yAxis, screen) -> {
 		    List<FormattedCharSequence> tooltips = new ArrayList<>();
-		    tooltips.add(ElectroTextUtils
-			    .guidebook("chapter.electricity.left",
-				    ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.gasvent).getDescription()
+		    tooltips.add(
+			    ElectroTextUtils
+				    .guidebook("chapter.electricity.left", ElectroTextUtils
+					    .itemName(
+						    ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.gasvent))
 					    .copy().withStyle(ChatFormatting.DARK_GRAY))
-			    .withStyle(ChatFormatting.GRAY).getVisualOrderText());
+				    .withStyle(ChatFormatting.GRAY).getVisualOrderText());
 		    tooltips.add(ElectroTextUtils
 			    .guidebook("chapter.electricity.middle",
-				    ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.electrolyticseparator)
-					    .getDescription().copy().withStyle(ChatFormatting.DARK_GRAY))
+				    ElectroTextUtils
+					    .itemName(ElectrodynamicsItems.ITEMS_MACHINE
+						    .getValue(SubtypeMachine.electrolyticseparator))
+					    .copy().withStyle(ChatFormatting.DARK_GRAY))
 			    .withStyle(ChatFormatting.GRAY).getVisualOrderText());
-		    tooltips.add(ElectroTextUtils
-			    .guidebook("chapter.electricity.right",
-				    ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.gaspipefilter)
-					    .getDescription().copy().withStyle(ChatFormatting.DARK_GRAY))
-			    .withStyle(ChatFormatting.GRAY).getVisualOrderText());
+		    tooltips.add(
+			    ElectroTextUtils
+				    .guidebook("chapter.electricity.right",
+					    ElectroTextUtils
+						    .itemName(ElectrodynamicsItems.ITEMS_MACHINE
+							    .getValue(SubtypeMachine.gaspipefilter))
+						    .copy().withStyle(ChatFormatting.DARK_GRAY))
+				    .withStyle(ChatFormatting.GRAY).getVisualOrderText());
 
 		    graphics.renderTooltip(screen.getFontRenderer(), tooltips, xAxis, yAxis);
 		}));
@@ -264,7 +271,7 @@ public class ChapterGases extends Chapter {
 	blankLine();
 	pageData.add(new TextWrapperObject(ElectroTextUtils.guidebook("chapter.gases.l13.2")).setSeparateStart());
 	blankLine();
-	for (Holder<Gas> gas : VoltaicGases.GAS_REGISTRY.getTag(VoltaicTags.Gases.IS_CORROSIVE).get()) {
+	for (Holder<Gas> gas : VoltaicGases.GAS_REGISTRY.getTagOrEmpty(VoltaicTags.Gases.IS_CORROSIVE)) {
 	    pageData.add(new TextWrapperObject(gas.value().getDescription()).setSeparateStart());
 	}
 	blankLine();
@@ -279,16 +286,21 @@ public class ChapterGases extends Chapter {
 	pageData.add(new TextWrapperObject(ElectroTextUtils.guidebook("chapter.gases.l14")).setIndentions(1)
 		.setSeparateStart());
 	pageData.add(new TextWrapperObject(ElectroTextUtils.guidebook("chapter.gases.l15",
-		ElectrodynamicsItems.ITEM_COMPRESSOR.get().getDescription().copy().withStyle(ChatFormatting.BOLD),
-		ElectrodynamicsItems.ITEM_DECOMPRESSOR.get().getDescription().copy().withStyle(ChatFormatting.BOLD),
+		ElectroTextUtils.itemName(ElectrodynamicsItems.ITEM_COMPRESSOR.get()).copy()
+			.withStyle(ChatFormatting.BOLD),
+		ElectroTextUtils.itemName(ElectrodynamicsItems.ITEM_DECOMPRESSOR.get()).copy().withStyle(
+			ChatFormatting.BOLD),
 		ElectrodynamicsConfig.INSTANCE.COMPRESSOR_CONVERSION_RATE.get(),
 		ElectrodynamicsConfig.INSTANCE.ADVANCED_COMPRESSOR_CONVERSION_RATE.get())).setIndentions(1)
 		.setSeparateStart());
-	pageData.add(new TextWrapperObject(ElectroTextUtils.guidebook("chapter.gases.l16.1",
-		ElectrodynamicsItems.ITEM_COMPRESSOR_ADDONTANK.get().getDescription(),
-		ElectrodynamicsItems.ITEM_COMPRESSOR_ADDONTANK.get().getDescription().copy()
-			.withStyle(ChatFormatting.BOLD)))
-		.setIndentions(1).setSeparateStart());
+	pageData.add(
+		new TextWrapperObject(
+			ElectroTextUtils
+				.guidebook("chapter.gases.l16.1",
+					ElectroTextUtils.itemName(ElectrodynamicsItems.ITEM_COMPRESSOR_ADDONTANK.get()),
+					ElectroTextUtils.itemName(ElectrodynamicsItems.ITEM_COMPRESSOR_ADDONTANK.get())
+						.copy().withStyle(ChatFormatting.BOLD)))
+			.setIndentions(1).setSeparateStart());
 	pageData.add(new ImageWrapperObject(0, 0, 0, 0, 150, 79, 150, 79, 81,
 		Electrodynamics.rl("textures/screen/guidebook/pressurizedtankuse.png")));
 	pageData.add(new TextWrapperObject(ElectroTextUtils.guidebook("chapter.gases.l16.2",
@@ -296,7 +308,7 @@ public class ChapterGases extends Chapter {
 
 	// thermal manip
 	pageData.add(new TextWrapperObject(ElectroTextUtils.guidebook("chapter.gases.l17.1",
-		ElectrodynamicsItems.ITEM_THERMOELECTRIC_MANIPULATOR.get().getDescription().copy()
+		ElectroTextUtils.itemName(ElectrodynamicsItems.ITEM_THERMOELECTRIC_MANIPULATOR.get()).copy()
 			.withStyle(ChatFormatting.BOLD),
 		ElectrodynamicsConfig.INSTANCE.THERMOELECTRIC_MANIPULATOR_CONVERSION_RATE.get(),
 		ElectrodynamicsConfig.INSTANCE.THERMOELECTRIC_MANIPULATOR_HEAT_TRANSFER.get(),
@@ -306,10 +318,10 @@ public class ChapterGases extends Chapter {
 	pageData.add(new ImageWrapperObject(0, 0, 0, 0, 150, 79, 150, 79, 81,
 		Electrodynamics.rl("textures/screen/guidebook/thermomanipgui.png")));
 	pageData.add(new TextWrapperObject(ElectroTextUtils.guidebook("chapter.gases.l17.2",
-		ElectrodynamicsItems.ITEM_THERMOELECTRIC_MANIPULATOR.get().getDescription(),
-		ElectrodynamicsItems.ITEM_COMPRESSOR.get().getDescription(),
-		ElectrodynamicsItems.ITEM_DECOMPRESSOR.get().getDescription(),
-		ElectrodynamicsItems.ITEM_COMPRESSOR_ADDONTANK.get().getDescription())).setSeparateStart());
+		ElectroTextUtils.itemName(ElectrodynamicsItems.ITEM_THERMOELECTRIC_MANIPULATOR.get()),
+		ElectroTextUtils.itemName(ElectrodynamicsItems.ITEM_COMPRESSOR.get()),
+		ElectroTextUtils.itemName(ElectrodynamicsItems.ITEM_DECOMPRESSOR.get()),
+		ElectroTextUtils.itemName(ElectrodynamicsItems.ITEM_COMPRESSOR_ADDONTANK.get()))).setSeparateStart());
 
 	/* Gas Tools */
 
@@ -321,9 +333,8 @@ public class ChapterGases extends Chapter {
 
 	// Portable Gas Cylinder
 
-	pageData.add(new TextWrapperObject(
-		ElectrodynamicsItems.ITEM_PORTABLECYLINDER.get().getDescription().copy().withStyle(ChatFormatting.BOLD))
-		.setCentered().setNewPage());
+	pageData.add(new TextWrapperObject(ElectroTextUtils.itemName(ElectrodynamicsItems.ITEM_PORTABLECYLINDER.get())
+		.copy().withStyle(ChatFormatting.BOLD)).setCentered().setNewPage());
 	pageData.add(new ItemWrapperObject(7 + ScreenGuidebook.TEXT_WIDTH / 2 - 16, 5, 32, 30, 30, 2.0F,
 		ElectrodynamicsItems.ITEM_PORTABLECYLINDER.get()).onTooltip((graphics, xAxis, yAxis, screen) -> {
 		    if (JeiBuffer.isJeiInstalled()) {
@@ -353,8 +364,10 @@ public class ChapterGases extends Chapter {
 
 	// Gas Valve
 
-	pageData.add(new TextWrapperObject(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.gasvalve)
-		.getDescription().copy().withStyle(ChatFormatting.BOLD)).setCentered().setNewPage());
+	pageData.add(new TextWrapperObject(
+		ElectroTextUtils.itemName(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.gasvalve)).copy()
+			.withStyle(ChatFormatting.BOLD))
+		.setCentered().setNewPage());
 	pageData.add(new ItemWrapperObject(7 + ScreenGuidebook.TEXT_WIDTH / 2 - 16, 5, 32, 30, 30, 2.0F,
 		ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.gasvalve))
 		.onTooltip((graphics, xAxis, yAxis, screen) -> {
@@ -391,8 +404,10 @@ public class ChapterGases extends Chapter {
 
 	// Gas Pipe Pump
 
-	pageData.add(new TextWrapperObject(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.gaspipepump)
-		.getDescription().copy().withStyle(ChatFormatting.BOLD)).setCentered().setNewPage());
+	pageData.add(new TextWrapperObject(
+		ElectroTextUtils.itemName(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.gaspipepump))
+			.copy().withStyle(ChatFormatting.BOLD))
+		.setCentered().setNewPage());
 	pageData.add(new ItemWrapperObject(7 + ScreenGuidebook.TEXT_WIDTH / 2 - 16, 5, 32, 30, 30, 2.0F,
 		ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.gaspipepump))
 		.onTooltip((graphics, xAxis, yAxis, screen) -> {
@@ -431,8 +446,10 @@ public class ChapterGases extends Chapter {
 
 	// Gas Filter Pipe
 
-	pageData.add(new TextWrapperObject(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.gaspipefilter)
-		.getDescription().copy().withStyle(ChatFormatting.BOLD)).setCentered().setNewPage());
+	pageData.add(new TextWrapperObject(
+		ElectroTextUtils.itemName(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.gaspipefilter))
+			.copy().withStyle(ChatFormatting.BOLD))
+		.setCentered().setNewPage());
 	pageData.add(new ItemWrapperObject(7 + ScreenGuidebook.TEXT_WIDTH / 2 - 16, 5, 32, 30, 30, 2.0F,
 		ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.gaspipefilter))
 		.onTooltip((graphics, xAxis, yAxis, screen) -> {
@@ -481,8 +498,10 @@ public class ChapterGases extends Chapter {
 
 	// Gas Vent
 
-	pageData.add(new TextWrapperObject(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.gasvent)
-		.getDescription().copy().withStyle(ChatFormatting.BOLD)).setCentered().setNewPage());
+	pageData.add(new TextWrapperObject(
+		ElectroTextUtils.itemName(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.gasvent)).copy()
+			.withStyle(ChatFormatting.BOLD))
+		.setCentered().setNewPage());
 	pageData.add(new ItemWrapperObject(7 + ScreenGuidebook.TEXT_WIDTH / 2 - 16, 5, 32, 30, 30, 2.0F,
 		ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.gasvent))
 		.onTooltip((graphics, xAxis, yAxis, screen) -> {
@@ -544,7 +563,8 @@ public class ChapterGases extends Chapter {
 	pageData.add(new TextWrapperObject(ElectroTextUtils.guidebook("chapter.gases.l18.gascylinder.1",
 		//
 		ChatFormatter.getChatDisplayShort(GenericTileGasTank.HEAT_LOSS * 20, DisplayUnits.TEMPERATURE_KELVIN),
-		ElectrodynamicsItems.ITEM_FIBERGLASSSHEET.get().getDescription().copy().withStyle(ChatFormatting.BOLD),
+		ElectroTextUtils.itemName(ElectrodynamicsItems.ITEM_FIBERGLASSSHEET.get()).copy()
+			.withStyle(ChatFormatting.BOLD),
 		//
 		ChatFormatter.getChatDisplayShort(GenericTileGasTank.INSULATION_EFFECTIVENESS * 100 - 100,
 			DisplayUnits.PERCENTAGE),
@@ -563,7 +583,7 @@ public class ChapterGases extends Chapter {
 		.withStyle(ChatFormatting.BOLD, ChatFormatting.UNDERLINE)).setNewPage());
 
 	pageData.add(new TextWrapperObject(ElectroTextUtils.guidebook("chapter.gases.l19",
-		ElectrodynamicsItems.ITEM_PORTABLECYLINDER.get().getDescription())).setIndentions(1)
+		ElectroTextUtils.itemName(ElectrodynamicsItems.ITEM_PORTABLECYLINDER.get()))).setIndentions(1)
 		.setSeparateStart());
     }
 

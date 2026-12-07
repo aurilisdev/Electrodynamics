@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "M": {
-      "item": "electrodynamics:multimeter"
-    },
-    "S": {
-      "tag": "c:ingots/steel"
-    }
+    "M": "electrodynamics:multimeter",
+    "S": "#c:ingots/steel"
   },
   "pattern": [
     " S ",

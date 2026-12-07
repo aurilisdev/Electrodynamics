@@ -13,17 +13,16 @@ import electrodynamics.registers.ElectrodynamicsCreativeTabs;
 import electrodynamics.registers.ElectrodynamicsFluids;
 import net.minecraft.ChatFormatting;
 import net.minecraft.Util;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.item.ArmorItem;
-import net.minecraft.world.item.ArmorMaterial;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.equipment.ArmorType;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandlerItem;
@@ -35,19 +34,22 @@ import voltaic.prefab.utilities.VoltaicTextUtils;
 
 public class ItemHydraulicBoots extends ItemVoltaicArmor {
 
-    public static final EnumMap<Type, Integer> DEFENSE_MAP = Util.make(new EnumMap<>(ArmorItem.Type.class), map -> {
-	map.put(Type.HELMET, 0);
-	map.put(Type.CHESTPLATE, 0);
-	map.put(Type.LEGGINGS, 0);
-	map.put(Type.BOOTS, 1);
+    public static final EnumMap<ArmorType, Integer> DEFENSE_MAP = Util.make(new EnumMap<>(ArmorType.class), map -> {
+	map.put(ArmorType.HELMET, 0);
+	map.put(ArmorType.CHESTPLATE, 0);
+	map.put(ArmorType.LEGGINGS, 0);
+	map.put(ArmorType.BOOTS, 1);
     });
     public static final int MAX_CAPACITY = 2000;
 
-    private static final ResourceLocation TEXTURE_LOCATION = Electrodynamics
+    public static final ResourceLocation TEXTURE_LOCATION = Electrodynamics
 	    .rl("textures/model/armor/hydraulicboots.png");
 
-    public ItemHydraulicBoots() {
-	super(ElectrodynamicsArmorMaterials.HYDRAULIC_BOOTS, Type.BOOTS, new Item.Properties().stacksTo(1),
+    public ItemHydraulicBoots(String name) {
+	// MC 1.21.4: items need their registry key on the properties for description
+	// and model lookups
+	super(ElectrodynamicsArmorMaterials.HYDRAULIC_BOOTS, ArmorType.BOOTS,
+		new Item.Properties().stacksTo(1).setId(ResourceKey.create(Registries.ITEM, Electrodynamics.rl(name))),
 		ElectrodynamicsCreativeTabs.MAIN);
     }
 
@@ -108,16 +110,6 @@ public class ItemHydraulicBoots extends ItemVoltaicArmor {
     }
 
     @Override
-    public boolean isEnchantable(ItemStack stack) {
-	return false;
-    }
-
-    @Override
-    public boolean isValidRepairItem(ItemStack stack1, ItemStack stack2) {
-	return false;
-    }
-
-    @Override
     public boolean isBarVisible(ItemStack stack) {
 	return staticIsBarVisible(stack);
     }
@@ -155,12 +147,6 @@ public class ItemHydraulicBoots extends ItemVoltaicArmor {
 
     public static Predicate<FluidStack> getPredicate() {
 	return fluid -> fluid.getFluid().builtInRegistryHolder().is(VoltaicTags.Fluids.HYDRAULIC_FLUID);
-    }
-
-    @Override
-    public @Nullable ResourceLocation getArmorTexture(ItemStack stack, Entity entity, EquipmentSlot slot,
-	    ArmorMaterial.Layer layer, boolean innerModel) {
-	return TEXTURE_LOCATION;
     }
 
     /*

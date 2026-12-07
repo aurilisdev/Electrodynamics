@@ -3,21 +3,15 @@
   "category": "misc",
   "key": {
     "B": {
-      "type": "voltaic:enchantmentingredient",
+      "neoforge:ingredient_type": "voltaic:enchantmentingredient",
       "enchantments": [
         "c:unbreaking"
       ],
-      "ingredient": {
-        "item": "minecraft:enchanted_book"
-      },
+      "ingredient": "minecraft:enchanted_book",
       "isStrict": false
     },
-    "C": {
-      "tag": "c:circuits/advanced"
-    },
-    "P": {
-      "tag": "c:plates/steel"
-    }
+    "C": "#c:circuits/advanced",
+    "P": "#c:plates/steel"
   },
   "pattern": [
     "PCP",

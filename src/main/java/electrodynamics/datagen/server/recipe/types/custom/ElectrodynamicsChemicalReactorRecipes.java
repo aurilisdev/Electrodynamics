@@ -12,6 +12,7 @@ import electrodynamics.datagen.utils.ChemicalReactorBuilder;
 import electrodynamics.registers.ElectrodynamicsFluids;
 import electrodynamics.registers.ElectrodynamicsGases;
 import electrodynamics.registers.ElectrodynamicsItems;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.item.ItemStack;
@@ -39,7 +40,7 @@ public class ElectrodynamicsChemicalReactorRecipes extends AbstractRecipeGenerat
     }
 
     @Override
-    public void addRecipes(RecipeOutput output) {
+    public void addRecipes(RecipeOutput output, HolderLookup.Provider registries) {
 
 	for (SubtypeSulfateFluid fluid : SubtypeSulfateFluid.values()) {
 	    Supplier<Fluid> result = fluid.result;
@@ -47,7 +48,7 @@ public class ElectrodynamicsChemicalReactorRecipes extends AbstractRecipeGenerat
 		continue;
 	    }
 
-	    newRecipe(0, 200, 800.0, "pure_" + fluid.name() + "_from_" + fluid.name() + "_sulfate", modID)
+	    newRecipe(0, 200, 800.0, "pure_" + fluid.name() + "_from_" + fluid.name() + "_sulfate", modID, registries)
 		    //
 		    .setFluidOutput(new FluidStack(result.get(), 200))
 		    //
@@ -61,7 +62,7 @@ public class ElectrodynamicsChemicalReactorRecipes extends AbstractRecipeGenerat
 		    .save(output);
 	}
 
-	newRecipe(0, 200, 700, "hydrochloric_acid", modID)
+	newRecipe(0, 200, 700, "hydrochloric_acid", modID, registries)
 		//
 		.setFluidOutput(new FluidStack(ElectrodynamicsFluids.FLUID_HYDROCHLORICACID.get(), 500))
 		//
@@ -73,7 +74,7 @@ public class ElectrodynamicsChemicalReactorRecipes extends AbstractRecipeGenerat
 		//
 		.save(output);
 
-	newRecipe(0, 200, 1000, "ammonia", modID)
+	newRecipe(0, 200, 1000, "ammonia", modID, registries)
 		//
 		.setGasOutput(new GasStack(ElectrodynamicsGases.AMMONIA.value(), 1000, Gas.ROOM_TEMPERATURE,
 			Gas.PRESSURE_AT_SEA_LEVEL))
@@ -86,7 +87,7 @@ public class ElectrodynamicsChemicalReactorRecipes extends AbstractRecipeGenerat
 		//
 		.save(output);
 
-	newRecipe(0, 200, 1000, "nitric_acid", modID)
+	newRecipe(0, 200, 1000, "nitric_acid", modID, registries)
 		//
 		.setFluidOutput(new FluidStack(ElectrodynamicsFluids.FLUID_NITRICACID.get(), 500))
 		//
@@ -95,7 +96,7 @@ public class ElectrodynamicsChemicalReactorRecipes extends AbstractRecipeGenerat
 		.addGasTagInput(VoltaicTags.Gases.AMMONIA, new BaseRecipeBuilder.GasIngWrapper(1000, 700, 4))
 		//
 		.save(output);
-	newRecipe(0, 200, 500, "sulfur_trioxide_alternative", modID)
+	newRecipe(0, 200, 500, "sulfur_trioxide_alternative", modID, registries)
 		//
 		.setItemOutput(new ItemStack(ElectrodynamicsItems.ITEMS_OXIDE.getValue(SubtypeOxide.trisulfur)))
 		//
@@ -105,7 +106,7 @@ public class ElectrodynamicsChemicalReactorRecipes extends AbstractRecipeGenerat
 		.addItemTagInput(VoltaicTags.Items.OXIDE_VANADIUM, 1)
 		//
 		.save(output);
-	newRecipe(0, 200, 500, "aqua_regia", modID)
+	newRecipe(0, 200, 500, "aqua_regia", modID, registries)
 		//
 		.setFluidOutput(new FluidStack(ElectrodynamicsFluids.FLUID_AQUAREGIA, 100))
 		//
@@ -114,7 +115,7 @@ public class ElectrodynamicsChemicalReactorRecipes extends AbstractRecipeGenerat
 		.addFluidTagInput(VoltaicTags.Fluids.NITRIC_ACID, 1000)
 		//
 		.save(output);
-	newRecipe(0, 200, 200, "fertilizer", modID)
+	newRecipe(0, 200, 200, "fertilizer", modID, registries)
 		//
 		.setItemOutput(new ItemStack(ElectrodynamicsItems.ITEM_MOLYBDENUMFERTILIZER, 16))
 		//
@@ -132,7 +133,7 @@ public class ElectrodynamicsChemicalReactorRecipes extends AbstractRecipeGenerat
 	    if (result == null) {
 		continue;
 	    }
-	    newRecipe(0, 100, 800.0, "crude_" + fluid.name() + "_from_royal_" + fluid.name(), modID)
+	    newRecipe(0, 100, 800.0, "crude_" + fluid.name() + "_from_royal_" + fluid.name(), modID, registries)
 		    //
 		    .setFluidOutput(new FluidStack(result.get(), 200))
 		    //
@@ -147,7 +148,7 @@ public class ElectrodynamicsChemicalReactorRecipes extends AbstractRecipeGenerat
 	}
 
 	for (SubtypeCrudeMineralFluid fluid : SubtypeCrudeMineralFluid.values()) {
-	    newRecipe(0, 100, 600.0, "dirty_" + fluid.name() + "_from_crude_" + fluid.name(), modID)
+	    newRecipe(0, 100, 600.0, "dirty_" + fluid.name() + "_from_crude_" + fluid.name(), modID, registries)
 		    //
 		    .setFluidOutput(new FluidStack(fluid.result.get(), 200))
 		    //
@@ -161,7 +162,7 @@ public class ElectrodynamicsChemicalReactorRecipes extends AbstractRecipeGenerat
 	}
 
 	for (SubtypeDirtyMineralFluid fluid : SubtypeDirtyMineralFluid.values()) {
-	    newRecipe(0, 100, 700.0, "impure_" + fluid.name() + "_from_dirty_" + fluid.name(), modID)
+	    newRecipe(0, 100, 700.0, "impure_" + fluid.name() + "_from_dirty_" + fluid.name(), modID, registries)
 		    //
 		    .setFluidOutput(new FluidStack(fluid.result.get(), 200))
 		    //
@@ -177,8 +178,9 @@ public class ElectrodynamicsChemicalReactorRecipes extends AbstractRecipeGenerat
 
     }
 
-    public ChemicalReactorBuilder newRecipe(float xp, int ticks, double usagePerTick, String name, String group) {
+    public ChemicalReactorBuilder newRecipe(float xp, int ticks, double usagePerTick, String name, String group,
+	    HolderLookup.Provider registries) {
 	return new ChemicalReactorBuilder(BaseRecipeBuilder.RecipeCategory.CHEMICAL_REACTOR, modID, name, group, xp,
-		ticks, usagePerTick);
+		ticks, usagePerTick, registries);
     }
 }

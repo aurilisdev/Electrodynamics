@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "A": {
-      "tag": "c:plates/aluminum"
-    },
-    "C": {
-      "item": "electrodynamics:ceramicplate"
-    },
-    "G": {
-      "tag": "minecraft:coals"
-    }
+    "A": "#c:plates/aluminum",
+    "C": "electrodynamics:ceramicplate",
+    "G": "#minecraft:coals"
   },
   "pattern": [
     "ACA",

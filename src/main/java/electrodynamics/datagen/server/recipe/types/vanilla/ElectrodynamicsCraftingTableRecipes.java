@@ -26,6 +26,7 @@ import electrodynamics.common.item.subtype.SubtypeOxide;
 import electrodynamics.common.item.subtype.SubtypePlate;
 import electrodynamics.datagen.DataGenerators;
 import electrodynamics.registers.ElectrodynamicsItems;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
@@ -44,13 +45,13 @@ import voltaic.registers.VoltaicItems;
 public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator {
 
     @Override
-    public void addRecipes(RecipeOutput output) {
+    public void addRecipes(RecipeOutput output, HolderLookup.Provider registries) {
 
-	addMachine(output);
-	addGear(output);
-	addWires(output);
+	addMachine(output, registries);
+	addGear(output, registries);
+	addWires(output, registries);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_BATTERY.get(), 1)
+	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_BATTERY.get(), 1, registries)
 		//
 		.addPattern(" C ")
 		//
@@ -68,7 +69,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "battery_basic", output);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_LITHIUMBATTERY.get(), 1)
+	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_LITHIUMBATTERY.get(), 1, registries)
 		//
 		.addPattern(" L ")
 		//
@@ -86,7 +87,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "battery_lithium", output);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_CARBYNEBATTERY.get(), 1)
+	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_CARBYNEBATTERY.get(), 1, registries)
 		//
 		.addPattern(" S ")
 		//
@@ -102,7 +103,8 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "battery_carbyne", output);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEMS_CERAMIC.getValue(SubtypeCeramic.fuse), 1)
+	ShapedCraftingRecipeBuilder
+		.start(ElectrodynamicsItems.ITEMS_CERAMIC.getValue(SubtypeCeramic.fuse), 1, registries)
 		//
 		.addPattern("#P#")
 		//
@@ -118,7 +120,8 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "ceramic_fuse", output);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEMS_CERAMIC.getValue(SubtypeCeramic.plate), 1)
+	ShapedCraftingRecipeBuilder
+		.start(ElectrodynamicsItems.ITEMS_CERAMIC.getValue(SubtypeCeramic.plate), 1, registries)
 		//
 		.addPattern("###")
 		//
@@ -126,7 +129,8 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "ceramic_plate", output);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEMS_CERAMIC.getValue(SubtypeCeramic.wet), 4)
+	ShapedCraftingRecipeBuilder
+		.start(ElectrodynamicsItems.ITEMS_CERAMIC.getValue(SubtypeCeramic.wet), 4, registries)
 		//
 		.addPattern("SCS")
 		//
@@ -142,7 +146,8 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "wet_ceramic", output);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEMS_CIRCUIT.getValue(SubtypeCircuit.basic), 1)
+	ShapedCraftingRecipeBuilder
+		.start(ElectrodynamicsItems.ITEMS_CIRCUIT.getValue(SubtypeCircuit.basic), 1, registries)
 		//
 		.addPattern("WRW")
 		//
@@ -158,7 +163,8 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "circuit_basic", output);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEMS_CIRCUIT.getValue(SubtypeCircuit.advanced), 1)
+	ShapedCraftingRecipeBuilder
+		.start(ElectrodynamicsItems.ITEMS_CIRCUIT.getValue(SubtypeCircuit.advanced), 1, registries)
 		//
 		.addPattern("QQQ")
 		//
@@ -174,7 +180,8 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "circuit_advanced", output);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEMS_CIRCUIT.getValue(SubtypeCircuit.elite), 1)
+	ShapedCraftingRecipeBuilder
+		.start(ElectrodynamicsItems.ITEMS_CIRCUIT.getValue(SubtypeCircuit.elite), 1, registries)
 		//
 		.addPattern("GGG")
 		//
@@ -190,7 +197,8 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "circuit_elite", output);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEMS_CIRCUIT.getValue(SubtypeCircuit.ultimate), 1)
+	ShapedCraftingRecipeBuilder
+		.start(ElectrodynamicsItems.ITEMS_CIRCUIT.getValue(SubtypeCircuit.ultimate), 1, registries)
 		//
 		.addPattern("OPO")
 		//
@@ -206,7 +214,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "circuit_ultimate", output);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_COIL.get(), 1)
+	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_COIL.get(), 1, registries)
 		//
 		.addPattern(" W ")
 		//
@@ -220,7 +228,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "copper_coil", output);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_LAMINATEDCOIL.get(), 1)
+	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_LAMINATEDCOIL.get(), 1, registries)
 		//
 		.addPattern(" P ")
 		//
@@ -234,7 +242,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "copper_coil_laminated", output);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_RAWCOMPOSITEPLATING.get(), 6)
+	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_RAWCOMPOSITEPLATING.get(), 6, registries)
 		//
 		.addPattern("TTT")
 		//
@@ -251,7 +259,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		.complete(Electrodynamics.ID, "raw_composite_plating", output);
 
 	for (SubtypeNugget nugget : SubtypeNugget.values()) {
-	    ShapedCraftingRecipeBuilder.start(nugget.productIngot.get(), 1)
+	    ShapedCraftingRecipeBuilder.start(nugget.productIngot.get(), 1, registries)
 		    //
 		    .addPattern("NNN")
 		    //
@@ -264,7 +272,8 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		    .complete(Electrodynamics.ID, nugget.name() + "_nuggets_to_" + nugget.name() + "_ingot", output);
 	}
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEMS_DRILLHEAD.getValue(SubtypeDrillHead.hslasteel), 1)
+	ShapedCraftingRecipeBuilder
+		.start(ElectrodynamicsItems.ITEMS_DRILLHEAD.getValue(SubtypeDrillHead.hslasteel), 1, registries)
 		//
 		.addPattern(" I ")
 		//
@@ -277,7 +286,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		.complete(Electrodynamics.ID, "drill_head_hslasteel", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(ElectrodynamicsItems.ITEMS_DRILLHEAD.getValue(SubtypeDrillHead.stainlesssteel), 1)
+		.start(ElectrodynamicsItems.ITEMS_DRILLHEAD.getValue(SubtypeDrillHead.stainlesssteel), 1, registries)
 		//
 		.addPattern(" I ")
 		//
@@ -289,7 +298,8 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "drill_head_stainlesssteel", output);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEMS_DRILLHEAD.getValue(SubtypeDrillHead.steel), 1)
+	ShapedCraftingRecipeBuilder
+		.start(ElectrodynamicsItems.ITEMS_DRILLHEAD.getValue(SubtypeDrillHead.steel), 1, registries)
 		//
 		.addPattern(" I ")
 		//
@@ -301,7 +311,8 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "drill_head_steel", output);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEMS_DRILLHEAD.getValue(SubtypeDrillHead.titanium), 1)
+	ShapedCraftingRecipeBuilder
+		.start(ElectrodynamicsItems.ITEMS_DRILLHEAD.getValue(SubtypeDrillHead.titanium), 1, registries)
 		//
 		.addPattern(" I ")
 		//
@@ -314,7 +325,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		.complete(Electrodynamics.ID, "drill_head_titanium", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(ElectrodynamicsItems.ITEMS_DRILLHEAD.getValue(SubtypeDrillHead.titaniumcarbide), 1)
+		.start(ElectrodynamicsItems.ITEMS_DRILLHEAD.getValue(SubtypeDrillHead.titaniumcarbide), 1, registries)
 		//
 		.addPattern(" I ")
 		//
@@ -326,7 +337,8 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "drill_head_titaniumcarbide", output);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEMS_DUST.getValue(SubtypeDust.superconductive), 9)
+	ShapedCraftingRecipeBuilder
+		.start(ElectrodynamicsItems.ITEMS_DUST.getValue(SubtypeDust.superconductive), 9, registries)
 		//
 		.addPattern("#S#")
 		//
@@ -343,7 +355,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		.complete(Electrodynamics.ID, "dust_superconductive", output);
 
 	for (SubtypeResourceBlock block : SubtypeResourceBlock.values()) {
-	    ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEMS_RESOURCEBLOCK.getValue(block), 1)
+	    ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEMS_RESOURCEBLOCK.getValue(block), 1, registries)
 		    //
 		    .addPattern("III")
 		    //
@@ -357,7 +369,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 	}
 
 	for (SubtypeRawOreBlock block : SubtypeRawOreBlock.values()) {
-	    ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEMS_RAWOREBLOCK.getValue(block), 1)
+	    ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEMS_RAWOREBLOCK.getValue(block), 1, registries)
 		    //
 		    .addPattern("RRR")
 		    //
@@ -370,7 +382,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		    .complete(Electrodynamics.ID, "raw_ore_block_" + block.name(), output);
 	}
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_STEELSCAFFOLD.get(), 32)
+	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_STEELSCAFFOLD.get(), 32, registries)
 		//
 		.addPattern("SSS")
 		//
@@ -382,7 +394,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "steel_scaffold", output);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEMS_WIRE.getValue(SubtypeWire.copper), 1)
+	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEMS_WIRE.getValue(SubtypeWire.copper), 1, registries)
 		//
 		.addPattern("C")
 		//
@@ -393,7 +405,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		.complete(Electrodynamics.ID, "wire_copper", output);
 
 	for (SubtypeGear gear : SubtypeGear.values()) {
-	    ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEMS_GEAR.getValue(gear), 1)
+	    ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEMS_GEAR.getValue(gear), 1, registries)
 		    //
 		    .addPattern(" I ")
 		    //
@@ -407,7 +419,8 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 	}
 
 	ShapedCraftingRecipeBuilder
-		.start(ElectrodynamicsItems.ITEMS_CHROMOTOGRAPHYCARD.getValue(SubtypeChromotographyCard.oxygen), 1)
+		.start(ElectrodynamicsItems.ITEMS_CHROMOTOGRAPHYCARD.getValue(SubtypeChromotographyCard.oxygen), 1,
+			registries)
 		//
 		.addPattern(" G ")
 		//
@@ -427,7 +440,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 
 	ShapedCraftingRecipeBuilder
 		.start(ElectrodynamicsItems.ITEMS_CHROMOTOGRAPHYCARD.getValue(SubtypeChromotographyCard.carbondioxide),
-			1)
+			1, registries)
 		//
 		.addPattern(" G ")
 		//
@@ -447,7 +460,8 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 			output);
 
 	ShapedCraftingRecipeBuilder
-		.start(ElectrodynamicsItems.ITEMS_CHROMOTOGRAPHYCARD.getValue(SubtypeChromotographyCard.nitrogen), 1)
+		.start(ElectrodynamicsItems.ITEMS_CHROMOTOGRAPHYCARD.getValue(SubtypeChromotographyCard.nitrogen), 1,
+			registries)
 		//
 		.addPattern(" G ")
 		//
@@ -467,7 +481,8 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 			output);
 
 	ShapedCraftingRecipeBuilder
-		.start(ElectrodynamicsItems.ITEMS_CHROMOTOGRAPHYCARD.getValue(SubtypeChromotographyCard.argon), 1)
+		.start(ElectrodynamicsItems.ITEMS_CHROMOTOGRAPHYCARD.getValue(SubtypeChromotographyCard.argon), 1,
+			registries)
 		//
 		.addPattern(" G ")
 		//
@@ -487,7 +502,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 
 	ShapedCraftingRecipeBuilder
 		.start(ElectrodynamicsItems.ITEMS_CHROMOTOGRAPHYCARD.getValue(SubtypeChromotographyCard.sulfurdioxide),
-			1)
+			1, registries)
 		//
 		.addPattern(" G ")
 		//
@@ -506,7 +521,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		.complete(Electrodynamics.ID, "chromotographycard_" + SubtypeChromotographyCard.sulfurdioxide.name(),
 			output);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_MOTOR.get(), 1)
+	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_MOTOR.get(), 1, registries)
 		//
 		.addPattern(" S ")
 		//
@@ -522,7 +537,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "motor_steel", output);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_MOTOR.get(), 4)
+	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_MOTOR.get(), 4, registries)
 		//
 		.addPattern(" S ")
 		//
@@ -538,7 +553,8 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "motor_stainlesssteel", output);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEMS_PIPE.getValue(SubtypeFluidPipe.copper), 10)
+	ShapedCraftingRecipeBuilder
+		.start(ElectrodynamicsItems.ITEMS_PIPE.getValue(SubtypeFluidPipe.copper), 10, registries)
 		//
 		.addPattern("III")
 		//
@@ -550,7 +566,8 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "fluidpipe_copper_horizontal", output);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEMS_PIPE.getValue(SubtypeFluidPipe.copper), 10)
+	ShapedCraftingRecipeBuilder
+		.start(ElectrodynamicsItems.ITEMS_PIPE.getValue(SubtypeFluidPipe.copper), 10, registries)
 		//
 		.addPattern("I I")
 		//
@@ -562,7 +579,8 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "fluidpipe_copper_vertical", output);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEMS_PIPE.getValue(SubtypeFluidPipe.steel), 4)
+	ShapedCraftingRecipeBuilder
+		.start(ElectrodynamicsItems.ITEMS_PIPE.getValue(SubtypeFluidPipe.steel), 4, registries)
 		//
 		.addPattern("III")
 		//
@@ -574,7 +592,8 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "fluidpipe_steel_horizontal", output);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEMS_PIPE.getValue(SubtypeFluidPipe.steel), 4)
+	ShapedCraftingRecipeBuilder
+		.start(ElectrodynamicsItems.ITEMS_PIPE.getValue(SubtypeFluidPipe.steel), 4, registries)
 		//
 		.addPattern("I I")
 		//
@@ -587,7 +606,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		.complete(Electrodynamics.ID, "fluidpipe_steel_vertical", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(ElectrodynamicsItems.ITEMS_GASPIPE.getValue(SubtypeGasPipe.UNINSULATEDCOPPER), 10)
+		.start(ElectrodynamicsItems.ITEMS_GASPIPE.getValue(SubtypeGasPipe.UNINSULATEDCOPPER), 10, registries)
 		//
 		.addPattern("PPP")
 		//
@@ -600,7 +619,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		.complete(Electrodynamics.ID, "gaspipe_copper_horizontal", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(ElectrodynamicsItems.ITEMS_GASPIPE.getValue(SubtypeGasPipe.UNINSULATEDCOPPER), 10)
+		.start(ElectrodynamicsItems.ITEMS_GASPIPE.getValue(SubtypeGasPipe.UNINSULATEDCOPPER), 10, registries)
 		//
 		.addPattern("P P")
 		//
@@ -613,7 +632,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		.complete(Electrodynamics.ID, "gaspipe_copper_vertical", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(ElectrodynamicsItems.ITEMS_GASPIPE.getValue(SubtypeGasPipe.UNINSULATEDSTEEL), 3)
+		.start(ElectrodynamicsItems.ITEMS_GASPIPE.getValue(SubtypeGasPipe.UNINSULATEDSTEEL), 3, registries)
 		//
 		.addPattern("PPP")
 		//
@@ -626,7 +645,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		.complete(Electrodynamics.ID, "gaspipe_steel_horizontal", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(ElectrodynamicsItems.ITEMS_GASPIPE.getValue(SubtypeGasPipe.UNINSULATEDSTEEL), 3)
+		.start(ElectrodynamicsItems.ITEMS_GASPIPE.getValue(SubtypeGasPipe.UNINSULATEDSTEEL), 3, registries)
 		//
 		.addPattern("P P")
 		//
@@ -639,7 +658,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		.complete(Electrodynamics.ID, "gaspipe_steel_vertical", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(ElectrodynamicsItems.ITEMS_GASPIPE.getValue(SubtypeGasPipe.UNINSULATEDPLASTIC), 6)
+		.start(ElectrodynamicsItems.ITEMS_GASPIPE.getValue(SubtypeGasPipe.UNINSULATEDPLASTIC), 6, registries)
 		//
 		.addPattern("PPP")
 		//
@@ -652,7 +671,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		.complete(Electrodynamics.ID, "gaspipe_plastic_horizontal", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(ElectrodynamicsItems.ITEMS_GASPIPE.getValue(SubtypeGasPipe.UNINSULATEDPLASTIC), 6)
+		.start(ElectrodynamicsItems.ITEMS_GASPIPE.getValue(SubtypeGasPipe.UNINSULATEDPLASTIC), 6, registries)
 		//
 		.addPattern("P P")
 		//
@@ -664,7 +683,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "gaspipe_plastic_vertical", output);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEMS_PLATE.getValue(SubtypePlate.bronze), 1)
+	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEMS_PLATE.getValue(SubtypePlate.bronze), 1, registries)
 		//
 		.addPattern("II")
 		//
@@ -674,7 +693,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "plate_bronze", output);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEMS_PLATE.getValue(SubtypePlate.copper), 1)
+	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEMS_PLATE.getValue(SubtypePlate.copper), 1, registries)
 		//
 		.addPattern("II")
 		//
@@ -684,7 +703,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "plate_copper", output);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEMS_PLATE.getValue(SubtypePlate.iron), 1)
+	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEMS_PLATE.getValue(SubtypePlate.iron), 1, registries)
 		//
 		.addPattern("II")
 		//
@@ -694,7 +713,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "plate_iron", output);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEMS_PLATE.getValue(SubtypePlate.lead), 1)
+	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEMS_PLATE.getValue(SubtypePlate.lead), 1, registries)
 		//
 		.addPattern("II")
 		//
@@ -704,7 +723,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "plate_lead", output);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEMS_PLATE.getValue(SubtypePlate.steel), 1)
+	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEMS_PLATE.getValue(SubtypePlate.steel), 1, registries)
 		//
 		.addPattern("II")
 		//
@@ -714,7 +733,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "plate_steel", output);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_SEISMICMARKER.get(), 1)
+	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_SEISMICMARKER.get(), 1, registries)
 		//
 		.addPattern(" P ")
 		//
@@ -728,7 +747,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "seismic_marker", output);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_SOLARPANELPLATE.get(), 1)
+	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_SOLARPANELPLATE.get(), 1, registries)
 		//
 		.addPattern("BGB")
 		//
@@ -750,7 +769,8 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "solar_panel_plate", output);
 
-	ShapedCraftingRecipeBuilder.start(VoltaicItems.ITEMS_UPGRADE.getValue(SubtypeItemUpgrade.advancedcapacity), 1)
+	ShapedCraftingRecipeBuilder
+		.start(VoltaicItems.ITEMS_UPGRADE.getValue(SubtypeItemUpgrade.advancedcapacity), 1, registries)
 		//
 		.addPattern("PBP")
 		//
@@ -768,7 +788,8 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "upgrade_advanced_capacity_electro", output);
 
-	ShapedCraftingRecipeBuilder.start(VoltaicItems.ITEMS_UPGRADE.getValue(SubtypeItemUpgrade.advancedspeed), 1)
+	ShapedCraftingRecipeBuilder
+		.start(VoltaicItems.ITEMS_UPGRADE.getValue(SubtypeItemUpgrade.advancedspeed), 1, registries)
 		//
 		.addPattern("PGP")
 		//
@@ -788,7 +809,8 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "upgrade_advanced_speed_electro", output);
 
-	ShapedCraftingRecipeBuilder.start(VoltaicItems.ITEMS_UPGRADE.getValue(SubtypeItemUpgrade.basiccapacity), 1)
+	ShapedCraftingRecipeBuilder
+		.start(VoltaicItems.ITEMS_UPGRADE.getValue(SubtypeItemUpgrade.basiccapacity), 1, registries)
 		//
 		.addPattern("PBP")
 		//
@@ -806,7 +828,8 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "upgrade_basic_capacity_electro", output);
 
-	ShapedCraftingRecipeBuilder.start(VoltaicItems.ITEMS_UPGRADE.getValue(SubtypeItemUpgrade.basicspeed), 1)
+	ShapedCraftingRecipeBuilder
+		.start(VoltaicItems.ITEMS_UPGRADE.getValue(SubtypeItemUpgrade.basicspeed), 1, registries)
 		//
 		.addPattern("PGP")
 		//
@@ -824,7 +847,8 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "upgrade_basic_speed_electro", output);
 
-	ShapedCraftingRecipeBuilder.start(VoltaicItems.ITEMS_UPGRADE.getValue(SubtypeItemUpgrade.experience), 1)
+	ShapedCraftingRecipeBuilder
+		.start(VoltaicItems.ITEMS_UPGRADE.getValue(SubtypeItemUpgrade.experience), 1, registries)
 		//
 		.addPattern("PBP")
 		//
@@ -840,7 +864,8 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "upgrade_experience_electro", output);
 
-	ShapedCraftingRecipeBuilder.start(VoltaicItems.ITEMS_UPGRADE.getValue(SubtypeItemUpgrade.fortune), 1)
+	ShapedCraftingRecipeBuilder
+		.start(VoltaicItems.ITEMS_UPGRADE.getValue(SubtypeItemUpgrade.fortune), 1, registries)
 		//
 		.addPattern("PCP")
 		//
@@ -858,7 +883,8 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "upgrade_fortune_electro", output);
 
-	ShapedCraftingRecipeBuilder.start(VoltaicItems.ITEMS_UPGRADE.getValue(SubtypeItemUpgrade.improvedsolarcell), 1)
+	ShapedCraftingRecipeBuilder
+		.start(VoltaicItems.ITEMS_UPGRADE.getValue(SubtypeItemUpgrade.improvedsolarcell), 1, registries)
 		//
 		.addPattern("PPP")
 		//
@@ -876,7 +902,8 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "upgrade_improved_solar_cell_electro", output);
 
-	ShapedCraftingRecipeBuilder.start(VoltaicItems.ITEMS_UPGRADE.getValue(SubtypeItemUpgrade.iteminput), 1)
+	ShapedCraftingRecipeBuilder
+		.start(VoltaicItems.ITEMS_UPGRADE.getValue(SubtypeItemUpgrade.iteminput), 1, registries)
 		//
 		.addPattern("C")
 		//
@@ -892,7 +919,8 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "upgrade_item_input_electro", output);
 
-	ShapedCraftingRecipeBuilder.start(VoltaicItems.ITEMS_UPGRADE.getValue(SubtypeItemUpgrade.itemoutput), 1)
+	ShapedCraftingRecipeBuilder
+		.start(VoltaicItems.ITEMS_UPGRADE.getValue(SubtypeItemUpgrade.itemoutput), 1, registries)
 		//
 		.addPattern("C")
 		//
@@ -908,7 +936,8 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "upgrade_item_output_electro", output);
 
-	ShapedCraftingRecipeBuilder.start(VoltaicItems.ITEMS_UPGRADE.getValue(SubtypeItemUpgrade.itemvoid), 1)
+	ShapedCraftingRecipeBuilder
+		.start(VoltaicItems.ITEMS_UPGRADE.getValue(SubtypeItemUpgrade.itemvoid), 1, registries)
 		//
 		.addPattern("C")
 		//
@@ -924,7 +953,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "upgrade_item_void_electro", output);
 
-	ShapedCraftingRecipeBuilder.start(VoltaicItems.ITEMS_UPGRADE.getValue(SubtypeItemUpgrade.range), 1)
+	ShapedCraftingRecipeBuilder.start(VoltaicItems.ITEMS_UPGRADE.getValue(SubtypeItemUpgrade.range), 1, registries)
 		//
 		.addPattern("PWP")
 		//
@@ -940,7 +969,8 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "upgrade_range_electro", output);
 
-	ShapedCraftingRecipeBuilder.start(VoltaicItems.ITEMS_UPGRADE.getValue(SubtypeItemUpgrade.silktouch), 1)
+	ShapedCraftingRecipeBuilder
+		.start(VoltaicItems.ITEMS_UPGRADE.getValue(SubtypeItemUpgrade.silktouch), 1, registries)
 		//
 		.addPattern("PCP")
 		//
@@ -958,7 +988,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "upgrade_silk_touch_electro", output);
 
-	ShapedCraftingRecipeBuilder.start(VoltaicItems.ITEMS_UPGRADE.getValue(SubtypeItemUpgrade.stator), 1)
+	ShapedCraftingRecipeBuilder.start(VoltaicItems.ITEMS_UPGRADE.getValue(SubtypeItemUpgrade.stator), 1, registries)
 		//
 		.addPattern("PCP")
 		//
@@ -974,7 +1004,8 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "upgrade_stator_electro", output);
 
-	ShapedCraftingRecipeBuilder.start(VoltaicItems.ITEMS_UPGRADE.getValue(SubtypeItemUpgrade.unbreaking), 1)
+	ShapedCraftingRecipeBuilder
+		.start(VoltaicItems.ITEMS_UPGRADE.getValue(SubtypeItemUpgrade.unbreaking), 1, registries)
 		//
 		.addPattern("PCP")
 		//
@@ -993,7 +1024,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		.complete(Electrodynamics.ID, "upgrade_unbreaking_electro", output);
 
 	for (SubtypeNugget nugget : SubtypeNugget.values()) {
-	    ShapelessCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEMS_NUGGET.getValue(nugget), 9)
+	    ShapelessCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEMS_NUGGET.getValue(nugget), 9, registries)
 		    //
 		    .addIngredient(nugget.sourceIngot)
 		    //
@@ -1001,7 +1032,8 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 
 	}
 
-	ShapelessCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEMS_DUST.getValue(SubtypeDust.bronze), 3)
+	ShapelessCraftingRecipeBuilder
+		.start(ElectrodynamicsItems.ITEMS_DUST.getValue(SubtypeDust.bronze), 3, registries)
 		//
 		.addIngredient(VoltaicTags.Items.DUST_COPPER)
 		//
@@ -1012,7 +1044,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		.complete(Electrodynamics.ID, "dust_bronze", output);
 
 	for (SubtypeResourceBlock block : SubtypeResourceBlock.values()) {
-	    ShapelessCraftingRecipeBuilder.start(block.productIngot.get(), 9)
+	    ShapelessCraftingRecipeBuilder.start(block.productIngot.get(), 9, registries)
 		    //
 		    .addIngredient(ElectrodynamicsItems.ITEMS_RESOURCEBLOCK.getValue(block))
 		    //
@@ -1020,14 +1052,14 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 	}
 
 	for (SubtypeRawOreBlock block : SubtypeRawOreBlock.values()) {
-	    ShapelessCraftingRecipeBuilder.start(block.productRawOre.get(), 9)
+	    ShapelessCraftingRecipeBuilder.start(block.productRawOre.get(), 9, registries)
 		    //
 		    .addIngredient(ElectrodynamicsItems.ITEMS_RAWOREBLOCK.getValue(block))
 		    //
 		    .complete(Electrodynamics.ID, "raw_ore_" + block.name() + "_from_storage_block", output);
 	}
 
-	ShapelessCraftingRecipeBuilder.start(Items.GUNPOWDER, 6)
+	ShapelessCraftingRecipeBuilder.start(Items.GUNPOWDER, 6, registries)
 		//
 		.addIngredient(VoltaicTags.Items.DUST_SULFUR)
 		//
@@ -1037,31 +1069,31 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "gunpowder", output);
 
-	ShapelessCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_INSULATION.get(), 20)
+	ShapelessCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_INSULATION.get(), 20, registries)
 		//
 		.addIngredient(VoltaicTags.Items.PLASTIC)
 		//
 		.complete(Electrodynamics.ID, "insulation_from_plastic", output);
 
-	ShapelessCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_INSULATION.get(), 1)
+	ShapelessCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_INSULATION.get(), 1, registries)
 		//
 		.addIngredient(ItemTags.WOOL)
 		//
 		.complete(Electrodynamics.ID, "insulation_from_wool", output);
 
-	ShapelessCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_INSULATION.get(), 6)
+	ShapelessCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_INSULATION.get(), 6, registries)
 		//
 		.addIngredient(Tags.Items.LEATHERS)
 		//
 		.complete(Electrodynamics.ID, "insulation_from_leather", output);
 
-	ShapelessCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_INSULATION.get(), 3)
+	ShapelessCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_INSULATION.get(), 3, registries)
 		//
 		.addIngredient(Items.RABBIT_HIDE)
 		//
 		.complete(Electrodynamics.ID, "insulation_from_rabbit_hide", output);
 
-	ShapelessCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_MOLYBDENUMFERTILIZER.get(), 8)
+	ShapelessCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_MOLYBDENUMFERTILIZER.get(), 8, registries)
 		//
 		.addIngredient(Items.BONE_MEAL)
 		//
@@ -1071,7 +1103,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "molybdenum_fertilizer", output);
 
-	ShapelessCraftingRecipeBuilder.start(Items.OBSIDIAN, 2)
+	ShapelessCraftingRecipeBuilder.start(Items.OBSIDIAN, 2, registries)
 		//
 		.addIngredient(Items.WATER_BUCKET)
 		//
@@ -1079,7 +1111,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "obsidian", output);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_MECHANICALVALVE.get(), 1)
+	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_MECHANICALVALVE.get(), 1, registries)
 		//
 		.addPattern("SLS")
 		//
@@ -1095,7 +1127,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "mechanical_valve", output);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_PRESSUREGAGE.get(), 1)
+	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_PRESSUREGAGE.get(), 1, registries)
 		//
 		.addPattern("IPI")
 		//
@@ -1118,10 +1150,11 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		.complete(Electrodynamics.ID, "pressure_gauge", output);
     }
 
-    private static void addMachine(RecipeOutput output) {
+    private static void addMachine(RecipeOutput output, HolderLookup.Provider registries) {
 
 	ShapedCraftingRecipeBuilder
-		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.advanceddowngradetransformer), 1)
+		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.advanceddowngradetransformer), 1,
+			registries)
 		//
 		.addPattern("PPP")
 		//
@@ -1140,7 +1173,8 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		.complete(Electrodynamics.ID, "machine_advanced_downgrade_transformer", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.advancedupgradetransformer), 1)
+		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.advancedupgradetransformer), 1,
+			registries)
 		//
 		.addPattern("PPP")
 		//
@@ -1161,7 +1195,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		.complete(Electrodynamics.ID, "machine_advanced_upgrade_transformer", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.advancedsolarpanel), 1)
+		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.advancedsolarpanel), 1, registries)
 		//
 		.addPattern(" S ")
 		//
@@ -1177,7 +1211,8 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "machine_advanced_solar_panel", output);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.batterybox), 1)
+	ShapedCraftingRecipeBuilder
+		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.batterybox), 1, registries)
 		//
 		.addPattern("BBB")
 		//
@@ -1194,7 +1229,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		.complete(Electrodynamics.ID, "machine_battery_box_basic", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.carbynebatterybox), 1)
+		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.carbynebatterybox), 1, registries)
 		//
 		.addPattern("BBB")
 		//
@@ -1210,7 +1245,8 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "machine_battery_box_carbyne", output);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.chargerhv), 1)
+	ShapedCraftingRecipeBuilder
+		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.chargerhv), 1, registries)
 		//
 		.addPattern("W W")
 		//
@@ -1230,7 +1266,8 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "machine_charger_hv", output);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.chargerlv), 1)
+	ShapedCraftingRecipeBuilder
+		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.chargerlv), 1, registries)
 		//
 		.addPattern("W W")
 		//
@@ -1248,7 +1285,8 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "machine_charger_lv", output);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.chargermv), 1)
+	ShapedCraftingRecipeBuilder
+		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.chargermv), 1, registries)
 		//
 		.addPattern("W W")
 		//
@@ -1267,7 +1305,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		.complete(Electrodynamics.ID, "machine_charger_mv", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.chemicalcrystallizer), 1)
+		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.chemicalcrystallizer), 1, registries)
 		//
 		.addPattern("SCS")
 		//
@@ -1285,7 +1323,8 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "machine_chemical_crystallizer", output);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.chemicalmixer), 1)
+	ShapedCraftingRecipeBuilder
+		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.chemicalmixer), 1, registries)
 		//
 		.addPattern("SCS")
 		//
@@ -1303,7 +1342,8 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "machine_chemical_mixer", output);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.circuitbreaker), 1)
+	ShapedCraftingRecipeBuilder
+		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.circuitbreaker), 1, registries)
 		//
 		.addPattern("SCS")
 		//
@@ -1321,7 +1361,8 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "machine_circuit_breaker", output);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.circuitmonitor), 1)
+	ShapedCraftingRecipeBuilder
+		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.circuitmonitor), 1, registries)
 		//
 		.addPattern("DRD")
 		//
@@ -1341,7 +1382,8 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "machine_circuit_monitor", output);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.relay), 1)
+	ShapedCraftingRecipeBuilder
+		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.relay), 1, registries)
 		//
 		.addPattern("SLS")
 		//
@@ -1361,7 +1403,8 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "machine_relay", output);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.potentiometer), 1)
+	ShapedCraftingRecipeBuilder
+		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.potentiometer), 1, registries)
 		//
 		.addPattern("ACA")
 		//
@@ -1377,7 +1420,8 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "machine_potentiometer", output);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.coalgenerator), 1)
+	ShapedCraftingRecipeBuilder
+		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.coalgenerator), 1, registries)
 		//
 		.addPattern("SSS")
 		//
@@ -1393,7 +1437,8 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "machine_coal_generator_steel", output);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.coalgenerator), 1)
+	ShapedCraftingRecipeBuilder
+		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.coalgenerator), 1, registries)
 		//
 		.addPattern("BBB")
 		//
@@ -1410,7 +1455,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		.complete(Electrodynamics.ID, "machine_coal_generator_bronze", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.combustionchamber), 1)
+		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.combustionchamber), 1, registries)
 		//
 		.addPattern("PMP")
 		//
@@ -1431,7 +1476,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		.complete(Electrodynamics.ID, "machine_combustion_chamber", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.coolantresavoir), 1)
+		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.coolantresavoir), 1, registries)
 		//
 		.addPattern("SSS")
 		//
@@ -1448,7 +1493,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		.complete(Electrodynamics.ID, "machine_coolant_resavoir", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.creativefluidsource), 1)
+		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.creativefluidsource), 1, registries)
 		//
 		.addPattern("CCC")
 		//
@@ -1463,7 +1508,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		.complete(Electrodynamics.ID, "machine_creative_fluid_source", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.creativepowersource), 1)
+		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.creativepowersource), 1, registries)
 		//
 		.addPattern("BBB")
 		//
@@ -1478,7 +1523,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		.complete(Electrodynamics.ID, "machine_creative_power_source", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.currentregulator), 1)
+		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.currentregulator), 1, registries)
 		//
 		.addPattern("SAS")
 		//
@@ -1499,7 +1544,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		.complete(Electrodynamics.ID, "machine_current_regulator", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.downgradetransformer), 1)
+		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.downgradetransformer), 1, registries)
 		//
 		.addPattern("ISI")
 		//
@@ -1518,7 +1563,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		.complete(Electrodynamics.ID, "machine_downgrade_transformer", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.electricfurnace), 1)
+		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.electricfurnace), 1, registries)
 		//
 		.addPattern("SSS")
 		//
@@ -1535,7 +1580,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		.complete(Electrodynamics.ID, "machine_electric_furnace", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.electricfurnacedouble), 1)
+		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.electricfurnacedouble), 1, registries)
 		//
 		.addPattern("CSC")
 		//
@@ -1554,7 +1599,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		.complete(Electrodynamics.ID, "machine_electric_furnace_double", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.electricfurnacetriple), 1)
+		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.electricfurnacetriple), 1, registries)
 		//
 		.addPattern("COC")
 		//
@@ -1572,7 +1617,8 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "machine_electric_furnace_triple", output);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.electricpump), 1)
+	ShapedCraftingRecipeBuilder
+		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.electricpump), 1, registries)
 		//
 		.addPattern("SSS")
 		//
@@ -1589,7 +1635,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		.complete(Electrodynamics.ID, "machine_electric_pump", output);
 
 	ShapelessCraftingRecipeBuilder
-		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.electricarcfurnace), 1)
+		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.electricarcfurnace), 1, registries)
 		//
 		.addIngredient(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.electricfurnace))
 		//
@@ -1598,7 +1644,8 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		.complete(Electrodynamics.ID, "machine_electric_arc_furnace", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.electricarcfurnacedouble), 1)
+		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.electricarcfurnacedouble), 1,
+			registries)
 		//
 		.addPattern("CSC")
 		//
@@ -1617,7 +1664,8 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		.complete(Electrodynamics.ID, "machine_electric_arc_furnace_double", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.electricarcfurnacetriple), 1)
+		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.electricarcfurnacetriple), 1,
+			registries)
 		//
 		.addPattern("COC")
 		//
@@ -1636,7 +1684,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		.complete(Electrodynamics.ID, "machine_electric_arc_furnace_triple", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.electrolyticseparator), 1)
+		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.electrolyticseparator), 1, registries)
 		//
 		.addPattern("PTP")
 		//
@@ -1655,7 +1703,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		.complete(Electrodynamics.ID, "machine_electrolytic_separator", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.energizedalloyer), 1)
+		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.energizedalloyer), 1, registries)
 		//
 		.addPattern("ACA")
 		//
@@ -1674,7 +1722,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		.complete(Electrodynamics.ID, "machine_energized_alloyer", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.fermentationplant), 1)
+		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.fermentationplant), 1, registries)
 		//
 		.addPattern("IMI")
 		//
@@ -1694,7 +1742,8 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "machine_fermentation_plant", output);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.fluidvoid), 1)
+	ShapedCraftingRecipeBuilder
+		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.fluidvoid), 1, registries)
 		//
 		.addPattern("SBS")
 		//
@@ -1710,7 +1759,8 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "machine_fluid_void", output);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.gascollector), 1)
+	ShapedCraftingRecipeBuilder
+		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.gascollector), 1, registries)
 		//
 		.addPattern("SSS")
 		//
@@ -1728,7 +1778,8 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "machine_gascollector", output);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.gasvent), 1)
+	ShapedCraftingRecipeBuilder
+		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.gasvent), 1, registries)
 		//
 		.addPattern("SBS")
 		//
@@ -1745,7 +1796,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		.complete(Electrodynamics.ID, "machine_gas_vent", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.lithiumbatterybox), 1)
+		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.lithiumbatterybox), 1, registries)
 		//
 		.addPattern("BBB")
 		//
@@ -1761,7 +1812,8 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "battery_box_lithium", output);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.lathe), 1)
+	ShapedCraftingRecipeBuilder
+		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.lathe), 1, registries)
 		//
 		.addPattern("AMA")
 		//
@@ -1779,7 +1831,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "lathe", output);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_LOGISTICALMANAGER.get(), 1)
+	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_LOGISTICALMANAGER.get(), 1, registries)
 		//
 		.addPattern("SCS")
 		//
@@ -1796,7 +1848,8 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		.complete(Electrodynamics.ID, "machine_logistical_manager", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.hydroelectricgenerator), 1)
+		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.hydroelectricgenerator), 1,
+			registries)
 		//
 		.addPattern(" M ")
 		//
@@ -1814,7 +1867,8 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "machine_hydroelectric_generator", output);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.mineralcrusher), 1)
+	ShapedCraftingRecipeBuilder
+		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.mineralcrusher), 1, registries)
 		//
 		.addPattern("SCS")
 		//
@@ -1835,7 +1889,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		.complete(Electrodynamics.ID, "machine_mineral_crusher", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.mineralcrusherdouble), 1)
+		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.mineralcrusherdouble), 1, registries)
 		//
 		.addPattern("EDE")
 		//
@@ -1854,7 +1908,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		.complete(Electrodynamics.ID, "machine_mineral_crusher_double", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.mineralcrushertriple), 1)
+		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.mineralcrushertriple), 1, registries)
 		//
 		.addPattern("UVU")
 		//
@@ -1872,7 +1926,8 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "machine_mineral_crusher_triple", output);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.mineralgrinder), 1)
+	ShapedCraftingRecipeBuilder
+		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.mineralgrinder), 1, registries)
 		//
 		.addPattern("PCP")
 		//
@@ -1891,7 +1946,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		.complete(Electrodynamics.ID, "machine_mineral_grinder", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.mineralgrinderdouble), 1)
+		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.mineralgrinderdouble), 1, registries)
 		//
 		.addPattern("CGC")
 		//
@@ -1910,7 +1965,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		.complete(Electrodynamics.ID, "machine_mineral_grinder_double", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.mineralgrindertriple), 1)
+		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.mineralgrindertriple), 1, registries)
 		//
 		.addPattern("CDC")
 		//
@@ -1928,7 +1983,8 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "machine_mineral_grinder_triple", output);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.mineralwasher), 1)
+	ShapedCraftingRecipeBuilder
+		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.mineralwasher), 1, registries)
 		//
 		.addPattern("SGS")
 		//
@@ -1948,7 +2004,8 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "machine_mineral_washer", output);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.motorcomplex), 1)
+	ShapedCraftingRecipeBuilder
+		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.motorcomplex), 1, registries)
 		//
 		.addPattern("PGP")
 		//
@@ -1967,7 +2024,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		.complete(Electrodynamics.ID, "machine_motor_complex", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.multimeterblock), 1)
+		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.multimeterblock), 1, registries)
 		//
 		.addPattern(" S ")
 		//
@@ -1982,7 +2039,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		.complete(Electrodynamics.ID, "machine_multimeter_block", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.oxidationfurnace), 1)
+		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.oxidationfurnace), 1, registries)
 		//
 		.addPattern("PGP")
 		//
@@ -2002,7 +2059,8 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "machine_oxidation_furnace", output);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.quarry), 1)
+	ShapedCraftingRecipeBuilder
+		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.quarry), 1, registries)
 		//
 		.addPattern("PCP")
 		//
@@ -2019,7 +2077,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		.complete(Electrodynamics.ID, "machine_quarry", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.reinforcedalloyer), 1)
+		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.reinforcedalloyer), 1, registries)
 		//
 		.addPattern("CSC")
 		//
@@ -2037,7 +2095,8 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "machine_reinforced_alloyer", output);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.seismicrelay), 1)
+	ShapedCraftingRecipeBuilder
+		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.seismicrelay), 1, registries)
 		//
 		.addPattern("PAP")
 		//
@@ -2055,7 +2114,8 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "machine_seismic_relay", output);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.solarpanel), 1)
+	ShapedCraftingRecipeBuilder
+		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.solarpanel), 1, registries)
 		//
 		.addPattern("SPS")
 		//
@@ -2075,7 +2135,8 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "machine_solar_panel", output);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.tanksteel), 1)
+	ShapedCraftingRecipeBuilder
+		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.tanksteel), 1, registries)
 		//
 		.addPattern("SGS")
 		//
@@ -2091,7 +2152,8 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "machine_tank_steel", output);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.tankreinforced), 1)
+	ShapedCraftingRecipeBuilder
+		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.tankreinforced), 1, registries)
 		//
 		.addPattern("SGS")
 		//
@@ -2107,7 +2169,8 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "machine_tank_reinforced", output);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.tankhsla), 1)
+	ShapedCraftingRecipeBuilder
+		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.tankhsla), 1, registries)
 		//
 		.addPattern("SGS")
 		//
@@ -2123,7 +2186,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "machine_tank_hsla", output);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_COMPRESSOR_ADDONTANK.get(), 1)
+	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_COMPRESSOR_ADDONTANK.get(), 1, registries)
 		//
 		.addPattern(" S ")
 		//
@@ -2137,7 +2200,8 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "pressurized_tank", output);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.gastanksteel), 1)
+	ShapedCraftingRecipeBuilder
+		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.gastanksteel), 1, registries)
 		//
 		.addPattern(" V ")
 		//
@@ -2152,7 +2216,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		.complete(Electrodynamics.ID, "machine_gastank_steel", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.gastankreinforced), 1)
+		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.gastankreinforced), 1, registries)
 		//
 		.addPattern("SSS")
 		//
@@ -2166,7 +2230,8 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "machine_gastank_reinforced", output);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.gastankhsla), 1)
+	ShapedCraftingRecipeBuilder
+		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.gastankhsla), 1, registries)
 		//
 		.addPattern("SSS")
 		//
@@ -2181,7 +2246,8 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		.complete(Electrodynamics.ID, "machine_gastank_hsla", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.thermoelectricgenerator), 1)
+		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.thermoelectricgenerator), 1,
+			registries)
 		//
 		.addPattern("ISI")
 		//
@@ -2202,7 +2268,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		.complete(Electrodynamics.ID, "machine_thermoelectric_generator", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.upgradetransformer), 1)
+		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.upgradetransformer), 1, registries)
 		//
 		.addPattern("ISI")
 		//
@@ -2220,7 +2286,8 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "machine_upgrade_transformer", output);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.windmill), 1)
+	ShapedCraftingRecipeBuilder
+		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.windmill), 1, registries)
 		//
 		.addPattern(" GM")
 		//
@@ -2238,7 +2305,8 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "machine_windmill", output);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.wiremill), 1)
+	ShapedCraftingRecipeBuilder
+		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.wiremill), 1, registries)
 		//
 		.addPattern("PBP")
 		//
@@ -2256,7 +2324,8 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "machine_wiremill", output);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.wiremilldouble), 1)
+	ShapedCraftingRecipeBuilder
+		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.wiremilldouble), 1, registries)
 		//
 		.addPattern("CGC")
 		//
@@ -2274,7 +2343,8 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "machine_wiremill_double", output);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.wiremilltriple), 1)
+	ShapedCraftingRecipeBuilder
+		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.wiremilltriple), 1, registries)
 		//
 		.addPattern("CGC")
 		//
@@ -2292,7 +2362,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "machine_wiremill_triple", output);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_COMPRESSOR.get(), 1)
+	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_COMPRESSOR.get(), 1, registries)
 		//
 		.addPattern("PPP")
 		//
@@ -2314,7 +2384,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "machine_compressor", output);
 
-	ShapelessCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_DECOMPRESSOR.get(), 1)
+	ShapelessCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_DECOMPRESSOR.get(), 1, registries)
 		//
 		.addIngredient(ElectrodynamicsItems.ITEM_COMPRESSOR.get())
 		//
@@ -2322,7 +2392,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "machine_decompressor", output);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_THERMOELECTRIC_MANIPULATOR.get(), 1)
+	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_THERMOELECTRIC_MANIPULATOR.get(), 1, registries)
 		//
 		.addPattern("PGP")
 		//
@@ -2346,7 +2416,8 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "machine_thermoelectric_manipulator", output);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.fluidvalve), 1)
+	ShapedCraftingRecipeBuilder
+		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.fluidvalve), 1, registries)
 		//
 		.addPattern("VPR")
 		//
@@ -2358,7 +2429,8 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "pipe_fluidvalve", output);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.gasvalve), 1)
+	ShapedCraftingRecipeBuilder
+		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.gasvalve), 1, registries)
 		//
 		.addPattern("VPR")
 		//
@@ -2370,7 +2442,8 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "pipe_gasvalve", output);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.fluidpipepump), 1)
+	ShapedCraftingRecipeBuilder
+		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.fluidpipepump), 1, registries)
 		//
 		.addPattern(" C ")
 		//
@@ -2388,7 +2461,8 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "pipe_fluidpump", output);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.gaspipepump), 1)
+	ShapedCraftingRecipeBuilder
+		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.gaspipepump), 1, registries)
 		//
 		.addPattern(" C ")
 		//
@@ -2407,7 +2481,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		.complete(Electrodynamics.ID, "pipe_gaspump", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.fluidpipefilter), 1)
+		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.fluidpipefilter), 1, registries)
 		//
 		.addPattern(" C ")
 		//
@@ -2425,7 +2499,8 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "pipe_fluidfilter", output);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.gaspipefilter), 1)
+	ShapedCraftingRecipeBuilder
+		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.gaspipefilter), 1, registries)
 		//
 		.addPattern(" C ")
 		//
@@ -2443,7 +2518,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "pipe_gasfilter", output);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_CHEMICALREACTOR.get(), 1)
+	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_CHEMICALREACTOR.get(), 1, registries)
 		//
 		.addPattern("GFG")
 		//
@@ -2467,7 +2542,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "machine_chemicalreactor", output);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_ADVANCEDCOMPRESSOR.get(), 1)
+	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_ADVANCEDCOMPRESSOR.get(), 1, registries)
 		//
 		.addPattern("PCP")
 		//
@@ -2489,7 +2564,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "machine_advancedcompressor", output);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_ADVANCEDDECOMPRESSOR.get(), 1)
+	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_ADVANCEDDECOMPRESSOR.get(), 1, registries)
 		//
 		.addPattern("PCP")
 		//
@@ -2511,7 +2586,8 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "machine_advanceddecompressor", output);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_ADVANCED_THERMOELECTRIC_MANIPULATOR.get(), 1)
+	ShapedCraftingRecipeBuilder
+		.start(ElectrodynamicsItems.ITEM_ADVANCED_THERMOELECTRIC_MANIPULATOR.get(), 1, registries)
 		//
 		.addPattern("PCP")
 		//
@@ -2534,7 +2610,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		.complete(Electrodynamics.ID, "machine_advancedthermoelectricmanipulator", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.electrolosischamber), 1)
+		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.electrolosischamber), 1, registries)
 		//
 		.addPattern("ITI")
 		//
@@ -2554,9 +2630,9 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 
     }
 
-    private static void addGear(RecipeOutput output) {
+    private static void addGear(RecipeOutput output, HolderLookup.Provider registries) {
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_CANISTERREINFORCED.get(), 1)
+	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_CANISTERREINFORCED.get(), 1, registries)
 		//
 		.addPattern("S")
 		//
@@ -2570,7 +2646,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "reinforced_canister", output);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_PORTABLECYLINDER.get(), 1)
+	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_PORTABLECYLINDER.get(), 1, registries)
 		//
 		.addPattern("V")
 		//
@@ -2584,7 +2660,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "portable_cylinder", output);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_COMBATBOOTS.get(), 1)
+	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_COMBATBOOTS.get(), 1, registries)
 		//
 		.addPattern("THT")
 		//
@@ -2602,7 +2678,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "combat_boots", output);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_COMBATCHESTPLATE.get(), 1)
+	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_COMBATCHESTPLATE.get(), 1, registries)
 		//
 		.addPattern("TJT")
 		//
@@ -2620,7 +2696,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "combat_chestplate", output);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_COMBATHELMET.get(), 1)
+	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_COMBATHELMET.get(), 1, registries)
 		//
 		.addPattern("TNT")
 		//
@@ -2638,7 +2714,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "combat_helmet", output);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_COMBATLEGGINGS.get(), 1)
+	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_COMBATLEGGINGS.get(), 1, registries)
 		//
 		.addPattern("TMT")
 		//
@@ -2656,7 +2732,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "combat_leggings", output);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_COMPOSITEBOOTS.get(), 1)
+	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_COMPOSITEBOOTS.get(), 1, registries)
 		//
 		.addPattern("P P")
 		//
@@ -2668,7 +2744,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "composite_boots", output);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_COMPOSITECHESTPLATE.get(), 1)
+	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_COMPOSITECHESTPLATE.get(), 1, registries)
 		//
 		.addPattern("PSP")
 		//
@@ -2682,7 +2758,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "composite_chestplate", output);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_COMPOSITEHELMET.get(), 1)
+	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_COMPOSITEHELMET.get(), 1, registries)
 		//
 		.addPattern("PPP")
 		//
@@ -2694,7 +2770,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "composite_helmet", output);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_COMPOSITELEGGINGS.get(), 1)
+	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_COMPOSITELEGGINGS.get(), 1, registries)
 		//
 		.addPattern("PPP")
 		//
@@ -2706,7 +2782,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "composite_leggings", output);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_ELECTRICBATON.get(), 1)
+	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_ELECTRICBATON.get(), 1, registries)
 		//
 		.addPattern("  T")
 		//
@@ -2724,7 +2800,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "electric_baton", output);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_ELECTRICCHAINSAW.get(), 1)
+	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_ELECTRICCHAINSAW.get(), 1, registries)
 		//
 		.addPattern("SP ")
 		//
@@ -2742,7 +2818,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "electric_chainsaw", output);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_ELECTRICDRILL.get(), 1)
+	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_ELECTRICDRILL.get(), 1, registries)
 		//
 		.addPattern("DMP")
 		//
@@ -2760,7 +2836,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "electric_drill", output);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_HYDRAULICBOOTS.get(), 1)
+	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_HYDRAULICBOOTS.get(), 1, registries)
 		//
 		.addPattern("C C")
 		//
@@ -2778,7 +2854,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "hydraulic_boots", output);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_CERAMICINSULATION.get(), 6)
+	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_CERAMICINSULATION.get(), 6, registries)
 		//
 		.addPattern("P P")
 		//
@@ -2792,7 +2868,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "ceramic_insulation", output);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_JETPACK.get(), 1)
+	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_JETPACK.get(), 1, registries)
 		//
 		.addPattern("CTC")
 		//
@@ -2810,7 +2886,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "jetpack", output);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_MECHANIZEDCROSSBOW.get(), 1)
+	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_MECHANIZEDCROSSBOW.get(), 1, registries)
 		//
 		.addPattern(" S ")
 		//
@@ -2830,7 +2906,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "mechanized_crossbow", output);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_MULTIMETER.get(), 1)
+	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_MULTIMETER.get(), 1, registries)
 		//
 		.addPattern("SWS")
 		//
@@ -2846,7 +2922,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "multimeter", output);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_NIGHTVISIONGOGGLES.get(), 1)
+	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_NIGHTVISIONGOGGLES.get(), 1, registries)
 		//
 		.addPattern("LLL")
 		//
@@ -2866,7 +2942,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "night_vision_goggles", output);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_RUBBERBOOTS.get(), 1)
+	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_RUBBERBOOTS.get(), 1, registries)
 		//
 		.addPattern("I I")
 		//
@@ -2876,7 +2952,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "rubber_boots", output);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_KINETICRAILGUN.get(), 1)
+	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_KINETICRAILGUN.get(), 1, registries)
 		//
 		.addPattern("CXS")
 		//
@@ -2900,7 +2976,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "rail_gun_kinetic", output);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_PLASMARAILGUN.get(), 1)
+	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_PLASMARAILGUN.get(), 1, registries)
 		//
 		.addPattern("CXS")
 		//
@@ -2924,7 +3000,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "rail_gun_plasma", output);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_SEISMICSCANNER.get(), 1)
+	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_SEISMICSCANNER.get(), 1, registries)
 		//
 		.addPattern("PQP")
 		//
@@ -2944,7 +3020,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "seismic_scanner", output);
 
-	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_SERVOLEGGINGS.get(), 1)
+	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_SERVOLEGGINGS.get(), 1, registries)
 		//
 		.addPattern("PCP")
 		//
@@ -2964,7 +3040,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.complete(Electrodynamics.ID, "servo_leggings", output);
 
-	ShapedCraftingRecipeBuilder.start(VoltaicItems.ITEM_WRENCH.get(), 1)
+	ShapedCraftingRecipeBuilder.start(VoltaicItems.ITEM_WRENCH.get(), 1, registries)
 		//
 		.addPattern(" S ")
 		//
@@ -2978,7 +3054,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 
     }
 
-    private static void addWires(RecipeOutput output) {
+    private static void addWires(RecipeOutput output, HolderLookup.Provider registries) {
 	// Insulated Wires
 	for (SubtypeWire wire : DataGenerators.getWires(WireMaterial.values(), InsulationMaterial.WOOL,
 		WireClass.INSULATED, WireColor.BLACK)) {
@@ -2986,7 +3062,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		    .getWire(wire.getWireMaterial(), InsulationMaterial.BARE, WireClass.BARE, WireColor.NONE)
 		    .orElseThrow(() -> new IllegalStateException(
 			    "Missing bare wire for material " + wire.getWireMaterial()));
-	    ShapelessCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEMS_WIRE.getValue(wire), 1)
+	    ShapelessCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEMS_WIRE.getValue(wire), 1, registries)
 		    .addIngredient(ElectrodynamicsItems.ITEMS_WIRE.getValue(uninsulated))
 		    .addIngredient(ElectrodynamicsItems.ITEM_INSULATION.get())
 		    .complete(Electrodynamics.ID, "wire_" + wire.name(), output);
@@ -3002,7 +3078,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 	    TagKey<Item> itemTag = insulated.getItemTag();
 	    if (itemTag == null)
 		continue;
-	    ShapelessCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEMS_WIRE.getValue(wire), 1)
+	    ShapelessCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEMS_WIRE.getValue(wire), 1, registries)
 		    .addIngredient(itemTag).addIngredient(Tags.Items.DUSTS_REDSTONE)
 		    .complete(Electrodynamics.ID, "wire_" + wire.name(), output);
 	}
@@ -3017,7 +3093,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 	    TagKey<Item> itemTag = insulated.getItemTag();
 	    if (itemTag == null)
 		continue;
-	    ShapelessCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEMS_WIRE.getValue(wire), 1)
+	    ShapelessCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEMS_WIRE.getValue(wire), 1, registries)
 		    .addIngredient(itemTag).addIngredient(ElectrodynamicsItems.ITEM_CERAMICINSULATION.get())
 		    .complete(Electrodynamics.ID, "wire_" + wire.name(), output);
 	}
@@ -3032,7 +3108,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 	    TagKey<Item> itemTag = insulated.getItemTag();
 	    if (itemTag == null)
 		continue;
-	    ShapelessCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEMS_WIRE.getValue(wire), 1)
+	    ShapelessCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEMS_WIRE.getValue(wire), 1, registries)
 		    .addIngredient(itemTag).addIngredient(itemTag).addIngredient(itemTag)
 		    .addIngredient(ElectrodynamicsItems.ITEM_INSULATION.get())
 		    .addIngredient(ElectrodynamicsItems.ITEM_INSULATION.get())
@@ -3050,7 +3126,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 	    if (itemTag == null || dyeTag == null)
 		continue;
 
-	    ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEMS_WIRE.getValue(wire), 8)
+	    ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEMS_WIRE.getValue(wire), 8, registries)
 		    //
 		    .addPattern("WWW")
 		    //
@@ -3064,7 +3140,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		    //
 		    .complete(Electrodynamics.ID, "wire_" + wire.name() + "_multi", output);
 
-	    ShapelessCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEMS_WIRE.getValue(wire), 1)
+	    ShapelessCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEMS_WIRE.getValue(wire), 1, registries)
 		    //
 		    .addIngredient(itemTag)
 		    //
@@ -3083,7 +3159,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 	    TagKey<Item> dyeTag = wire.getWireColor().getDyeTag();
 	    if (itemTag == null || dyeTag == null)
 		continue;
-	    ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEMS_WIRE.getValue(wire), 8)
+	    ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEMS_WIRE.getValue(wire), 8, registries)
 		    //
 		    .addPattern("WWW")
 		    //
@@ -3097,7 +3173,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		    //
 		    .complete(Electrodynamics.ID, "wire_" + wire.name() + "_multi", output);
 
-	    ShapelessCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEMS_WIRE.getValue(wire), 1)
+	    ShapelessCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEMS_WIRE.getValue(wire), 1, registries)
 		    //
 		    .addIngredient(itemTag)
 		    //
@@ -3116,7 +3192,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 	    TagKey<Item> dyeTag = wire.getWireColor().getDyeTag();
 	    if (itemTag == null || dyeTag == null)
 		continue;
-	    ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEMS_WIRE.getValue(wire), 8)
+	    ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEMS_WIRE.getValue(wire), 8, registries)
 		    //
 		    .addPattern("WWW")
 		    //
@@ -3130,7 +3206,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		    //
 		    .complete(Electrodynamics.ID, "wire_" + wire.name() + "_multi", output);
 
-	    ShapelessCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEMS_WIRE.getValue(wire), 1)
+	    ShapelessCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEMS_WIRE.getValue(wire), 1, registries)
 		    //
 		    .addIngredient(itemTag)
 		    //
@@ -3149,7 +3225,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 	    TagKey<Item> dyeTag = wire.getWireColor().getDyeTag();
 	    if (itemTag == null || dyeTag == null)
 		continue;
-	    ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEMS_WIRE.getValue(wire), 8)
+	    ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEMS_WIRE.getValue(wire), 8, registries)
 		    //
 		    .addPattern("WWW")
 		    //
@@ -3163,7 +3239,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		    //
 		    .complete(Electrodynamics.ID, "wire_" + wire.name() + "_multi", output);
 
-	    ShapelessCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEMS_WIRE.getValue(wire), 1)
+	    ShapelessCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEMS_WIRE.getValue(wire), 1, registries)
 		    //
 		    .addIngredient(itemTag)
 		    //

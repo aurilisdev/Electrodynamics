@@ -1,0 +1,10 @@
+{
+  "model": {
+    "type": "neoforge:fluid_container",
+    "fluid": "minecraft:water",
+    "textures": {
+      "base": "electrodynamics:item/canisterreinforced/base",
+      "fluid": "electrodynamics:item/canisterreinforced/fluid"
+    }
+  }
+}

@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "C": {
-      "item": "electrodynamics:coil"
-    },
-    "S": {
-      "tag": "c:ingots/steel"
-    },
-    "W": {
-      "tag": "c:wires/insulated_copper"
-    }
+    "C": "electrodynamics:coil",
+    "S": "#c:ingots/steel",
+    "W": "#c:wires/insulated_copper"
   },
   "pattern": [
     " S ",

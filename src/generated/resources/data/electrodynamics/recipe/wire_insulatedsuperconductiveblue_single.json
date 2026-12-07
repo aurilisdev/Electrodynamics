@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "c:wires/insulated_superconductive"
-    },
-    {
-      "tag": "c:dyes/blue"
-    }
+    "#c:wires/insulated_superconductive",
+    "#c:dyes/blue"
   ],
   "result": {
     "count": 1,

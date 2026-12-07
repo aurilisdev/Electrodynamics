@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "c:wires/thick_superconductive"
-    },
-    {
-      "tag": "c:dyes/light_blue"
-    }
+    "#c:wires/thick_superconductive",
+    "#c:dyes/light_blue"
   ],
   "result": {
     "count": 1,

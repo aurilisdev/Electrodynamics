@@ -27,14 +27,21 @@ public class RenderCarbyneBatteryBox extends AbstractTileRenderer<TileCarbyneBat
 	ComponentElectrodynamic el = tileEntityIn.requireComponent(IComponentType.Electrodynamic);
 	int stored = (int) (el.getJoulesStored() / el.getMaxJoulesStored() * 6);
 	ibakedmodel = switch (stored) {
-	case 0 -> getModel(ElectrodynamicsClientRegister.MODEL_CARBYNEBATTERYBOX);
-	case 1 -> getModel(ElectrodynamicsClientRegister.MODEL_CARBYNEBATTERYBOX2);
-	case 2 -> getModel(ElectrodynamicsClientRegister.MODEL_CARBYNEBATTERYBOX3);
-	case 3 -> getModel(ElectrodynamicsClientRegister.MODEL_CARBYNEBATTERYBOX4);
-	case 4 -> getModel(ElectrodynamicsClientRegister.MODEL_CARBYNEBATTERYBOX5);
-	case 5 -> getModel(ElectrodynamicsClientRegister.MODEL_CARBYNEBATTERYBOX6);
-	case 6 -> getModel(ElectrodynamicsClientRegister.MODEL_CARBYNEBATTERYBOX7);
-	default -> getModel(ElectrodynamicsClientRegister.MODEL_BATTERYBOX);
+	case 0 ->
+	    minecraft().getModelManager().getStandaloneModel(ElectrodynamicsClientRegister.MODEL_CARBYNEBATTERYBOX);
+	case 1 ->
+	    minecraft().getModelManager().getStandaloneModel(ElectrodynamicsClientRegister.MODEL_CARBYNEBATTERYBOX2);
+	case 2 ->
+	    minecraft().getModelManager().getStandaloneModel(ElectrodynamicsClientRegister.MODEL_CARBYNEBATTERYBOX3);
+	case 3 ->
+	    minecraft().getModelManager().getStandaloneModel(ElectrodynamicsClientRegister.MODEL_CARBYNEBATTERYBOX4);
+	case 4 ->
+	    minecraft().getModelManager().getStandaloneModel(ElectrodynamicsClientRegister.MODEL_CARBYNEBATTERYBOX5);
+	case 5 ->
+	    minecraft().getModelManager().getStandaloneModel(ElectrodynamicsClientRegister.MODEL_CARBYNEBATTERYBOX6);
+	case 6 ->
+	    minecraft().getModelManager().getStandaloneModel(ElectrodynamicsClientRegister.MODEL_CARBYNEBATTERYBOX7);
+	default -> minecraft().getModelManager().getStandaloneModel(ElectrodynamicsClientRegister.MODEL_BATTERYBOX);
 	};
 
 	switch (tileEntityIn.getFacing()) {

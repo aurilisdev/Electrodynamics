@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "I": {
-      "tag": "c:ingots/vanadiumsteel"
-    }
+    "I": "#c:ingots/vanadiumsteel"
   },
   "pattern": [
     "III",

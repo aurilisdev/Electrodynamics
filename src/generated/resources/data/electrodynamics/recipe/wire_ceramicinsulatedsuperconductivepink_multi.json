@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "D": {
-      "tag": "c:dyes/pink"
-    },
-    "W": {
-      "tag": "c:wires/ceramic_superconductive"
-    }
+    "D": "#c:dyes/pink",
+    "W": "#c:wires/ceramic_superconductive"
   },
   "pattern": [
     "WWW",

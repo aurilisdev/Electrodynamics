@@ -3,6 +3,7 @@
 	"parent": "block/cube_all",
 	"texture_size": [64, 64],
 	"textures": {
+		"all": "electrodynamics:block/model/electricfurnacedoublerunning",
 		"1": "electrodynamics:block/model/electricfurnacedoublerunning",
 		"particle": "voltaic:block/steelcasing"
 	},

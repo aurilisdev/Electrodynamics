@@ -14,9 +14,7 @@
   "iteminputs": [
     {
       "count": 1,
-      "ingredient": {
-        "tag": "c:ores/vanadium"
-      }
+      "ingredient": "#c:ores/vanadium"
     }
   ],
   "output": {

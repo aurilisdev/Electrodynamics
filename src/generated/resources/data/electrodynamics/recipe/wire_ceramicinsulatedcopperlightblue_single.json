@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "c:wires/ceramic_copper"
-    },
-    {
-      "tag": "c:dyes/light_blue"
-    }
+    "#c:wires/ceramic_copper",
+    "#c:dyes/light_blue"
   ],
   "result": {
     "count": 1,

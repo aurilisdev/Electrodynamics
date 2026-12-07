@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "S": {
-      "tag": "c:plates/hslasteel"
-    },
-    "T": {
-      "item": "electrodynamics:gastankreinforced"
-    }
+    "S": "#c:plates/hslasteel",
+    "T": "electrodynamics:gastankreinforced"
   },
   "pattern": [
     "SSS",

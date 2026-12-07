@@ -4,9 +4,7 @@
   "iteminputs": [
     {
       "count": 1,
-      "ingredient": {
-        "item": "electrodynamics:crystallead"
-      }
+      "ingredient": "electrodynamics:crystallead"
     }
   ],
   "output": {

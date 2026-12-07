@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "B": {
-      "item": "electrodynamics:lithiumbattery"
-    },
-    "S": {
-      "tag": "c:plates/stainlesssteel"
-    },
-    "W": {
-      "tag": "c:wires/insulated_gold"
-    }
+    "B": "electrodynamics:lithiumbattery",
+    "S": "#c:plates/stainlesssteel",
+    "W": "#c:wires/insulated_gold"
   },
   "pattern": [
     "BBB",

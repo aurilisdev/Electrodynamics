@@ -4,15 +4,11 @@
   "iteminputs": [
     {
       "count": 1,
-      "ingredient": {
-        "tag": "c:ingots"
-      }
+      "ingredient": "#c:ingots"
     },
     {
       "count": 1,
-      "ingredient": {
-        "tag": "c:sands"
-      }
+      "ingredient": "#c:sands"
     }
   ],
   "output": {

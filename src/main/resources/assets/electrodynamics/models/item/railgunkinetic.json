@@ -5,7 +5,8 @@
     256
   ],
   "textures": {
-    "0": "electrodynamics:item/tools/railgunkinetic"
+    "0": "electrodynamics:item/tools/railgunkinetic",
+    "particle": "#0"
   },
   "elements": [
     {

@@ -7,6 +7,7 @@
 		64
 	],
 	"textures": {
+		"all": "electrodynamics:block/model/carbynebatterybox5",
 		"0": "electrodynamics:block/model/carbynebatterybox5",
 		"particle": "voltaic:block/steelcasing"
 	}

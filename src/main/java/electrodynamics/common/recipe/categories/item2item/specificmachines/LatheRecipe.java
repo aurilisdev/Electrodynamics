@@ -4,8 +4,10 @@ import java.util.List;
 
 import electrodynamics.registers.ElectrodynamicsRecipes;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
+import voltaic.common.recipe.VoltaicRecipe;
 import voltaic.common.recipe.categories.item2item.Item2ItemRecipe;
 import voltaic.common.recipe.recipeutils.CountableIngredient;
 import voltaic.common.recipe.recipeutils.ProbableFluid;
@@ -23,12 +25,12 @@ public class LatheRecipe extends Item2ItemRecipe {
     }
 
     @Override
-    public RecipeSerializer<?> getSerializer() {
+    public RecipeSerializer<? extends Recipe<VoltaicRecipe>> getSerializer() {
 	return ElectrodynamicsRecipes.LATHE_SERIALIZER.get();
     }
 
     @Override
-    public RecipeType<?> getType() {
+    public RecipeType<? extends Recipe<VoltaicRecipe>> getType() {
 	return ElectrodynamicsRecipes.LATHE_TYPE.get();
     }
 

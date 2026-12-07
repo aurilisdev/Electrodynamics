@@ -15,7 +15,7 @@ import mezz.jei.api.gui.drawable.IDrawableAnimated;
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.neoforge.NeoForgeTypes;
 import mezz.jei.api.recipe.RecipeIngredientRole;
-import mezz.jei.api.recipe.RecipeType;
+import mezz.jei.api.recipe.types.IRecipeType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -88,7 +88,7 @@ public class ChemicalReactorRecipeCategory extends AbstractRecipeCategory<Chemic
 
     public static ItemStack INPUT_MACHINE = new ItemStack(ElectrodynamicsBlocks.BLOCK_CHEMICALREACTOR.get());
 
-    public static final RecipeType<ChemicalReactorRecipe> RECIPE_TYPE = RecipeType.create(Electrodynamics.ID,
+    public static final IRecipeType<ChemicalReactorRecipe> RECIPE_TYPE = IRecipeType.create(Electrodynamics.ID,
 	    ChemicalReactorRecipe.RECIPE_GROUP, ChemicalReactorRecipe.class);
 
     public ChemicalReactorRecipeCategory(IGuiHelper guiHelper) {
@@ -242,7 +242,7 @@ public class ChemicalReactorRecipeCategory extends AbstractRecipeCategory<Chemic
 		    if (outputs.get(i).isEmpty()) {
 			continue;
 		    }
-		    builder.addSlot(wrapper.role(), wrapper.x(), wrapper.y()).addItemStack(outputs.get(i));
+		    builder.addSlot(wrapper.role(), wrapper.x(), wrapper.y()).add(outputs.get(i));
 
 		}
 	    }
@@ -324,7 +324,7 @@ public class ChemicalReactorRecipeCategory extends AbstractRecipeCategory<Chemic
 	    int height = (int) Math.ceil((float) amt / (float) maxGaugeCap * wrapper.getFluidTextHeight());
 	    builder.addSlot(role, wrapper.getFluidXPos(), wrapper.getFluidYPos() - height)
 		    .setFluidRenderer(stack.getAmount(), false, wrapper.getFluidTextWidth(), height)
-		    .addIngredient(NeoForgeTypes.FLUID_STACK, stack);
+		    .add(NeoForgeTypes.FLUID_STACK, stack);
 	}
     }
 
@@ -408,7 +408,7 @@ public class ChemicalReactorRecipeCategory extends AbstractRecipeCategory<Chemic
 	    int oneMinusHeight = wrapper.getHeight() - height;
 
 	    builder.addSlot(role, wrapper.getX() + 1, wrapper.getY() + wrapper.getHeight() - height)
-		    .addIngredient(VoltaicJeiTypes.GAS_STACK, stack)
+		    .add(VoltaicJeiTypes.GAS_STACK, stack)
 		    .setCustomRenderer(VoltaicJeiTypes.GAS_STACK, new IngredientRendererGasStack(maxGaugeCap,
 			    -oneMinusHeight + 1, height, wrapper.getBarsTexture()));
 	}

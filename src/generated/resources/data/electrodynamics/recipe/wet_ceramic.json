@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "C": {
-      "item": "minecraft:clay_ball"
-    },
-    "S": {
-      "tag": "c:sands"
-    },
-    "W": {
-      "item": "minecraft:water_bucket"
-    }
+    "C": "minecraft:clay_ball",
+    "S": "#c:sands",
+    "W": "minecraft:water_bucket"
   },
   "pattern": [
     "SCS",

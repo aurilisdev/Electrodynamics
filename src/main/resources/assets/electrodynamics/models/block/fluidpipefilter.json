@@ -6,6 +6,7 @@
 		128
 	],
 	"textures": {
+		"all": "electrodynamics:block/model/fluidfilterpipe",
 		"0": "electrodynamics:block/model/fluidfilterpipe",
 		"particle": "voltaic:block/steelcasing"
 	},

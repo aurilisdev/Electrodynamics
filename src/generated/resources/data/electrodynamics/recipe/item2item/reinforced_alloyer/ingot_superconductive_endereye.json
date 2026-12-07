@@ -14,15 +14,11 @@
   "iteminputs": [
     {
       "count": 4,
-      "ingredient": {
-        "item": "minecraft:ender_eye"
-      }
+      "ingredient": "minecraft:ender_eye"
     },
     {
       "count": 5,
-      "ingredient": {
-        "tag": "c:ingots/silver"
-      }
+      "ingredient": "#c:ingots/silver"
     }
   ],
   "output": {

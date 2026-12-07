@@ -2,24 +2,12 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "c:wires/insulated_copper"
-    },
-    {
-      "tag": "c:wires/insulated_copper"
-    },
-    {
-      "tag": "c:wires/insulated_copper"
-    },
-    {
-      "item": "electrodynamics:insulation"
-    },
-    {
-      "item": "electrodynamics:insulation"
-    },
-    {
-      "item": "electrodynamics:insulation"
-    }
+    "#c:wires/insulated_copper",
+    "#c:wires/insulated_copper",
+    "#c:wires/insulated_copper",
+    "electrodynamics:insulation",
+    "electrodynamics:insulation",
+    "electrodynamics:insulation"
   ],
   "result": {
     "count": 1,

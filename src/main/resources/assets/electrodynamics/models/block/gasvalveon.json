@@ -6,6 +6,7 @@
 		64
 	],
 	"textures": {
+		"all": "electrodynamics:block/model/gasvalve",
 		"0": "electrodynamics:block/model/gasvalve",
 		"particle": "voltaic:block/steelcasing"
 	},

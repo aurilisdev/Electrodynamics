@@ -14,9 +14,7 @@
   "iteminputs": [
     {
       "count": 1,
-      "ingredient": {
-        "tag": "minecraft:diamond_ores"
-      }
+      "ingredient": "#minecraft:diamond_ores"
     }
   ],
   "output": {

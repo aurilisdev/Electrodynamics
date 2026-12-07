@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "C": {
-      "tag": "c:circuits/basic"
-    },
-    "S": {
-      "tag": "c:plates/steel"
-    },
-    "T": {
-      "item": "electrodynamics:tanksteel"
-    }
+    "C": "#c:circuits/basic",
+    "S": "#c:plates/steel",
+    "T": "electrodynamics:tanksteel"
   },
   "pattern": [
     "SSS",

@@ -2,21 +2,11 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "C": {
-      "tag": "c:circuits/ultimate"
-    },
-    "M": {
-      "item": "electrodynamics:chargermv"
-    },
-    "N": {
-      "item": "minecraft:netherite_scrap"
-    },
-    "P": {
-      "tag": "c:plates/hslasteel"
-    },
-    "W": {
-      "tag": "c:wires/thick_superconductive"
-    }
+    "C": "#c:circuits/ultimate",
+    "M": "electrodynamics:chargermv",
+    "N": "minecraft:netherite_scrap",
+    "P": "#c:plates/hslasteel",
+    "W": "#c:wires/thick_superconductive"
   },
   "pattern": [
     "W W",

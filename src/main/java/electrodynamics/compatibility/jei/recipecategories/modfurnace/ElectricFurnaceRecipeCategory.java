@@ -1,7 +1,5 @@
 package electrodynamics.compatibility.jei.recipecategories.modfurnace;
 
-import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 
 import electrodynamics.Electrodynamics;
@@ -12,10 +10,10 @@ import electrodynamics.registers.ElectrodynamicsBlocks;
 import mezz.jei.api.gui.drawable.IDrawableAnimated.StartDirection;
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.RecipeIngredientRole;
-import mezz.jei.api.recipe.RecipeType;
+import mezz.jei.api.recipe.types.IRecipeType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.item.crafting.SmeltingRecipe;
 import net.minecraft.world.level.Level;
 import voltaic.compatibility.jei.recipecategories.AbstractRecipeCategory;
@@ -53,7 +51,7 @@ public class ElectricFurnaceRecipeCategory extends AbstractRecipeCategory<Smelti
     public static ItemStack INPUT_MACHINE = new ItemStack(
 	    ElectrodynamicsBlocks.BLOCKS_MACHINE.getValue(SubtypeMachine.electricfurnace));
 
-    public static final RecipeType<SmeltingRecipe> RECIPE_TYPE = RecipeType.create(Electrodynamics.ID, RECIPE_GROUP,
+    public static final IRecipeType<SmeltingRecipe> RECIPE_TYPE = IRecipeType.create(Electrodynamics.ID, RECIPE_GROUP,
 	    SmeltingRecipe.class);
 
     public ElectricFurnaceRecipeCategory(IGuiHelper guiHelper) {
@@ -68,11 +66,7 @@ public class ElectricFurnaceRecipeCategory extends AbstractRecipeCategory<Smelti
 
     @Override
     public List<List<ItemStack>> getItemInputs(SmeltingRecipe recipe) {
-	List<List<ItemStack>> inputs = new ArrayList<>();
-	for (Ingredient ing : recipe.getIngredients()) {
-	    inputs.add(Arrays.asList(ing.getItems()));
-	}
-	return inputs;
+	return List.of(recipe.input().items().map(holder -> new ItemStack(holder.value())).toList());
     }
 
     @Override
@@ -82,7 +76,8 @@ public class ElectricFurnaceRecipeCategory extends AbstractRecipeCategory<Smelti
 	if (level == null)
 	    return List.of();
 
-	return List.of(recipe.getResultItem(level.registryAccess()));
+	return List.of(recipe.assemble(new SingleRecipeInput(ItemStack.EMPTY), level.registryAccess()));
+
     }
 
 }

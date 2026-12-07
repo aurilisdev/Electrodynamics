@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "N": {
-      "tag": "c:nuggets/hslasteel"
-    }
+    "N": "#c:nuggets/hslasteel"
   },
   "pattern": [
     "NNN",

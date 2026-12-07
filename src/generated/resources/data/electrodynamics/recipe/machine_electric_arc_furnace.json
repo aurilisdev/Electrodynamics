@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "electrodynamics:electricfurnace"
-    },
-    {
-      "item": "minecraft:blast_furnace"
-    }
+    "electrodynamics:electricfurnace",
+    "minecraft:blast_furnace"
   ],
   "result": {
     "count": 1,

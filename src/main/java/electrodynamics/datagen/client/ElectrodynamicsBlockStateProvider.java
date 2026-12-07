@@ -21,23 +21,30 @@ import electrodynamics.datagen.DataGenerators;
 import electrodynamics.registers.ElectrodynamicsBlocks;
 import net.minecraft.core.Direction;
 import net.minecraft.data.PackOutput;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemDisplayContext;
-import net.neoforged.neoforge.client.model.generators.ItemModelBuilder;
-import net.neoforged.neoforge.client.model.generators.ModelFile;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import voltaic.Voltaic;
 import voltaic.common.block.states.VoltaicBlockStates;
 import voltaic.datagen.utils.client.BaseBlockstateProvider;
+import voltaic.datagen.utils.client.model.ModelFile;
 
 public class ElectrodynamicsBlockStateProvider extends BaseBlockstateProvider {
 
-    public ElectrodynamicsBlockStateProvider(PackOutput output, ExistingFileHelper exFileHelper) {
-	super(output, exFileHelper, Electrodynamics.ID);
-	exFileHelper.trackGenerated(Voltaic.rl("block/steelcasing"), ElectrodynamicsItemModelsProvider.TEXTURE);
+    public ElectrodynamicsBlockStateProvider(PackOutput output) {
+	super(output, Electrodynamics.ID);
     }
 
+    // 1.21.4: BaseModelProvider declares getName() abstract, so every provider must
+    // supply one.
     @Override
-    protected void registerStatesAndModels() {
+    public String getName() {
+	return "Block States: " + modID;
+    }
+
+    // 1.21.4: the registration hook was renamed from registerStatesAndModels() to
+    // registerModels() by BaseModelProvider.
+    @Override
+    protected void registerModels() {
 
 	for (SubtypeGlass glass : SubtypeGlass.values()) {
 	    glassBlock(ElectrodynamicsBlocks.BLOCKS_CUSTOMGLASS.getValue(glass), blockLoc("glass/" + glass.tag()),
@@ -86,7 +93,7 @@ public class ElectrodynamicsBlockStateProvider extends BaseBlockstateProvider {
 	horrRotatedLitBlock(ElectrodynamicsBlocks.BLOCKS_MACHINE.getValue(SubtypeMachine.coalgenerator),
 		existingBlock(ElectrodynamicsBlocks.BLOCKS_MACHINE.getValue(SubtypeMachine.coalgenerator)),
 		existingBlock(blockLoc("coalgeneratorrunning")), true);
-	ItemModelBuilder model = horrRotatedBlock(
+	ModelFile model = horrRotatedBlock(
 		ElectrodynamicsBlocks.BLOCKS_MACHINE.getValue(SubtypeMachine.combustionchamber),
 		existingBlock(ElectrodynamicsBlocks.BLOCKS_MACHINE.getValue(SubtypeMachine.combustionchamber)), true);
 
@@ -209,18 +216,16 @@ public class ElectrodynamicsBlockStateProvider extends BaseBlockstateProvider {
 	horrRotatedBlock(ElectrodynamicsBlocks.BLOCK_ADVANCEDDECOMPRESSOR,
 		existingBlock(ElectrodynamicsBlocks.BLOCK_ADVANCEDDECOMPRESSOR.get()), 180, 0, false);
 	// Compressor Addon Tank
-	getVariantBuilder(ElectrodynamicsBlocks.BLOCK_COMPRESSOR_ADDONTANK.get())//
-		.partialState()
+	models.blockstate(ElectrodynamicsBlocks.BLOCK_COMPRESSOR_ADDONTANK.get())//
+		.variant()
 		.with(ElectrodynamicsBlockStates.ADDONTANK_NEIGHBOR_STATUS, AddonTankNeighborType.BOTTOMANDTOPTANK)
-		.modelForState().modelFile(existingBlock(blockLoc("compressoraddontanktab"))).addModel()//
-		.partialState()
-		.with(ElectrodynamicsBlockStates.ADDONTANK_NEIGHBOR_STATUS, AddonTankNeighborType.TOPTANK)
-		.modelForState().modelFile(existingBlock(blockLoc("compressoraddontankt"))).addModel()//
-		.partialState()
-		.with(ElectrodynamicsBlockStates.ADDONTANK_NEIGHBOR_STATUS, AddonTankNeighborType.BOTTOMTANK)
-		.modelForState().modelFile(existingBlock(blockLoc("compressoraddontankb"))).addModel()//
-		.partialState().with(ElectrodynamicsBlockStates.ADDONTANK_NEIGHBOR_STATUS, AddonTankNeighborType.NONE)
-		.modelForState().modelFile(existingBlock(ElectrodynamicsBlocks.BLOCK_COMPRESSOR_ADDONTANK)).addModel();
+		.model(existingBlock(blockLoc("compressoraddontanktab"))).end()//
+		.variant().with(ElectrodynamicsBlockStates.ADDONTANK_NEIGHBOR_STATUS, AddonTankNeighborType.TOPTANK)
+		.model(existingBlock(blockLoc("compressoraddontankt"))).end()//
+		.variant().with(ElectrodynamicsBlockStates.ADDONTANK_NEIGHBOR_STATUS, AddonTankNeighborType.BOTTOMTANK)
+		.model(existingBlock(blockLoc("compressoraddontankb"))).end()//
+		.variant().with(ElectrodynamicsBlockStates.ADDONTANK_NEIGHBOR_STATUS, AddonTankNeighborType.NONE)
+		.model(existingBlock(ElectrodynamicsBlocks.BLOCK_COMPRESSOR_ADDONTANK)).end();
 
 	blockItem(ElectrodynamicsBlocks.BLOCK_COMPRESSOR_ADDONTANK.get(),
 		existingBlock(ElectrodynamicsBlocks.BLOCK_COMPRESSOR_ADDONTANK));
@@ -229,31 +234,23 @@ public class ElectrodynamicsBlockStateProvider extends BaseBlockstateProvider {
 	ModelFile none = existingBlock(ElectrodynamicsBlocks.BLOCK_COMPRESSOR_SIDE.get());
 	ModelFile top = existingBlock(blockLoc("compressorsidet"));
 
-	getVariantBuilder(ElectrodynamicsBlocks.BLOCK_COMPRESSOR_SIDE.get())//
-		.partialState().with(VoltaicBlockStates.FACING, Direction.NORTH)
-		.with(ElectrodynamicsBlockStates.COMPRESSORSIDE_HAS_TOPTANK, false).modelForState().modelFile(none)
-		.rotationY(0).addModel()//
-		.partialState().with(VoltaicBlockStates.FACING, Direction.EAST)
-		.with(ElectrodynamicsBlockStates.COMPRESSORSIDE_HAS_TOPTANK, false).modelForState().modelFile(none)
-		.rotationY(90).addModel()//
-		.partialState().with(VoltaicBlockStates.FACING, Direction.SOUTH)
-		.with(ElectrodynamicsBlockStates.COMPRESSORSIDE_HAS_TOPTANK, false).modelForState().modelFile(none)
-		.rotationY(180).addModel()//
-		.partialState().with(VoltaicBlockStates.FACING, Direction.WEST)
-		.with(ElectrodynamicsBlockStates.COMPRESSORSIDE_HAS_TOPTANK, false).modelForState().modelFile(none)
-		.rotationY(270).addModel()//
-		.partialState().with(VoltaicBlockStates.FACING, Direction.NORTH)
-		.with(ElectrodynamicsBlockStates.COMPRESSORSIDE_HAS_TOPTANK, true).modelForState().modelFile(top)
-		.rotationY(0).addModel()//
-		.partialState().with(VoltaicBlockStates.FACING, Direction.EAST)
-		.with(ElectrodynamicsBlockStates.COMPRESSORSIDE_HAS_TOPTANK, true).modelForState().modelFile(top)
-		.rotationY(90).addModel()//
-		.partialState().with(VoltaicBlockStates.FACING, Direction.SOUTH)
-		.with(ElectrodynamicsBlockStates.COMPRESSORSIDE_HAS_TOPTANK, true).modelForState().modelFile(top)
-		.rotationY(180).addModel()//
-		.partialState().with(VoltaicBlockStates.FACING, Direction.WEST)
-		.with(ElectrodynamicsBlockStates.COMPRESSORSIDE_HAS_TOPTANK, true).modelForState().modelFile(top)
-		.rotationY(270).addModel();
+	models.blockstate(ElectrodynamicsBlocks.BLOCK_COMPRESSOR_SIDE.get())//
+		.variant().with(VoltaicBlockStates.FACING, Direction.NORTH)
+		.with(ElectrodynamicsBlockStates.COMPRESSORSIDE_HAS_TOPTANK, false).model(none).rotationY(0).end()//
+		.variant().with(VoltaicBlockStates.FACING, Direction.EAST)
+		.with(ElectrodynamicsBlockStates.COMPRESSORSIDE_HAS_TOPTANK, false).model(none).rotationY(90).end()//
+		.variant().with(VoltaicBlockStates.FACING, Direction.SOUTH)
+		.with(ElectrodynamicsBlockStates.COMPRESSORSIDE_HAS_TOPTANK, false).model(none).rotationY(180).end()//
+		.variant().with(VoltaicBlockStates.FACING, Direction.WEST)
+		.with(ElectrodynamicsBlockStates.COMPRESSORSIDE_HAS_TOPTANK, false).model(none).rotationY(270).end()//
+		.variant().with(VoltaicBlockStates.FACING, Direction.NORTH)
+		.with(ElectrodynamicsBlockStates.COMPRESSORSIDE_HAS_TOPTANK, true).model(top).rotationY(0).end()//
+		.variant().with(VoltaicBlockStates.FACING, Direction.EAST)
+		.with(ElectrodynamicsBlockStates.COMPRESSORSIDE_HAS_TOPTANK, true).model(top).rotationY(90).end()//
+		.variant().with(VoltaicBlockStates.FACING, Direction.SOUTH)
+		.with(ElectrodynamicsBlockStates.COMPRESSORSIDE_HAS_TOPTANK, true).model(top).rotationY(180).end()//
+		.variant().with(VoltaicBlockStates.FACING, Direction.WEST)
+		.with(ElectrodynamicsBlockStates.COMPRESSORSIDE_HAS_TOPTANK, true).model(top).rotationY(270).end();
 
 	simpleBlock(ElectrodynamicsBlocks.BLOCKS_MACHINE.getValue(SubtypeMachine.gasvent), blockLoc("gasvent"), true);
 
@@ -262,44 +259,44 @@ public class ElectrodynamicsBlockStateProvider extends BaseBlockstateProvider {
 	ModelFile cool = existingBlock(blockLoc("advancedthermoelectricmanipulatorcool"));
 	ModelFile heat = existingBlock(blockLoc("advancedthermoelectricmanipulatorheat"));
 
-	getVariantBuilder(ElectrodynamicsBlocks.BLOCK_ADVANCED_THERMOELECTRICMANIPULATOR.get())
+	models.blockstate(ElectrodynamicsBlocks.BLOCK_ADVANCED_THERMOELECTRICMANIPULATOR.get())
 		//
-		.partialState().with(VoltaicBlockStates.FACING, Direction.NORTH)
-		.with(ElectrodynamicsBlockStates.MANIPULATOR_HEATING_STATUS, ManipulatorHeatingStatus.OFF)
-		.modelForState().modelFile(off).rotationY(90).addModel()//
-		.partialState().with(VoltaicBlockStates.FACING, Direction.EAST)
-		.with(ElectrodynamicsBlockStates.MANIPULATOR_HEATING_STATUS, ManipulatorHeatingStatus.OFF)
-		.modelForState().modelFile(off).rotationY(180).addModel()//
-		.partialState().with(VoltaicBlockStates.FACING, Direction.SOUTH)
-		.with(ElectrodynamicsBlockStates.MANIPULATOR_HEATING_STATUS, ManipulatorHeatingStatus.OFF)
-		.modelForState().modelFile(off).rotationY(270).addModel()//
-		.partialState().with(VoltaicBlockStates.FACING, Direction.WEST)
-		.with(ElectrodynamicsBlockStates.MANIPULATOR_HEATING_STATUS, ManipulatorHeatingStatus.OFF)
-		.modelForState().modelFile(off).rotationY(0).addModel()//
-		.partialState().with(VoltaicBlockStates.FACING, Direction.NORTH)
-		.with(ElectrodynamicsBlockStates.MANIPULATOR_HEATING_STATUS, ManipulatorHeatingStatus.COOL)
-		.modelForState().modelFile(cool).rotationY(90).addModel()//
-		.partialState().with(VoltaicBlockStates.FACING, Direction.EAST)
-		.with(ElectrodynamicsBlockStates.MANIPULATOR_HEATING_STATUS, ManipulatorHeatingStatus.COOL)
-		.modelForState().modelFile(cool).rotationY(180).addModel()//
-		.partialState().with(VoltaicBlockStates.FACING, Direction.SOUTH)
-		.with(ElectrodynamicsBlockStates.MANIPULATOR_HEATING_STATUS, ManipulatorHeatingStatus.COOL)
-		.modelForState().modelFile(cool).rotationY(270).addModel()//
-		.partialState().with(VoltaicBlockStates.FACING, Direction.WEST)
-		.with(ElectrodynamicsBlockStates.MANIPULATOR_HEATING_STATUS, ManipulatorHeatingStatus.COOL)
-		.modelForState().modelFile(cool).rotationY(0).addModel()//
-		.partialState().with(VoltaicBlockStates.FACING, Direction.NORTH)
-		.with(ElectrodynamicsBlockStates.MANIPULATOR_HEATING_STATUS, ManipulatorHeatingStatus.HEAT)
-		.modelForState().modelFile(heat).rotationY(90).addModel()//
-		.partialState().with(VoltaicBlockStates.FACING, Direction.EAST)
-		.with(ElectrodynamicsBlockStates.MANIPULATOR_HEATING_STATUS, ManipulatorHeatingStatus.HEAT)
-		.modelForState().modelFile(heat).rotationY(180).addModel()//
-		.partialState().with(VoltaicBlockStates.FACING, Direction.SOUTH)
-		.with(ElectrodynamicsBlockStates.MANIPULATOR_HEATING_STATUS, ManipulatorHeatingStatus.HEAT)
-		.modelForState().modelFile(heat).rotationY(270).addModel()//
-		.partialState().with(VoltaicBlockStates.FACING, Direction.WEST)
-		.with(ElectrodynamicsBlockStates.MANIPULATOR_HEATING_STATUS, ManipulatorHeatingStatus.HEAT)
-		.modelForState().modelFile(heat).rotationY(0).addModel();
+		.variant().with(VoltaicBlockStates.FACING, Direction.NORTH)
+		.with(ElectrodynamicsBlockStates.MANIPULATOR_HEATING_STATUS, ManipulatorHeatingStatus.OFF).model(off)
+		.rotationY(90).end()//
+		.variant().with(VoltaicBlockStates.FACING, Direction.EAST)
+		.with(ElectrodynamicsBlockStates.MANIPULATOR_HEATING_STATUS, ManipulatorHeatingStatus.OFF).model(off)
+		.rotationY(180).end()//
+		.variant().with(VoltaicBlockStates.FACING, Direction.SOUTH)
+		.with(ElectrodynamicsBlockStates.MANIPULATOR_HEATING_STATUS, ManipulatorHeatingStatus.OFF).model(off)
+		.rotationY(270).end()//
+		.variant().with(VoltaicBlockStates.FACING, Direction.WEST)
+		.with(ElectrodynamicsBlockStates.MANIPULATOR_HEATING_STATUS, ManipulatorHeatingStatus.OFF).model(off)
+		.rotationY(0).end()//
+		.variant().with(VoltaicBlockStates.FACING, Direction.NORTH)
+		.with(ElectrodynamicsBlockStates.MANIPULATOR_HEATING_STATUS, ManipulatorHeatingStatus.COOL).model(cool)
+		.rotationY(90).end()//
+		.variant().with(VoltaicBlockStates.FACING, Direction.EAST)
+		.with(ElectrodynamicsBlockStates.MANIPULATOR_HEATING_STATUS, ManipulatorHeatingStatus.COOL).model(cool)
+		.rotationY(180).end()//
+		.variant().with(VoltaicBlockStates.FACING, Direction.SOUTH)
+		.with(ElectrodynamicsBlockStates.MANIPULATOR_HEATING_STATUS, ManipulatorHeatingStatus.COOL).model(cool)
+		.rotationY(270).end()//
+		.variant().with(VoltaicBlockStates.FACING, Direction.WEST)
+		.with(ElectrodynamicsBlockStates.MANIPULATOR_HEATING_STATUS, ManipulatorHeatingStatus.COOL).model(cool)
+		.rotationY(0).end()//
+		.variant().with(VoltaicBlockStates.FACING, Direction.NORTH)
+		.with(ElectrodynamicsBlockStates.MANIPULATOR_HEATING_STATUS, ManipulatorHeatingStatus.HEAT).model(heat)
+		.rotationY(90).end()//
+		.variant().with(VoltaicBlockStates.FACING, Direction.EAST)
+		.with(ElectrodynamicsBlockStates.MANIPULATOR_HEATING_STATUS, ManipulatorHeatingStatus.HEAT).model(heat)
+		.rotationY(180).end()//
+		.variant().with(VoltaicBlockStates.FACING, Direction.SOUTH)
+		.with(ElectrodynamicsBlockStates.MANIPULATOR_HEATING_STATUS, ManipulatorHeatingStatus.HEAT).model(heat)
+		.rotationY(270).end()//
+		.variant().with(VoltaicBlockStates.FACING, Direction.WEST)
+		.with(ElectrodynamicsBlockStates.MANIPULATOR_HEATING_STATUS, ManipulatorHeatingStatus.HEAT).model(heat)
+		.rotationY(0).end();
 
 	horrRotatedLitBlock(ElectrodynamicsBlocks.BLOCKS_MACHINE.getValue(SubtypeMachine.gasvalve),
 		existingBlock(ElectrodynamicsBlocks.BLOCKS_MACHINE.getValue(SubtypeMachine.gasvalve)),
@@ -343,11 +340,11 @@ public class ElectrodynamicsBlockStateProvider extends BaseBlockstateProvider {
 		true);
 
 	horrRotatedLitBlock(ElectrodynamicsBlocks.BLOCKS_MACHINE.getValue(SubtypeMachine.gascollector), //
-		models().cube(SubtypeMachine.gascollector.tag(), blockLoc("gascollector_bottom"),
+		cube(SubtypeMachine.gascollector.tag(), blockLoc("gascollector_bottom"),
 			blockLoc("gascollector_fanoff"), blockLoc("gascollector_fanoff"),
 			blockLoc("gascollector_fanoff"), blockLoc("gascollector_fanoff"), blockLoc("gascollector_back"))
 			.texture("particle", Voltaic.rl("block/steelcasing")), //
-		models().cube(SubtypeMachine.gascollector.tag() + "on", blockLoc("gascollector_bottom"),
+		cube(SubtypeMachine.gascollector.tag() + "on", blockLoc("gascollector_bottom"),
 			blockLoc("gascollector_fanon"), blockLoc("gascollector_fanon"), blockLoc("gascollector_fanon"),
 			blockLoc("gascollector_fanon"), blockLoc("gascollector_back"))
 			.texture("particle", Voltaic.rl("block/steelcasing")), //
@@ -364,62 +361,46 @@ public class ElectrodynamicsBlockStateProvider extends BaseBlockstateProvider {
 	none = existingBlock(ElectrodynamicsBlocks.BLOCK_COMPRESSOR.get());
 	top = existingBlock(blockLoc("compressortoptank"));
 
-	getVariantBuilder(ElectrodynamicsBlocks.BLOCK_COMPRESSOR.get())//
-		.partialState().with(VoltaicBlockStates.FACING, Direction.NORTH)
-		.with(ElectrodynamicsBlockStates.COMPRESSORSIDE_HAS_TOPTANK, false).modelForState().modelFile(none)
-		.rotationY(0).addModel()//
-		.partialState().with(VoltaicBlockStates.FACING, Direction.EAST)
-		.with(ElectrodynamicsBlockStates.COMPRESSORSIDE_HAS_TOPTANK, false).modelForState().modelFile(none)
-		.rotationY(90).addModel()//
-		.partialState().with(VoltaicBlockStates.FACING, Direction.SOUTH)
-		.with(ElectrodynamicsBlockStates.COMPRESSORSIDE_HAS_TOPTANK, false).modelForState().modelFile(none)
-		.rotationY(180).addModel()//
-		.partialState().with(VoltaicBlockStates.FACING, Direction.WEST)
-		.with(ElectrodynamicsBlockStates.COMPRESSORSIDE_HAS_TOPTANK, false).modelForState().modelFile(none)
-		.rotationY(270).addModel()//
-		.partialState().with(VoltaicBlockStates.FACING, Direction.NORTH)
-		.with(ElectrodynamicsBlockStates.COMPRESSORSIDE_HAS_TOPTANK, true).modelForState().modelFile(top)
-		.rotationY(0).addModel()//
-		.partialState().with(VoltaicBlockStates.FACING, Direction.EAST)
-		.with(ElectrodynamicsBlockStates.COMPRESSORSIDE_HAS_TOPTANK, true).modelForState().modelFile(top)
-		.rotationY(90).addModel()//
-		.partialState().with(VoltaicBlockStates.FACING, Direction.SOUTH)
-		.with(ElectrodynamicsBlockStates.COMPRESSORSIDE_HAS_TOPTANK, true).modelForState().modelFile(top)
-		.rotationY(180).addModel()//
-		.partialState().with(VoltaicBlockStates.FACING, Direction.WEST)
-		.with(ElectrodynamicsBlockStates.COMPRESSORSIDE_HAS_TOPTANK, true).modelForState().modelFile(top)
-		.rotationY(270).addModel();
+	models.blockstate(ElectrodynamicsBlocks.BLOCK_COMPRESSOR.get())//
+		.variant().with(VoltaicBlockStates.FACING, Direction.NORTH)
+		.with(ElectrodynamicsBlockStates.COMPRESSORSIDE_HAS_TOPTANK, false).model(none).rotationY(0).end()//
+		.variant().with(VoltaicBlockStates.FACING, Direction.EAST)
+		.with(ElectrodynamicsBlockStates.COMPRESSORSIDE_HAS_TOPTANK, false).model(none).rotationY(90).end()//
+		.variant().with(VoltaicBlockStates.FACING, Direction.SOUTH)
+		.with(ElectrodynamicsBlockStates.COMPRESSORSIDE_HAS_TOPTANK, false).model(none).rotationY(180).end()//
+		.variant().with(VoltaicBlockStates.FACING, Direction.WEST)
+		.with(ElectrodynamicsBlockStates.COMPRESSORSIDE_HAS_TOPTANK, false).model(none).rotationY(270).end()//
+		.variant().with(VoltaicBlockStates.FACING, Direction.NORTH)
+		.with(ElectrodynamicsBlockStates.COMPRESSORSIDE_HAS_TOPTANK, true).model(top).rotationY(0).end()//
+		.variant().with(VoltaicBlockStates.FACING, Direction.EAST)
+		.with(ElectrodynamicsBlockStates.COMPRESSORSIDE_HAS_TOPTANK, true).model(top).rotationY(90).end()//
+		.variant().with(VoltaicBlockStates.FACING, Direction.SOUTH)
+		.with(ElectrodynamicsBlockStates.COMPRESSORSIDE_HAS_TOPTANK, true).model(top).rotationY(180).end()//
+		.variant().with(VoltaicBlockStates.FACING, Direction.WEST)
+		.with(ElectrodynamicsBlockStates.COMPRESSORSIDE_HAS_TOPTANK, true).model(top).rotationY(270).end();
 	blockItem(ElectrodynamicsBlocks.BLOCK_COMPRESSOR.get(), existingBlock(ElectrodynamicsBlocks.BLOCK_COMPRESSOR));
 
 	// Decompressor
 	none = existingBlock(ElectrodynamicsBlocks.BLOCK_DECOMPRESSOR.get());
 	top = existingBlock(blockLoc("decompressortoptank"));
 
-	getVariantBuilder(ElectrodynamicsBlocks.BLOCK_DECOMPRESSOR.get())//
-		.partialState().with(VoltaicBlockStates.FACING, Direction.NORTH)
-		.with(ElectrodynamicsBlockStates.COMPRESSORSIDE_HAS_TOPTANK, false).modelForState().modelFile(none)
-		.rotationY(0).addModel()//
-		.partialState().with(VoltaicBlockStates.FACING, Direction.EAST)
-		.with(ElectrodynamicsBlockStates.COMPRESSORSIDE_HAS_TOPTANK, false).modelForState().modelFile(none)
-		.rotationY(90).addModel()//
-		.partialState().with(VoltaicBlockStates.FACING, Direction.SOUTH)
-		.with(ElectrodynamicsBlockStates.COMPRESSORSIDE_HAS_TOPTANK, false).modelForState().modelFile(none)
-		.rotationY(180).addModel()//
-		.partialState().with(VoltaicBlockStates.FACING, Direction.WEST)
-		.with(ElectrodynamicsBlockStates.COMPRESSORSIDE_HAS_TOPTANK, false).modelForState().modelFile(none)
-		.rotationY(270).addModel()//
-		.partialState().with(VoltaicBlockStates.FACING, Direction.NORTH)
-		.with(ElectrodynamicsBlockStates.COMPRESSORSIDE_HAS_TOPTANK, true).modelForState().modelFile(top)
-		.rotationY(0).addModel()//
-		.partialState().with(VoltaicBlockStates.FACING, Direction.EAST)
-		.with(ElectrodynamicsBlockStates.COMPRESSORSIDE_HAS_TOPTANK, true).modelForState().modelFile(top)
-		.rotationY(90).addModel()//
-		.partialState().with(VoltaicBlockStates.FACING, Direction.SOUTH)
-		.with(ElectrodynamicsBlockStates.COMPRESSORSIDE_HAS_TOPTANK, true).modelForState().modelFile(top)
-		.rotationY(180).addModel()//
-		.partialState().with(VoltaicBlockStates.FACING, Direction.WEST)
-		.with(ElectrodynamicsBlockStates.COMPRESSORSIDE_HAS_TOPTANK, true).modelForState().modelFile(top)
-		.rotationY(270).addModel();
+	models.blockstate(ElectrodynamicsBlocks.BLOCK_DECOMPRESSOR.get())//
+		.variant().with(VoltaicBlockStates.FACING, Direction.NORTH)
+		.with(ElectrodynamicsBlockStates.COMPRESSORSIDE_HAS_TOPTANK, false).model(none).rotationY(0).end()//
+		.variant().with(VoltaicBlockStates.FACING, Direction.EAST)
+		.with(ElectrodynamicsBlockStates.COMPRESSORSIDE_HAS_TOPTANK, false).model(none).rotationY(90).end()//
+		.variant().with(VoltaicBlockStates.FACING, Direction.SOUTH)
+		.with(ElectrodynamicsBlockStates.COMPRESSORSIDE_HAS_TOPTANK, false).model(none).rotationY(180).end()//
+		.variant().with(VoltaicBlockStates.FACING, Direction.WEST)
+		.with(ElectrodynamicsBlockStates.COMPRESSORSIDE_HAS_TOPTANK, false).model(none).rotationY(270).end()//
+		.variant().with(VoltaicBlockStates.FACING, Direction.NORTH)
+		.with(ElectrodynamicsBlockStates.COMPRESSORSIDE_HAS_TOPTANK, true).model(top).rotationY(0).end()//
+		.variant().with(VoltaicBlockStates.FACING, Direction.EAST)
+		.with(ElectrodynamicsBlockStates.COMPRESSORSIDE_HAS_TOPTANK, true).model(top).rotationY(90).end()//
+		.variant().with(VoltaicBlockStates.FACING, Direction.SOUTH)
+		.with(ElectrodynamicsBlockStates.COMPRESSORSIDE_HAS_TOPTANK, true).model(top).rotationY(180).end()//
+		.variant().with(VoltaicBlockStates.FACING, Direction.WEST)
+		.with(ElectrodynamicsBlockStates.COMPRESSORSIDE_HAS_TOPTANK, true).model(top).rotationY(270).end();
 	blockItem(ElectrodynamicsBlocks.BLOCK_DECOMPRESSOR.get(),
 		existingBlock(ElectrodynamicsBlocks.BLOCK_DECOMPRESSOR));
 
@@ -431,111 +412,87 @@ public class ElectrodynamicsBlockStateProvider extends BaseBlockstateProvider {
 	ModelFile offtop = existingBlock(blockLoc("thermoelectricmanipulatortoptank"));
 	ModelFile cooltop = existingBlock(blockLoc("thermoelectricmanipulatortoptank"));
 	ModelFile heattop = existingBlock(blockLoc("thermoelectricmanipulatortoptank"));
-	getVariantBuilder(ElectrodynamicsBlocks.BLOCK_THERMOELECTRICMANIPULATOR.get())
+	models.blockstate(ElectrodynamicsBlocks.BLOCK_THERMOELECTRICMANIPULATOR.get())
 		//
-		.partialState().with(VoltaicBlockStates.FACING, Direction.NORTH)
+		.variant().with(VoltaicBlockStates.FACING, Direction.NORTH)
 		.with(ElectrodynamicsBlockStates.MANIPULATOR_HEATING_STATUS, ManipulatorHeatingStatus.OFF)
-		.with(ElectrodynamicsBlockStates.COMPRESSORSIDE_HAS_TOPTANK, false).modelForState().modelFile(off)
-		.rotationY(0).addModel()//
-		.partialState().with(VoltaicBlockStates.FACING, Direction.EAST)
+		.with(ElectrodynamicsBlockStates.COMPRESSORSIDE_HAS_TOPTANK, false).model(off).rotationY(0).end()//
+		.variant().with(VoltaicBlockStates.FACING, Direction.EAST)
 		.with(ElectrodynamicsBlockStates.MANIPULATOR_HEATING_STATUS, ManipulatorHeatingStatus.OFF)
-		.with(ElectrodynamicsBlockStates.COMPRESSORSIDE_HAS_TOPTANK, false).modelForState().modelFile(off)
-		.rotationY(90).addModel()//
-		.partialState().with(VoltaicBlockStates.FACING, Direction.SOUTH)
+		.with(ElectrodynamicsBlockStates.COMPRESSORSIDE_HAS_TOPTANK, false).model(off).rotationY(90).end()//
+		.variant().with(VoltaicBlockStates.FACING, Direction.SOUTH)
 		.with(ElectrodynamicsBlockStates.MANIPULATOR_HEATING_STATUS, ManipulatorHeatingStatus.OFF)
-		.with(ElectrodynamicsBlockStates.COMPRESSORSIDE_HAS_TOPTANK, false).modelForState().modelFile(off)
-		.rotationY(180).addModel()//
-		.partialState().with(VoltaicBlockStates.FACING, Direction.WEST)
+		.with(ElectrodynamicsBlockStates.COMPRESSORSIDE_HAS_TOPTANK, false).model(off).rotationY(180).end()//
+		.variant().with(VoltaicBlockStates.FACING, Direction.WEST)
 		.with(ElectrodynamicsBlockStates.MANIPULATOR_HEATING_STATUS, ManipulatorHeatingStatus.OFF)
-		.with(ElectrodynamicsBlockStates.COMPRESSORSIDE_HAS_TOPTANK, false).modelForState().modelFile(off)
-		.rotationY(270).addModel()//
-		.partialState().with(VoltaicBlockStates.FACING, Direction.NORTH)
+		.with(ElectrodynamicsBlockStates.COMPRESSORSIDE_HAS_TOPTANK, false).model(off).rotationY(270).end()//
+		.variant().with(VoltaicBlockStates.FACING, Direction.NORTH)
 		.with(ElectrodynamicsBlockStates.MANIPULATOR_HEATING_STATUS, ManipulatorHeatingStatus.COOL)
-		.with(ElectrodynamicsBlockStates.COMPRESSORSIDE_HAS_TOPTANK, false).modelForState().modelFile(cool)
-		.rotationY(0).addModel()//
-		.partialState().with(VoltaicBlockStates.FACING, Direction.EAST)
+		.with(ElectrodynamicsBlockStates.COMPRESSORSIDE_HAS_TOPTANK, false).model(cool).rotationY(0).end()//
+		.variant().with(VoltaicBlockStates.FACING, Direction.EAST)
 		.with(ElectrodynamicsBlockStates.MANIPULATOR_HEATING_STATUS, ManipulatorHeatingStatus.COOL)
-		.with(ElectrodynamicsBlockStates.COMPRESSORSIDE_HAS_TOPTANK, false).modelForState().modelFile(cool)
-		.rotationY(90).addModel()//
-		.partialState().with(VoltaicBlockStates.FACING, Direction.SOUTH)
+		.with(ElectrodynamicsBlockStates.COMPRESSORSIDE_HAS_TOPTANK, false).model(cool).rotationY(90).end()//
+		.variant().with(VoltaicBlockStates.FACING, Direction.SOUTH)
 		.with(ElectrodynamicsBlockStates.MANIPULATOR_HEATING_STATUS, ManipulatorHeatingStatus.COOL)
-		.with(ElectrodynamicsBlockStates.COMPRESSORSIDE_HAS_TOPTANK, false).modelForState().modelFile(cool)
-		.rotationY(180).addModel()//
-		.partialState().with(VoltaicBlockStates.FACING, Direction.WEST)
+		.with(ElectrodynamicsBlockStates.COMPRESSORSIDE_HAS_TOPTANK, false).model(cool).rotationY(180).end()//
+		.variant().with(VoltaicBlockStates.FACING, Direction.WEST)
 		.with(ElectrodynamicsBlockStates.MANIPULATOR_HEATING_STATUS, ManipulatorHeatingStatus.COOL)
-		.with(ElectrodynamicsBlockStates.COMPRESSORSIDE_HAS_TOPTANK, false).modelForState().modelFile(cool)
-		.rotationY(270).addModel()//
-		.partialState().with(VoltaicBlockStates.FACING, Direction.NORTH)
+		.with(ElectrodynamicsBlockStates.COMPRESSORSIDE_HAS_TOPTANK, false).model(cool).rotationY(270).end()//
+		.variant().with(VoltaicBlockStates.FACING, Direction.NORTH)
 		.with(ElectrodynamicsBlockStates.MANIPULATOR_HEATING_STATUS, ManipulatorHeatingStatus.HEAT)
-		.with(ElectrodynamicsBlockStates.COMPRESSORSIDE_HAS_TOPTANK, false).modelForState().modelFile(heat)
-		.rotationY(0).addModel()//
-		.partialState().with(VoltaicBlockStates.FACING, Direction.EAST)
+		.with(ElectrodynamicsBlockStates.COMPRESSORSIDE_HAS_TOPTANK, false).model(heat).rotationY(0).end()//
+		.variant().with(VoltaicBlockStates.FACING, Direction.EAST)
 		.with(ElectrodynamicsBlockStates.MANIPULATOR_HEATING_STATUS, ManipulatorHeatingStatus.HEAT)
-		.with(ElectrodynamicsBlockStates.COMPRESSORSIDE_HAS_TOPTANK, false).modelForState().modelFile(heat)
-		.rotationY(90).addModel()//
-		.partialState().with(VoltaicBlockStates.FACING, Direction.SOUTH)
+		.with(ElectrodynamicsBlockStates.COMPRESSORSIDE_HAS_TOPTANK, false).model(heat).rotationY(90).end()//
+		.variant().with(VoltaicBlockStates.FACING, Direction.SOUTH)
 		.with(ElectrodynamicsBlockStates.MANIPULATOR_HEATING_STATUS, ManipulatorHeatingStatus.HEAT)
-		.with(ElectrodynamicsBlockStates.COMPRESSORSIDE_HAS_TOPTANK, false).modelForState().modelFile(heat)
-		.rotationY(180).addModel()//
-		.partialState().with(VoltaicBlockStates.FACING, Direction.WEST)
+		.with(ElectrodynamicsBlockStates.COMPRESSORSIDE_HAS_TOPTANK, false).model(heat).rotationY(180).end()//
+		.variant().with(VoltaicBlockStates.FACING, Direction.WEST)
 		.with(ElectrodynamicsBlockStates.MANIPULATOR_HEATING_STATUS, ManipulatorHeatingStatus.HEAT)
-		.with(ElectrodynamicsBlockStates.COMPRESSORSIDE_HAS_TOPTANK, false).modelForState().modelFile(heat)
-		.rotationY(270).addModel()//
+		.with(ElectrodynamicsBlockStates.COMPRESSORSIDE_HAS_TOPTANK, false).model(heat).rotationY(270).end()//
 		//
-		.partialState().with(VoltaicBlockStates.FACING, Direction.NORTH)
+		.variant().with(VoltaicBlockStates.FACING, Direction.NORTH)
 		.with(ElectrodynamicsBlockStates.MANIPULATOR_HEATING_STATUS, ManipulatorHeatingStatus.OFF)
-		.with(ElectrodynamicsBlockStates.COMPRESSORSIDE_HAS_TOPTANK, true).modelForState().modelFile(offtop)
-		.rotationY(0).addModel()//
-		.partialState().with(VoltaicBlockStates.FACING, Direction.EAST)
+		.with(ElectrodynamicsBlockStates.COMPRESSORSIDE_HAS_TOPTANK, true).model(offtop).rotationY(0).end()//
+		.variant().with(VoltaicBlockStates.FACING, Direction.EAST)
 		.with(ElectrodynamicsBlockStates.MANIPULATOR_HEATING_STATUS, ManipulatorHeatingStatus.OFF)
-		.with(ElectrodynamicsBlockStates.COMPRESSORSIDE_HAS_TOPTANK, true).modelForState().modelFile(offtop)
-		.rotationY(90).addModel()//
-		.partialState().with(VoltaicBlockStates.FACING, Direction.SOUTH)
+		.with(ElectrodynamicsBlockStates.COMPRESSORSIDE_HAS_TOPTANK, true).model(offtop).rotationY(90).end()//
+		.variant().with(VoltaicBlockStates.FACING, Direction.SOUTH)
 		.with(ElectrodynamicsBlockStates.MANIPULATOR_HEATING_STATUS, ManipulatorHeatingStatus.OFF)
-		.with(ElectrodynamicsBlockStates.COMPRESSORSIDE_HAS_TOPTANK, true).modelForState().modelFile(offtop)
-		.rotationY(180).addModel()//
-		.partialState().with(VoltaicBlockStates.FACING, Direction.WEST)
+		.with(ElectrodynamicsBlockStates.COMPRESSORSIDE_HAS_TOPTANK, true).model(offtop).rotationY(180).end()//
+		.variant().with(VoltaicBlockStates.FACING, Direction.WEST)
 		.with(ElectrodynamicsBlockStates.MANIPULATOR_HEATING_STATUS, ManipulatorHeatingStatus.OFF)
-		.with(ElectrodynamicsBlockStates.COMPRESSORSIDE_HAS_TOPTANK, true).modelForState().modelFile(offtop)
-		.rotationY(270).addModel()//
-		.partialState().with(VoltaicBlockStates.FACING, Direction.NORTH)
+		.with(ElectrodynamicsBlockStates.COMPRESSORSIDE_HAS_TOPTANK, true).model(offtop).rotationY(270).end()//
+		.variant().with(VoltaicBlockStates.FACING, Direction.NORTH)
 		.with(ElectrodynamicsBlockStates.MANIPULATOR_HEATING_STATUS, ManipulatorHeatingStatus.COOL)
-		.with(ElectrodynamicsBlockStates.COMPRESSORSIDE_HAS_TOPTANK, true).modelForState().modelFile(cooltop)
-		.rotationY(0).addModel()//
-		.partialState().with(VoltaicBlockStates.FACING, Direction.EAST)
+		.with(ElectrodynamicsBlockStates.COMPRESSORSIDE_HAS_TOPTANK, true).model(cooltop).rotationY(0).end()//
+		.variant().with(VoltaicBlockStates.FACING, Direction.EAST)
 		.with(ElectrodynamicsBlockStates.MANIPULATOR_HEATING_STATUS, ManipulatorHeatingStatus.COOL)
-		.with(ElectrodynamicsBlockStates.COMPRESSORSIDE_HAS_TOPTANK, true).modelForState().modelFile(cooltop)
-		.rotationY(90).addModel()//
-		.partialState().with(VoltaicBlockStates.FACING, Direction.SOUTH)
+		.with(ElectrodynamicsBlockStates.COMPRESSORSIDE_HAS_TOPTANK, true).model(cooltop).rotationY(90).end()//
+		.variant().with(VoltaicBlockStates.FACING, Direction.SOUTH)
 		.with(ElectrodynamicsBlockStates.MANIPULATOR_HEATING_STATUS, ManipulatorHeatingStatus.COOL)
-		.with(ElectrodynamicsBlockStates.COMPRESSORSIDE_HAS_TOPTANK, true).modelForState().modelFile(cooltop)
-		.rotationY(180).addModel()//
-		.partialState().with(VoltaicBlockStates.FACING, Direction.WEST)
+		.with(ElectrodynamicsBlockStates.COMPRESSORSIDE_HAS_TOPTANK, true).model(cooltop).rotationY(180).end()//
+		.variant().with(VoltaicBlockStates.FACING, Direction.WEST)
 		.with(ElectrodynamicsBlockStates.MANIPULATOR_HEATING_STATUS, ManipulatorHeatingStatus.COOL)
-		.with(ElectrodynamicsBlockStates.COMPRESSORSIDE_HAS_TOPTANK, true).modelForState().modelFile(cooltop)
-		.rotationY(270).addModel()//
-		.partialState().with(VoltaicBlockStates.FACING, Direction.NORTH)
+		.with(ElectrodynamicsBlockStates.COMPRESSORSIDE_HAS_TOPTANK, true).model(cooltop).rotationY(270).end()//
+		.variant().with(VoltaicBlockStates.FACING, Direction.NORTH)
 		.with(ElectrodynamicsBlockStates.MANIPULATOR_HEATING_STATUS, ManipulatorHeatingStatus.HEAT)
-		.with(ElectrodynamicsBlockStates.COMPRESSORSIDE_HAS_TOPTANK, true).modelForState().modelFile(heattop)
-		.rotationY(0).addModel()//
-		.partialState().with(VoltaicBlockStates.FACING, Direction.EAST)
+		.with(ElectrodynamicsBlockStates.COMPRESSORSIDE_HAS_TOPTANK, true).model(heattop).rotationY(0).end()//
+		.variant().with(VoltaicBlockStates.FACING, Direction.EAST)
 		.with(ElectrodynamicsBlockStates.MANIPULATOR_HEATING_STATUS, ManipulatorHeatingStatus.HEAT)
-		.with(ElectrodynamicsBlockStates.COMPRESSORSIDE_HAS_TOPTANK, true).modelForState().modelFile(heattop)
-		.rotationY(90).addModel()//
-		.partialState().with(VoltaicBlockStates.FACING, Direction.SOUTH)
+		.with(ElectrodynamicsBlockStates.COMPRESSORSIDE_HAS_TOPTANK, true).model(heattop).rotationY(90).end()//
+		.variant().with(VoltaicBlockStates.FACING, Direction.SOUTH)
 		.with(ElectrodynamicsBlockStates.MANIPULATOR_HEATING_STATUS, ManipulatorHeatingStatus.HEAT)
-		.with(ElectrodynamicsBlockStates.COMPRESSORSIDE_HAS_TOPTANK, true).modelForState().modelFile(heattop)
-		.rotationY(180).addModel()//
-		.partialState().with(VoltaicBlockStates.FACING, Direction.WEST)
+		.with(ElectrodynamicsBlockStates.COMPRESSORSIDE_HAS_TOPTANK, true).model(heattop).rotationY(180).end()//
+		.variant().with(VoltaicBlockStates.FACING, Direction.WEST)
 		.with(ElectrodynamicsBlockStates.MANIPULATOR_HEATING_STATUS, ManipulatorHeatingStatus.HEAT)
-		.with(ElectrodynamicsBlockStates.COMPRESSORSIDE_HAS_TOPTANK, true).modelForState().modelFile(heattop)
-		.rotationY(270).addModel();
+		.with(ElectrodynamicsBlockStates.COMPRESSORSIDE_HAS_TOPTANK, true).model(heattop).rotationY(270).end();
 	blockItem(ElectrodynamicsBlocks.BLOCK_THERMOELECTRICMANIPULATOR.get(),
 		existingBlock(ElectrodynamicsBlocks.BLOCK_THERMOELECTRICMANIPULATOR));
 
 	horrRotatedBlock(ElectrodynamicsBlocks.BLOCKS_MACHINE.getValue(SubtypeMachine.electrolosischamber),
 		//
-		models().cube(
+		cube(
 			//
 			name(ElectrodynamicsBlocks.BLOCKS_MACHINE.getValue(SubtypeMachine.electrolosischamber)),
 			//
@@ -564,6 +521,42 @@ public class ElectrodynamicsBlockStateProvider extends BaseBlockstateProvider {
 
     }
 
+    /**
+     * Full-face cube - replaces 1.21.1's {@code models().cube(name, a1..a6)}, which
+     * NeoForge deleted along with the old model-generator package.
+     *
+     * <p>
+     * The face order of that call was recovered from the JSON this provider
+     * actually emitted on 1.21.1, not guessed:
+     * {@code models/block/gascollector.json} pins a1->down and a6->west, while
+     * {@code models/block/electrolosischamber.json} pins a3->north and a4->south.
+     * That leaves <em>down, up, north, south, east, west</em> as the only ordering
+     * consistent with both files. Every surviving call site happens to pass one
+     * texture for the up and east slots as well, so the two remaining positions
+     * cannot be told apart and the output is unaffected either way.
+     *
+     * <p>
+     * Parented through {@code models.mcLoc} exactly like {@code ModelWriter}'s own
+     * {@code cubeColumn}, so the result is {@code models/block/<name>} with parent
+     * {@code minecraft:block/cube} - byte-identical to the 1.21.1 output.
+     */
+    private ModelFile cube(String name, ResourceLocation down, ResourceLocation up, ResourceLocation north,
+	    ResourceLocation south, ResourceLocation east, ResourceLocation west) {
+	return models.withExistingParent(name, models.mcLoc("block/cube"))
+		//
+		.texture("down", down)
+		//
+		.texture("up", up)
+		//
+		.texture("north", north)
+		//
+		.texture("south", south)
+		//
+		.texture("east", east)
+		//
+		.texture("west", west);
+    }
+
     private void genWires() {
 
 	String parent = "parent/";
@@ -574,10 +567,10 @@ public class ElectrodynamicsBlockStateProvider extends BaseBlockstateProvider {
 	for (SubtypeWire wire : DataGenerators.getWires(WireMaterial.values(), InsulationMaterial.BARE, WireClass.BARE,
 		WireColor.NONE)) {
 	    wire(ElectrodynamicsBlocks.BLOCKS_WIRE.getValue(wire), //
-		    models().withExistingParent(name + wire.tag() + "_none", modLoc(parent + "wire_none"))
+		    models.withExistingParent(name + wire.tag() + "_none", modLoc(parent + "wire_none"))
 			    .texture("conductor", blockLoc(texture + wire.getWireMaterial().toString()))
 			    .texture("particle", "#conductor").renderType("cutout"), //
-		    models().withExistingParent(name + wire.tag() + "_side", modLoc(parent + "wire_side"))
+		    models.withExistingParent(name + wire.tag() + "_side", modLoc(parent + "wire_side"))
 			    .texture("conductor", blockLoc(texture + wire.getWireMaterial().toString()))
 			    .texture("particle", "#conductor").renderType("cutout"), //
 		    false);
@@ -587,11 +580,11 @@ public class ElectrodynamicsBlockStateProvider extends BaseBlockstateProvider {
 	for (SubtypeWire wire : DataGenerators.getWires(WireMaterial.values(), InsulationMaterial.WOOL,
 		WireClass.INSULATED, WireColor.values())) {
 	    wire(ElectrodynamicsBlocks.BLOCKS_WIRE.getValue(wire), //
-		    models().withExistingParent(name + wire.tag() + "_none", modLoc(parent + "insulatedwire_none"))
+		    models.withExistingParent(name + wire.tag() + "_none", modLoc(parent + "insulatedwire_none"))
 			    .texture("conductor", blockLoc(texture + wire.getWireMaterial().toString() + "_center"))
 			    .texture("insulation", blockLoc(texture + "insulationwool_center"))
 			    .texture("particle", "#insulation").renderType("cutout"), //
-		    models().withExistingParent(name + wire.tag() + "_side", modLoc(parent + "insulatedwire_side"))
+		    models.withExistingParent(name + wire.tag() + "_side", modLoc(parent + "insulatedwire_side"))
 			    .texture("insulation", blockLoc(texture + "insulationwool"))
 			    .texture("particle", "#insulation").renderType("cutout"), //
 		    false);
@@ -601,14 +594,14 @@ public class ElectrodynamicsBlockStateProvider extends BaseBlockstateProvider {
 	for (SubtypeWire wire : DataGenerators.getWires(WireMaterial.values(), InsulationMaterial.WOOL,
 		WireClass.LOGISTICAL, WireColor.values())) {
 	    wire(ElectrodynamicsBlocks.BLOCKS_WIRE.getValue(wire), //
-		    models().withExistingParent(name + wire.tag() + "_none", modLoc(parent + "logisticswire_none"))
+		    models.withExistingParent(name + wire.tag() + "_none", modLoc(parent + "logisticswire_none"))
 			    .texture("conductor",
 				    blockLoc(texture + "logisticswire" + wire.getWireMaterial().toString()))
 			    .texture("insulation", blockLoc(texture + "logisticswireinsulation_center"))
 			    .texture("particle", "#insulation")
 			    .texture("redstone", blockLoc(texture + "logisticswireredstone_center"))
 			    .renderType("cutout"), //
-		    models().withExistingParent(name + wire.tag() + "_side", modLoc(parent + "logisticswire_side"))
+		    models.withExistingParent(name + wire.tag() + "_side", modLoc(parent + "logisticswire_side"))
 			    .texture("insulation", blockLoc(texture + "logisticswireinsulation_side"))
 			    .texture("particle", "#insulation")
 			    .texture("redstone", blockLoc(texture + "logisticswireredstone_side")).renderType("cutout"), //
@@ -619,13 +612,11 @@ public class ElectrodynamicsBlockStateProvider extends BaseBlockstateProvider {
 	for (SubtypeWire wire : DataGenerators.getWires(WireMaterial.values(), InsulationMaterial.CERAMIC,
 		WireClass.CERAMIC, WireColor.values())) {
 	    wire(ElectrodynamicsBlocks.BLOCKS_WIRE.getValue(wire), //
-		    models().withExistingParent(name + wire.tag() + "_none",
-			    modLoc(parent + "ceramicinsulatedwire_none"))
+		    models.withExistingParent(name + wire.tag() + "_none", modLoc(parent + "ceramicinsulatedwire_none"))
 			    .texture("conductor", blockLoc(texture + wire.getWireMaterial().toString() + "_center"))
 			    .texture("insulation", blockLoc(texture + "insulationceramic_center_base"))
 			    .texture("particle", "#insulation").renderType("cutout"), //
-		    models().withExistingParent(name + wire.tag() + "_side",
-			    modLoc(parent + "ceramicinsulatedwire_side"))
+		    models.withExistingParent(name + wire.tag() + "_side", modLoc(parent + "ceramicinsulatedwire_side"))
 			    .texture("insulationbase", blockLoc(texture + "insulationceramic_base"))
 			    .texture("insulationcolor", blockLoc(texture + "insulationceramic"))
 			    .texture("particle", "#insulationcolor").renderType("cutout"), //
@@ -636,13 +627,11 @@ public class ElectrodynamicsBlockStateProvider extends BaseBlockstateProvider {
 	for (SubtypeWire wire : DataGenerators.getWires(WireMaterial.values(), InsulationMaterial.THICK_WOOL,
 		WireClass.THICK, WireColor.values())) {
 	    wire(ElectrodynamicsBlocks.BLOCKS_WIRE.getValue(wire), //
-		    models().withExistingParent(name + wire.tag() + "_none",
-			    modLoc(parent + "highlyinsulatedwire_none"))
+		    models.withExistingParent(name + wire.tag() + "_none", modLoc(parent + "highlyinsulatedwire_none"))
 			    .texture("conductor", blockLoc(texture + wire.getWireMaterial().toString() + "_center"))
 			    .texture("insulation", blockLoc(texture + "insulationwool_center"))
 			    .texture("particle", "#insulation").renderType("cutout"), //
-		    models().withExistingParent(name + wire.tag() + "_side",
-			    modLoc(parent + "highlyinsulatedwire_side"))
+		    models.withExistingParent(name + wire.tag() + "_side", modLoc(parent + "highlyinsulatedwire_side"))
 			    .texture("insulation", blockLoc(texture + "insulationwool"))
 			    .texture("particle", "#insulation").renderType("cutout"), //
 		    false);
@@ -658,9 +647,9 @@ public class ElectrodynamicsBlockStateProvider extends BaseBlockstateProvider {
 
 	for (SubtypeFluidPipe pipe : SubtypeFluidPipe.values()) {
 	    wire(ElectrodynamicsBlocks.BLOCKS_FLUIDPIPE.getValue(pipe), //
-		    models().withExistingParent(name + pipe.tag() + "_none", modLoc(parent + "pipe_none"))
+		    models.withExistingParent(name + pipe.tag() + "_none", modLoc(parent + "pipe_none"))
 			    .texture("texture", blockLoc(texture + pipe.tag())).texture("particle", "#texture"), //
-		    models().withExistingParent(name + pipe.tag() + "_side", modLoc(parent + "pipe_side"))
+		    models.withExistingParent(name + pipe.tag() + "_side", modLoc(parent + "pipe_side"))
 			    .texture("texture", blockLoc(texture + pipe.tag())).texture("particle", "#texture"), //
 		    false);
 	}
@@ -678,9 +667,9 @@ public class ElectrodynamicsBlockStateProvider extends BaseBlockstateProvider {
 	String name = "block/gaspipe/";
 	String texture = "gaspipe/";
 	wire(ElectrodynamicsBlocks.BLOCKS_GASPIPE.getValue(pipe), //
-		models().withExistingParent(name + pipe.tag() + "center", modLoc(parent + "uninsulatedcenter"))
+		models.withExistingParent(name + pipe.tag() + "center", modLoc(parent + "uninsulatedcenter"))
 			.texture("texture", blockLoc(texture + pipe.tag() + "center")).texture("particle", "#texture"), //
-		models().withExistingParent(name + pipe.tag() + "side", modLoc(parent + "uninsulatedside"))
+		models.withExistingParent(name + pipe.tag() + "side", modLoc(parent + "uninsulatedside"))
 			.texture("texture", blockLoc(texture + pipe.tag() + "side")).texture("particle", "#texture"), //
 		false);
     }
@@ -690,9 +679,9 @@ public class ElectrodynamicsBlockStateProvider extends BaseBlockstateProvider {
 	String name = "block/gaspipe/";
 	String texture = "gaspipe/";
 	wire(ElectrodynamicsBlocks.BLOCKS_GASPIPE.getValue(pipe), //
-		models().withExistingParent(name + pipe.tag() + "center", modLoc(parent + "uninsulatedcenter"))
+		models.withExistingParent(name + pipe.tag() + "center", modLoc(parent + "uninsulatedcenter"))
 			.texture("texture", blockLoc(texture + pipe.tag() + "center")).texture("particle", "#texture"), //
-		models().withExistingParent(name + pipe.tag() + "side", modLoc(parent + "uninsulatedplasticside"))
+		models.withExistingParent(name + pipe.tag() + "side", modLoc(parent + "uninsulatedplasticside"))
 			.texture("texture", blockLoc(texture + pipe.tag() + "side")).texture("particle", "#texture"), //
 		false);
     }
@@ -703,8 +692,8 @@ public class ElectrodynamicsBlockStateProvider extends BaseBlockstateProvider {
 	String name = "block/gaspipe/";
 	String texture = "gaspipe/";
 	wire(ElectrodynamicsBlocks.BLOCKS_GASPIPE.getValue(pipe), //
-		models().getExistingFile(modLoc(parent + "woolinsulatedcenter")), //
-		models().withExistingParent(name + pipe.tag() + "side", modLoc(parent + "insulatedside"))
+		models.getExistingFile(modLoc(parent + "woolinsulatedcenter")), //
+		models.withExistingParent(name + pipe.tag() + "side", modLoc(parent + "insulatedside"))
 			.texture("texture", blockLoc(texture + pipe.tag() + "side")).texture("particle", "#texture"), //
 		false);
     }
@@ -715,8 +704,8 @@ public class ElectrodynamicsBlockStateProvider extends BaseBlockstateProvider {
 	String name = "block/gaspipe/";
 	String texture = "gaspipe/";
 	wire(ElectrodynamicsBlocks.BLOCKS_GASPIPE.getValue(pipe), //
-		models().getExistingFile(modLoc(parent + "woolinsulatedcenter")), //
-		models().withExistingParent(name + pipe.tag() + "side", modLoc(parent + "insulatedplasticside"))
+		models.getExistingFile(modLoc(parent + "woolinsulatedcenter")), //
+		models.withExistingParent(name + pipe.tag() + "side", modLoc(parent + "insulatedplasticside"))
 			.texture("texture", blockLoc(texture + pipe.tag() + "side")).texture("particle", "#texture"), //
 		false);
     }
@@ -727,8 +716,8 @@ public class ElectrodynamicsBlockStateProvider extends BaseBlockstateProvider {
 	String name = "block/gaspipe/";
 	String texture = "gaspipe/";
 	wire(ElectrodynamicsBlocks.BLOCKS_GASPIPE.getValue(pipe), //
-		models().getExistingFile(modLoc(parent + "ceramicinsulatedcenter")), //
-		models().withExistingParent(name + pipe.tag() + "side", modLoc(parent + "insulatedside"))
+		models.getExistingFile(modLoc(parent + "ceramicinsulatedcenter")), //
+		models.withExistingParent(name + pipe.tag() + "side", modLoc(parent + "insulatedside"))
 			.texture("texture", blockLoc(texture + pipe.tag() + "side")).texture("particle", "#texture"), //
 		false);
     }
@@ -739,8 +728,8 @@ public class ElectrodynamicsBlockStateProvider extends BaseBlockstateProvider {
 	String name = "block/gaspipe/";
 	String texture = "gaspipe/";
 	wire(ElectrodynamicsBlocks.BLOCKS_GASPIPE.getValue(pipe), //
-		models().getExistingFile(modLoc(parent + "ceramicinsulatedcenter")), //
-		models().withExistingParent(name + pipe.tag() + "side", modLoc(parent + "insulatedplasticside"))
+		models.getExistingFile(modLoc(parent + "ceramicinsulatedcenter")), //
+		models.withExistingParent(name + pipe.tag() + "side", modLoc(parent + "insulatedplasticside"))
 			.texture("texture", blockLoc(texture + pipe.tag() + "side")).texture("particle", "#texture"), //
 		false);
     }

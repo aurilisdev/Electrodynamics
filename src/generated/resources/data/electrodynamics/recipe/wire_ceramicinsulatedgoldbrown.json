@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "c:wires/insulated_gold"
-    },
-    {
-      "item": "electrodynamics:insulationceramic"
-    }
+    "#c:wires/insulated_gold",
+    "electrodynamics:insulationceramic"
   ],
   "result": {
     "count": 1,

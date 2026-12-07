@@ -8,7 +8,6 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.IntrinsicHolderTagsProvider;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import voltaic.api.gas.Gas;
 import voltaic.common.tags.VoltaicTags;
 import voltaic.registers.VoltaicGases;
@@ -16,17 +15,15 @@ import voltaic.registers.VoltaicGases;
 public class ElectrodynamicsGasTagsProvider extends IntrinsicHolderTagsProvider<Gas> {
 
     public ElectrodynamicsGasTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider,
-	    String modId, ExistingFileHelper existingFileHelper) {
+	    String modId) {
 
-	super(output, VoltaicGases.GAS_REGISTRY_KEY, lookupProvider,
-		gas -> VoltaicGases.GAS_REGISTRY.getResourceKey(gas)
-			.orElseThrow(() -> new IllegalStateException("Gas is not registered: " + gas)),
-		modId, existingFileHelper);
+	super(output, VoltaicGases.GAS_REGISTRY_KEY, lookupProvider, gas -> VoltaicGases.GAS_REGISTRY
+		.getResourceKey(gas).orElseThrow(() -> new IllegalStateException("Gas is not registered: " + gas)),
+		modId);
     }
 
-    public ElectrodynamicsGasTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider,
-	    ExistingFileHelper existingFileHelper) {
-	this(output, lookupProvider, Electrodynamics.ID, existingFileHelper);
+    public ElectrodynamicsGasTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
+	this(output, lookupProvider, Electrodynamics.ID);
     }
 
     @Override

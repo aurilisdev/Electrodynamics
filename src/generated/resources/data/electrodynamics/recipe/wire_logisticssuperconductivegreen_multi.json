@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "D": {
-      "tag": "c:dyes/green"
-    },
-    "W": {
-      "tag": "c:wires/logistical_superconductive"
-    }
+    "D": "#c:dyes/green",
+    "W": "#c:wires/logistical_superconductive"
   },
   "pattern": [
     "WWW",

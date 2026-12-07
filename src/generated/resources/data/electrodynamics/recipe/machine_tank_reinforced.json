@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "G": {
-      "item": "electrodynamics:glassclear"
-    },
-    "S": {
-      "tag": "c:plates/stainlesssteel"
-    },
-    "T": {
-      "item": "electrodynamics:tanksteel"
-    }
+    "G": "electrodynamics:glassclear",
+    "S": "#c:plates/stainlesssteel",
+    "T": "electrodynamics:tanksteel"
   },
   "pattern": [
     "SGS",

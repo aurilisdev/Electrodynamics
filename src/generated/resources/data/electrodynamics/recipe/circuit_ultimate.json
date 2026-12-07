@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "C": {
-      "tag": "c:circuits/elite"
-    },
-    "O": {
-      "tag": "c:dusts/obsidian"
-    },
-    "P": {
-      "tag": "c:plates/steel"
-    }
+    "C": "#c:circuits/elite",
+    "O": "#c:dusts/obsidian",
+    "P": "#c:plates/steel"
   },
   "pattern": [
     "OPO",

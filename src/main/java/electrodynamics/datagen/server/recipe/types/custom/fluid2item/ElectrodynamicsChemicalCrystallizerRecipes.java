@@ -6,6 +6,7 @@ import electrodynamics.Electrodynamics;
 import electrodynamics.common.fluid.subtype.SubtypePureMineralFluid;
 import electrodynamics.common.recipe.categories.fluid2item.specificmachines.ChemicalCrystalizerRecipe;
 import electrodynamics.registers.ElectrodynamicsItems;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.item.Item;
@@ -32,21 +33,22 @@ public class ElectrodynamicsChemicalCrystallizerRecipes extends AbstractRecipeGe
     }
 
     @Override
-    public void addRecipes(RecipeOutput output) {
+    public void addRecipes(RecipeOutput output, HolderLookup.Provider registries) {
 
-	newRecipe(new ItemStack(Items.CLAY_BALL), 0, 200, 800.0, "clay_ball", modID)
+	newRecipe(new ItemStack(Items.CLAY_BALL), 0, 200, 800.0, "clay_ball", modID, registries)
 		//
 		.addFluidTagInput(VoltaicTags.Fluids.CLAY, 200)
 		//
 		.save(output);
 
-	newRecipe(new ItemStack(Items.OBSIDIAN), 0, 200, 800.0, "obsidian_from_lava", modID)
+	newRecipe(new ItemStack(Items.OBSIDIAN), 0, 200, 800.0, "obsidian_from_lava", modID, registries)
 		//
 		.addFluidTagInput(FluidTags.LAVA, 1000)
 		//
 		.save(output);
 
-	newRecipe(new ItemStack(ElectrodynamicsItems.ITEM_PLASTIC_FIBERS.get()), 0, 200, 800.0, "plastic_fibers", modID)
+	newRecipe(new ItemStack(ElectrodynamicsItems.ITEM_PLASTIC_FIBERS.get()), 0, 200, 800.0, "plastic_fibers", modID,
+		registries)
 		//
 		.addFluidTagInput(VoltaicTags.Fluids.POLYETHLYENE, 1000)
 		//
@@ -56,7 +58,7 @@ public class ElectrodynamicsChemicalCrystallizerRecipes extends AbstractRecipeGe
 	    Supplier<Item> result = fluid.result;
 	    if (result != null) {
 		newRecipe(new ItemStack(result.get()), 0, 200, 800.0, "crystal_" + fluid.name() + "_from_pure_fluid",
-			modID)
+			modID, registries)
 			//
 			.addFluidTagInput(fluid.tag, 200)
 			//
@@ -67,10 +69,10 @@ public class ElectrodynamicsChemicalCrystallizerRecipes extends AbstractRecipeGe
     }
 
     public Fluid2ItemBuilder<ChemicalCrystalizerRecipe> newRecipe(ItemStack stack, float xp, int ticks,
-	    double usagePerTick, String name, String group) {
+	    double usagePerTick, String name, String group, HolderLookup.Provider registries) {
 	return new Fluid2ItemBuilder<>(ChemicalCrystalizerRecipe::new, stack,
 		BaseRecipeBuilder.RecipeCategory.FLUID_2_ITEM, modID, "chemical_crystallizer/" + name, group, xp, ticks,
-		usagePerTick);
+		usagePerTick, registries);
     }
 
 }

@@ -21,6 +21,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 
 import electrodynamics.common.packet.types.client.PacketSetClientCoalGenFuels;
+import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
@@ -32,8 +33,6 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.Ingredient;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.OnDatapackSyncEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
@@ -100,7 +99,7 @@ public class CoalGeneratorFuelRegister extends SimplePreparableReloadListener<Js
 	    if (key.charAt(0) == '#') {
 		tags.add(ItemTags.create(ResourceLocation.parse(key.substring(1))));
 	    } else {
-		fuels.add(BuiltInRegistries.ITEM.get(ResourceLocation.parse(key)));
+		BuiltInRegistries.ITEM.get(ResourceLocation.parse(key)).ifPresent(ref -> fuels.add(ref.value()));
 	    }
 	});
 
@@ -108,8 +107,8 @@ public class CoalGeneratorFuelRegister extends SimplePreparableReloadListener<Js
 
     public void generateTagValues() {
 	tags.forEach(tag -> {
-	    for (ItemStack item : Ingredient.of(tag).getItems()) {
-		fuels.add(item.getItem());
+	    for (Holder<Item> holder : BuiltInRegistries.ITEM.getTagOrEmpty(tag)) {
+		fuels.add(holder.value());
 	    }
 	});
 	tags.clear();

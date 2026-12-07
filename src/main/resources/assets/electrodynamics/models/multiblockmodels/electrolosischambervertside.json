@@ -1,7 +1,6 @@
 {
   "loader": "voltaic:voltaicmultiblockmodelloader",
   "parent": "minecraft:block/cube_all",
-  "textures": {
-    "all": "electrodynamics:block/multiblock/electrolosischambervertside"
+  "textures": {"particle": "electrodynamics:block/multiblock/electrolosischambervertside", "all": "electrodynamics:block/multiblock/electrolosischambervertside"
   }
 }

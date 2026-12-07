@@ -22,9 +22,7 @@
   "iteminputs": [
     {
       "count": 5,
-      "ingredient": {
-        "tag": "c:dusts/salt"
-      }
+      "ingredient": "#c:dusts/salt"
     }
   ],
   "ticks": 200,

@@ -2,18 +2,10 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "C": {
-      "tag": "c:circuits/basic"
-    },
-    "G": {
-      "tag": "c:dusts/sulfur"
-    },
-    "P": {
-      "tag": "c:plates/stainlesssteel"
-    },
-    "W": {
-      "item": "electrodynamics:wireiron"
-    }
+    "C": "#c:circuits/basic",
+    "G": "#c:dusts/sulfur",
+    "P": "#c:plates/stainlesssteel",
+    "W": "electrodynamics:wireiron"
   },
   "pattern": [
     " G ",

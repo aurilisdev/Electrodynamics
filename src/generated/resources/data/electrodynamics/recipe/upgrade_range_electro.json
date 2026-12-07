@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "B": {
-      "tag": "c:circuits/basic"
-    },
-    "P": {
-      "tag": "c:plates/steel"
-    },
-    "W": {
-      "tag": "c:wires/insulated_copper"
-    }
+    "B": "#c:circuits/basic",
+    "P": "#c:plates/steel",
+    "W": "#c:wires/insulated_copper"
   },
   "pattern": [
     "PWP",

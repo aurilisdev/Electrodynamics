@@ -4,9 +4,7 @@
   "iteminputs": [
     {
       "count": 1,
-      "ingredient": {
-        "tag": "c:rods/breeze"
-      }
+      "ingredient": "#c:rods/breeze"
     }
   ],
   "output": {

@@ -1,6 +1,5 @@
 package electrodynamics.client;
 
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
@@ -108,21 +107,27 @@ import electrodynamics.client.screen.tile.ScreenWindmill;
 import electrodynamics.client.screen.tile.ScreenWireMill;
 import electrodynamics.client.screen.tile.ScreenWireMillDouble;
 import electrodynamics.client.screen.tile.ScreenWireMillTriple;
-import electrodynamics.common.item.gear.tools.electric.ItemElectricBaton;
-import electrodynamics.common.item.gear.tools.electric.ItemElectricChainsaw;
-import electrodynamics.common.item.gear.tools.electric.ItemElectricDrill;
-import electrodynamics.compatibility.mekanism.MekanismClientHandler;
+// PARKED: Mekanism - no 1.21.4+ build available.
+// import electrodynamics.compatibility.mekanism.MekanismClientHandler;
+import electrodynamics.common.item.gear.armor.types.ItemCombatArmor;
+import electrodynamics.common.item.gear.armor.types.ItemCompositeArmor;
+import electrodynamics.common.item.gear.armor.types.ItemHydraulicBoots;
+import electrodynamics.common.item.gear.armor.types.ItemJetpack;
+import electrodynamics.common.item.gear.armor.types.ItemNightVisionGoggles;
+import electrodynamics.common.item.gear.armor.types.ItemServoLeggings;
 import electrodynamics.registers.ElectrodynamicsEntities;
 import electrodynamics.registers.ElectrodynamicsFluids;
 import electrodynamics.registers.ElectrodynamicsItems;
 import electrodynamics.registers.ElectrodynamicsMenuTypes;
 import electrodynamics.registers.ElectrodynamicsTiles;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.HumanoidModel;
+import net.minecraft.client.model.Model;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
-import net.minecraft.client.renderer.item.ItemProperties;
+import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.client.resources.model.ModelResourceLocation;
+import net.minecraft.client.resources.model.EquipmentClientInfo;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
@@ -130,8 +135,8 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.ClientHooks;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.ModelEvent.RegisterAdditional;
 import net.neoforged.neoforge.client.event.RegisterItemDecorationsEvent;
@@ -139,11 +144,12 @@ import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.event.TextureAtlasStitchedEvent;
 import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
-import voltaic.Voltaic;
 import voltaic.client.VoltaicClientRegister;
 import voltaic.client.guidebook.ScreenGuidebook;
 import voltaic.client.misc.SWBFClientExtensions;
 import voltaic.common.fluid.SimpleWaterBasedFluidType;
+import voltaic.common.item.gear.ItemVoltaicArmor;
+import voltaic.registers.VoltaicDataComponentTypes;
 
 @OnlyIn(Dist.CLIENT)
 @EventBusSubscriber(modid = Electrodynamics.ID, value = { Dist.CLIENT })
@@ -173,77 +179,46 @@ public class ElectrodynamicsClientRegister {
     public static final LayerDefinition COMBAT_ARMOR_LAYER_LEG_CHEST = ModelCombatArmor.createBodyLayer(1, false);
     public static final LayerDefinition COMBAT_ARMOR_LAYER_COMB_CHEST = ModelCombatArmor.createBodyLayer(3, false);
 
-    public static final ModelResourceLocation MODEL_ADVSOLARTOP = ModelResourceLocation
-	    .standalone(Electrodynamics.rl("block/advancedsolarpaneltop"));
-    public static final ModelResourceLocation MODEL_BATTERYBOX = ModelResourceLocation
-	    .standalone(Electrodynamics.rl("block/batterybox"));
-    public static final ModelResourceLocation MODEL_BATTERYBOX2 = ModelResourceLocation
-	    .standalone(Electrodynamics.rl("block/batterybox2"));
-    public static final ModelResourceLocation MODEL_BATTERYBOX3 = ModelResourceLocation
-	    .standalone(Electrodynamics.rl("block/batterybox3"));
-    public static final ModelResourceLocation MODEL_BATTERYBOX4 = ModelResourceLocation
-	    .standalone(Electrodynamics.rl("block/batterybox4"));
-    public static final ModelResourceLocation MODEL_BATTERYBOX5 = ModelResourceLocation
-	    .standalone(Electrodynamics.rl("block/batterybox5"));
-    public static final ModelResourceLocation MODEL_BATTERYBOX6 = ModelResourceLocation
-	    .standalone(Electrodynamics.rl("block/batterybox6"));
-    public static final ModelResourceLocation MODEL_BATTERYBOX7 = ModelResourceLocation
-	    .standalone(Electrodynamics.rl("block/batterybox7"));
-    public static final ModelResourceLocation MODEL_LITHIUMBATTERYBOX = ModelResourceLocation
-	    .standalone(Electrodynamics.rl("block/lithiumbatterybox"));
-    public static final ModelResourceLocation MODEL_LITHIUMBATTERYBOX2 = ModelResourceLocation
-	    .standalone(Electrodynamics.rl("block/lithiumbatterybox2"));
-    public static final ModelResourceLocation MODEL_LITHIUMBATTERYBOX3 = ModelResourceLocation
-	    .standalone(Electrodynamics.rl("block/lithiumbatterybox3"));
-    public static final ModelResourceLocation MODEL_LITHIUMBATTERYBOX4 = ModelResourceLocation
-	    .standalone(Electrodynamics.rl("block/lithiumbatterybox4"));
-    public static final ModelResourceLocation MODEL_LITHIUMBATTERYBOX5 = ModelResourceLocation
-	    .standalone(Electrodynamics.rl("block/lithiumbatterybox5"));
-    public static final ModelResourceLocation MODEL_LITHIUMBATTERYBOX6 = ModelResourceLocation
-	    .standalone(Electrodynamics.rl("block/lithiumbatterybox6"));
-    public static final ModelResourceLocation MODEL_LITHIUMBATTERYBOX7 = ModelResourceLocation
-	    .standalone(Electrodynamics.rl("block/lithiumbatterybox7"));
-    public static final ModelResourceLocation MODEL_CARBYNEBATTERYBOX = ModelResourceLocation
-	    .standalone(Electrodynamics.rl("block/carbynebatterybox"));
-    public static final ModelResourceLocation MODEL_CARBYNEBATTERYBOX2 = ModelResourceLocation
-	    .standalone(Electrodynamics.rl("block/carbynebatterybox2"));
-    public static final ModelResourceLocation MODEL_CARBYNEBATTERYBOX3 = ModelResourceLocation
-	    .standalone(Electrodynamics.rl("block/carbynebatterybox3"));
-    public static final ModelResourceLocation MODEL_CARBYNEBATTERYBOX4 = ModelResourceLocation
-	    .standalone(Electrodynamics.rl("block/carbynebatterybox4"));
-    public static final ModelResourceLocation MODEL_CARBYNEBATTERYBOX5 = ModelResourceLocation
-	    .standalone(Electrodynamics.rl("block/carbynebatterybox5"));
-    public static final ModelResourceLocation MODEL_CARBYNEBATTERYBOX6 = ModelResourceLocation
-	    .standalone(Electrodynamics.rl("block/carbynebatterybox6"));
-    public static final ModelResourceLocation MODEL_CARBYNEBATTERYBOX7 = ModelResourceLocation
-	    .standalone(Electrodynamics.rl("block/carbynebatterybox7"));
-    public static final ModelResourceLocation MODEL_CHEMICALMIXERBASE = ModelResourceLocation
-	    .standalone(Electrodynamics.rl("block/chemicalmixerbase"));
-    public static final ModelResourceLocation MODEL_HYDROELECTRICGENERATORBLADES = ModelResourceLocation
-	    .standalone(Electrodynamics.rl("block/hydroelectricgeneratorblades"));
-    public static final ModelResourceLocation MODEL_WINDMILLBLADES = ModelResourceLocation
-	    .standalone(Electrodynamics.rl("block/windmillblades"));
-    public static final ModelResourceLocation MODEL_MINERALCRUSHERHANDLE = ModelResourceLocation
-	    .standalone(Electrodynamics.rl("block/mineralcrusherhandle"));
-    public static final ModelResourceLocation MODEL_MINERALCRUSHERDOUBLEHANDLE = ModelResourceLocation
-	    .standalone(Electrodynamics.rl("block/mineralcrusherdoublehandle"));
-    public static final ModelResourceLocation MODEL_MINERALCRUSHERTRIPLEHANDLE = ModelResourceLocation
-	    .standalone(Electrodynamics.rl("block/mineralcrushertriplehandle"));
-    public static final ModelResourceLocation MODEL_MINERALGRINDERWHEEL = ModelResourceLocation
-	    .standalone(Electrodynamics.rl("block/mineralgrinderwheel"));
-    public static final ModelResourceLocation MODEL_CHEMICALMIXERBLADES = ModelResourceLocation
-	    .standalone(Electrodynamics.rl("block/chemicalmixerblades"));
-    public static final ModelResourceLocation MODEL_LATHESHAFT = ModelResourceLocation
-	    .standalone(Electrodynamics.rl("block/latheshaft"));
-    public static final ModelResourceLocation MODEL_MOTORCOMPLEXROTOR = ModelResourceLocation
-	    .standalone(Electrodynamics.rl("block/motorcomplexrotor"));
-    public static final ModelResourceLocation MODEL_CHEMICALREACTOR_ROTOR = ModelResourceLocation
-	    .standalone(Electrodynamics.rl("block/chemicalreactormodelrotor"));
+    public static final ResourceLocation MODEL_ADVSOLARTOP = Electrodynamics.rl("block/advancedsolarpaneltop");
+    public static final ResourceLocation MODEL_BATTERYBOX = Electrodynamics.rl("block/batterybox");
+    public static final ResourceLocation MODEL_BATTERYBOX2 = Electrodynamics.rl("block/batterybox2");
+    public static final ResourceLocation MODEL_BATTERYBOX3 = Electrodynamics.rl("block/batterybox3");
+    public static final ResourceLocation MODEL_BATTERYBOX4 = Electrodynamics.rl("block/batterybox4");
+    public static final ResourceLocation MODEL_BATTERYBOX5 = Electrodynamics.rl("block/batterybox5");
+    public static final ResourceLocation MODEL_BATTERYBOX6 = Electrodynamics.rl("block/batterybox6");
+    public static final ResourceLocation MODEL_BATTERYBOX7 = Electrodynamics.rl("block/batterybox7");
+    public static final ResourceLocation MODEL_LITHIUMBATTERYBOX = Electrodynamics.rl("block/lithiumbatterybox");
+    public static final ResourceLocation MODEL_LITHIUMBATTERYBOX2 = Electrodynamics.rl("block/lithiumbatterybox2");
+    public static final ResourceLocation MODEL_LITHIUMBATTERYBOX3 = Electrodynamics.rl("block/lithiumbatterybox3");
+    public static final ResourceLocation MODEL_LITHIUMBATTERYBOX4 = Electrodynamics.rl("block/lithiumbatterybox4");
+    public static final ResourceLocation MODEL_LITHIUMBATTERYBOX5 = Electrodynamics.rl("block/lithiumbatterybox5");
+    public static final ResourceLocation MODEL_LITHIUMBATTERYBOX6 = Electrodynamics.rl("block/lithiumbatterybox6");
+    public static final ResourceLocation MODEL_LITHIUMBATTERYBOX7 = Electrodynamics.rl("block/lithiumbatterybox7");
+    public static final ResourceLocation MODEL_CARBYNEBATTERYBOX = Electrodynamics.rl("block/carbynebatterybox");
+    public static final ResourceLocation MODEL_CARBYNEBATTERYBOX2 = Electrodynamics.rl("block/carbynebatterybox2");
+    public static final ResourceLocation MODEL_CARBYNEBATTERYBOX3 = Electrodynamics.rl("block/carbynebatterybox3");
+    public static final ResourceLocation MODEL_CARBYNEBATTERYBOX4 = Electrodynamics.rl("block/carbynebatterybox4");
+    public static final ResourceLocation MODEL_CARBYNEBATTERYBOX5 = Electrodynamics.rl("block/carbynebatterybox5");
+    public static final ResourceLocation MODEL_CARBYNEBATTERYBOX6 = Electrodynamics.rl("block/carbynebatterybox6");
+    public static final ResourceLocation MODEL_CARBYNEBATTERYBOX7 = Electrodynamics.rl("block/carbynebatterybox7");
+    public static final ResourceLocation MODEL_CHEMICALMIXERBASE = Electrodynamics.rl("block/chemicalmixerbase");
+    public static final ResourceLocation MODEL_HYDROELECTRICGENERATORBLADES = Electrodynamics
+	    .rl("block/hydroelectricgeneratorblades");
+    public static final ResourceLocation MODEL_WINDMILLBLADES = Electrodynamics.rl("block/windmillblades");
+    public static final ResourceLocation MODEL_MINERALCRUSHERHANDLE = Electrodynamics.rl("block/mineralcrusherhandle");
+    public static final ResourceLocation MODEL_MINERALCRUSHERDOUBLEHANDLE = Electrodynamics
+	    .rl("block/mineralcrusherdoublehandle");
+    public static final ResourceLocation MODEL_MINERALCRUSHERTRIPLEHANDLE = Electrodynamics
+	    .rl("block/mineralcrushertriplehandle");
+    public static final ResourceLocation MODEL_MINERALGRINDERWHEEL = Electrodynamics.rl("block/mineralgrinderwheel");
+    public static final ResourceLocation MODEL_CHEMICALMIXERBLADES = Electrodynamics.rl("block/chemicalmixerblades");
+    public static final ResourceLocation MODEL_LATHESHAFT = Electrodynamics.rl("block/latheshaft");
+    public static final ResourceLocation MODEL_MOTORCOMPLEXROTOR = Electrodynamics.rl("block/motorcomplexrotor");
+    public static final ResourceLocation MODEL_CHEMICALREACTOR_ROTOR = Electrodynamics
+	    .rl("block/chemicalreactormodelrotor");
 
-    public static final ModelResourceLocation MODEL_QUARRYWHEEL_STILL = ModelResourceLocation
-	    .standalone(Electrodynamics.rl("block/quarrywheelstill"));
-    public static final ModelResourceLocation MODEL_QUARRYWHEEL_ROT = ModelResourceLocation
-	    .standalone(Electrodynamics.rl("block/quarrywheelrot"));
+    public static final ResourceLocation MODEL_QUARRYWHEEL_STILL = Electrodynamics.rl("block/quarrywheelstill");
+    public static final ResourceLocation MODEL_QUARRYWHEEL_ROT = Electrodynamics.rl("block/quarrywheelrot");
 
     // Custom Textures
     public static final ResourceLocation TEXTURE_QUARRYARM = Electrodynamics.rl("block/custom/quarryarm");
@@ -257,24 +232,18 @@ public class ElectrodynamicsClientRegister {
     public static void setup() {
 	ElectrodynamicsClientEvents.init();
 
-	ItemProperties.register(ElectrodynamicsItems.ITEM_ELECTRICBATON.get(), VoltaicClientRegister.ON, (stack, world,
-		entity,
-		call) -> entity != null && (entity.getMainHandItem() == stack || entity.getOffhandItem() == stack)
-			&& ((ItemElectricBaton) stack.getItem()).getJoulesStored(
-				stack) > ((ItemElectricBaton) stack.getItem()).getElectricProperties().extract
-					.getJoules() ? 1 : 0);
-	ItemProperties.register(ElectrodynamicsItems.ITEM_ELECTRICDRILL.get(), VoltaicClientRegister.ON, (stack, world,
-		entity,
-		call) -> entity != null && (entity.getMainHandItem() == stack || entity.getOffhandItem() == stack)
-			&& ((ItemElectricDrill) stack.getItem()).getJoulesStored(
-				stack) > ((ItemElectricDrill) stack.getItem()).getElectricProperties().extract
-					.getJoules() ? 1 : 0);
-	ItemProperties.register(ElectrodynamicsItems.ITEM_ELECTRICCHAINSAW.get(), VoltaicClientRegister.ON, (stack,
-		world, entity,
-		call) -> entity != null && (entity.getMainHandItem() == stack || entity.getOffhandItem() == stack)
-			&& ((ItemElectricChainsaw) stack.getItem()).getJoulesStored(
-				stack) > ((ItemElectricChainsaw) stack.getItem()).getElectricProperties().extract
-					.getJoules() ? 1 : 0);
+	// TODO(port 1.21.4): classic item-model overrides (ItemProperties +
+	// "minecraft:on") were
+	// removed by Mojang in favour of codec-based conditional ClientItems. Restore
+	// the powered
+	// tool toggles for baton/drill/chainsaw via a custom
+	// ConditionalItemModelProperty plus the
+	// Voltaic datagen conditional client-item JSON (see
+	// ELECTRODYNAMICS_PORT_BRIEF).
+	// ItemProperties.register(ITEM_ELECTRICBATON, VoltaicClientRegister.ON, ...);
+	// ItemProperties.register(ITEM_ELECTRICDRILL, VoltaicClientRegister.ON, ...);
+	// ItemProperties.register(ITEM_ELECTRICCHAINSAW, VoltaicClientRegister.ON,
+	// ...);
 
 	ScreenGuidebook.addGuidebookModule(new ModuleElectrodynamics());
     }
@@ -390,9 +359,10 @@ public class ElectrodynamicsClientRegister {
 	event.register(ElectrodynamicsMenuTypes.CONTAINER_CREATIVEGASSOURCE.get(), ScreenCreativeGasSource::new);
 	event.register(ElectrodynamicsMenuTypes.CONTAINER_ELECTROLOSISCHAMBER.get(), ScreenElectrolosisChamber::new);
 
-	if (ModList.get().isLoaded(Voltaic.MEKANISM_ID)) {
-	    MekanismClientHandler.registerMenus(event);
-	}
+	// PARKED: Mekanism - no 1.21.4+ build available. Restored with the dependency.
+	// if (ModList.get().isLoaded(Voltaic.MEKANISM_ID)) {
+	// MekanismClientHandler.registerMenus(event);
+	// }
     }
 
     @SubscribeEvent
@@ -482,50 +452,62 @@ public class ElectrodynamicsClientRegister {
 
 	/* ITEMS */
 
+	// 1.21.4 port notes for the armor extensions below:
+	// - Model swapping now flows through IClientItemExtensions.getGenericArmorModel
+	// via
+	// EquipmentLayerRenderer; the caller copies animation state and overwrites part
+	// visibility, so each hook re-applies Electrodynamics part visibility after
+	// copying.
+	// - The hook no longer receives the entity, so combat/composite set-completion
+	// checks
+	// read the local player's equipment (single-player behaviour is unchanged; on
+	// other
+	// clients a remote player's armour may pick variants based on local gear).
+	// - The old Item.getArmorTexture overrides moved here as getArmorTexture hooks.
+
 	// Combat Armor
 	event.registerItem(new IClientItemExtensions() {
 	    @Override
-	    public HumanoidModel<?> getHumanoidArmorModel(LivingEntity entity, ItemStack itemStack,
-		    EquipmentSlot armorSlot, HumanoidModel<?> properties) {
-		ItemStack[] armorPiecesArray = { new ItemStack(ElectrodynamicsItems.ITEM_COMBATHELMET.get()),
-			new ItemStack(ElectrodynamicsItems.ITEM_COMBATCHESTPLATE.get()),
-			new ItemStack(ElectrodynamicsItems.ITEM_COMBATLEGGINGS.get()),
-			new ItemStack(ElectrodynamicsItems.ITEM_COMBATBOOTS.get()) };
+	    public Model getGenericArmorModel(ItemStack itemStack, EquipmentClientInfo.LayerType layerType,
+		    Model original) {
+		EquipmentSlot armorSlot = ((ItemVoltaicArmor) itemStack.getItem()).getEquipmentSlot();
 
-		List<ItemStack> armorPieces = new ArrayList<>();
-		entity.getArmorSlots().forEach(armorPieces::add);
+		LivingEntity player = Minecraft.getInstance().player;
+		boolean isBoth = player != null
+			&& player.getItemBySlot(EquipmentSlot.FEET).getItem() == ElectrodynamicsItems.ITEM_COMBATBOOTS
+				.get()
+			&& player.getItemBySlot(EquipmentSlot.LEGS)
+				.getItem() == ElectrodynamicsItems.ITEM_COMBATLEGGINGS.get();
+		boolean hasChest = player != null && player.getItemBySlot(EquipmentSlot.CHEST)
+			.getItem() == ElectrodynamicsItems.ITEM_COMBATCHESTPLATE.get();
 
-		boolean isBoth = armorPieces.get(0).getItem() == armorPiecesArray[3].getItem()
-			&& armorPieces.get(1).getItem() == armorPiecesArray[2].getItem();
-
-		boolean hasChest = armorPieces.get(2).getItem() == armorPiecesArray[1].getItem();
-
-		ModelCombatArmor<LivingEntity> model;
+		ModelCombatArmor<HumanoidRenderState> model;
 
 		if (isBoth) {
 		    if (hasChest) {
-			model = new ModelCombatArmor<>(
-				ElectrodynamicsClientRegister.COMBAT_ARMOR_LAYER_COMB_CHEST.bakeRoot(), armorSlot);
+			model = new ModelCombatArmor<>(COMBAT_ARMOR_LAYER_COMB_CHEST.bakeRoot(), armorSlot);
 		    } else {
-			model = new ModelCombatArmor<>(
-				ElectrodynamicsClientRegister.COMBAT_ARMOR_LAYER_COMB_NOCHEST.bakeRoot(), armorSlot);
+			model = new ModelCombatArmor<>(COMBAT_ARMOR_LAYER_COMB_NOCHEST.bakeRoot(), armorSlot);
 		    }
 		} else if (armorSlot == EquipmentSlot.FEET) {
-		    model = new ModelCombatArmor<>(ElectrodynamicsClientRegister.COMBAT_ARMOR_LAYER_BOOTS.bakeRoot(),
-			    armorSlot);
+		    model = new ModelCombatArmor<>(COMBAT_ARMOR_LAYER_BOOTS.bakeRoot(), armorSlot);
 		} else if (hasChest) {
-		    model = new ModelCombatArmor<>(
-			    ElectrodynamicsClientRegister.COMBAT_ARMOR_LAYER_LEG_CHEST.bakeRoot(), armorSlot);
+		    model = new ModelCombatArmor<>(COMBAT_ARMOR_LAYER_LEG_CHEST.bakeRoot(), armorSlot);
 		} else {
-		    model = new ModelCombatArmor<>(
-			    ElectrodynamicsClientRegister.COMBAT_ARMOR_LAYER_LEG_NOCHEST.bakeRoot(), armorSlot);
+		    model = new ModelCombatArmor<>(COMBAT_ARMOR_LAYER_LEG_NOCHEST.bakeRoot(), armorSlot);
 		}
 
-		model.crouching = properties.crouching;
-		model.riding = properties.riding;
-		model.young = properties.young;
-
+		if (original instanceof HumanoidModel<?> source) {
+		    ClientHooks.copyModelProperties(source, model);
+		    model.applySlotVisibility(armorSlot);
+		}
 		return model;
+	    }
+
+	    @Override
+	    public ResourceLocation getArmorTexture(ItemStack stack, EquipmentClientInfo.LayerType type,
+		    EquipmentClientInfo.Layer layer, ResourceLocation _default) {
+		return ItemCombatArmor.ARMOR_TEXTURE_LOCATION;
 	    }
 	}, ElectrodynamicsItems.ITEM_COMBATHELMET, ElectrodynamicsItems.ITEM_COMBATCHESTPLATE,
 		ElectrodynamicsItems.ITEM_COMBATLEGGINGS, ElectrodynamicsItems.ITEM_COMBATBOOTS);
@@ -533,48 +515,46 @@ public class ElectrodynamicsClientRegister {
 	// Composite Armor
 	event.registerItem(new IClientItemExtensions() {
 	    @Override
-	    public HumanoidModel<?> getHumanoidArmorModel(LivingEntity entity, ItemStack itemStack,
-		    EquipmentSlot armorSlot, HumanoidModel<?> properties) {
+	    public Model getGenericArmorModel(ItemStack itemStack, EquipmentClientInfo.LayerType layerType,
+		    Model original) {
+		EquipmentSlot armorSlot = ((ItemVoltaicArmor) itemStack.getItem()).getEquipmentSlot();
 
-		ItemStack[] armorPiecesArray = { new ItemStack(ElectrodynamicsItems.ITEM_COMPOSITEHELMET.get()),
-			new ItemStack(ElectrodynamicsItems.ITEM_COMPOSITECHESTPLATE.get()),
-			new ItemStack(ElectrodynamicsItems.ITEM_COMPOSITELEGGINGS.get()),
-			new ItemStack(ElectrodynamicsItems.ITEM_COMPOSITEBOOTS.get()) };
+		LivingEntity player = Minecraft.getInstance().player;
+		boolean isBoth = player != null
+			&& player.getItemBySlot(EquipmentSlot.FEET)
+				.getItem() == ElectrodynamicsItems.ITEM_COMPOSITEBOOTS.get()
+			&& player.getItemBySlot(EquipmentSlot.LEGS)
+				.getItem() == ElectrodynamicsItems.ITEM_COMPOSITELEGGINGS.get();
+		boolean hasChest = player != null && player.getItemBySlot(EquipmentSlot.CHEST)
+			.getItem() == ElectrodynamicsItems.ITEM_COMPOSITECHESTPLATE.get();
 
-		List<ItemStack> armorPieces = new ArrayList<>();
-		entity.getArmorSlots().forEach(armorPieces::add);
-
-		boolean isBoth = armorPieces.get(0).getItem() == armorPiecesArray[3].getItem()
-			&& armorPieces.get(1).getItem() == armorPiecesArray[2].getItem();
-
-		boolean hasChest = armorPieces.get(2).getItem() == armorPiecesArray[1].getItem();
-
-		ModelCompositeArmor<LivingEntity> model;
+		ModelCompositeArmor<HumanoidRenderState> model;
 
 		if (isBoth) {
 		    if (hasChest) {
-			model = new ModelCompositeArmor<>(
-				ElectrodynamicsClientRegister.COMPOSITE_ARMOR_LAYER_COMB_CHEST.bakeRoot(), armorSlot);
+			model = new ModelCompositeArmor<>(COMPOSITE_ARMOR_LAYER_COMB_CHEST.bakeRoot(), armorSlot);
 		    } else {
-			model = new ModelCompositeArmor<>(
-				ElectrodynamicsClientRegister.COMPOSITE_ARMOR_LAYER_COMB_NOCHEST.bakeRoot(), armorSlot);
+			model = new ModelCompositeArmor<>(COMPOSITE_ARMOR_LAYER_COMB_NOCHEST.bakeRoot(), armorSlot);
 		    }
 		} else if (armorSlot == EquipmentSlot.FEET) {
-		    model = new ModelCompositeArmor<>(
-			    ElectrodynamicsClientRegister.COMPOSITE_ARMOR_LAYER_BOOTS.bakeRoot(), armorSlot);
+		    model = new ModelCompositeArmor<>(COMPOSITE_ARMOR_LAYER_BOOTS.bakeRoot(), armorSlot);
 		} else if (hasChest) {
-		    model = new ModelCompositeArmor<>(
-			    ElectrodynamicsClientRegister.COMPOSITE_ARMOR_LAYER_LEG_CHEST.bakeRoot(), armorSlot);
+		    model = new ModelCompositeArmor<>(COMPOSITE_ARMOR_LAYER_LEG_CHEST.bakeRoot(), armorSlot);
 		} else {
-		    model = new ModelCompositeArmor<>(
-			    ElectrodynamicsClientRegister.COMPOSITE_ARMOR_LAYER_LEG_NOCHEST.bakeRoot(), armorSlot);
+		    model = new ModelCompositeArmor<>(COMPOSITE_ARMOR_LAYER_LEG_NOCHEST.bakeRoot(), armorSlot);
 		}
 
-		model.crouching = properties.crouching;
-		model.riding = properties.riding;
-		model.young = properties.young;
-
+		if (original instanceof HumanoidModel<?> source) {
+		    ClientHooks.copyModelProperties(source, model);
+		    model.applySlotVisibility(armorSlot);
+		}
 		return model;
+	    }
+
+	    @Override
+	    public ResourceLocation getArmorTexture(ItemStack stack, EquipmentClientInfo.LayerType type,
+		    EquipmentClientInfo.Layer layer, ResourceLocation _default) {
+		return ItemCompositeArmor.ARMOR_TEXTURE_LOCATION;
 	    }
 	}, ElectrodynamicsItems.ITEM_COMPOSITEHELMET, ElectrodynamicsItems.ITEM_COMPOSITECHESTPLATE,
 		ElectrodynamicsItems.ITEM_COMPOSITELEGGINGS, ElectrodynamicsItems.ITEM_COMPOSITEBOOTS);
@@ -582,69 +562,89 @@ public class ElectrodynamicsClientRegister {
 	// Night Vision Goggles
 	event.registerItem(new IClientItemExtensions() {
 	    @Override
-	    public HumanoidModel<?> getHumanoidArmorModel(LivingEntity entity, ItemStack itemStack,
-		    EquipmentSlot armorSlot, HumanoidModel<?> properties) {
-		ModelNightVisionGoggles<LivingEntity> model = new ModelNightVisionGoggles<>(
-			ElectrodynamicsClientRegister.NIGHT_VISION_GOGGLES.bakeRoot());
+	    public Model getGenericArmorModel(ItemStack itemStack, EquipmentClientInfo.LayerType layerType,
+		    Model original) {
+		ModelNightVisionGoggles<HumanoidRenderState> model = new ModelNightVisionGoggles<>(
+			NIGHT_VISION_GOGGLES.bakeRoot());
 
-		model.crouching = properties.crouching;
-		model.riding = properties.riding;
-		model.young = properties.young;
-
+		if (original instanceof HumanoidModel<?> source) {
+		    ClientHooks.copyModelProperties(source, model);
+		}
+		model.applyRenderVisibility();
 		return model;
+	    }
+
+	    @Override
+	    public ResourceLocation getArmorTexture(ItemStack stack, EquipmentClientInfo.LayerType type,
+		    EquipmentClientInfo.Layer layer, ResourceLocation _default) {
+		if (stack.getOrDefault(VoltaicDataComponentTypes.ON, false))
+		    return ItemNightVisionGoggles.ARMOR_TEXTURE_ON;
+		return ItemNightVisionGoggles.ARMOR_TEXTURE_OFF;
 	    }
 	}, ElectrodynamicsItems.ITEM_NIGHTVISIONGOGGLES);
 
 	// Jetpack
 	event.registerItem(new IClientItemExtensions() {
 	    @Override
-	    public HumanoidModel<?> getHumanoidArmorModel(LivingEntity entity, ItemStack itemStack,
-		    EquipmentSlot armorSlot, HumanoidModel<?> properties) {
+	    public Model getGenericArmorModel(ItemStack itemStack, EquipmentClientInfo.LayerType layerType,
+		    Model original) {
+		ModelJetpack<HumanoidRenderState> model = new ModelJetpack<>(JETPACK.bakeRoot());
 
-		ModelJetpack<LivingEntity> model = new ModelJetpack<>(ElectrodynamicsClientRegister.JETPACK.bakeRoot());
-
-		model.crouching = properties.crouching;
-		model.riding = properties.riding;
-		model.young = properties.young;
-
+		if (original instanceof HumanoidModel<?> source) {
+		    ClientHooks.copyModelProperties(source, model);
+		}
+		model.applyRenderVisibility();
 		return model;
+	    }
+
+	    @Override
+	    public ResourceLocation getArmorTexture(ItemStack stack, EquipmentClientInfo.LayerType type,
+		    EquipmentClientInfo.Layer layer, ResourceLocation _default) {
+		return ItemJetpack.ARMOR_TEXTURE_LOCATION;
 	    }
 	}, ElectrodynamicsItems.ITEM_JETPACK);
 
 	// Servo Leggings
 	event.registerItem(new IClientItemExtensions() {
 	    @Override
-	    public HumanoidModel<?> getHumanoidArmorModel(LivingEntity entity, ItemStack itemStack,
-		    EquipmentSlot armorSlot, HumanoidModel<?> properties) {
+	    public Model getGenericArmorModel(ItemStack itemStack, EquipmentClientInfo.LayerType layerType,
+		    Model original) {
+		ModelServoLeggings<HumanoidRenderState> model = new ModelServoLeggings<>(SERVO_LEGGINGS.bakeRoot());
 
-		ModelServoLeggings<LivingEntity> model = new ModelServoLeggings<>(
-			ElectrodynamicsClientRegister.SERVO_LEGGINGS.bakeRoot());
-
-		model.crouching = properties.crouching;
-		model.riding = properties.riding;
-		model.young = properties.young;
-
+		if (original instanceof HumanoidModel<?> source) {
+		    ClientHooks.copyModelProperties(source, model);
+		}
+		model.applyRenderVisibility();
 		return model;
+	    }
+
+	    @Override
+	    public ResourceLocation getArmorTexture(ItemStack stack, EquipmentClientInfo.LayerType type,
+		    EquipmentClientInfo.Layer layer, ResourceLocation _default) {
+		return ItemServoLeggings.ARMOR_TEXTURE;
 	    }
 	}, ElectrodynamicsItems.ITEM_SERVOLEGGINGS);
 
 	// Hydraulic Boots
 	event.registerItem(new IClientItemExtensions() {
 	    @Override
-	    public HumanoidModel<?> getHumanoidArmorModel(LivingEntity entity, ItemStack itemStack,
-		    EquipmentSlot armorSlot, HumanoidModel<?> properties) {
+	    public Model getGenericArmorModel(ItemStack itemStack, EquipmentClientInfo.LayerType layerType,
+		    Model original) {
+		ModelHydraulicBoots<HumanoidRenderState> model = new ModelHydraulicBoots<>(HYDRAULIC_BOOTS.bakeRoot());
 
-		ModelHydraulicBoots<LivingEntity> model = new ModelHydraulicBoots<>(
-			ElectrodynamicsClientRegister.HYDRAULIC_BOOTS.bakeRoot());
-
-		model.crouching = properties.crouching;
-		model.riding = properties.riding;
-		model.young = properties.young;
-
+		if (original instanceof HumanoidModel<?> source) {
+		    ClientHooks.copyModelProperties(source, model);
+		}
+		model.applyRenderVisibility();
 		return model;
 	    }
-	}, ElectrodynamicsItems.ITEM_HYDRAULICBOOTS);
 
+	    @Override
+	    public ResourceLocation getArmorTexture(ItemStack stack, EquipmentClientInfo.LayerType type,
+		    EquipmentClientInfo.Layer layer, ResourceLocation _default) {
+		return ItemHydraulicBoots.TEXTURE_LOCATION;
+	    }
+	}, ElectrodynamicsItems.ITEM_HYDRAULICBOOTS);
 	/* FLUIDS */
 
 	ElectrodynamicsFluids.FLUIDS.getEntries().forEach(fluid -> {

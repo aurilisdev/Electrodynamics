@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "c:wires/ceramic_tin"
-    },
-    {
-      "tag": "c:dyes/cyan"
-    }
+    "#c:wires/ceramic_tin",
+    "#c:dyes/cyan"
   ],
   "result": {
     "count": 1,

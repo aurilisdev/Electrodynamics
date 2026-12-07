@@ -19,16 +19,15 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.data.BlockTagsProvider;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import voltaic.common.block.BlockCustomGlass;
 import voltaic.common.block.BlockMachine;
 import voltaic.common.tags.VoltaicTags;
 
 public class ElectrodynamicsBlockTagsProvider extends BlockTagsProvider {
 
-    public ElectrodynamicsBlockTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider,
-	    ExistingFileHelper existingFileHelper) {
-	super(output, lookupProvider, Electrodynamics.ID, existingFileHelper);
+    public ElectrodynamicsBlockTagsProvider(PackOutput output,
+	    CompletableFuture<HolderLookup.Provider> lookupProvider) {
+	super(output, lookupProvider, Electrodynamics.ID);
     }
 
     @Override

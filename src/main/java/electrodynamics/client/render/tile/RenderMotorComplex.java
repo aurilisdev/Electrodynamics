@@ -35,7 +35,8 @@ public class RenderMotorComplex extends AbstractTileRenderer<TileMotorComplex> {
 	    progressDegrees = 360.0f * (float) Math.sin(clientTicks / tile.speed.getValue());
 	}
 
-	BakedModel shaft = getModel(ElectrodynamicsClientRegister.MODEL_MOTORCOMPLEXROTOR);
+	BakedModel shaft = minecraft().getModelManager()
+		.getStandaloneModel(ElectrodynamicsClientRegister.MODEL_MOTORCOMPLEXROTOR);
 
 	switch (facing) {
 	case EAST -> {

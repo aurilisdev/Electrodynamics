@@ -14,15 +14,11 @@
   "iteminputs": [
     {
       "count": 1,
-      "ingredient": {
-        "tag": "c:ingots/titanium"
-      }
+      "ingredient": "#c:ingots/titanium"
     },
     {
       "count": 1,
-      "ingredient": {
-        "tag": "c:coal_coke"
-      }
+      "ingredient": "#c:coal_coke"
     }
   ],
   "output": {

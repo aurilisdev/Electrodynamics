@@ -41,8 +41,7 @@ public class ItemElectricChainsaw extends DiggerItem implements IItemElectric, C
     private final Holder<CreativeModeTab> creativeTab;
 
     public ItemElectricChainsaw(ElectricItemProperties properties, Holder<CreativeModeTab> creativeTab) {
-	super(ElectricItemTier.ELECTRIC_CHAINSAW, BlockTags.MINEABLE_WITH_AXE,
-		properties.attributes(createAttributes(ElectricItemTier.ELECTRIC_CHAINSAW, 4, -2.4F)));
+	super(ElectricItemTier.ELECTRIC_CHAINSAW.material(), BlockTags.MINEABLE_WITH_AXE, 4, -2.4F, properties);
 	this.properties = properties;
 	this.creativeTab = creativeTab;
     }

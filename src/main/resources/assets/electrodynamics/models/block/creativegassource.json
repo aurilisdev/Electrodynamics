@@ -7,6 +7,7 @@
 		128
 	],
 	"textures": {
+		"all": "electrodynamics:block/model/creativegassource",
 		"0": "electrodynamics:block/model/creativegassource",
 		"1" : "electrodynamics:block/nether_portal",
 		"particle": "voltaic:block/steelcasing"

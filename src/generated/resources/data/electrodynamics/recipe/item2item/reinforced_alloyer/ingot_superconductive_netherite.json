@@ -14,15 +14,11 @@
   "iteminputs": [
     {
       "count": 5,
-      "ingredient": {
-        "tag": "c:ingots/silver"
-      }
+      "ingredient": "#c:ingots/silver"
     },
     {
       "count": 1,
-      "ingredient": {
-        "tag": "c:ingots/netherite"
-      }
+      "ingredient": "#c:ingots/netherite"
     }
   ],
   "output": {

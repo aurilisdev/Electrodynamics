@@ -5,9 +5,7 @@
   "iteminputs": [
     {
       "count": 1,
-      "ingredient": {
-        "tag": "minecraft:iron_ores"
-      }
+      "ingredient": "#minecraft:iron_ores"
     }
   ],
   "output": {

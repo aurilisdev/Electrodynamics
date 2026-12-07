@@ -10,9 +10,7 @@
   "iteminputs": [
     {
       "count": 9,
-      "ingredient": {
-        "tag": "c:seeds"
-      }
+      "ingredient": "#c:seeds"
     }
   ],
   "output": {

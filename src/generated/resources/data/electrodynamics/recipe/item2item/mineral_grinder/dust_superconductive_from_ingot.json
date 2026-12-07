@@ -4,9 +4,7 @@
   "iteminputs": [
     {
       "count": 1,
-      "ingredient": {
-        "tag": "c:ingots/superconductive"
-      }
+      "ingredient": "#c:ingots/superconductive"
     }
   ],
   "output": {

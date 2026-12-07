@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "D": {
-      "tag": "c:dyes/orange"
-    },
-    "W": {
-      "tag": "c:wires/logistical_tin"
-    }
+    "D": "#c:dyes/orange",
+    "W": "#c:wires/logistical_tin"
   },
   "pattern": [
     "WWW",

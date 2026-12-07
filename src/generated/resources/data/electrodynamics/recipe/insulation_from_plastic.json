@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "c:plastic"
-    }
+    "#c:plastic"
   ],
   "result": {
     "count": 20,

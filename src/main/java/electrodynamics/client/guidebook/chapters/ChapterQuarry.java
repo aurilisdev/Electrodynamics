@@ -127,43 +127,34 @@ public class ChapterQuarry extends Chapter {
 		ElectroTextUtils.guidebook("chapter.quarry.infinitedurability"))).setIndentions(1).setSeparateStart());
 	pageData.add(new TextWrapperObject(ElectroTextUtils.guidebook("chapter.quarry.step7l2")).setSeparateStart());
 	pageData.add(new TextWrapperObject(
-		VoltaicItems.ITEMS_UPGRADE.getValue(SubtypeItemUpgrade.unbreaking).getDescription()).setIndentions(1)
-		.setSeparateStart());
-	pageData.add(
-		new TextWrapperObject(VoltaicItems.ITEMS_UPGRADE.getValue(SubtypeItemUpgrade.fortune).getDescription())
-			.setIndentions(1).setSeparateStart());
+		ElectroTextUtils.itemName(VoltaicItems.ITEMS_UPGRADE.getValue(SubtypeItemUpgrade.unbreaking)))
+		.setIndentions(1).setSeparateStart());
 	pageData.add(new TextWrapperObject(
-		VoltaicItems.ITEMS_UPGRADE.getValue(SubtypeItemUpgrade.silktouch).getDescription()).setIndentions(1)
-		.setSeparateStart());
-	pageData.add(
-		new TextWrapperObject(VoltaicItems.ITEMS_UPGRADE.getValue(SubtypeItemUpgrade.itemvoid).getDescription())
-			.setIndentions(1).setSeparateStart());
+		ElectroTextUtils.itemName(VoltaicItems.ITEMS_UPGRADE.getValue(SubtypeItemUpgrade.fortune)))
+		.setIndentions(1).setSeparateStart());
+	pageData.add(new TextWrapperObject(
+		ElectroTextUtils.itemName(VoltaicItems.ITEMS_UPGRADE.getValue(SubtypeItemUpgrade.silktouch)))
+		.setIndentions(1).setSeparateStart());
+	pageData.add(new TextWrapperObject(
+		ElectroTextUtils.itemName(VoltaicItems.ITEMS_UPGRADE.getValue(SubtypeItemUpgrade.itemvoid)))
+		.setIndentions(1).setSeparateStart());
 	blankLine();
-	pageData.add(
-		new TextWrapperObject(
-			ElectroTextUtils
-				.guidebook("chapter.quarry.step7unbreaking",
-					VoltaicItems.ITEMS_UPGRADE.getValue(SubtypeItemUpgrade.unbreaking)
-						.getDescription().copy().withStyle(ChatFormatting.BOLD)))
-			.setSeparateStart().setIndentions(1));
-	pageData.add(
-		new TextWrapperObject(
-			ElectroTextUtils
-				.guidebook("chapter.quarry.step7fortune",
-					VoltaicItems.ITEMS_UPGRADE.getValue(SubtypeItemUpgrade.fortune).getDescription()
-						.copy().withStyle(ChatFormatting.BOLD)))
-			.setIndentions(1).setSeparateStart());
-	pageData.add(
-		new TextWrapperObject(
-			ElectroTextUtils
-				.guidebook("chapter.quarry.step7silktouch",
-					VoltaicItems.ITEMS_UPGRADE.getValue(SubtypeItemUpgrade.silktouch)
-						.getDescription().copy().withStyle(ChatFormatting.BOLD)))
-			.setIndentions(1).setSeparateStart());
-	pageData.add(
-		new TextWrapperObject(ElectroTextUtils.guidebook("chapter.quarry.step7void", VoltaicItems.ITEMS_UPGRADE
-			.getValue(SubtypeItemUpgrade.itemvoid).getDescription().copy().withStyle(ChatFormatting.BOLD)))
-			.setIndentions(1).setSeparateStart());
+	pageData.add(new TextWrapperObject(ElectroTextUtils.guidebook("chapter.quarry.step7unbreaking",
+		ElectroTextUtils.itemName(VoltaicItems.ITEMS_UPGRADE.getValue(SubtypeItemUpgrade.unbreaking)).copy()
+			.withStyle(ChatFormatting.BOLD)))
+		.setSeparateStart().setIndentions(1));
+	pageData.add(new TextWrapperObject(ElectroTextUtils.guidebook("chapter.quarry.step7fortune",
+		ElectroTextUtils.itemName(VoltaicItems.ITEMS_UPGRADE.getValue(SubtypeItemUpgrade.fortune)).copy()
+			.withStyle(ChatFormatting.BOLD)))
+		.setIndentions(1).setSeparateStart());
+	pageData.add(new TextWrapperObject(ElectroTextUtils.guidebook("chapter.quarry.step7silktouch",
+		ElectroTextUtils.itemName(VoltaicItems.ITEMS_UPGRADE.getValue(SubtypeItemUpgrade.silktouch)).copy()
+			.withStyle(ChatFormatting.BOLD)))
+		.setIndentions(1).setSeparateStart());
+	pageData.add(new TextWrapperObject(ElectroTextUtils.guidebook("chapter.quarry.step7void",
+		ElectroTextUtils.itemName(VoltaicItems.ITEMS_UPGRADE.getValue(SubtypeItemUpgrade.itemvoid)).copy()
+			.withStyle(ChatFormatting.BOLD)))
+		.setIndentions(1).setSeparateStart());
 	pageData.add(new ImageWrapperObject(0, 0, 0, 0, 150, 79, 150, 79,
 		Electrodynamics.rl("textures/screen/guidebook/quarrygui1.png")));
 

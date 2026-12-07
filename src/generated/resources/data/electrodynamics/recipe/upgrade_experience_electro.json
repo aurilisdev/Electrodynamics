@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "B": {
-      "item": "minecraft:glass_bottle"
-    },
-    "P": {
-      "tag": "c:plates/bronze"
-    },
-    "W": {
-      "tag": "c:wires/insulated_copper"
-    }
+    "B": "minecraft:glass_bottle",
+    "P": "#c:plates/bronze",
+    "W": "#c:wires/insulated_copper"
   },
   "pattern": [
     "PBP",

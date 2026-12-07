@@ -6,7 +6,6 @@ import java.util.function.Consumer;
 
 import javax.annotation.Nullable;
 
-import electrodynamics.Electrodynamics;
 import electrodynamics.common.inventory.container.item.ContainerElectricDrill;
 import electrodynamics.common.item.ItemDrillHead;
 import electrodynamics.common.item.gear.tools.electric.utils.ElectricItemTier;
@@ -20,7 +19,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.LivingEntity;
@@ -35,11 +34,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import voltaic.api.creativetab.CreativeTabSupplier;
 import voltaic.api.electricity.formatting.ChatFormatter;
 import voltaic.api.electricity.formatting.DisplayUnits;
@@ -49,7 +44,6 @@ import voltaic.common.tags.VoltaicTags;
 import voltaic.prefab.inventory.container.types.GenericContainerItem;
 import voltaic.prefab.item.ElectricItemProperties;
 import voltaic.prefab.utilities.VoltaicTextUtils;
-import voltaic.prefab.utilities.math.Color;
 import voltaic.registers.VoltaicDataComponentTypes;
 
 public class ItemElectricDrill extends DiggerItem implements IItemElectric, CreativeTabSupplier {
@@ -67,8 +61,8 @@ public class ItemElectricDrill extends DiggerItem implements IItemElectric, Crea
     private final ElectricItemProperties properties;
 
     public ItemElectricDrill(ElectricItemProperties properties, Holder<CreativeModeTab> creativeTab) {
-	super(ElectricItemTier.ELECTRIC_DRILL, VoltaicTags.Blocks.ELECTRIC_DRILL_BLOCKS,
-		properties.attributes(createAttributes(ElectricItemTier.ELECTRIC_DRILL, 4, -2.4F)));
+	super(ElectricItemTier.ELECTRIC_DRILL.material(), VoltaicTags.Blocks.ELECTRIC_DRILL_BLOCKS, 4, -2.4F,
+		properties);
 	this.properties = properties;
 	this.creativeTab = creativeTab;
 	DRILLS.add(this);
@@ -180,7 +174,7 @@ public class ItemElectricDrill extends DiggerItem implements IItemElectric, Crea
     }
 
     @Override
-    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+    public InteractionResult use(Level level, Player player, InteractionHand hand) {
 
 	if (!level.isClientSide) {
 
@@ -245,20 +239,23 @@ public class ItemElectricDrill extends DiggerItem implements IItemElectric, Crea
 	stack.set(VoltaicDataComponentTypes.ENUM, head.ordinal());
     }
 
-    @EventBusSubscriber(value = Dist.CLIENT, modid = Electrodynamics.ID)
-    private static class ColorHandler {
+// PARKED: RegisterColorHandlersEvent.Item was removed in NeoForge 21.4 (MC 1.21.4).
+// Item tinting is now data-driven via net.minecraft.client.color.item.ItemTintSource;
+// per-layer (index) tints have no direct equivalent. Redesign needed: custom
+// ItemTintSource + client item model wiring + runtime verification.
+//    @EventBusSubscriber(value = Dist.CLIENT, modid = Electrodynamics.ID)
+//    private static class ColorHandler {
 
-	@SubscribeEvent
-	public static void registerColoredBlocks(RegisterColorHandlersEvent.Item event) {
-	    DRILLS.forEach(item -> event.register((stack, index) -> {
-		if (index == 1)
-		    return getHead(stack).color.color();
-		return Color.WHITE.color();
-	    }, item));
-	}
+//	@SubscribeEvent
+//	public static void registerColoredBlocks(RegisterColorHandlersEvent.Item event) {
+//	    DRILLS.forEach(item -> event.register((stack, index) -> {
+//		if (index == 1)
+//		    return getHead(stack).color.color();
+//		return Color.WHITE.color();
+//	    }, item));
+//	}
 
-    }
-
+//    }
     @Override
     public boolean shouldCauseReequipAnimation(ItemStack oldStack, ItemStack newStack, boolean slotChanged) {
 	return !oldStack.is(newStack.getItem());

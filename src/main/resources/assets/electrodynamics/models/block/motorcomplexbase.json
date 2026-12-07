@@ -3,6 +3,7 @@
 	"parent": "minecraft:block/cube_all",
 	"texture_size": [128, 128],
 	"textures": {
+		"all": "electrodynamics:block/model/motorcomplex",
 		"0": "electrodynamics:block/model/motorcomplex",
 		"particle": "voltaic:block/steelcasing"
 	},

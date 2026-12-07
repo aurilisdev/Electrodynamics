@@ -36,8 +36,7 @@ public class ItemElectricBaton extends SwordItem implements IItemElectric, Creat
     private final Holder<CreativeModeTab> creativeTab;
 
     public ItemElectricBaton(ElectricItemProperties properties, Holder<CreativeModeTab> creativeTab) {
-	super(ElectricItemTier.ELECTRIC_BATON,
-		properties.attributes(createAttributes(ElectricItemTier.ELECTRIC_BATON, 12, -2.4F)));
+	super(ElectricItemTier.ELECTRIC_BATON.material(), 12, -2.4F, properties);
 	this.properties = properties;
 	this.creativeTab = creativeTab;
     }

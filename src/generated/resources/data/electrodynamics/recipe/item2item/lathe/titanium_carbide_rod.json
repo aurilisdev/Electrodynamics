@@ -14,9 +14,7 @@
   "iteminputs": [
     {
       "count": 2,
-      "ingredient": {
-        "tag": "c:ingots/titaniumcarbide"
-      }
+      "ingredient": "#c:ingots/titaniumcarbide"
     }
   ],
   "output": {

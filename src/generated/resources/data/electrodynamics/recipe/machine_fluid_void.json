@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "B": {
-      "item": "minecraft:bucket"
-    },
-    "C": {
-      "item": "minecraft:cactus"
-    },
-    "S": {
-      "tag": "c:plates/steel"
-    }
+    "B": "minecraft:bucket",
+    "C": "minecraft:cactus",
+    "S": "#c:plates/steel"
   },
   "pattern": [
     "SBS",

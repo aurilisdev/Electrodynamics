@@ -5,6 +5,7 @@ import javax.annotation.Nullable;
 import electrodynamics.common.tile.electricitygrid.GenericTileWire;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
@@ -27,7 +28,10 @@ public class ElectricityUtils {
 
     public static void electrecuteEntity(Entity entity, TransferPack transfer) {
 	if (transfer.getVoltage() <= 960.0 && entity instanceof LivingEntity living) {
-	    Ingredient insulatingItems = Ingredient.of(VoltaicTags.Items.INSULATES_PLAYER_FEET);
+	    Ingredient insulatingItems = BuiltInRegistries.ITEM.get(VoltaicTags.Items.INSULATES_PLAYER_FEET)
+		    .map(set -> Ingredient.of(set)).orElse(null);
+	    if (insulatingItems == null)
+		return;
 	    for (ItemStack armor : living.getArmorSlots()) {
 		if (ItemUtils.isIngredientMember(insulatingItems, armor.getItem())) {
 		    float damage = (float) transfer.getAmps() / 10.0f;

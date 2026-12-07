@@ -49,12 +49,15 @@ import electrodynamics.common.item.subtype.SubtypeOxide;
 import electrodynamics.common.item.subtype.SubtypePlate;
 import electrodynamics.common.item.subtype.SubtypeRawOre;
 import electrodynamics.common.item.subtype.SubtypeRod;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.world.item.ArmorItem.Type;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.util.Unit;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.equipment.ArmorType;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModList;
@@ -74,6 +77,23 @@ import voltaic.prefab.utilities.object.TransferPack;
 
 public class ElectrodynamicsItems {
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(Registries.ITEM, Electrodynamics.ID);
+
+    // MC 1.21.4: Item.Properties require the registry key for default description
+    // id and model location.
+
+    private static Item.Properties itemProps(String name) {
+
+	return new Item.Properties().setId(ResourceKey.create(Registries.ITEM, Electrodynamics.rl(name)));
+
+    }
+
+    private static ElectricItemProperties electricProps(String name) {
+
+	return (ElectricItemProperties) new ElectricItemProperties()
+
+		.setId(ResourceKey.create(Registries.ITEM, Electrodynamics.rl(name)));
+
+    }
 
     /* BLOCKS */
     public static final BulkDeferredHolder<Item, BlockItemDescriptable, SubtypeOre> ITEMS_ORE = new BulkDeferredHolder<>(
@@ -194,40 +214,40 @@ public class ElectrodynamicsItems {
 
     public static final BulkDeferredHolder<Item, ItemVoltaic, SubtypeRawOre> ITEMS_RAWORE = new BulkDeferredHolder<>(
 	    SubtypeRawOre.values(), subtype -> ITEMS.register(subtype.tag(),
-		    () -> new ItemVoltaic(new Item.Properties(), ElectrodynamicsCreativeTabs.MAIN)));
+		    () -> new ItemVoltaic(itemProps(subtype.tag()), ElectrodynamicsCreativeTabs.MAIN)));
     public static final BulkDeferredHolder<Item, ItemVoltaic, SubtypeIngot> ITEMS_INGOT = new BulkDeferredHolder<>(
 	    SubtypeIngot.values(), subtype -> ITEMS.register(subtype.tag(),
-		    () -> new ItemVoltaic(new Item.Properties(), ElectrodynamicsCreativeTabs.MAIN)));
+		    () -> new ItemVoltaic(itemProps(subtype.tag()), ElectrodynamicsCreativeTabs.MAIN)));
     public static final BulkDeferredHolder<Item, ItemVoltaic, SubtypeNugget> ITEMS_NUGGET = new BulkDeferredHolder<>(
 	    SubtypeNugget.values(), subtype -> ITEMS.register(subtype.tag(),
-		    () -> new ItemVoltaic(new Item.Properties(), ElectrodynamicsCreativeTabs.MAIN)));
+		    () -> new ItemVoltaic(itemProps(subtype.tag()), ElectrodynamicsCreativeTabs.MAIN)));
     public static final BulkDeferredHolder<Item, ItemVoltaic, SubtypeDust> ITEMS_DUST = new BulkDeferredHolder<>(
 	    SubtypeDust.values(), subtype -> ITEMS.register(subtype.tag(),
-		    () -> new ItemVoltaic(new Item.Properties(), ElectrodynamicsCreativeTabs.MAIN)));
+		    () -> new ItemVoltaic(itemProps(subtype.tag()), ElectrodynamicsCreativeTabs.MAIN)));
     public static final BulkDeferredHolder<Item, ItemVoltaic, SubtypeImpureDust> ITEMS_IMPUREDUST = new BulkDeferredHolder<>(
 	    SubtypeImpureDust.values(), subtype -> ITEMS.register(subtype.tag(),
-		    () -> new ItemVoltaic(new Item.Properties(), ElectrodynamicsCreativeTabs.MAIN)));
+		    () -> new ItemVoltaic(itemProps(subtype.tag()), ElectrodynamicsCreativeTabs.MAIN)));
     public static final BulkDeferredHolder<Item, ItemVoltaic, SubtypeCrystal> ITEMS_CRYSTAL = new BulkDeferredHolder<>(
 	    SubtypeCrystal.values(), subtype -> ITEMS.register(subtype.tag(),
-		    () -> new ItemVoltaic(new Item.Properties(), ElectrodynamicsCreativeTabs.MAIN)));
+		    () -> new ItemVoltaic(itemProps(subtype.tag()), ElectrodynamicsCreativeTabs.MAIN)));
     public static final BulkDeferredHolder<Item, ItemVoltaic, SubtypeOxide> ITEMS_OXIDE = new BulkDeferredHolder<>(
 	    SubtypeOxide.values(), subtype -> ITEMS.register(subtype.tag(),
-		    () -> new ItemVoltaic(new Item.Properties(), ElectrodynamicsCreativeTabs.MAIN)));
+		    () -> new ItemVoltaic(itemProps(subtype.tag()), ElectrodynamicsCreativeTabs.MAIN)));
     public static final BulkDeferredHolder<Item, ItemVoltaic, SubtypeGear> ITEMS_GEAR = new BulkDeferredHolder<>(
 	    SubtypeGear.values(), subtype -> ITEMS.register(subtype.tag(),
-		    () -> new ItemVoltaic(new Item.Properties(), ElectrodynamicsCreativeTabs.MAIN)));
+		    () -> new ItemVoltaic(itemProps(subtype.tag()), ElectrodynamicsCreativeTabs.MAIN)));
     public static final BulkDeferredHolder<Item, ItemVoltaic, SubtypePlate> ITEMS_PLATE = new BulkDeferredHolder<>(
 	    SubtypePlate.values(), subtype -> ITEMS.register(subtype.tag(),
-		    () -> new ItemVoltaic(new Item.Properties(), ElectrodynamicsCreativeTabs.MAIN)));
+		    () -> new ItemVoltaic(itemProps(subtype.tag()), ElectrodynamicsCreativeTabs.MAIN)));
     public static final BulkDeferredHolder<Item, ItemVoltaic, SubtypeCircuit> ITEMS_CIRCUIT = new BulkDeferredHolder<>(
 	    SubtypeCircuit.values(), subtype -> ITEMS.register(subtype.tag(),
-		    () -> new ItemVoltaic(new Item.Properties(), ElectrodynamicsCreativeTabs.MAIN)));
+		    () -> new ItemVoltaic(itemProps(subtype.tag()), ElectrodynamicsCreativeTabs.MAIN)));
     public static final BulkDeferredHolder<Item, ItemVoltaic, SubtypeRod> ITEMS_ROD = new BulkDeferredHolder<>(
 	    SubtypeRod.values(), subtype -> ITEMS.register(subtype.tag(),
-		    () -> new ItemVoltaic(new Item.Properties(), ElectrodynamicsCreativeTabs.MAIN)));
+		    () -> new ItemVoltaic(itemProps(subtype.tag()), ElectrodynamicsCreativeTabs.MAIN)));
     public static final BulkDeferredHolder<Item, ItemVoltaic, SubtypeChromotographyCard> ITEMS_CHROMOTOGRAPHYCARD = new BulkDeferredHolder<>(
 	    SubtypeChromotographyCard.values(), subtype -> ITEMS.register(subtype.tag(),
-		    () -> new ItemVoltaic(new Item.Properties(), ElectrodynamicsCreativeTabs.MAIN)));
+		    () -> new ItemVoltaic(itemProps(subtype.tag()), ElectrodynamicsCreativeTabs.MAIN)));
     // public static final BulkDeferredHolder<Item, ItemUpgrade, SubtypeItemUpgrade>
     // ITEMS_UPGRADE = new BulkDeferredHolder<>(SubtypeItemUpgrade.values(), subtype
     // -> ITEMS.register(subtype.tag(), () -> new ItemUpgrade(new Item.Properties(),
@@ -238,164 +258,173 @@ public class ElectrodynamicsItems {
 	    SubtypeDrillHead.values(), subtype -> ITEMS.register(subtype.tag(), () -> new ItemDrillHead(subtype)));
 
     public static final DeferredHolder<Item, ItemVoltaic> ITEM_COAL_COKE = ITEMS.register("coalcoke",
-	    () -> new ItemVoltaic(new Item.Properties(), ElectrodynamicsCreativeTabs.MAIN));
+	    () -> new ItemVoltaic(itemProps("coalcoke"), ElectrodynamicsCreativeTabs.MAIN));
     public static final DeferredHolder<Item, ItemVoltaic> ITEM_SLAG = ITEMS.register("slag",
-	    () -> new ItemVoltaic(new Item.Properties(), ElectrodynamicsCreativeTabs.MAIN));
+	    () -> new ItemVoltaic(itemProps("slag"), ElectrodynamicsCreativeTabs.MAIN));
     public static final DeferredHolder<Item, ItemVoltaic> ITEM_SHEETPLASTIC = ITEMS.register("sheetplastic",
-	    () -> new ItemVoltaic(new Item.Properties().stacksTo(64), ElectrodynamicsCreativeTabs.MAIN));
+	    () -> new ItemVoltaic(itemProps("sheetplastic").stacksTo(64), ElectrodynamicsCreativeTabs.MAIN));
     public static final DeferredHolder<Item, ItemVoltaic> ITEM_RAWCOMPOSITEPLATING = ITEMS.register(
 	    "compositeplatingraw",
-	    () -> new ItemVoltaic(new Item.Properties().stacksTo(64), ElectrodynamicsCreativeTabs.MAIN));
+	    () -> new ItemVoltaic(itemProps("compositeplatingraw").stacksTo(64), ElectrodynamicsCreativeTabs.MAIN));
     public static final DeferredHolder<Item, ItemVoltaic> ITEM_COMPOSITEPLATING = ITEMS.register("compositeplating",
-	    () -> new ItemVoltaic(new Item.Properties().stacksTo(64), ElectrodynamicsCreativeTabs.MAIN));
+	    () -> new ItemVoltaic(itemProps("compositeplating").stacksTo(64), ElectrodynamicsCreativeTabs.MAIN));
     public static final DeferredHolder<Item, ItemBoneMeal> ITEM_MOLYBDENUMFERTILIZER = ITEMS.register(
 	    "molybdenumfertilizer",
-	    () -> new ItemBoneMeal(new Item.Properties().stacksTo(64), ElectrodynamicsCreativeTabs.MAIN));
+	    () -> new ItemBoneMeal(itemProps("molybdenumfertilizer").stacksTo(64), ElectrodynamicsCreativeTabs.MAIN));
     public static final DeferredHolder<Item, ItemVoltaic> ITEM_INSULATION = ITEMS.register("insulation",
-	    () -> new ItemVoltaic(new Item.Properties(), ElectrodynamicsCreativeTabs.MAIN));
+	    () -> new ItemVoltaic(itemProps("insulation"), ElectrodynamicsCreativeTabs.MAIN));
     public static final DeferredHolder<Item, ItemVoltaic> ITEM_CERAMICINSULATION = ITEMS.register("insulationceramic",
-	    () -> new ItemVoltaic(new Item.Properties(), ElectrodynamicsCreativeTabs.MAIN));
+	    () -> new ItemVoltaic(itemProps("insulationceramic"), ElectrodynamicsCreativeTabs.MAIN));
     public static final DeferredHolder<Item, ItemVoltaic> ITEM_COIL = ITEMS.register("coil",
-	    () -> new ItemVoltaic(new Item.Properties(), ElectrodynamicsCreativeTabs.MAIN));
+	    () -> new ItemVoltaic(itemProps("coil"), ElectrodynamicsCreativeTabs.MAIN));
     public static final DeferredHolder<Item, ItemVoltaic> ITEM_LAMINATEDCOIL = ITEMS.register("laminatedcoil",
-	    () -> new ItemVoltaic(new Item.Properties(), ElectrodynamicsCreativeTabs.MAIN));
+	    () -> new ItemVoltaic(itemProps("laminatedcoil"), ElectrodynamicsCreativeTabs.MAIN));
     public static final DeferredHolder<Item, ItemVoltaic> ITEM_TITANIUM_COIL = ITEMS.register("titaniumheatcoil",
-	    () -> new ItemVoltaic(new Item.Properties(), ElectrodynamicsCreativeTabs.MAIN));
+	    () -> new ItemVoltaic(itemProps("titaniumheatcoil"), ElectrodynamicsCreativeTabs.MAIN));
     public static final DeferredHolder<Item, ItemVoltaic> ITEM_MOTOR = ITEMS.register("motor",
-	    () -> new ItemVoltaic(new Item.Properties(), ElectrodynamicsCreativeTabs.MAIN));
+	    () -> new ItemVoltaic(itemProps("motor"), ElectrodynamicsCreativeTabs.MAIN));
     public static final DeferredHolder<Item, ItemVoltaic> ITEM_SOLARPANELPLATE = ITEMS.register("solarpanelplate",
-	    () -> new ItemVoltaic(new Item.Properties(), ElectrodynamicsCreativeTabs.MAIN));
+	    () -> new ItemVoltaic(itemProps("solarpanelplate"), ElectrodynamicsCreativeTabs.MAIN));
     public static final DeferredHolder<Item, ItemVoltaic> ITEM_PLASTIC_FIBERS = ITEMS.register("plasticfibers",
-	    () -> new ItemVoltaic(new Item.Properties().stacksTo(64), ElectrodynamicsCreativeTabs.MAIN));
+	    () -> new ItemVoltaic(itemProps("plasticfibers").stacksTo(64), ElectrodynamicsCreativeTabs.MAIN));
     public static final DeferredHolder<Item, ItemVoltaic> ITEM_MECHANICALVALVE = ITEMS.register("mechanicalvalve",
-	    () -> new ItemVoltaic(new Item.Properties().stacksTo(64), ElectrodynamicsCreativeTabs.MAIN));
+	    () -> new ItemVoltaic(itemProps("mechanicalvalve").stacksTo(64), ElectrodynamicsCreativeTabs.MAIN));
     public static final DeferredHolder<Item, ItemVoltaic> ITEM_PRESSUREGAGE = ITEMS.register("pressuregauge",
-	    () -> new ItemVoltaic(new Item.Properties().stacksTo(64), ElectrodynamicsCreativeTabs.MAIN));
+	    () -> new ItemVoltaic(itemProps("pressuregauge").stacksTo(64), ElectrodynamicsCreativeTabs.MAIN));
     public static final DeferredHolder<Item, ItemVoltaic> ITEM_FIBERGLASSSHEET = ITEMS.register("fiberglasssheet",
-	    () -> new ItemVoltaic(new Item.Properties().stacksTo(64), ElectrodynamicsCreativeTabs.MAIN));
+	    () -> new ItemVoltaic(itemProps("fiberglasssheet").stacksTo(64), ElectrodynamicsCreativeTabs.MAIN));
 
     public static final DeferredHolder<Item, ItemVoltaic> ITEM_BATTERY = ITEMS.register("battery",
 	    () -> new ItemElectric(
-		    (ElectricItemProperties) new ElectricItemProperties().capacity(1666666.66667)
+		    (ElectricItemProperties) electricProps("battery").capacity(1666666.66667)
 			    .extract(TransferPack.joulesVoltage(1666666.66667 / (120.0 * 20.0), 120))
 			    .receive(TransferPack.joulesVoltage(1666666.66667 / (120.0 * 20.0), 120))
 			    .setIsEnergyStorageOnly().stacksTo(1),
 		    ElectrodynamicsCreativeTabs.MAIN, item -> Items.AIR));
     public static final DeferredHolder<Item, ItemElectric> ITEM_LITHIUMBATTERY = ITEMS.register("lithiumbattery",
 	    () -> new ItemElectric(
-		    (ElectricItemProperties) new ElectricItemProperties().capacity(4 * 1666666.66667)
+		    (ElectricItemProperties) electricProps("lithiumbattery").capacity(4 * 1666666.66667)
 			    .extract(TransferPack.joulesVoltage(4 * 1666666.66667 / (120.0 * 20.0), 240))
 			    .receive(TransferPack.joulesVoltage(4 * 1666666.66667 / (120.0 * 20.0), 240))
 			    .setIsEnergyStorageOnly().stacksTo(1),
 		    ElectrodynamicsCreativeTabs.MAIN, item -> Items.AIR));
     public static final DeferredHolder<Item, ItemElectric> ITEM_CARBYNEBATTERY = ITEMS.register("carbynebattery",
 	    () -> new ItemElectric(
-		    (ElectricItemProperties) new ElectricItemProperties().capacity(8 * 1666666.66667)
+		    (ElectricItemProperties) electricProps("carbynebattery").capacity(8 * 1666666.66667)
 			    .extract(TransferPack.joulesVoltage(8 * 1666666.66667 / (120.0 * 20.0), 480))
 			    .receive(TransferPack.joulesVoltage(8 * 1666666.66667 / (120.0 * 20.0), 480))
 			    .setIsEnergyStorageOnly().stacksTo(1),
 		    ElectrodynamicsCreativeTabs.MAIN, item -> Items.AIR));
 
     public static final DeferredHolder<Item, ItemMultimeter> ITEM_MULTIMETER = ITEMS.register("multimeter",
-	    () -> new ItemMultimeter(new Item.Properties().stacksTo(1), ElectrodynamicsCreativeTabs.MAIN));
+	    () -> new ItemMultimeter(itemProps("multimeter").stacksTo(1), ElectrodynamicsCreativeTabs.MAIN));
 
     public static final DeferredHolder<Item, ItemElectricDrill> ITEM_ELECTRICDRILL = ITEMS.register("electricdrill",
 	    () -> new ItemElectricDrill(
-		    (ElectricItemProperties) new ElectricItemProperties().capacity(1666666.66667)
+		    (ElectricItemProperties) electricProps("electricdrill").capacity(1666666.66667)
 			    .extract(TransferPack.joulesVoltage(1666666.66667 / (120.0 * 20.0), 120))
 			    .receive(TransferPack.joulesVoltage(1666666.66667 / (120.0 * 20.0), 120)).stacksTo(1),
 		    ElectrodynamicsCreativeTabs.MAIN));
     public static final DeferredHolder<Item, ItemElectricChainsaw> ITEM_ELECTRICCHAINSAW = ITEMS.register(
 	    "electricchainsaw",
 	    () -> new ItemElectricChainsaw(
-		    (ElectricItemProperties) new ElectricItemProperties().capacity(1666666.66667)
+		    (ElectricItemProperties) electricProps("electricchainsaw").capacity(1666666.66667)
 			    .extract(TransferPack.joulesVoltage(1666666.66667 / (120.0 * 20.0), 120))
 			    .receive(TransferPack.joulesVoltage(1666666.66667 / (120.0 * 20.0), 120)).stacksTo(1),
 		    ElectrodynamicsCreativeTabs.MAIN));
     public static final DeferredHolder<Item, ItemElectricBaton> ITEM_ELECTRICBATON = ITEMS.register("electricbaton",
 	    () -> new ItemElectricBaton(
-		    (ElectricItemProperties) new ElectricItemProperties().capacity(1666666.66667 * 4)
+		    (ElectricItemProperties) electricProps("electricbaton").capacity(1666666.66667 * 4)
 			    .extract(TransferPack.joulesVoltage(4 * 1666666.66667 / (120.0 * 20.0), 240))
 			    .receive(TransferPack.joulesVoltage(4 * 1666666.66667 / (120.0 * 20.0), 240)).stacksTo(1),
 		    ElectrodynamicsCreativeTabs.MAIN));
     public static final DeferredHolder<Item, ItemRailgunKinetic> ITEM_KINETICRAILGUN = ITEMS
 	    .register("railgunkinetic",
-		    () -> new ItemRailgunKinetic((ElectricItemProperties) new ElectricItemProperties()
+		    () -> new ItemRailgunKinetic((ElectricItemProperties) electricProps("railgunkinetic")
 			    .capacity(1666666.66667 * 4).extract(TransferPack.joulesVoltage(4 * 1666666.66667, 240))
 			    .receive(TransferPack.joulesVoltage(4 * 1666666.66667 / (120.0 * 20.0), 240)).stacksTo(1),
 			    ElectrodynamicsCreativeTabs.MAIN));
     public static final DeferredHolder<Item, ItemRailgunPlasma> ITEM_PLASMARAILGUN = ITEMS
 	    .register("railgunplasma",
-		    () -> new ItemRailgunPlasma((ElectricItemProperties) new ElectricItemProperties()
+		    () -> new ItemRailgunPlasma((ElectricItemProperties) electricProps("railgunplasma")
 			    .capacity(1666666.66667 * 8).extract(TransferPack.joulesVoltage(8 * 1666666.66667, 480))
 			    .receive(TransferPack.joulesVoltage(8 * 1666666.66667 / (120.0 * 20.0), 480)).stacksTo(1),
 			    ElectrodynamicsCreativeTabs.MAIN));
     public static final DeferredHolder<Item, ItemSeismicScanner> ITEM_SEISMICSCANNER = ITEMS.register("seismicscanner",
 	    () -> new ItemSeismicScanner(
-		    (ElectricItemProperties) new ElectricItemProperties().capacity(1666666.66667)
+		    (ElectricItemProperties) electricProps("seismicscanner").capacity(1666666.66667)
 			    .extract(TransferPack.joulesVoltage(1666666.66667 / (120.0 * 20.0), 120))
 			    .receive(TransferPack.joulesVoltage(1666666.66667 / (120.0 * 20.0), 120)).stacksTo(1),
 		    ElectrodynamicsCreativeTabs.MAIN));
     public static final DeferredHolder<Item, ItemMechanizedCrossbow> ITEM_MECHANIZEDCROSSBOW = ITEMS.register(
 	    "mechanizedcrossbow",
 	    () -> new ItemMechanizedCrossbow(
-		    (ElectricItemProperties) new ElectricItemProperties().capacity(1666666.66667)
+		    (ElectricItemProperties) electricProps("mechanizedcrossbow").capacity(1666666.66667)
 			    .extract(TransferPack.joulesVoltage(1666666.66667 / (120.0 * 20.0), 120))
 			    .receive(TransferPack.joulesVoltage(1666666.66667 / (120.0 * 20.0), 120)).stacksTo(1),
 		    ElectrodynamicsCreativeTabs.MAIN));
 
     public static final DeferredHolder<Item, ItemCompositeArmor> ITEM_COMPOSITEHELMET = ITEMS
-	    .register("compositearmorhelmet", () -> new ItemCompositeArmor(Type.HELMET));
-    public static final DeferredHolder<Item, ItemCompositeArmor> ITEM_COMPOSITECHESTPLATE = ITEMS
-	    .register("compositearmorchestplate", () -> new ItemCompositeArmor(Type.CHESTPLATE));
-    public static final DeferredHolder<Item, ItemCompositeArmor> ITEM_COMPOSITELEGGINGS = ITEMS
-	    .register("compositearmorleggings", () -> new ItemCompositeArmor(Type.LEGGINGS));
+	    .register("compositearmorhelmet", () -> new ItemCompositeArmor(ArmorType.HELMET, "compositearmorhelmet"));
+    public static final DeferredHolder<Item, ItemCompositeArmor> ITEM_COMPOSITECHESTPLATE = ITEMS.register(
+	    "compositearmorchestplate", () -> new ItemCompositeArmor(ArmorType.CHESTPLATE, "compositearmorchestplate"));
+    public static final DeferredHolder<Item, ItemCompositeArmor> ITEM_COMPOSITELEGGINGS = ITEMS.register(
+	    "compositearmorleggings", () -> new ItemCompositeArmor(ArmorType.LEGGINGS, "compositearmorleggings"));
     public static final DeferredHolder<Item, ItemCompositeArmor> ITEM_COMPOSITEBOOTS = ITEMS
-	    .register("compositearmorboots", () -> new ItemCompositeArmor(Type.BOOTS));
+	    .register("compositearmorboots", () -> new ItemCompositeArmor(ArmorType.BOOTS, "compositearmorboots"));
 
     public static final DeferredHolder<Item, ItemRubberArmor> ITEM_RUBBERBOOTS = ITEMS.register("rubberboots",
-	    () -> new ItemRubberArmor(Type.BOOTS, new Item.Properties().stacksTo(1).durability(100000),
+	    () -> new ItemRubberArmor(ArmorType.BOOTS, itemProps("rubberboots").stacksTo(1).durability(100000),
 		    ElectrodynamicsCreativeTabs.MAIN));
 
     public static final DeferredHolder<Item, ItemNightVisionGoggles> ITEM_NIGHTVISIONGOGGLES = ITEMS.register(
 	    "nightvisiongoggles",
 	    () -> new ItemNightVisionGoggles(
-		    (ElectricItemProperties) new ElectricItemProperties().capacity(1666666.66667)
+		    (ElectricItemProperties) electricProps("nightvisiongoggles").capacity(1666666.66667)
 			    .extract(TransferPack.joulesVoltage(1666666.66667 / (120.0 * 20.0), 120))
 			    .receive(TransferPack.joulesVoltage(1666666.66667 / (120.0 * 20.0), 120)).stacksTo(1),
 		    ElectrodynamicsCreativeTabs.MAIN));
     public static final DeferredHolder<Item, ItemHydraulicBoots> ITEM_HYDRAULICBOOTS = ITEMS.register("hydraulicboots",
-	    ItemHydraulicBoots::new);
-    public static final DeferredHolder<Item, ItemJetpack> ITEM_JETPACK = ITEMS.register("jetpack", ItemJetpack::new);
+	    () -> new ItemHydraulicBoots("hydraulicboots"));
+    public static final DeferredHolder<Item, ItemJetpack> ITEM_JETPACK = ITEMS.register("jetpack",
+	    () -> new ItemJetpack("jetpack"));
     public static final DeferredHolder<Item, ItemServoLeggings> ITEM_SERVOLEGGINGS = ITEMS.register("servoleggings",
-	    () -> new ItemServoLeggings((ElectricItemProperties) new ElectricItemProperties().capacity(1666666.66667)
+	    () -> new ItemServoLeggings((ElectricItemProperties) electricProps("servoleggings").capacity(1666666.66667)
 		    .extract(TransferPack.joulesVoltage(1666666.66667 / (120.0 * 20.0), 120))
 		    .receive(TransferPack.joulesVoltage(1666666.66667 / (120.0 * 20.0), 120)).stacksTo(1)
 		    .fireResistant(), ElectrodynamicsCreativeTabs.MAIN));
 
     public static final DeferredHolder<Item, ItemCombatArmor> ITEM_COMBATHELMET = ITEMS.register("combatarmorhelmet",
-	    () -> new ItemCombatArmor(new ElectricItemProperties().capacity(1666666.66667)
+	    () -> new ItemCombatArmor(electricProps("combatarmorhelmet").capacity(1666666.66667)
 		    .extract(TransferPack.joulesVoltage(1666666.66667 / (120.0 * 20.0), 120))
 		    .receive(TransferPack.joulesVoltage(1666666.66667 / (120.0 * 20.0), 120)).stacksTo(1)
-		    .fireResistant(), Type.HELMET, ElectrodynamicsCreativeTabs.MAIN));
-    public static final DeferredHolder<Item, ItemCombatArmor> ITEM_COMBATCHESTPLATE = ITEMS.register(
-	    "combatarmorchestplate", () -> new ItemCombatArmor(new Item.Properties().stacksTo(1).fireResistant(),
-		    Type.CHESTPLATE, ElectrodynamicsCreativeTabs.MAIN));
+		    .fireResistant(), ArmorType.HELMET, ElectrodynamicsCreativeTabs.MAIN));
+    // GLIDER marker: 1.21.4 replacement for the removed canElytraFly hook; the
+    // combat chestplate
+    // keeps its jetpack-style flight through ItemJetpack.glideTick + this
+    // component.
+    public static final DeferredHolder<Item, ItemCombatArmor> ITEM_COMBATCHESTPLATE = ITEMS
+	    .register("combatarmorchestplate",
+		    () -> new ItemCombatArmor(
+			    itemProps("combatarmorchestplate").stacksTo(1).fireResistant()
+				    .component(DataComponents.GLIDER, Unit.INSTANCE),
+			    ArmorType.CHESTPLATE, ElectrodynamicsCreativeTabs.MAIN));
     public static final DeferredHolder<Item, ItemCombatArmor> ITEM_COMBATLEGGINGS = ITEMS.register(
 	    "combatarmorleggings",
-	    () -> new ItemCombatArmor(new ElectricItemProperties().capacity(1666666.66667)
+	    () -> new ItemCombatArmor(electricProps("combatarmorleggings").capacity(1666666.66667)
 		    .extract(TransferPack.joulesVoltage(1666666.66667 / (120.0 * 20.0), 120))
 		    .receive(TransferPack.joulesVoltage(1666666.66667 / (120.0 * 20.0), 120)).stacksTo(1)
-		    .fireResistant(), Type.LEGGINGS, ElectrodynamicsCreativeTabs.MAIN));
+		    .fireResistant(), ArmorType.LEGGINGS, ElectrodynamicsCreativeTabs.MAIN));
     public static final DeferredHolder<Item, ItemCombatArmor> ITEM_COMBATBOOTS = ITEMS.register("combatarmorboots",
-	    () -> new ItemCombatArmor(new Item.Properties().stacksTo(1), Type.BOOTS, ElectrodynamicsCreativeTabs.MAIN));
+	    () -> new ItemCombatArmor(itemProps("combatarmorboots").stacksTo(1), ArmorType.BOOTS,
+		    ElectrodynamicsCreativeTabs.MAIN));
 
     public static final DeferredHolder<Item, ItemCanister> ITEM_CANISTERREINFORCED = ITEMS.register(
 	    "canisterreinforced",
-	    () -> new ItemCanister(new Item.Properties().stacksTo(1), ElectrodynamicsCreativeTabs.MAIN));
-    public static final DeferredHolder<Item, ItemPortableCylinder> ITEM_PORTABLECYLINDER = ITEMS.register(
-	    "portablecylinder",
-	    () -> new ItemPortableCylinder(new Item.Properties().stacksTo(1), ElectrodynamicsCreativeTabs.MAIN));
+	    () -> new ItemCanister(itemProps("canisterreinforced").stacksTo(1), ElectrodynamicsCreativeTabs.MAIN));
+    public static final DeferredHolder<Item, ItemPortableCylinder> ITEM_PORTABLECYLINDER = ITEMS
+	    .register("portablecylinder", () -> new ItemPortableCylinder(itemProps("portablecylinder").stacksTo(1),
+		    ElectrodynamicsCreativeTabs.MAIN));
 
     @EventBusSubscriber(value = Dist.CLIENT, modid = Electrodynamics.ID)
     private static class ElectroCreativeRegistry {

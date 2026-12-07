@@ -21,10 +21,10 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.Sheets;
 import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.core.BlockPos;
-import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -74,7 +74,7 @@ public class HandlerQuarryArm extends AbstractLevelStageHandler {
 	float v1FrameDark = darkArmTexture.getV1();
 	Color colorFrameDark = new Color(armTexture.getPixelRGBA(0, 10, 10));
 
-	TextureAtlasSprite titaniumTexture = minecraft.getTextureAtlas(InventoryMenu.BLOCK_ATLAS)
+	TextureAtlasSprite titaniumTexture = minecraft.getTextureAtlas(TextureAtlas.LOCATION_BLOCKS)
 		.apply(SubtypeDrillHead.titanium.blockTextureLoc);
 	float u0Titanium = titaniumTexture.getU0();
 	float u1Titanium = titaniumTexture.getU1();
@@ -142,7 +142,7 @@ public class HandlerQuarryArm extends AbstractLevelStageHandler {
 		if (!frustum.isVisible(vec.shiftWhole(aabb)))
 		    return;
 
-		TextureAtlasSprite headText = minecraft.getTextureAtlas(InventoryMenu.BLOCK_ATLAS)
+		TextureAtlasSprite headText = minecraft.getTextureAtlas(TextureAtlas.LOCATION_BLOCKS)
 			.apply(headType.blockTextureLoc);
 		float u0Head = headText.getU0();
 		float u1Head = headText.getU1();
@@ -176,9 +176,9 @@ public class HandlerQuarryArm extends AbstractLevelStageHandler {
 
 	armsToRender.forEach((pos, data) -> {
 	    BakedModel wheelStill = Minecraft.getInstance().getModelManager()
-		    .getModel(ElectrodynamicsClientRegister.MODEL_QUARRYWHEEL_STILL);
+		    .getStandaloneModel(ElectrodynamicsClientRegister.MODEL_QUARRYWHEEL_STILL);
 	    BakedModel wheelRot = Minecraft.getInstance().getModelManager()
-		    .getModel(ElectrodynamicsClientRegister.MODEL_QUARRYWHEEL_ROT);
+		    .getStandaloneModel(ElectrodynamicsClientRegister.MODEL_QUARRYWHEEL_ROT);
 
 	    stack.pushPose();
 
@@ -282,7 +282,7 @@ public class HandlerQuarryArm extends AbstractLevelStageHandler {
 	    stack.popPose();
 	});
 
-	VertexConsumer lineBuilder = buffer.getBuffer(Sheets.translucentCullBlockSheet());
+	VertexConsumer lineBuilder = buffer.getBuffer(RenderType.entityTranslucent(TextureAtlas.LOCATION_BLOCKS));
 
 	armsToRender.forEach((pos, data) -> {
 	    BlockPos start = data.corners().get(0);
@@ -361,7 +361,7 @@ public class HandlerQuarryArm extends AbstractLevelStageHandler {
 
 	});
 
-	buffer.endBatch(Sheets.translucentCullBlockSheet());
+	buffer.endBatch(RenderType.entityTranslucent(TextureAtlas.LOCATION_BLOCKS));
 
 	stack.popPose();
     }

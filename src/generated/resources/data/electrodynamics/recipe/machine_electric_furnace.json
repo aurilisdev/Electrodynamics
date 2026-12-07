@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "C": {
-      "tag": "c:circuits/basic"
-    },
-    "M": {
-      "item": "electrodynamics:motor"
-    },
-    "S": {
-      "tag": "c:plates/steel"
-    }
+    "C": "#c:circuits/basic",
+    "M": "electrodynamics:motor",
+    "S": "#c:plates/steel"
   },
   "pattern": [
     "SSS",

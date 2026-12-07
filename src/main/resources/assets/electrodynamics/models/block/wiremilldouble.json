@@ -5,6 +5,7 @@
   "ambientocclusion" : "false",
   "render_type" : "cutout",
   "textures" : {
+    "all": "electrodynamics:block/model/wiremilldouble",
     "0" : "electrodynamics:block/model/wiremilldouble",
     "particle" : "voltaic:block/steelcasing"
   },

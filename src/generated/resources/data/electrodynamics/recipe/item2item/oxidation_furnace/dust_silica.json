@@ -5,15 +5,11 @@
   "iteminputs": [
     {
       "count": 1,
-      "ingredient": {
-        "tag": "c:sands"
-      }
+      "ingredient": "#c:sands"
     },
     {
       "count": 1,
-      "ingredient": {
-        "tag": "c:coal_coke"
-      }
+      "ingredient": "#c:coal_coke"
     }
   ],
   "output": {

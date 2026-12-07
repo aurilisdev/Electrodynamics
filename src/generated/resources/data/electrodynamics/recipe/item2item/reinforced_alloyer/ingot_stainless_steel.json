@@ -14,15 +14,11 @@
   "iteminputs": [
     {
       "count": 1,
-      "ingredient": {
-        "tag": "c:ingots/chromium"
-      }
+      "ingredient": "#c:ingots/chromium"
     },
     {
       "count": 34,
-      "ingredient": {
-        "tag": "c:ingots/steel"
-      }
+      "ingredient": "#c:ingots/steel"
     }
   ],
   "output": {

@@ -12,7 +12,7 @@ import electrodynamics.prefab.utilities.ElectroTextUtils;
 import electrodynamics.registers.ElectrodynamicsBlocks;
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.RecipeIngredientRole;
-import mezz.jei.api.recipe.RecipeType;
+import mezz.jei.api.recipe.types.IRecipeType;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
@@ -73,7 +73,7 @@ public class GasCollectorRecipeCategory extends AbstractRecipeCategory<PsuedoGas
     public static ItemStack INPUT_MACHINE = new ItemStack(
 	    ElectrodynamicsBlocks.BLOCKS_MACHINE.getValue(SubtypeMachine.gascollector));
 
-    public static final RecipeType<PsuedoGasCollectorRecipe> RECIPE_TYPE = RecipeType.create(Electrodynamics.ID,
+    public static final IRecipeType<PsuedoGasCollectorRecipe> RECIPE_TYPE = IRecipeType.create(Electrodynamics.ID,
 	    "gascollector", PsuedoGasCollectorRecipe.class);
 
     public GasCollectorRecipeCategory(IGuiHelper guiHelper) {

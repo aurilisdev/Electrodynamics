@@ -43,9 +43,8 @@ public class ChapterArmor extends Chapter {
     public void addData() {
 
 	// Jetpack
-	pageData.add(new TextWrapperObject(
-		ElectrodynamicsItems.ITEM_JETPACK.get().getDescription().copy().withStyle(ChatFormatting.BOLD))
-		.setCentered().setSeparateStart());
+	pageData.add(new TextWrapperObject(ElectroTextUtils.itemName(ElectrodynamicsItems.ITEM_JETPACK.get()).copy()
+		.withStyle(ChatFormatting.BOLD)).setCentered().setSeparateStart());
 	pageData.add(new ItemWrapperObject(7 + ScreenGuidebook.TEXT_WIDTH / 2 - 16, 10, 32, 32, 32, 2.0F,
 		ElectrodynamicsItems.ITEM_JETPACK.get()).onTooltip((graphics, xAxis, yAxis, screen) -> {
 		    if (JeiBuffer.isJeiInstalled()) {
@@ -72,9 +71,8 @@ public class ChapterArmor extends Chapter {
 	pageData.add(new TextWrapperObject(ElectroTextUtils.guidebook("chapter.armor.jetpack")).setSeparateStart());
 
 	// Hydraulic Boots
-	pageData.add(new TextWrapperObject(
-		ElectrodynamicsItems.ITEM_HYDRAULICBOOTS.get().getDescription().copy().withStyle(ChatFormatting.BOLD))
-		.setCentered().setNewPage());
+	pageData.add(new TextWrapperObject(ElectroTextUtils.itemName(ElectrodynamicsItems.ITEM_HYDRAULICBOOTS.get())
+		.copy().withStyle(ChatFormatting.BOLD)).setCentered().setNewPage());
 	pageData.add(new ItemWrapperObject(7 + ScreenGuidebook.TEXT_WIDTH / 2 - 16, 10, 32, 32, 32, 2.0F,
 		ElectrodynamicsItems.ITEM_HYDRAULICBOOTS.get()).onTooltip((graphics, xAxis, yAxis, screen) -> {
 		    if (JeiBuffer.isJeiInstalled()) {
@@ -102,9 +100,8 @@ public class ChapterArmor extends Chapter {
 		new TextWrapperObject(ElectroTextUtils.guidebook("chapter.armor.hydraulicboots")).setSeparateStart());
 
 	// Combat Helmet
-	pageData.add(new TextWrapperObject(
-		ElectrodynamicsItems.ITEM_COMBATHELMET.get().getDescription().copy().withStyle(ChatFormatting.BOLD))
-		.setCentered().setNewPage());
+	pageData.add(new TextWrapperObject(ElectroTextUtils.itemName(ElectrodynamicsItems.ITEM_COMBATHELMET.get())
+		.copy().withStyle(ChatFormatting.BOLD)).setCentered().setNewPage());
 	pageData.add(new ItemWrapperObject(7 + ScreenGuidebook.TEXT_WIDTH / 2 - 16, 10, 32, 32, 32, 2.0F,
 		ElectrodynamicsItems.ITEM_COMBATHELMET.get()).onTooltip((graphics, xAxis, yAxis, screen) -> {
 		    if (JeiBuffer.isJeiInstalled()) {
@@ -132,9 +129,8 @@ public class ChapterArmor extends Chapter {
 		new TextWrapperObject(ElectroTextUtils.guidebook("chapter.armor.combathelmet")).setSeparateStart());
 
 	// Combat Chestplate
-	pageData.add(new TextWrapperObject(
-		ElectrodynamicsItems.ITEM_COMBATCHESTPLATE.get().getDescription().copy().withStyle(ChatFormatting.BOLD))
-		.setCentered().setNewPage());
+	pageData.add(new TextWrapperObject(ElectroTextUtils.itemName(ElectrodynamicsItems.ITEM_COMBATCHESTPLATE.get())
+		.copy().withStyle(ChatFormatting.BOLD)).setCentered().setNewPage());
 	pageData.add(new ItemWrapperObject(7 + ScreenGuidebook.TEXT_WIDTH / 2 - 16, 10, 32, 32, 32, 2.0F,
 		ElectrodynamicsItems.ITEM_COMBATCHESTPLATE.get()).onTooltip((graphics, xAxis, yAxis, screen) -> {
 		    if (JeiBuffer.isJeiInstalled()) {
@@ -162,9 +158,8 @@ public class ChapterArmor extends Chapter {
 		new TextWrapperObject(ElectroTextUtils.guidebook("chapter.armor.combatchestplate")).setSeparateStart());
 
 	// Combat Leggings
-	pageData.add(new TextWrapperObject(
-		ElectrodynamicsItems.ITEM_COMBATLEGGINGS.get().getDescription().copy().withStyle(ChatFormatting.BOLD))
-		.setCentered().setNewPage());
+	pageData.add(new TextWrapperObject(ElectroTextUtils.itemName(ElectrodynamicsItems.ITEM_COMBATLEGGINGS.get())
+		.copy().withStyle(ChatFormatting.BOLD)).setCentered().setNewPage());
 	pageData.add(new ItemWrapperObject(7 + ScreenGuidebook.TEXT_WIDTH / 2 - 16, 10, 32, 32, 32, 2.0F,
 		ElectrodynamicsItems.ITEM_COMBATLEGGINGS.get()).onTooltip((graphics, xAxis, yAxis, screen) -> {
 		    if (JeiBuffer.isJeiInstalled()) {
@@ -192,9 +187,8 @@ public class ChapterArmor extends Chapter {
 		new TextWrapperObject(ElectroTextUtils.guidebook("chapter.armor.combatleggings")).setSeparateStart());
 
 	// Combat Boots
-	pageData.add(new TextWrapperObject(
-		ElectrodynamicsItems.ITEM_COMBATBOOTS.get().getDescription().copy().withStyle(ChatFormatting.BOLD))
-		.setCentered().setNewPage());
+	pageData.add(new TextWrapperObject(ElectroTextUtils.itemName(ElectrodynamicsItems.ITEM_COMBATBOOTS.get()).copy()
+		.withStyle(ChatFormatting.BOLD)).setCentered().setNewPage());
 
 	pageData.add(new ItemWrapperObject(7 + ScreenGuidebook.TEXT_WIDTH / 2 - 16, 10, 32, 32, 32, 2.0F,
 		ElectrodynamicsItems.ITEM_COMBATBOOTS.get()).onTooltip((graphics, xAxis, yAxis, screen) -> {

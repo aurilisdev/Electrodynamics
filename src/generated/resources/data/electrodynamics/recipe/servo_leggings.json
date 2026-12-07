@@ -2,21 +2,11 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "B": {
-      "item": "electrodynamics:battery"
-    },
-    "C": {
-      "tag": "c:circuits/basic"
-    },
-    "M": {
-      "item": "electrodynamics:motor"
-    },
-    "P": {
-      "tag": "c:plates/steel"
-    },
-    "W": {
-      "tag": "c:wires/insulated_copper"
-    }
+    "B": "electrodynamics:battery",
+    "C": "#c:circuits/basic",
+    "M": "electrodynamics:motor",
+    "P": "#c:plates/steel",
+    "W": "#c:wires/insulated_copper"
   },
   "pattern": [
     "PCP",

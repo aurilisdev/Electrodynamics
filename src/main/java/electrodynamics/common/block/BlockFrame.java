@@ -12,7 +12,10 @@ import electrodynamics.common.tile.machines.quarry.TileFrame;
 import electrodynamics.registers.ElectrodynamicsBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
@@ -20,6 +23,8 @@ import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -46,9 +51,9 @@ public class BlockFrame extends BaseEntityBlock {
 
     private final int type;
 
-    public BlockFrame(int type) {
+    public BlockFrame(int type, ResourceLocation id) {
 	super(Properties.ofFullCopy(Blocks.IRON_BLOCK).strength(3.5F).sound(SoundType.METAL).noOcclusion()
-		.requiresCorrectToolForDrops());
+		.requiresCorrectToolForDrops().setId(ResourceKey.create(Registries.BLOCK, id)));
 	registerDefaultState(stateDefinition.any()
 		.setValue(ElectrodynamicsBlockStates.QUARRY_FRAME_DECAY, Boolean.FALSE)
 		.setValue(VoltaicBlockStates.WATERLOGGED, false).setValue(VoltaicBlockStates.FACING, Direction.NORTH));
@@ -116,12 +121,12 @@ public class BlockFrame extends BaseEntityBlock {
     }
 
     @Override
-    public BlockState updateShape(BlockState stateIn, Direction facing, BlockState facingState, LevelAccessor worldIn,
-	    BlockPos currentPos, BlockPos facingPos) {
+    protected BlockState updateShape(BlockState stateIn, LevelReader level, ScheduledTickAccess tickAccess,
+	    BlockPos currentPos, Direction facing, BlockPos facingPos, BlockState facingState, RandomSource random) {
 	if (stateIn.getValue(VoltaicBlockStates.WATERLOGGED) == Boolean.TRUE) {
-	    worldIn.scheduleTick(currentPos, Fluids.WATER, Fluids.WATER.getTickDelay(worldIn));
+	    tickAccess.scheduleTick(currentPos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
 	}
-	return super.updateShape(stateIn, facing, facingState, worldIn, currentPos, facingPos);
+	return super.updateShape(stateIn, level, tickAccess, currentPos, facing, facingPos, facingState, random);
     }
 
     @Override

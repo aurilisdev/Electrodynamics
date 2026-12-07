@@ -12,39 +12,45 @@ import electrodynamics.registers.ElectrodynamicsArmorMaterials;
 import electrodynamics.registers.ElectrodynamicsCreativeTabs;
 import net.minecraft.ChatFormatting;
 import net.minecraft.Util;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ArmorItem;
-import net.minecraft.world.item.ArmorMaterial;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.level.Level;
 import voltaic.common.item.gear.ItemVoltaicArmor;
 import voltaic.registers.VoltaicDataComponentTypes;
 
 public class ItemCompositeArmor extends ItemVoltaicArmor {
 
-    public static final EnumMap<Type, Integer> DEFENSE_MAP = Util.make(new EnumMap<>(ArmorItem.Type.class), map -> {
-	map.put(Type.HELMET, 6);
-	map.put(Type.CHESTPLATE, 12);
-	map.put(Type.LEGGINGS, 16);
-	map.put(Type.BOOTS, 6);
+    public static final EnumMap<ArmorType, Integer> DEFENSE_MAP = Util.make(new EnumMap<>(ArmorType.class), map -> {
+	map.put(ArmorType.HELMET, 6);
+	map.put(ArmorType.CHESTPLATE, 12);
+	map.put(ArmorType.LEGGINGS, 16);
+	map.put(ArmorType.BOOTS, 6);
     });
 
     public static final ResourceLocation ARMOR_TEXTURE_LOCATION = Electrodynamics
 	    .rl("textures/model/armor/compositearmor.png");
 
-    public ItemCompositeArmor(Type slot) {
+    public ItemCompositeArmor(ArmorType slot, String name) {
 	super(ElectrodynamicsArmorMaterials.COMPOSITE_ARMOR, slot,
-		new Item.Properties().stacksTo(1).fireResistant().setNoRepair().durability(2000),
+		// 1.21.4: setNoRepair() removed; the material's empty repair tag makes the
+		// armor
+		// unrepairable, and durability now scales per type from the material record.
+		// Items need their registry key on the properties for description and model
+		// lookups.
+		new Item.Properties().stacksTo(1).fireResistant().durability(2000)
+			.setId(ResourceKey.create(Registries.ITEM, Electrodynamics.rl(name))),
 		ElectrodynamicsCreativeTabs.MAIN);
     }
 
@@ -67,19 +73,9 @@ public class ItemCompositeArmor extends ItemVoltaicArmor {
     }
 
     @Override
-    public boolean isValidRepairItem(ItemStack toRepair, ItemStack repair) {
-	return false;
-    }
-
-    @Override
-    public boolean isEnchantable(ItemStack stack) {
-	return false;
-    }
-
-    @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flagIn) {
 	super.appendHoverText(stack, context, tooltip, flagIn);
-	if (((ArmorItem) stack.getItem()).getEquipmentSlot() == EquipmentSlot.CHEST) {
+	if (((ItemVoltaicArmor) stack.getItem()).getEquipmentSlot() == EquipmentSlot.CHEST) {
 	    staticAppendHoverText(stack, context, tooltip, flagIn);
 	}
     }
@@ -96,12 +92,6 @@ public class ItemCompositeArmor extends ItemVoltaicArmor {
     public void onWearingTick(ItemStack stack, Level world, Player player, int slotId, boolean isSelected) {
 	super.onWearingTick(stack, world, player, slotId, isSelected);
 	player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 20));
-    }
-
-    @Override
-    public @Nullable ResourceLocation getArmorTexture(ItemStack stack, Entity entity, EquipmentSlot slot,
-	    ArmorMaterial.Layer layer, boolean innerModel) {
-	return ARMOR_TEXTURE_LOCATION;
     }
 
     @Override

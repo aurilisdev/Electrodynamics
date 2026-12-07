@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "S": {
-      "tag": "c:plates/stainlesssteel"
-    },
-    "V": {
-      "item": "electrodynamics:mechanicalvalve"
-    }
+    "S": "#c:plates/stainlesssteel",
+    "V": "electrodynamics:mechanicalvalve"
   },
   "pattern": [
     "V",

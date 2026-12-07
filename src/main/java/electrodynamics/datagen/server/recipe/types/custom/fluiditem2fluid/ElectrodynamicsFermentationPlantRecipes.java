@@ -3,6 +3,7 @@ package electrodynamics.datagen.server.recipe.types.custom.fluiditem2fluid;
 import electrodynamics.Electrodynamics;
 import electrodynamics.common.recipe.categories.fluiditem2fluid.specificmachines.FermentationPlantRecipe;
 import electrodynamics.registers.ElectrodynamicsFluids;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.item.ItemStack;
@@ -29,10 +30,10 @@ public class ElectrodynamicsFermentationPlantRecipes extends AbstractRecipeGener
     }
 
     @Override
-    public void addRecipes(RecipeOutput output) {
+    public void addRecipes(RecipeOutput output, HolderLookup.Provider registries) {
 
 	newRecipe(new FluidStack(ElectrodynamicsFluids.FLUID_ETHANOL, 100), 0, 2000, 20.0, "ethanol_from_carrots",
-		modID)
+		modID, registries)
 		//
 		.addFluidTagInput(FluidTags.WATER, 1000)
 		//
@@ -41,7 +42,7 @@ public class ElectrodynamicsFermentationPlantRecipes extends AbstractRecipeGener
 		.save(output);
 
 	newRecipe(new FluidStack(ElectrodynamicsFluids.FLUID_ETHANOL, 100), 0, 2000, 20.0, "ethanol_from_melon_slices",
-		modID)
+		modID, registries)
 		//
 		.addFluidTagInput(FluidTags.WATER, 1000)
 		//
@@ -50,7 +51,7 @@ public class ElectrodynamicsFermentationPlantRecipes extends AbstractRecipeGener
 		.save(output);
 
 	newRecipe(new FluidStack(ElectrodynamicsFluids.FLUID_ETHANOL, 100), 0, 2000, 20.0, "ethanol_from_mushrooms",
-		modID)
+		modID, registries)
 		//
 		.addFluidTagInput(FluidTags.WATER, 1000)
 		//
@@ -59,7 +60,7 @@ public class ElectrodynamicsFermentationPlantRecipes extends AbstractRecipeGener
 		.save(output);
 
 	newRecipe(new FluidStack(ElectrodynamicsFluids.FLUID_ETHANOL, 100), 0, 2000, 20.0, "ethanol_from_potatos",
-		modID)
+		modID, registries)
 		//
 		.addFluidTagInput(FluidTags.WATER, 1000)
 		//
@@ -68,7 +69,7 @@ public class ElectrodynamicsFermentationPlantRecipes extends AbstractRecipeGener
 		.save(output);
 
 	newRecipe(new FluidStack(ElectrodynamicsFluids.FLUID_ETHANOL, 100), 0, 2000, 20.0, "ethanol_from_pumpkins",
-		modID)
+		modID, registries)
 		//
 		.addFluidTagInput(FluidTags.WATER, 1000)
 		//
@@ -76,7 +77,8 @@ public class ElectrodynamicsFermentationPlantRecipes extends AbstractRecipeGener
 		//
 		.save(output);
 
-	newRecipe(new FluidStack(ElectrodynamicsFluids.FLUID_ETHANOL, 100), 0, 2000, 20.0, "ethanol_from_seeds", modID)
+	newRecipe(new FluidStack(ElectrodynamicsFluids.FLUID_ETHANOL, 100), 0, 2000, 20.0, "ethanol_from_seeds", modID,
+		registries)
 		//
 		.addFluidTagInput(FluidTags.WATER, 1000)
 		//
@@ -85,7 +87,7 @@ public class ElectrodynamicsFermentationPlantRecipes extends AbstractRecipeGener
 		.save(output);
 
 	newRecipe(new FluidStack(ElectrodynamicsFluids.FLUID_ETHANOL, 100), 0, 2000, 20.0, "ethanol_from_sugar_cane",
-		modID)
+		modID, registries)
 		//
 		.addFluidTagInput(FluidTags.WATER, 1000)
 		//
@@ -93,7 +95,8 @@ public class ElectrodynamicsFermentationPlantRecipes extends AbstractRecipeGener
 		//
 		.save(output);
 
-	newRecipe(new FluidStack(ElectrodynamicsFluids.FLUID_ETHANOL, 100), 0, 2000, 20.0, "ethanol_from_wheat", modID)
+	newRecipe(new FluidStack(ElectrodynamicsFluids.FLUID_ETHANOL, 100), 0, 2000, 20.0, "ethanol_from_wheat", modID,
+		registries)
 		//
 		.addFluidTagInput(FluidTags.WATER, 1000)
 		//
@@ -104,10 +107,10 @@ public class ElectrodynamicsFermentationPlantRecipes extends AbstractRecipeGener
     }
 
     public FluidItem2FluidBuilder<FermentationPlantRecipe> newRecipe(FluidStack stack, float xp, int ticks,
-	    double usagePerTick, String name, String group) {
+	    double usagePerTick, String name, String group, HolderLookup.Provider registries) {
 	return new FluidItem2FluidBuilder<>(FermentationPlantRecipe::new, stack,
 		BaseRecipeBuilder.RecipeCategory.FLUID_ITEM_2_FLUID, modID, "fermentation_plant/" + name, group, xp,
-		ticks, usagePerTick);
+		ticks, usagePerTick, registries);
     }
 
 }

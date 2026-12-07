@@ -14,15 +14,11 @@
   "iteminputs": [
     {
       "count": 1,
-      "ingredient": {
-        "tag": "c:ingots/aluminum"
-      }
+      "ingredient": "#c:ingots/aluminum"
     },
     {
       "count": 1,
-      "ingredient": {
-        "tag": "c:dusts/saltpeter"
-      }
+      "ingredient": "#c:dusts/saltpeter"
     }
   ],
   "output": {

@@ -1,6 +1,5 @@
 {
 	"parent": "item/handheld",
-	"textures": {
-		"layer0": "electrodynamics:item/hammer"
+	"textures": {"particle": "electrodynamics:item/hammer", "layer0": "electrodynamics:item/hammer"
 	}
 }

@@ -18,21 +18,23 @@ import electrodynamics.registers.ElectrodynamicsGases;
 import net.minecraft.ChatFormatting;
 import net.minecraft.Util;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
-import net.minecraft.world.entity.Entity;
+import net.minecraft.util.Unit;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ArmorItem;
-import net.minecraft.world.item.ArmorMaterial;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.network.PacketDistributor;
@@ -51,11 +53,11 @@ public class ItemJetpack extends ItemVoltaicArmor {
 
     // public static final Fluid EMPTY_FLUID = Fluids.EMPTY;
 
-    public static final EnumMap<Type, Integer> DEFENSE_MAP = Util.make(new EnumMap<>(ArmorItem.Type.class), map -> {
-	map.put(Type.HELMET, 0);
-	map.put(Type.CHESTPLATE, 1);
-	map.put(Type.LEGGINGS, 0);
-	map.put(Type.BOOTS, 0);
+    public static final EnumMap<ArmorType, Integer> DEFENSE_MAP = Util.make(new EnumMap<>(ArmorType.class), map -> {
+	map.put(ArmorType.HELMET, 0);
+	map.put(ArmorType.CHESTPLATE, 1);
+	map.put(ArmorType.LEGGINGS, 0);
+	map.put(ArmorType.BOOTS, 0);
     });
 
     public static final int MAX_CAPACITY = 30000;
@@ -66,7 +68,7 @@ public class ItemJetpack extends ItemVoltaicArmor {
     public static final int MAX_PRESSURE = 4;
     public static final int MAX_TEMPERATURE = Gas.ROOM_TEMPERATURE;
 
-    private static final ResourceLocation ARMOR_TEXTURE_LOCATION = Electrodynamics
+    public static final ResourceLocation ARMOR_TEXTURE_LOCATION = Electrodynamics
 	    .rl("textures/model/armor/jetpack.png");
 
     public static final float OFFSET = 0.1F;
@@ -74,8 +76,16 @@ public class ItemJetpack extends ItemVoltaicArmor {
     public static final String DELTA_Y_KEY = "prevdeltay";
     public static final String WAS_HURT_KEY = "washurt";
 
-    public ItemJetpack() {
-	super(ElectrodynamicsArmorMaterials.JETPACK, Type.CHESTPLATE, new Item.Properties().stacksTo(1),
+    public ItemJetpack(String name) {
+	// GLIDER: 1.21.4 replacement for the removed canElytraFly hook - the marker
+	// component on
+	// a matching EQUIPPABLE slot is what lets LivingEntity.canGlide() accept this
+	// item.
+	// MC 1.21.4: items need their registry key on the properties for description
+	// and model lookups.
+	super(ElectrodynamicsArmorMaterials.JETPACK, ArmorType.CHESTPLATE,
+		new Item.Properties().stacksTo(1).component(DataComponents.GLIDER, Unit.INSTANCE)
+			.setId(ResourceKey.create(Registries.ITEM, Electrodynamics.rl(name))),
 		ElectrodynamicsCreativeTabs.MAIN);
     }
 
@@ -162,6 +172,7 @@ public class ItemJetpack extends ItemVoltaicArmor {
     public void onWearingTick(ItemStack stack, Level level, Player player, int slotId, boolean isSelected) {
 	super.onWearingTick(stack, level, player, slotId, isSelected);
 	wearingTick(stack, level, player, OFFSET, false);
+	glideTick(stack, level, player);
     }
 
     public static void wearingTick(ItemStack stack, Level world, Player player, float particleZ, boolean isCombat) {
@@ -176,7 +187,7 @@ public class ItemJetpack extends ItemVoltaicArmor {
 	    return;
 	}
 
-	if (!(stack.getItem() instanceof ArmorItem item) || item.getEquipmentSlot() != EquipmentSlot.CHEST) {
+	if (!(stack.getItem() instanceof ItemVoltaicArmor item) || item.getEquipmentSlot() != EquipmentSlot.CHEST) {
 	    sendPacket(player, false, player.getDeltaMovement().y);
 	    return;
 	}
@@ -243,16 +254,6 @@ public class ItemJetpack extends ItemVoltaicArmor {
     }
 
     @Override
-    public boolean isEnchantable(ItemStack stack) {
-	return false;
-    }
-
-    @Override
-    public boolean isValidRepairItem(ItemStack stack1, ItemStack stack2) {
-	return false;
-    }
-
-    @Override
     public boolean isBarVisible(ItemStack stack) {
 	return staticIsBarVisible(stack);
     }
@@ -293,9 +294,31 @@ public class ItemJetpack extends ItemVoltaicArmor {
 	return gas -> gas.getGas().equals(ElectrodynamicsGases.HYDROGEN.value());
     }
 
-    @Override
-    public boolean canElytraFly(ItemStack stack, LivingEntity entity) {
-	return staticCanElytraFly(stack, entity);
+    /**
+     * 1.21.4: NeoForge's canElytraFly/elytraFlightTick item hooks were removed;
+     * gliding is now enabled per item via the GLIDER data component (added to these
+     * properties), and the old per-flight tick counter no longer exists. This runs
+     * from onWearingTick while equipped: the mode/gas gating that canElytraFly
+     * applied is enforced here by cancelling an invalid glide, and the game event /
+     * hydrogen drain keep their old every-10/20-tick cadence, now aligned to the
+     * entity tick count instead of a per-session counter.
+     */
+    public static void glideTick(ItemStack stack, Level level, Player player) {
+	if (level.isClientSide || !player.isFallFlying())
+	    return;
+
+	if (!staticCanElytraFly(stack, player)) {
+	    player.stopFallFlying();
+	    return;
+	}
+
+	int tick = player.tickCount;
+	if (tick % 10 == 0) {
+	    if (tick % 20 == 0) {
+		drainHydrogen(stack);
+	    }
+	    player.gameEvent(net.minecraft.world.level.gameevent.GameEvent.ELYTRA_GLIDE);
+	}
     }
 
     public static boolean staticCanElytraFly(ItemStack stack, LivingEntity entity) {
@@ -311,26 +334,6 @@ public class ItemJetpack extends ItemVoltaicArmor {
 
 	return handler.getGasInTank(0).getAmount() >= ItemJetpack.USAGE_PER_TICK;
 
-    }
-
-    @Override
-    public boolean elytraFlightTick(ItemStack stack, LivingEntity entity, int flightTicks) {
-	return staticElytraFlightTick(stack, entity, flightTicks);
-    }
-
-    public static boolean staticElytraFlightTick(ItemStack stack, LivingEntity entity, int flightTicks) {
-	if (entity.level().isClientSide)
-	    return true;
-	int nextFlightTick = flightTicks + 1;
-	if (nextFlightTick % 10 == 0) {
-	    if (nextFlightTick % 20 == 0) {
-
-		drainHydrogen(stack);
-
-	    }
-	    entity.gameEvent(net.minecraft.world.level.gameevent.GameEvent.ELYTRA_GLIDE);
-	}
-	return true;
     }
 
     protected static double moveWithJetpack(double speed, double termVelocity, Player player, ItemStack jetpack) {
@@ -446,10 +449,4 @@ public class ItemJetpack extends ItemVoltaicArmor {
      * 
      * }
      */
-
-    @Override
-    public @Nullable ResourceLocation getArmorTexture(ItemStack stack, Entity entity, EquipmentSlot slot,
-	    ArmorMaterial.Layer layer, boolean innerModel) {
-	return ARMOR_TEXTURE_LOCATION;
-    }
 }

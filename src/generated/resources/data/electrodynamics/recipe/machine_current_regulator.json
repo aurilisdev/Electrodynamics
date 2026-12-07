@@ -2,21 +2,11 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "A": {
-      "tag": "c:plates/aluminum"
-    },
-    "C": {
-      "tag": "c:circuits/basic"
-    },
-    "D": {
-      "item": "electrodynamics:downgradetransformer"
-    },
-    "S": {
-      "tag": "c:plates/steel"
-    },
-    "U": {
-      "item": "electrodynamics:upgradetransformer"
-    }
+    "A": "#c:plates/aluminum",
+    "C": "#c:circuits/basic",
+    "D": "electrodynamics:downgradetransformer",
+    "S": "#c:plates/steel",
+    "U": "electrodynamics:upgradetransformer"
   },
   "pattern": [
     "SAS",

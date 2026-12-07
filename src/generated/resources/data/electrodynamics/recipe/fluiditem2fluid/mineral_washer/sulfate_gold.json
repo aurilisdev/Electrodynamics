@@ -10,9 +10,7 @@
   "iteminputs": [
     {
       "count": 1,
-      "ingredient": {
-        "tag": "minecraft:gold_ores"
-      }
+      "ingredient": "#minecraft:gold_ores"
     }
   ],
   "output": {

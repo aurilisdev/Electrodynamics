@@ -10,9 +10,7 @@
   "iteminputs": [
     {
       "count": 1,
-      "ingredient": {
-        "tag": "c:ores/molybdenum"
-      }
+      "ingredient": "#c:ores/molybdenum"
     }
   ],
   "output": {

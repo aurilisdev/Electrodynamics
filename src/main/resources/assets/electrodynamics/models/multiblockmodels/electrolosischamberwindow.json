@@ -2,7 +2,6 @@
   "loader": "voltaic:voltaicmultiblockmodelloader",
   "parent": "minecraft:block/cube_all",
   "render_type": "minecraft:cutout",
-  "textures": {
-    "all": "electrodynamics:block/multiblock/electrolosischamberwindow"
+  "textures": {"particle": "electrodynamics:block/multiblock/electrolosischamberwindow", "all": "electrodynamics:block/multiblock/electrolosischamberwindow"
   }
 }

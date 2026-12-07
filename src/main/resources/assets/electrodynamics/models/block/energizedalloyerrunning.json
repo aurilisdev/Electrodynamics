@@ -3,6 +3,7 @@
 	"parent": "block/cube_all",
 	"texture_size": [128, 128],
 	"textures": {
+		"all": "electrodynamics:block/model/energizedalloyerrunning",
 		"0": "electrodynamics:block/model/energizedalloyerrunning",
 		"particle" : "voltaic:block/steelcasing"
 	},

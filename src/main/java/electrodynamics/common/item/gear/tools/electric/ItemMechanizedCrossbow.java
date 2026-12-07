@@ -17,7 +17,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.SlotAccess;
 import net.minecraft.world.entity.player.Inventory;
@@ -78,17 +78,17 @@ public class ItemMechanizedCrossbow extends ProjectileWeaponItem implements IIte
     }
 
     @Override
-    public InteractionResultHolder<ItemStack> use(Level world, Player player, InteractionHand hand) {
+    public InteractionResult use(Level world, Player player, InteractionHand hand) {
 	ItemStack crossbow = player.getItemInHand(hand);
 
 	if (world.isClientSide)
-	    return InteractionResultHolder.pass(crossbow);
+	    return InteractionResult.PASS;
 
 	ItemMechanizedCrossbow mechanized = (ItemMechanizedCrossbow) crossbow.getItem();
 	if (mechanized.getJoulesStored(crossbow) < JOULES_PER_SHOT) {
 	    world.playSound(null, player.blockPosition(), ElectrodynamicsSounds.SOUND_RAILGUNKINETIC_NOAMMO.get(),
 		    SoundSource.PLAYERS, 1, 1);
-	    return InteractionResultHolder.pass(crossbow);
+	    return InteractionResult.PASS;
 	}
 
 	ItemStack arrow = getAmmo(player);
@@ -97,7 +97,7 @@ public class ItemMechanizedCrossbow extends ProjectileWeaponItem implements IIte
 	if (arrow.isEmpty()) {
 	    world.playSound(null, player.blockPosition(), ElectrodynamicsSounds.SOUND_RAILGUNKINETIC_NOAMMO.get(),
 		    SoundSource.PLAYERS, 1, 1);
-	    return InteractionResultHolder.pass(crossbow);
+	    return InteractionResult.PASS;
 	}
 
 	mechanized.extractPower(crossbow, JOULES_PER_SHOT, false);
@@ -122,12 +122,7 @@ public class ItemMechanizedCrossbow extends ProjectileWeaponItem implements IIte
 	world.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.CROSSBOW_SHOOT,
 		SoundSource.PLAYERS, 1.0F, 1);
 
-	return InteractionResultHolder.pass(crossbow);
-    }
-
-    @Override
-    public boolean isEnchantable(ItemStack stack) {
-	return false;
+	return InteractionResult.PASS;
     }
 
     private static AbstractArrow getArrow(Level world, LivingEntity entity, ItemStack crossbow, ItemStack ammo) {

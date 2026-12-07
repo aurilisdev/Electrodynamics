@@ -4,9 +4,7 @@
   "cookingtime": 200,
   "experience": 0.0,
   "group": "electrodynamics",
-  "ingredient": {
-    "tag": "c:dusts/netherite_scrap"
-  },
+  "ingredient": "#c:dusts/netherite_scrap",
   "result": {
     "count": 1,
     "id": "minecraft:netherite_scrap"

@@ -7,6 +7,7 @@ import javax.annotation.Nullable;
 import electrodynamics.common.block.subtype.SubtypeMachine;
 import electrodynamics.common.inventory.container.tile.ContainerElectricFurnace;
 import electrodynamics.common.settings.ElectrodynamicsConfig;
+import electrodynamics.prefab.utilities.RecipeUtils;
 import electrodynamics.registers.ElectrodynamicsSounds;
 import electrodynamics.registers.ElectrodynamicsTiles;
 import net.minecraft.core.BlockPos;
@@ -97,10 +98,7 @@ public class TileElectricFurnace extends GenericTile implements ITickableSound {
 	    component.usage(0.0, procNumber);
 	    return false;
 	}
-	cachedRecipes = level.getRecipeManager().getAllRecipesFor(RecipeType.SMELTING);
-	if (cachedRecipes == null) {
-	    return false;
-	}
+	cachedRecipes = RecipeUtils.getAllRecipes(level, RecipeType.SMELTING);
 
 	SmeltingRecipe[] pCachedRecipe = cachedRecipe;
 	if (pCachedRecipe == null) {
@@ -137,7 +135,8 @@ public class TileElectricFurnace extends GenericTile implements ITickableSound {
 	    return false;
 
 	ItemStack output = inv.getOutputContents().get(procNumber);
-	ItemStack result = pCachedRecipe[procNumber].getResultItem(level.registryAccess());
+	ItemStack result = pCachedRecipe[procNumber].assemble(new SingleRecipeInput(ItemStack.EMPTY),
+		level.registryAccess());
 	return (output.isEmpty() || output.getItem() == result.getItem())
 		&& output.getCount() + result.getCount() <= output.getMaxStackSize();
 
@@ -151,7 +150,8 @@ public class TileElectricFurnace extends GenericTile implements ITickableSound {
 	if (pCachedRecipe == null)
 	    return;
 
-	ItemStack result = pCachedRecipe[procNumber].getResultItem(level.registryAccess());
+	ItemStack result = pCachedRecipe[procNumber].assemble(new SingleRecipeInput(ItemStack.EMPTY),
+		level.registryAccess());
 	int index = inv.getOutputSlots().get(procNumber);
 	if (!output.isEmpty()) {
 	    output.setCount(output.getCount() + result.getCount());
@@ -163,8 +163,8 @@ public class TileElectricFurnace extends GenericTile implements ITickableSound {
 	inv.setItem(inv.getInputSlotsForProcessor(procNumber).get(0), input.copy());
 	for (ItemStack stack : inv.getUpgradeContents()) {
 	    if (!stack.isEmpty() && ((ItemUpgrade) stack.getItem()).subtype == SubtypeItemUpgrade.experience) {
-		stack.set(VoltaicDataComponentTypes.XP, stack.getOrDefault(VoltaicDataComponentTypes.XP, 0.0)
-			+ pCachedRecipe[procNumber].getExperience());
+		stack.set(VoltaicDataComponentTypes.XP,
+			stack.getOrDefault(VoltaicDataComponentTypes.XP, 0.0) + pCachedRecipe[procNumber].experience());
 		break;
 	    }
 	}

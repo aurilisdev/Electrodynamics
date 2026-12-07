@@ -4,9 +4,7 @@
   "iteminputs": [
     {
       "count": 1,
-      "ingredient": {
-        "tag": "c:ingots/bronze"
-      }
+      "ingredient": "#c:ingots/bronze"
     }
   ],
   "output": {

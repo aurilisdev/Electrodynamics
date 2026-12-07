@@ -5,21 +5,19 @@ import javax.annotation.Nullable;
 import electrodynamics.common.tile.machines.chemicalreactor.TileChemicalReactor;
 import electrodynamics.registers.ElectrodynamicsBlocks;
 import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
-import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.phys.HitResult;
 import voltaic.common.block.states.VoltaicBlockStates;
 import voltaic.common.block.voxelshapes.VoxelShapeProvider;
 import voltaic.prefab.block.GenericMachineBlock;
 
 public class BlockChemicalReactor extends GenericMachineBlock {
-    public BlockChemicalReactor() {
-	super(TileChemicalReactor::new, VoxelShapeProvider.DEFAULT);
+    public BlockChemicalReactor(ResourceLocation id) {
+	super(TileChemicalReactor::new, VoxelShapeProvider.DEFAULT, id);
     }
 
     @Override
@@ -29,14 +27,11 @@ public class BlockChemicalReactor extends GenericMachineBlock {
     }
 
     @Override
-    public ItemStack getCloneItemStack(BlockState state, HitResult target, LevelReader level, BlockPos pos,
-	    Player player) {
-	ItemStack stack = super.getCloneItemStack(state, target, level, pos, player);
-	BlockEntity tile = level.getBlockEntity(pos);
-	if (tile != null) {
-	    tile.saveToItem(stack, level.registryAccess());
-	}
-	return stack;
+    protected ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state,
+	    boolean includeComponents) {
+	// NOTE: BlockEntity.saveToItem(ItemStack, HolderLookup.Provider) was removed in
+	// 1.21.4, so block-entity data is no longer copied onto the cloned stack here.
+	return super.getCloneItemStack(level, pos, state, includeComponents);
     }
 
     @Override

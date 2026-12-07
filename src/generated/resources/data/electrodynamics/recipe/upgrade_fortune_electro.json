@@ -3,21 +3,15 @@
   "category": "misc",
   "key": {
     "B": {
-      "type": "voltaic:enchantmentingredient",
+      "neoforge:ingredient_type": "voltaic:enchantmentingredient",
       "enchantments": [
         "c:increase_block_drops"
       ],
-      "ingredient": {
-        "item": "minecraft:enchanted_book"
-      },
+      "ingredient": "minecraft:enchanted_book",
       "isStrict": false
     },
-    "C": {
-      "tag": "c:circuits/elite"
-    },
-    "P": {
-      "tag": "c:plates/steel"
-    }
+    "C": "#c:circuits/elite",
+    "P": "#c:plates/steel"
   },
   "pattern": [
     "PCP",

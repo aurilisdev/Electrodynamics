@@ -3,6 +3,7 @@
 	"parent": "block/cube_all",
 	"texture_size": [128, 128],
 	"textures": {
+		"all": "electrodynamics:block/model/mineralgrindertriple",
 		"0": "electrodynamics:block/model/mineralgrindertriple",
 		"particle": "voltaic:block/steelcasing"
 	},

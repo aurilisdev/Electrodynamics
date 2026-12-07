@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "C": {
-      "item": "minecraft:cauldron"
-    },
-    "G": {
-      "tag": "c:glass_blocks"
-    },
-    "S": {
-      "tag": "c:plates/steel"
-    }
+    "C": "minecraft:cauldron",
+    "G": "#c:glass_blocks",
+    "S": "#c:plates/steel"
   },
   "pattern": [
     "SGS",

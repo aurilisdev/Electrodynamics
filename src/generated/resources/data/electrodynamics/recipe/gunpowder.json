@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "c:dusts/sulfur"
-    },
-    {
-      "tag": "c:dusts/saltpeter"
-    },
-    {
-      "tag": "minecraft:coals"
-    }
+    "#c:dusts/sulfur",
+    "#c:dusts/saltpeter",
+    "#minecraft:coals"
   ],
   "result": {
     "count": 6,

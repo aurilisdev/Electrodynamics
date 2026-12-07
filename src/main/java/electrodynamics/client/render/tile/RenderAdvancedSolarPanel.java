@@ -51,7 +51,8 @@ public class RenderAdvancedSolarPanel extends AbstractTileRenderer<TileAdvancedS
 
 	matrixStackIn.scale(2, 2, 2);
 
-	BakedModel ibakedmodel = getModel(ElectrodynamicsClientRegister.MODEL_ADVSOLARTOP);
+	BakedModel ibakedmodel = minecraft().getModelManager()
+		.getStandaloneModel(ElectrodynamicsClientRegister.MODEL_ADVSOLARTOP);
 
 	RenderingUtils.renderModel(ibakedmodel, RenderType.solid(), matrixStackIn, bufferIn, combinedLightIn,
 		combinedOverlayIn);

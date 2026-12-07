@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "A": {
-      "tag": "c:plates/aluminum"
-    },
-    "C": {
-      "tag": "c:circuits/basic"
-    },
-    "P": {
-      "item": "minecraft:sticky_piston"
-    }
+    "A": "#c:plates/aluminum",
+    "C": "#c:circuits/basic",
+    "P": "minecraft:sticky_piston"
   },
   "pattern": [
     "C",

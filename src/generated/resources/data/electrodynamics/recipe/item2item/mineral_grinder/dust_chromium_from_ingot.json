@@ -4,9 +4,7 @@
   "iteminputs": [
     {
       "count": 1,
-      "ingredient": {
-        "tag": "c:ingots/chromium"
-      }
+      "ingredient": "#c:ingots/chromium"
     }
   ],
   "output": {

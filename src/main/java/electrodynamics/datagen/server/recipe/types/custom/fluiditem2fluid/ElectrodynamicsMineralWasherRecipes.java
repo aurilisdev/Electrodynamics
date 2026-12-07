@@ -5,6 +5,7 @@ import electrodynamics.common.fluid.subtype.SubtypeRoyalMineralFluid;
 import electrodynamics.common.fluid.subtype.SubtypeSulfateFluid;
 import electrodynamics.common.recipe.categories.fluiditem2fluid.specificmachines.MineralWasherRecipe;
 import electrodynamics.registers.ElectrodynamicsFluids;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.item.ItemStack;
@@ -32,27 +33,27 @@ public class ElectrodynamicsMineralWasherRecipes extends AbstractRecipeGenerator
     }
 
     @Override
-    public void addRecipes(RecipeOutput output) {
-	newRecipe(new FluidStack(Fluids.LAVA, 1500), 0, 200, 400.0, "lava_from_magma_block", modID)
+    public void addRecipes(RecipeOutput output, HolderLookup.Provider registries) {
+	newRecipe(new FluidStack(Fluids.LAVA, 1500), 0, 200, 400.0, "lava_from_magma_block", modID, registries)
 		.addFluidTagInput(FluidTags.LAVA, 1000).addItemStackInput(new ItemStack(Items.MAGMA_BLOCK))
 		.save(output);
 	for (SubtypeSulfateFluid fluid : SubtypeSulfateFluid.values()) {
 	    newRecipe(new FluidStack(ElectrodynamicsFluids.FLUIDS_SULFATE.getValue(fluid), 1000), 0, 200, 400.0,
-		    "sulfate_" + fluid.name(), modID).addItemTagInput(fluid.source, 1)
+		    "sulfate_" + fluid.name(), modID, registries).addItemTagInput(fluid.source, 1)
 		    .addFluidTagInput(VoltaicTags.Fluids.SULFURIC_ACID, 1000).save(output);
 	}
 	for (SubtypeRoyalMineralFluid fluid : SubtypeRoyalMineralFluid.values()) {
 	    newRecipe(new FluidStack(ElectrodynamicsFluids.FLUIDS_ROYALMINERAL.getValue(fluid), 4000), 0, 200, 400.0,
-		    "royalmineral_" + fluid.name(), modID).addItemTagInput(fluid.source, 1)
+		    "royalmineral_" + fluid.name(), modID, registries).addItemTagInput(fluid.source, 1)
 		    .addFluidTagInput(VoltaicTags.Fluids.AQUA_REGIA, 1000).save(output);
 	}
     }
 
     public FluidItem2FluidBuilder<MineralWasherRecipe> newRecipe(FluidStack stack, float xp, int ticks,
-	    double usagePerTick, String name, String group) {
+	    double usagePerTick, String name, String group, HolderLookup.Provider registries) {
 	return new FluidItem2FluidBuilder<>(MineralWasherRecipe::new, stack,
 		BaseRecipeBuilder.RecipeCategory.FLUID_ITEM_2_FLUID, modID, "mineral_washer/" + name, group, xp, ticks,
-		usagePerTick);
+		usagePerTick, registries);
     }
 
 }

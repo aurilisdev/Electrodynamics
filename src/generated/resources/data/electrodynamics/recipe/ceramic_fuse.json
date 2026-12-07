@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "#": {
-      "item": "electrodynamics:ceramiccooked"
-    },
-    "P": {
-      "item": "electrodynamics:ceramicplate"
-    },
-    "W": {
-      "item": "electrodynamics:wirecopper"
-    }
+    "#": "electrodynamics:ceramiccooked",
+    "P": "electrodynamics:ceramicplate",
+    "W": "electrodynamics:wirecopper"
   },
   "pattern": [
     "#P#",

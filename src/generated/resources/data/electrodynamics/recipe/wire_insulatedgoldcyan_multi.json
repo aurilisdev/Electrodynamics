@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "D": {
-      "tag": "c:dyes/cyan"
-    },
-    "W": {
-      "tag": "c:wires/insulated_gold"
-    }
+    "D": "#c:dyes/cyan",
+    "W": "#c:wires/insulated_gold"
   },
   "pattern": [
     "WWW",

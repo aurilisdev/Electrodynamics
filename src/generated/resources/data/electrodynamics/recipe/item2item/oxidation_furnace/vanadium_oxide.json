@@ -5,15 +5,11 @@
   "iteminputs": [
     {
       "count": 1,
-      "ingredient": {
-        "tag": "c:dusts/vanadium"
-      }
+      "ingredient": "#c:dusts/vanadium"
     },
     {
       "count": 1,
-      "ingredient": {
-        "tag": "minecraft:coals"
-      }
+      "ingredient": "#minecraft:coals"
     }
   ],
   "output": {

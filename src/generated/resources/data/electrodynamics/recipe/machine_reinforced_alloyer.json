@@ -2,18 +2,10 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "A": {
-      "item": "electrodynamics:energizedalloyer"
-    },
-    "C": {
-      "item": "electrodynamics:compositeplating"
-    },
-    "S": {
-      "tag": "c:plates/stainlesssteel"
-    },
-    "T": {
-      "item": "electrodynamics:titaniumheatcoil"
-    }
+    "A": "electrodynamics:energizedalloyer",
+    "C": "electrodynamics:compositeplating",
+    "S": "#c:plates/stainlesssteel",
+    "T": "electrodynamics:titaniumheatcoil"
   },
   "pattern": [
     "CSC",

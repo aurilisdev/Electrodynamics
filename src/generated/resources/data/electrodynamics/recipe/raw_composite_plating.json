@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "C": {
-      "item": "electrodynamics:ceramicplate"
-    },
-    "P": {
-      "tag": "c:plastic"
-    },
-    "T": {
-      "tag": "c:plates/titanium"
-    }
+    "C": "electrodynamics:ceramicplate",
+    "P": "#c:plastic",
+    "T": "#c:plates/titanium"
   },
   "pattern": [
     "TTT",

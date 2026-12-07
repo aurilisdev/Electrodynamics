@@ -6,6 +6,7 @@
     64
   ],
   "textures": {
+    "all": "electrodynamics:block/model/electricarcfurnacetriplerunning",
     "0": "electrodynamics:block/model/electricarcfurnacetriplerunning",
     "2": "minecraft:block/lava_still",
     "particle": "voltaic:block/steelcasing"

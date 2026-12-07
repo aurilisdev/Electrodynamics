@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "P": {
-      "item": "electrodynamics:pipesteel"
-    },
-    "R": {
-      "tag": "c:dusts/redstone"
-    },
-    "V": {
-      "item": "electrodynamics:mechanicalvalve"
-    }
+    "P": "electrodynamics:pipesteel",
+    "R": "#c:dusts/redstone",
+    "V": "electrodynamics:mechanicalvalve"
   },
   "pattern": [
     "VPR"

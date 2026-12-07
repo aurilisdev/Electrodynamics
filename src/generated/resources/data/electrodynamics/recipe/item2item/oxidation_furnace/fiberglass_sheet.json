@@ -5,15 +5,11 @@
   "iteminputs": [
     {
       "count": 1,
-      "ingredient": {
-        "tag": "c:plastic"
-      }
+      "ingredient": "#c:plastic"
     },
     {
       "count": 1,
-      "ingredient": {
-        "tag": "c:glass_blocks"
-      }
+      "ingredient": "#c:glass_blocks"
     }
   ],
   "output": {

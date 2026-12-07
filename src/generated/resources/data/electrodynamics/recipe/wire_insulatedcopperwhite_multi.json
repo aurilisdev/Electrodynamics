@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "D": {
-      "tag": "c:dyes/white"
-    },
-    "W": {
-      "tag": "c:wires/insulated_copper"
-    }
+    "D": "#c:dyes/white",
+    "W": "#c:wires/insulated_copper"
   },
   "pattern": [
     "WWW",

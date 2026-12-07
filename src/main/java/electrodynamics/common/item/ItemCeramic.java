@@ -3,13 +3,16 @@ package electrodynamics.common.item;
 import java.util.ArrayList;
 import java.util.List;
 
+import electrodynamics.Electrodynamics;
 import electrodynamics.common.item.subtype.SubtypeCeramic;
 import electrodynamics.registers.ElectrodynamicsCreativeTabs;
 import electrodynamics.registers.ElectrodynamicsItems;
 import electrodynamics.registers.ElectrodynamicsSounds;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -22,18 +25,23 @@ public class ItemCeramic extends ItemVoltaic {
     public SubtypeCeramic subtype;
 
     public ItemCeramic(SubtypeCeramic subtype) {
-	super(new Item.Properties().stacksTo(64), ElectrodynamicsCreativeTabs.MAIN);
+	// MC 1.21.4: items need their registry key on the properties for description
+	// and model lookups;
+	// the registration name is the subtype tag
+	super(new Item.Properties().stacksTo(64)
+		.setId(ResourceKey.create(Registries.ITEM, Electrodynamics.rl(subtype.tag()))),
+		ElectrodynamicsCreativeTabs.MAIN);
 	this.subtype = subtype;
     }
 
     @Override
-    public InteractionResultHolder<ItemStack> use(Level world, Player player, InteractionHand hand) {
+    public InteractionResult use(Level world, Player player, InteractionHand hand) {
 
 	ItemStack handStack = player.getItemInHand(hand);
 
 	if (world.isClientSide || !ItemUtils.testItems(handStack.getItem(),
 		ElectrodynamicsItems.ITEMS_CERAMIC.getValue(SubtypeCeramic.plate)))
-	    return InteractionResultHolder.pass(player.getItemInHand(hand));
+	    return InteractionResult.PASS;
 
 	List<ItemStack> armorPieces = new ArrayList<>();
 	player.getArmorSlots().forEach(armorPieces::add);
@@ -53,7 +61,7 @@ public class ItemCeramic extends ItemVoltaic {
 	    }
 
 	}
-	return InteractionResultHolder.pass(player.getItemInHand(hand));
+	return InteractionResult.PASS;
     }
 
 }

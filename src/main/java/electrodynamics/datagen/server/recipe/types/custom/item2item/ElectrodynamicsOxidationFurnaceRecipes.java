@@ -6,6 +6,7 @@ import electrodynamics.common.item.subtype.SubtypeIngot;
 import electrodynamics.common.item.subtype.SubtypeOxide;
 import electrodynamics.common.recipe.categories.item2item.specificmachines.OxidationFurnaceRecipe;
 import electrodynamics.registers.ElectrodynamicsItems;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.ItemStack;
@@ -33,10 +34,10 @@ public class ElectrodynamicsOxidationFurnaceRecipes extends AbstractRecipeGenera
     }
 
     @Override
-    public void addRecipes(RecipeOutput output) {
+    public void addRecipes(RecipeOutput output, HolderLookup.Provider registries) {
 
 	newRecipe(new ItemStack(ElectrodynamicsItems.ITEMS_INGOT.getValue(SubtypeIngot.aluminum), 3), 0.4F, 200, 350.0,
-		"ingot_aluminum", modID)
+		"ingot_aluminum", modID, registries)
 		//
 		.addItemTagInput(VoltaicTags.Items.ORE_ALUMINUM, 1)
 		//
@@ -47,7 +48,7 @@ public class ElectrodynamicsOxidationFurnaceRecipes extends AbstractRecipeGenera
 		.save(output);
 
 	newRecipe(new ItemStack(ElectrodynamicsItems.ITEMS_OXIDE.getValue(SubtypeOxide.calciumcarbonate), 2), 0.1F, 200,
-		350.0, "calcium_carbonate", modID)
+		350.0, "calcium_carbonate", modID, registries)
 		//
 		.addItemTagInput(VoltaicTags.Items.OXIDE_SODIUMCARBONATE, 1)
 		//
@@ -56,7 +57,7 @@ public class ElectrodynamicsOxidationFurnaceRecipes extends AbstractRecipeGenera
 		.save(output);
 
 	newRecipe(new ItemStack(ElectrodynamicsItems.ITEMS_OXIDE.getValue(SubtypeOxide.chromiumdisilicide)), 0.3F, 200,
-		350.0, "chromium_disilicide", modID)
+		350.0, "chromium_disilicide", modID, registries)
 		//
 		.addItemTagInput(VoltaicTags.Items.OXIDE_CHROMIUM, 1)
 		//
@@ -65,7 +66,7 @@ public class ElectrodynamicsOxidationFurnaceRecipes extends AbstractRecipeGenera
 		.save(output);
 
 	newRecipe(new ItemStack(ElectrodynamicsItems.ITEMS_INGOT.getValue(SubtypeIngot.chromium)), 0.3F, 200, 350.0,
-		"ingot_chromium", modID)
+		"ingot_chromium", modID, registries)
 		//
 		.addItemTagInput(VoltaicTags.Items.OXIDE_CHROMIUM, 1)
 		//
@@ -76,7 +77,7 @@ public class ElectrodynamicsOxidationFurnaceRecipes extends AbstractRecipeGenera
 		.save(output);
 
 	newRecipe(new ItemStack(ElectrodynamicsItems.ITEMS_OXIDE.getValue(SubtypeOxide.disulfur), 1), 0.1F, 200, 350.0,
-		"sulfur_dioxide", modID)
+		"sulfur_dioxide", modID, registries)
 		//
 		.addItemTagInput(VoltaicTags.Items.DUST_SULFUR, 1)
 		//
@@ -85,7 +86,7 @@ public class ElectrodynamicsOxidationFurnaceRecipes extends AbstractRecipeGenera
 		.save(output);
 
 	newRecipe(new ItemStack(ElectrodynamicsItems.ITEMS_DUST.getValue(SubtypeDust.silica), 3), 0.1F, 200, 350.0,
-		"dust_silica", modID)
+		"dust_silica", modID, registries)
 		//
 		.addItemTagInput(Tags.Items.SANDS, 1)
 		//
@@ -94,7 +95,7 @@ public class ElectrodynamicsOxidationFurnaceRecipes extends AbstractRecipeGenera
 		.save(output);
 
 	newRecipe(new ItemStack(ElectrodynamicsItems.ITEMS_OXIDE.getValue(SubtypeOxide.sodiumcarbonate), 1), 0.1F, 200,
-		350.0, "sodium_carbonate", modID)
+		350.0, "sodium_carbonate", modID, registries)
 		//
 		.addItemTagInput(VoltaicTags.Items.DUST_SALT, 1)
 		//
@@ -103,7 +104,7 @@ public class ElectrodynamicsOxidationFurnaceRecipes extends AbstractRecipeGenera
 		.save(output);
 
 	newRecipe(new ItemStack(ElectrodynamicsItems.ITEMS_OXIDE.getValue(SubtypeOxide.sulfurdichloride), 1), 0.1F, 200,
-		350.0, "sulfur_dichloride", modID)
+		350.0, "sulfur_dichloride", modID, registries)
 		//
 		.addItemTagInput(VoltaicTags.Items.DUST_SALT, 1)
 		//
@@ -112,7 +113,7 @@ public class ElectrodynamicsOxidationFurnaceRecipes extends AbstractRecipeGenera
 		.save(output);
 
 	newRecipe(new ItemStack(ElectrodynamicsItems.ITEMS_OXIDE.getValue(SubtypeOxide.thionylchloride), 1), 0.1F, 200,
-		350.0, "thionyl_chloride", modID)
+		350.0, "thionyl_chloride", modID, registries)
 		//
 		.addItemTagInput(VoltaicTags.Items.OXIDE_SULFURDICHLORIDE, 1)
 		//
@@ -121,7 +122,7 @@ public class ElectrodynamicsOxidationFurnaceRecipes extends AbstractRecipeGenera
 		.save(output);
 
 	newRecipe(new ItemStack(ElectrodynamicsItems.ITEMS_INGOT.getValue(SubtypeIngot.titanium), 1), 0.2F, 200, 350.0,
-		"ingot_titanium", modID)
+		"ingot_titanium", modID, registries)
 		//
 		.addItemTagInput(VoltaicTags.Items.OXIDE_DITITANIUM, 1)
 		//
@@ -132,7 +133,7 @@ public class ElectrodynamicsOxidationFurnaceRecipes extends AbstractRecipeGenera
 		.save(output);
 
 	newRecipe(new ItemStack(ElectrodynamicsItems.ITEMS_OXIDE.getValue(SubtypeOxide.trisulfur), 1), 0.1F, 200, 350.0,
-		"sulfur_trioxide", modID)
+		"sulfur_trioxide", modID, registries)
 		//
 		.addItemTagInput(VoltaicTags.Items.OXIDE_DISULFUR, 1)
 		//
@@ -141,7 +142,7 @@ public class ElectrodynamicsOxidationFurnaceRecipes extends AbstractRecipeGenera
 		.save(output);
 
 	newRecipe(new ItemStack(ElectrodynamicsItems.ITEMS_OXIDE.getValue(SubtypeOxide.vanadium), 1), 0.1F, 200, 350.0,
-		"vanadium_oxide", modID)
+		"vanadium_oxide", modID, registries)
 		//
 		.addItemTagInput(VoltaicTags.Items.DUST_VANADIUM, 1)
 		//
@@ -150,7 +151,7 @@ public class ElectrodynamicsOxidationFurnaceRecipes extends AbstractRecipeGenera
 		.save(output);
 
 	newRecipe(new ItemStack(ElectrodynamicsItems.ITEM_FIBERGLASSSHEET.get(), 1), 0.1F, 200, 350.0,
-		"fiberglass_sheet", modID)
+		"fiberglass_sheet", modID, registries)
 		//
 		.addItemTagInput(VoltaicTags.Items.PLASTIC, 1)
 		//
@@ -161,9 +162,9 @@ public class ElectrodynamicsOxidationFurnaceRecipes extends AbstractRecipeGenera
     }
 
     public Item2ItemBuilder<OxidationFurnaceRecipe> newRecipe(ItemStack stack, float xp, int ticks, double usagePerTick,
-	    String name, String group) {
+	    String name, String group, HolderLookup.Provider registries) {
 	return new Item2ItemBuilder<>(OxidationFurnaceRecipe::new, stack, BaseRecipeBuilder.RecipeCategory.ITEM_2_ITEM,
-		modID, "oxidation_furnace/" + name, group, xp, ticks, usagePerTick);
+		modID, "oxidation_furnace/" + name, group, xp, ticks, usagePerTick, registries);
     }
 
 }

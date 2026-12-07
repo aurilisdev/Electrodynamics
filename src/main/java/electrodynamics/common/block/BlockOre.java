@@ -7,6 +7,9 @@ import com.mojang.serialization.MapCodec;
 import electrodynamics.common.block.subtype.SubtypeOre;
 import electrodynamics.common.block.subtype.SubtypeOreDeepslate;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.valueproviders.UniformInt;
@@ -31,16 +34,18 @@ public class BlockOre extends DropExperienceBlock {
     @Nullable
     public final SubtypeOreDeepslate deepOre;
 
-    public BlockOre(SubtypeOre ore) {
+    public BlockOre(SubtypeOre ore, ResourceLocation id) {
 	super(UniformInt.of(ore.minXP, ore.maxXP), Properties.ofFullCopy(Blocks.STONE).requiresCorrectToolForDrops()
-		.strength(ore.hardness, ore.resistance).randomTicks());
+		.strength(ore.hardness, ore.resistance).randomTicks().setId(ResourceKey.create(Registries.BLOCK, id)));
 	this.ore = ore;
 	deepOre = null;
     }
 
-    public BlockOre(SubtypeOreDeepslate ore) {
-	super(UniformInt.of(ore.minXP, ore.maxXP), Properties.ofFullCopy(Blocks.STONE).sound(SoundType.DEEPSLATE)
-		.requiresCorrectToolForDrops().strength(ore.hardness + 1.5f, ore.resistance + 1.5f).randomTicks());
+    public BlockOre(SubtypeOreDeepslate ore, ResourceLocation id) {
+	super(UniformInt.of(ore.minXP, ore.maxXP),
+		Properties.ofFullCopy(Blocks.STONE).sound(SoundType.DEEPSLATE).requiresCorrectToolForDrops()
+			.strength(ore.hardness + 1.5f, ore.resistance + 1.5f).randomTicks()
+			.setId(ResourceKey.create(Registries.BLOCK, id)));
 	deepOre = ore;
 	this.ore = null;
     }

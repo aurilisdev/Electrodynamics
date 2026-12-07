@@ -16,6 +16,7 @@ import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.ShapeRenderer;
 import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.phys.AABB;
@@ -51,7 +52,7 @@ public class HandlerSeismicScanner extends AbstractLevelStageHandler {
 	    AABB box = new AABB(entry.getKey());
 	    stack.pushPose();
 	    stack.translate(-camPos.x, -camPos.y, -camPos.z);
-	    LevelRenderer.renderLineBox(stack, builder, box, 1.0F, 1.0F, 1.0F, 1.0F);
+	    ShapeRenderer.renderLineBox(stack, builder, box, 1.0F, 1.0F, 1.0F, 1.0F);
 	    stack.popPose();
 
 	    if (System.currentTimeMillis() - entry.getValue() > 10000 || level.getBlockState(entry.getKey()).isAir()) {

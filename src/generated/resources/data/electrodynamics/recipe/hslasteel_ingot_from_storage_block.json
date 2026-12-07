@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "electrodynamics:resourceblockhslasteel"
-    }
+    "electrodynamics:resourceblockhslasteel"
   ],
   "result": {
     "count": 9,

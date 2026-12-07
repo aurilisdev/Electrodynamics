@@ -42,8 +42,10 @@ public class ChapterUpgrades extends Chapter {
     @Override
     public void addData() {
 	// Injector Upgrade tutorial
-	pageData.add(new TextWrapperObject(VoltaicItems.ITEMS_UPGRADE.getValue(SubtypeItemUpgrade.iteminput)
-		.getDescription().copy().withStyle(ChatFormatting.BOLD)).setCentered().setSeparateStart());
+	pageData.add(new TextWrapperObject(
+		ElectroTextUtils.itemName(VoltaicItems.ITEMS_UPGRADE.getValue(SubtypeItemUpgrade.iteminput)).copy()
+			.withStyle(ChatFormatting.BOLD))
+		.setCentered().setSeparateStart());
 	pageData.add(new ItemWrapperObject(7 + ScreenGuidebook.TEXT_WIDTH / 2 - 16, 5, 32, 30, 30, 2.0F,
 		VoltaicItems.ITEMS_UPGRADE.getValue(SubtypeItemUpgrade.iteminput))
 		.onTooltip((graphics, xAxis, yAxis, screen) -> {
@@ -78,8 +80,10 @@ public class ChapterUpgrades extends Chapter {
 	pageData.add(new TextWrapperObject(ElectroTextUtils.guidebook("chapter.upgrades.l3")));
 
 	// Ejector Upgrade tutorial
-	pageData.add(new TextWrapperObject(VoltaicItems.ITEMS_UPGRADE.getValue(SubtypeItemUpgrade.itemoutput)
-		.getDescription().copy().withStyle(ChatFormatting.BOLD)).setCentered().setNewPage());
+	pageData.add(new TextWrapperObject(
+		ElectroTextUtils.itemName(VoltaicItems.ITEMS_UPGRADE.getValue(SubtypeItemUpgrade.itemoutput)).copy()
+			.withStyle(ChatFormatting.BOLD))
+		.setCentered().setNewPage());
 	pageData.add(new ItemWrapperObject(7 + ScreenGuidebook.TEXT_WIDTH / 2 - 16, 5, 32, 30, 30, 2.0F,
 		VoltaicItems.ITEMS_UPGRADE.getValue(SubtypeItemUpgrade.itemoutput))
 		.onTooltip((graphics, xAxis, yAxis, screen) -> {

@@ -4,6 +4,7 @@ import electrodynamics.Electrodynamics;
 import electrodynamics.common.fluid.subtype.SubtypeSulfateFluid;
 import electrodynamics.common.recipe.categories.fluiditem2fluid.specificmachines.ChemicalMixerRecipe;
 import electrodynamics.registers.ElectrodynamicsFluids;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.tags.ItemTags;
@@ -30,9 +31,10 @@ public class ElectrodynamicsChemicalMixerRecipes extends AbstractRecipeGenerator
     }
 
     @Override
-    public void addRecipes(RecipeOutput output) {
+    public void addRecipes(RecipeOutput output, HolderLookup.Provider registries) {
 
-	newRecipe(new FluidStack(ElectrodynamicsFluids.FLUID_HYDRAULIC, 1000), 0, 200, 400.0, "hydraulic_fluid", modID)
+	newRecipe(new FluidStack(ElectrodynamicsFluids.FLUID_HYDRAULIC, 1000), 0, 200, 400.0, "hydraulic_fluid", modID,
+		registries)
 		//
 		.addFluidTagInput(VoltaicTags.Fluids.ETHANOL, 500)
 		//
@@ -41,7 +43,7 @@ public class ElectrodynamicsChemicalMixerRecipes extends AbstractRecipeGenerator
 		.save(output);
 
 	newRecipe(new FluidStack(ElectrodynamicsFluids.FLUID_HYDROFLUORICACID, 1000), 0, 200, 400.0,
-		"hydrofluoric_acid", modID)
+		"hydrofluoric_acid", modID, registries)
 		//
 		.addFluidTagInput(VoltaicTags.Fluids.SULFURIC_ACID, 1000)
 		//
@@ -49,7 +51,8 @@ public class ElectrodynamicsChemicalMixerRecipes extends AbstractRecipeGenerator
 		//
 		.save(output);
 
-	newRecipe(new FluidStack(ElectrodynamicsFluids.FLUID_CLAY, 1000), 0, 200, 400.0, "liquid_clay", modID)
+	newRecipe(new FluidStack(ElectrodynamicsFluids.FLUID_CLAY, 1000), 0, 200, 400.0, "liquid_clay", modID,
+		registries)
 		//
 		.addFluidTagInput(FluidTags.WATER, 1000)
 		//
@@ -58,7 +61,7 @@ public class ElectrodynamicsChemicalMixerRecipes extends AbstractRecipeGenerator
 		.save(output);
 
 	newRecipe(new FluidStack(ElectrodynamicsFluids.FLUIDS_SULFATE.getValue(SubtypeSulfateFluid.molybdenum), 250), 0,
-		200, 400.0, "molybdenum_from_carrots", modID)
+		200, 400.0, "molybdenum_from_carrots", modID, registries)
 		//
 		.addFluidTagInput(VoltaicTags.Fluids.SULFURIC_ACID, 100)
 		//
@@ -67,7 +70,7 @@ public class ElectrodynamicsChemicalMixerRecipes extends AbstractRecipeGenerator
 		.save(output);
 
 	newRecipe(new FluidStack(ElectrodynamicsFluids.FLUIDS_SULFATE.getValue(SubtypeSulfateFluid.molybdenum), 250), 0,
-		200, 400.0, "molybdenum_from_potatos", modID)
+		200, 400.0, "molybdenum_from_potatos", modID, registries)
 		//
 		.addFluidTagInput(VoltaicTags.Fluids.SULFURIC_ACID, 100)
 		//
@@ -76,7 +79,7 @@ public class ElectrodynamicsChemicalMixerRecipes extends AbstractRecipeGenerator
 		.save(output);
 
 	newRecipe(new FluidStack(ElectrodynamicsFluids.FLUIDS_SULFATE.getValue(SubtypeSulfateFluid.molybdenum), 250), 0,
-		200, 400.0, "molybdenum_from_wheat", modID)
+		200, 400.0, "molybdenum_from_wheat", modID, registries)
 		//
 		.addFluidTagInput(VoltaicTags.Fluids.SULFURIC_ACID, 100)
 		//
@@ -84,7 +87,8 @@ public class ElectrodynamicsChemicalMixerRecipes extends AbstractRecipeGenerator
 		//
 		.save(output);
 
-	newRecipe(new FluidStack(ElectrodynamicsFluids.FLUID_POLYETHYLENE, 1000), 0, 200, 400.0, "polyethylene", modID)
+	newRecipe(new FluidStack(ElectrodynamicsFluids.FLUID_POLYETHYLENE, 1000), 0, 200, 400.0, "polyethylene", modID,
+		registries)
 		//
 		.addFluidTagInput(VoltaicTags.Fluids.ETHANOL, 1000)
 		//
@@ -92,7 +96,8 @@ public class ElectrodynamicsChemicalMixerRecipes extends AbstractRecipeGenerator
 		//
 		.save(output);
 
-	newRecipe(new FluidStack(ElectrodynamicsFluids.FLUID_SULFURICACID, 2500), 0, 200, 400.0, "sulfuric_acid", modID)
+	newRecipe(new FluidStack(ElectrodynamicsFluids.FLUID_SULFURICACID, 2500), 0, 200, 400.0, "sulfuric_acid", modID,
+		registries)
 		//
 		.addFluidTagInput(FluidTags.WATER, 1000)
 		//
@@ -103,10 +108,10 @@ public class ElectrodynamicsChemicalMixerRecipes extends AbstractRecipeGenerator
     }
 
     public FluidItem2FluidBuilder<ChemicalMixerRecipe> newRecipe(FluidStack stack, float xp, int ticks,
-	    double usagePerTick, String name, String group) {
+	    double usagePerTick, String name, String group, HolderLookup.Provider registries) {
 	return new FluidItem2FluidBuilder<>(ChemicalMixerRecipe::new, stack,
 		BaseRecipeBuilder.RecipeCategory.FLUID_ITEM_2_FLUID, modID, "chemical_mixer/" + name, group, xp, ticks,
-		usagePerTick);
+		usagePerTick, registries);
     }
 
 }

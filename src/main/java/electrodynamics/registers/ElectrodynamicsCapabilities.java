@@ -10,7 +10,8 @@ import electrodynamics.common.item.gear.tools.electric.ItemElectricDrill;
 import electrodynamics.common.item.gear.tools.electric.ItemSeismicScanner;
 import electrodynamics.common.item.gear.tools.electric.utils.ItemRailgun;
 import electrodynamics.common.tile.electricitygrid.batteries.TileBatteryBox;
-import electrodynamics.compatibility.mekanism.MekanismHandler;
+// PARKED: Mekanism - no 1.21.4+ build available.
+// import electrodynamics.compatibility.mekanism.MekanismHandler;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.ItemStack;
@@ -19,7 +20,6 @@ import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
@@ -100,8 +100,10 @@ public class ElectrodynamicsCapabilities {
 
 				ItemStack stack = onChangeWrapper.owner();
 
+				// MC 1.21.4: vanilla enchantment constants are ResourceKeys, resolve the Holder
+				// via the registry
 				Holder<Enchantment> fortuneEnchantment = level.registryAccess()
-					.registryOrThrow(Registries.ENCHANTMENT).getHolderOrThrow(Enchantments.FORTUNE);
+					.lookupOrThrow(Registries.ENCHANTMENT).get(Enchantments.FORTUNE).orElseThrow();
 
 				EnchantmentHelper.updateEnchantments(stack,
 					enchantments -> enchantments.set(fortuneEnchantment, 0));
@@ -109,8 +111,8 @@ public class ElectrodynamicsCapabilities {
 					enchantments -> enchantments.set(fortuneEnchantment, finalFortune));
 
 				Holder<Enchantment> silkTouchEnchantment = level.registryAccess()
-					.registryOrThrow(Registries.ENCHANTMENT)
-					.getHolderOrThrow(Enchantments.SILK_TOUCH);
+					.lookupOrThrow(Registries.ENCHANTMENT).get(Enchantments.SILK_TOUCH)
+					.orElseThrow();
 
 				EnchantmentHelper.updateEnchantments(stack,
 					enchantments -> enchantments.set(silkTouchEnchantment, 0));
@@ -256,9 +258,10 @@ public class ElectrodynamicsCapabilities {
 	event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, ElectrodynamicsTiles.TILE_CARBYNEBATTERYBOX.get(),
 		TileBatteryBox::getFECapability);
 
-	if (ModList.get().isLoaded(Voltaic.MEKANISM_ID)) {
-	    MekanismHandler.registerCapabilities(event);
-	}
+	// PARKED: Mekanism - no 1.21.4+ build available. Restored with the dependency.
+	// if (ModList.get().isLoaded(Voltaic.MEKANISM_ID)) {
+	// MekanismHandler.registerCapabilities(event);
+	// }
 
     }
 

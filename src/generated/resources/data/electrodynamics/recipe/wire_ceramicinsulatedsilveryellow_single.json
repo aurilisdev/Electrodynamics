@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "c:wires/ceramic_silver"
-    },
-    {
-      "tag": "c:dyes/yellow"
-    }
+    "#c:wires/ceramic_silver",
+    "#c:dyes/yellow"
   ],
   "result": {
     "count": 1,

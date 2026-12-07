@@ -42,7 +42,8 @@ public class RenderMineralCrusher extends AbstractTileRenderer<TileMineralCrushe
 		: (Math.sin(0.29 * Math.PI * ticks) + 1) / 1.3;
 
 	matrixStackIn.translate(0, progress / 8.0 - 1 / 8.0, 0);
-	BakedModel ibakedmodel = getModel(ElectrodynamicsClientRegister.MODEL_MINERALCRUSHERHANDLE);
+	BakedModel ibakedmodel = minecraft().getModelManager()
+		.getStandaloneModel(ElectrodynamicsClientRegister.MODEL_MINERALCRUSHERHANDLE);
 	RenderingUtils.renderModel(ibakedmodel, RenderType.solid(), matrixStackIn, bufferIn, combinedLightIn,
 		combinedOverlayIn);
 	matrixStackIn.popPose();

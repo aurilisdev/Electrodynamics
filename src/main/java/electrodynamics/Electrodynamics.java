@@ -13,8 +13,10 @@ import electrodynamics.common.reloadlistener.GasCollectorChromoCardsRegister;
 import electrodynamics.common.reloadlistener.ThermoelectricGeneratorHeatRegister;
 import electrodynamics.common.settings.ElectrodynamicsConfig;
 import electrodynamics.registers.ElectrodynamicsBlocks;
+import electrodynamics.registers.ElectrodynamicsRecipes;
 import electrodynamics.registers.UnifiedElectrodynamicsRegister;
 import net.minecraft.resources.ResourceLocation;
+import net.neoforged.neoforge.event.OnDatapackSyncEvent;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import net.neoforged.bus.api.IEventBus;
@@ -73,6 +75,16 @@ public final class Electrodynamics {
     @OnlyIn(Dist.CLIENT)
     public static void onClientSetup(FMLClientSetupEvent event) {
 	event.enqueueWork(() -> { ElectrodynamicsClientRegister.setup(); });
+    }
+
+    // 1.21.4: the server only syncs recipes of types explicitly requested here
+    // (JEI only asks for vanilla types), so without this none of our recipe
+    // types reach the client-side RecipeMap used by JEI categories
+    @SubscribeEvent
+    public static void onDatapackSync(OnDatapackSyncEvent event) {
+	for (var holder : ElectrodynamicsRecipes.RECIPE_TYPES.getEntries()) {
+	    event.sendRecipes(holder.get());
+	}
     }
 
     @SubscribeEvent

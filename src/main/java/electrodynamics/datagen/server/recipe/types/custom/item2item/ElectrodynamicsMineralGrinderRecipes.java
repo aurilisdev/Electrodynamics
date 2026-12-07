@@ -10,6 +10,7 @@ import electrodynamics.common.item.subtype.SubtypeIngot;
 import electrodynamics.common.item.subtype.SubtypeRawOre;
 import electrodynamics.common.recipe.categories.item2item.specificmachines.MineralGrinderRecipe;
 import electrodynamics.registers.ElectrodynamicsItems;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Item;
@@ -38,13 +39,13 @@ public class ElectrodynamicsMineralGrinderRecipes extends AbstractRecipeGenerato
     }
 
     @Override
-    public void addRecipes(RecipeOutput output) {
+    public void addRecipes(RecipeOutput output, HolderLookup.Provider registries) {
 
 	for (SubtypeIngot ingot : SubtypeIngot.values()) {
 	    Supplier<Item> grindedDust = ingot.grindedDust;
 	    if (grindedDust != null) {
 		newRecipe(new ItemStack(grindedDust.get()), 0, 200, 350.0, "dust_" + ingot.name() + "_from_ingot",
-			modID)
+			modID, registries)
 			//
 			.addItemTagInput(ingot.tag, 1)
 			//
@@ -54,28 +55,28 @@ public class ElectrodynamicsMineralGrinderRecipes extends AbstractRecipeGenerato
 	}
 
 	newRecipe(new ItemStack(ElectrodynamicsItems.ITEMS_DUST.getValue(SubtypeDust.iron)), 0, 200, 350.0,
-		"dust_iron_from_ingot", modID)
+		"dust_iron_from_ingot", modID, registries)
 		//
 		.addItemTagInput(Tags.Items.INGOTS_IRON, 1)
 		//
 		.save(output);
 
 	newRecipe(new ItemStack(ElectrodynamicsItems.ITEMS_DUST.getValue(SubtypeDust.gold)), 0, 200, 350.0,
-		"dust_gold_from_ingot", modID)
+		"dust_gold_from_ingot", modID, registries)
 		//
 		.addItemTagInput(Tags.Items.INGOTS_GOLD, 1)
 		//
 		.save(output);
 
 	newRecipe(new ItemStack(ElectrodynamicsItems.ITEMS_DUST.getValue(SubtypeDust.copper)), 0, 200, 350.0,
-		"dust_copper_from_ingot", modID)
+		"dust_copper_from_ingot", modID, registries)
 		//
 		.addItemTagInput(Tags.Items.INGOTS_COPPER, 1)
 		//
 		.save(output);
 
 	newRecipe(new ItemStack(ElectrodynamicsItems.ITEMS_DUST.getValue(SubtypeDust.netherite)), 0, 200, 350.0,
-		"dust_netherite_from_scrap", modID)
+		"dust_netherite_from_scrap", modID, registries)
 		//
 		.addItemStackInput(new ItemStack(Items.NETHERITE_SCRAP))
 		//
@@ -83,7 +84,7 @@ public class ElectrodynamicsMineralGrinderRecipes extends AbstractRecipeGenerato
 
 	for (SubtypeImpureDust dust : SubtypeImpureDust.values()) {
 	    newRecipe(new ItemStack(dust.grindedDust.get()), 0.1F, 200, 350.0, "dust_" + dust.name() + "_from_imp_dust",
-		    modID)
+		    modID, registries)
 		    //
 		    .addItemTagInput(dust.tag, 1)
 		    //
@@ -94,7 +95,7 @@ public class ElectrodynamicsMineralGrinderRecipes extends AbstractRecipeGenerato
 	    Supplier<Item> grindedItem = raw.grindedItem;
 	    if (grindedItem != null) {
 		newRecipe(new ItemStack(grindedItem.get(), 2), 0.1F, 200, 350.0, "dust_" + raw.name() + "_from_raw_ore",
-			modID)
+			modID, registries)
 			//
 			.addItemTagInput(raw.tag, 1)
 			//
@@ -105,7 +106,7 @@ public class ElectrodynamicsMineralGrinderRecipes extends AbstractRecipeGenerato
 	}
 
 	newRecipe(new ItemStack(ElectrodynamicsItems.ITEMS_DUST.getValue(SubtypeDust.copper), 2), 0.1F, 200, 350.0,
-		"dust_copper_from_raw_ore", modID)
+		"dust_copper_from_raw_ore", modID, registries)
 		//
 		.addItemTagInput(Tags.Items.RAW_MATERIALS_COPPER, 1)
 		//
@@ -114,7 +115,7 @@ public class ElectrodynamicsMineralGrinderRecipes extends AbstractRecipeGenerato
 		.save(output);
 
 	newRecipe(new ItemStack(ElectrodynamicsItems.ITEMS_DUST.getValue(SubtypeDust.iron), 2), 0.1F, 200, 350.0,
-		"dust_iron_from_raw_ore", modID)
+		"dust_iron_from_raw_ore", modID, registries)
 		//
 		.addItemTagInput(Tags.Items.RAW_MATERIALS_IRON, 1)
 		//
@@ -123,7 +124,7 @@ public class ElectrodynamicsMineralGrinderRecipes extends AbstractRecipeGenerato
 		.save(output);
 
 	newRecipe(new ItemStack(ElectrodynamicsItems.ITEMS_DUST.getValue(SubtypeDust.gold), 2), 0.1F, 200, 350.0,
-		"dust_gold_from_raw_ore", modID)
+		"dust_gold_from_raw_ore", modID, registries)
 		//
 		.addItemTagInput(Tags.Items.RAW_MATERIALS_GOLD, 1)
 		//
@@ -132,7 +133,7 @@ public class ElectrodynamicsMineralGrinderRecipes extends AbstractRecipeGenerato
 		.save(output);
 
 	newRecipe(new ItemStack(ElectrodynamicsItems.ITEMS_DUST.getValue(SubtypeDust.copper), 2), 0.1F, 200, 350.0,
-		"dust_copper_from_ore", modID)
+		"dust_copper_from_ore", modID, registries)
 		//
 		.addItemTagInput(ItemTags.COPPER_ORES, 1)
 		//
@@ -141,7 +142,7 @@ public class ElectrodynamicsMineralGrinderRecipes extends AbstractRecipeGenerato
 		.save(output);
 
 	newRecipe(new ItemStack(ElectrodynamicsItems.ITEMS_DUST.getValue(SubtypeDust.gold), 2), 0.5F, 200, 350.0,
-		"dust_gold_from_ore", modID)
+		"dust_gold_from_ore", modID, registries)
 		//
 		.addItemTagInput(ItemTags.GOLD_ORES, 1)
 		//
@@ -150,7 +151,7 @@ public class ElectrodynamicsMineralGrinderRecipes extends AbstractRecipeGenerato
 		.save(output);
 
 	newRecipe(new ItemStack(ElectrodynamicsItems.ITEMS_DUST.getValue(SubtypeDust.iron), 2), 0.3F, 200, 350.0,
-		"dust_iron_from_ore", modID)
+		"dust_iron_from_ore", modID, registries)
 		//
 		.addItemTagInput(ItemTags.IRON_ORES, 1)
 		//
@@ -159,7 +160,7 @@ public class ElectrodynamicsMineralGrinderRecipes extends AbstractRecipeGenerato
 		.save(output);
 
 	newRecipe(new ItemStack(ElectrodynamicsItems.ITEMS_DUST.getValue(SubtypeDust.lead), 2), 0.3F, 200, 350.0,
-		"dust_lead_from_ore", modID)
+		"dust_lead_from_ore", modID, registries)
 		//
 		.addItemTagInput(VoltaicTags.Items.ORE_LEAD, 1)
 		//
@@ -168,7 +169,7 @@ public class ElectrodynamicsMineralGrinderRecipes extends AbstractRecipeGenerato
 		.save(output);
 
 	newRecipe(new ItemStack(ElectrodynamicsItems.ITEMS_DUST.getValue(SubtypeDust.molybdenum), 2), 0.3F, 200, 350.0,
-		"dust_molybdenum_from_ore", modID)
+		"dust_molybdenum_from_ore", modID, registries)
 		//
 		.addItemTagInput(VoltaicTags.Items.ORE_MOLYBDENUM, 1)
 		//
@@ -177,7 +178,7 @@ public class ElectrodynamicsMineralGrinderRecipes extends AbstractRecipeGenerato
 		.save(output);
 
 	newRecipe(new ItemStack(ElectrodynamicsItems.ITEMS_DUST.getValue(SubtypeDust.netherite), 2), 1F, 200, 350.0,
-		"dust_netherite_from_ore", modID)
+		"dust_netherite_from_ore", modID, registries)
 		//
 		.addItemTagInput(Tags.Items.ORES_NETHERITE_SCRAP, 1)
 		//
@@ -186,7 +187,7 @@ public class ElectrodynamicsMineralGrinderRecipes extends AbstractRecipeGenerato
 		.save(output);
 
 	newRecipe(new ItemStack(ElectrodynamicsItems.ITEMS_DUST.getValue(SubtypeDust.silver), 2), 0.5F, 200, 350.0,
-		"dust_silver_from_ore", modID)
+		"dust_silver_from_ore", modID, registries)
 		//
 		.addItemTagInput(VoltaicTags.Items.ORE_SILVER, 1)
 		//
@@ -195,7 +196,7 @@ public class ElectrodynamicsMineralGrinderRecipes extends AbstractRecipeGenerato
 		.save(output);
 
 	newRecipe(new ItemStack(ElectrodynamicsItems.ITEMS_DUST.getValue(SubtypeDust.tin), 2), 0.1F, 200, 350.0,
-		"dust_tin_from_ore", modID)
+		"dust_tin_from_ore", modID, registries)
 		//
 		.addItemTagInput(VoltaicTags.Items.ORE_TIN, 1)
 		//
@@ -204,7 +205,7 @@ public class ElectrodynamicsMineralGrinderRecipes extends AbstractRecipeGenerato
 		.save(output);
 
 	newRecipe(new ItemStack(ElectrodynamicsItems.ITEMS_DUST.getValue(SubtypeDust.vanadium), 2), 0.1F, 200, 350.0,
-		"dust_vanadium_from_ore", modID)
+		"dust_vanadium_from_ore", modID, registries)
 		//
 		.addItemTagInput(VoltaicTags.Items.ORE_VANADIUM, 1)
 		//
@@ -212,7 +213,7 @@ public class ElectrodynamicsMineralGrinderRecipes extends AbstractRecipeGenerato
 		//
 		.save(output);
 
-	newRecipe(new ItemStack(Items.COAL, 3), 0.3F, 200, 350.0, "gem_coal_from_ore", modID)
+	newRecipe(new ItemStack(Items.COAL, 3), 0.3F, 200, 350.0, "gem_coal_from_ore", modID, registries)
 		//
 		.addItemTagInput(ItemTags.COAL_ORES, 1)
 		//
@@ -220,7 +221,7 @@ public class ElectrodynamicsMineralGrinderRecipes extends AbstractRecipeGenerato
 		//
 		.save(output);
 
-	newRecipe(new ItemStack(Items.DIAMOND, 3), 1.0F, 200, 350.0, "gem_diamond_from_ore", modID)
+	newRecipe(new ItemStack(Items.DIAMOND, 3), 1.0F, 200, 350.0, "gem_diamond_from_ore", modID, registries)
 		//
 		.addItemTagInput(ItemTags.DIAMOND_ORES, 1)
 		//
@@ -228,7 +229,7 @@ public class ElectrodynamicsMineralGrinderRecipes extends AbstractRecipeGenerato
 		//
 		.save(output);
 
-	newRecipe(new ItemStack(Items.EMERALD, 3), 1F, 200, 350.0, "gem_emerald_from_ore", modID)
+	newRecipe(new ItemStack(Items.EMERALD, 3), 1F, 200, 350.0, "gem_emerald_from_ore", modID, registries)
 		//
 		.addItemTagInput(ItemTags.EMERALD_ORES, 1)
 		//
@@ -236,7 +237,7 @@ public class ElectrodynamicsMineralGrinderRecipes extends AbstractRecipeGenerato
 		//
 		.save(output);
 
-	newRecipe(new ItemStack(Items.LAPIS_LAZULI, 9), 0.4F, 200, 350.0, "gem_lapis_from_ore", modID)
+	newRecipe(new ItemStack(Items.LAPIS_LAZULI, 9), 0.4F, 200, 350.0, "gem_lapis_from_ore", modID, registries)
 		//
 		.addItemTagInput(ItemTags.LAPIS_ORES, 1)
 		//
@@ -244,7 +245,7 @@ public class ElectrodynamicsMineralGrinderRecipes extends AbstractRecipeGenerato
 		//
 		.save(output);
 
-	newRecipe(new ItemStack(Items.QUARTZ, 7), 0.7F, 200, 350.0, "gem_quartz_from_ore", modID)
+	newRecipe(new ItemStack(Items.QUARTZ, 7), 0.7F, 200, 350.0, "gem_quartz_from_ore", modID, registries)
 		//
 		.addItemTagInput(Tags.Items.ORES_QUARTZ, 1)
 		//
@@ -253,27 +254,27 @@ public class ElectrodynamicsMineralGrinderRecipes extends AbstractRecipeGenerato
 		.save(output);
 
 	newRecipe(new ItemStack(ElectrodynamicsItems.ITEMS_DUST.getValue(SubtypeDust.endereye), 2), 1F, 200, 350.0,
-		"dust_ender_eye", modID)
+		"dust_ender_eye", modID, registries)
 		//
 		.addItemTagInput(Tags.Items.ENDER_PEARLS, 1)
 		//
 		.save(output);
 
 	newRecipe(new ItemStack(ElectrodynamicsItems.ITEMS_DUST.getValue(SubtypeDust.niter), 3), 0.1F, 200, 350.0,
-		"dust_niter_from_ore", modID)
+		"dust_niter_from_ore", modID, registries)
 		//
 		.addItemTagInput(VoltaicTags.Items.ORE_SALTPETER, 1)
 		//
 		.save(output);
 
 	newRecipe(new ItemStack(ElectrodynamicsItems.ITEMS_CRYSTAL.getValue(SubtypeCrystal.potassiumchloride), 3), 0.3F,
-		200, 350.0, "pot_chloride_from_ore", modID)
+		200, 350.0, "pot_chloride_from_ore", modID, registries)
 		//
 		.addItemTagInput(VoltaicTags.Items.ORE_POTASSIUMCHLORIDE, 1)
 		//
 		.save(output);
 
-	newRecipe(new ItemStack(Items.REDSTONE, 6), 0.4F, 200, 350.0, "dust_redstone_from_ore", modID)
+	newRecipe(new ItemStack(Items.REDSTONE, 6), 0.4F, 200, 350.0, "dust_redstone_from_ore", modID, registries)
 		//
 		.addItemTagInput(ItemTags.REDSTONE_ORES, 1)
 		//
@@ -282,7 +283,7 @@ public class ElectrodynamicsMineralGrinderRecipes extends AbstractRecipeGenerato
 		.save(output);
 
 	newRecipe(new ItemStack(ElectrodynamicsItems.ITEMS_DUST.getValue(SubtypeDust.sulfur), 3), 0.2F, 200, 350.0,
-		"dust_sulfur_from_ore", modID)
+		"dust_sulfur_from_ore", modID, registries)
 		//
 		.addItemTagInput(VoltaicTags.Items.ORE_SULFUR, 1)
 		//
@@ -290,7 +291,7 @@ public class ElectrodynamicsMineralGrinderRecipes extends AbstractRecipeGenerato
 		//
 		.save(output);
 
-	newRecipe(new ItemStack(Items.COBBLESTONE, 1), 0.01F, 200, 350.0, "cobblestone_from_stone", modID)
+	newRecipe(new ItemStack(Items.COBBLESTONE, 1), 0.01F, 200, 350.0, "cobblestone_from_stone", modID, registries)
 		//
 		.addItemTagInput(Tags.Items.STONES, 1)
 		//
@@ -298,7 +299,7 @@ public class ElectrodynamicsMineralGrinderRecipes extends AbstractRecipeGenerato
 		//
 		.save(output);
 
-	newRecipe(new ItemStack(Items.GRAVEL, 1), 0.01F, 200, 350.0, "gravel_from_cobblestone", modID)
+	newRecipe(new ItemStack(Items.GRAVEL, 1), 0.01F, 200, 350.0, "gravel_from_cobblestone", modID, registries)
 		//
 		.addItemTagInput(Tags.Items.COBBLESTONES, 1)
 		//
@@ -306,35 +307,35 @@ public class ElectrodynamicsMineralGrinderRecipes extends AbstractRecipeGenerato
 		//
 		.save(output);
 
-	newRecipe(new ItemStack(Items.SAND, 1), 0.01F, 200, 350.0, "sand_from_gravel", modID)
+	newRecipe(new ItemStack(Items.SAND, 1), 0.01F, 200, 350.0, "sand_from_gravel", modID, registries)
 		//
 		.addItemTagInput(Tags.Items.GRAVELS, 1)
 		//
 		.save(output);
 
 	newRecipe(new ItemStack(ElectrodynamicsItems.ITEMS_CRYSTAL.getValue(SubtypeCrystal.halite), 3), 0.1F, 200,
-		350.0, "halite_cystal_from_halite_ore", modID)
+		350.0, "halite_cystal_from_halite_ore", modID, registries)
 		//
 		.addItemTagInput(VoltaicTags.Items.ORE_SALT, 1)
 		//
 		.save(output);
 
 	newRecipe(new ItemStack(ElectrodynamicsItems.ITEMS_RAWORE.getValue(SubtypeRawOre.uranium)), 0.1F, 200, 350.0,
-		"raw_uranium_from_uranium_ore", modID)
+		"raw_uranium_from_uranium_ore", modID, registries)
 		//
 		.addItemTagInput(VoltaicTags.Items.ORE_URANIUM, 1)
 		//
 		.save(output);
 
 	newRecipe(new ItemStack(ElectrodynamicsItems.ITEMS_RAWORE.getValue(SubtypeRawOre.thorium)), 0.1F, 200, 350.0,
-		"raw_thorium_from_thorium_ore", modID)
+		"raw_thorium_from_thorium_ore", modID, registries)
 		//
 		.addItemTagInput(VoltaicTags.Items.ORE_THORIUM, 1)
 		//
 		.save(output);
 
 	newRecipe(new ItemStack(ElectrodynamicsItems.ITEMS_RAWORE.getValue(SubtypeRawOre.fluorite)), 0.1F, 200, 350.0,
-		"fluorite_crystal_from_fluorite_ore", modID)
+		"fluorite_crystal_from_fluorite_ore", modID, registries)
 		//
 		.addItemTagInput(VoltaicTags.Items.ORE_FLUORITE, 1)
 		//
@@ -343,9 +344,9 @@ public class ElectrodynamicsMineralGrinderRecipes extends AbstractRecipeGenerato
     }
 
     public Item2ItemBuilder<MineralGrinderRecipe> newRecipe(ItemStack stack, float xp, int ticks, double usagePerTick,
-	    String name, String group) {
+	    String name, String group, HolderLookup.Provider registries) {
 	return new Item2ItemBuilder<>(MineralGrinderRecipe::new, stack, BaseRecipeBuilder.RecipeCategory.ITEM_2_ITEM,
-		modID, "mineral_grinder/" + name, group, xp, ticks, usagePerTick);
+		modID, "mineral_grinder/" + name, group, xp, ticks, usagePerTick, registries);
     }
 
 }

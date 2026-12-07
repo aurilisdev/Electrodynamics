@@ -5,7 +5,8 @@
     256
   ],
   "textures": {
-    "0": "electrodynamics:item/tools/railgunplasma"
+    "0": "electrodynamics:item/tools/railgunplasma",
+    "particle": "#0"
   },
   "elements": [
     {

@@ -5,9 +5,7 @@
   "iteminputs": [
     {
       "count": 1,
-      "ingredient": {
-        "item": "electrodynamics:crystalhalite"
-      }
+      "ingredient": "electrodynamics:crystalhalite"
     }
   ],
   "output": {

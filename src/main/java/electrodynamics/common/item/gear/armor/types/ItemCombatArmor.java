@@ -19,20 +19,18 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.SlotAccess;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ClickAction;
 import net.minecraft.world.inventory.Slot;
-import net.minecraft.world.item.ArmorItem;
-import net.minecraft.world.item.ArmorMaterial;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -62,11 +60,11 @@ public class ItemCombatArmor extends ItemVoltaicArmor implements IItemElectric {
     public static final int LEGGINGS_MAX_TEMP = 500;
     public static final int LEGGINGS_MAX_PRESSURE = 4;
 
-    public static final EnumMap<Type, Integer> DEFENSE_MAP = Util.make(new EnumMap<>(ArmorItem.Type.class), map -> {
-	map.put(Type.HELMET, 6);
-	map.put(Type.CHESTPLATE, 12);
-	map.put(Type.LEGGINGS, 16);
-	map.put(Type.BOOTS, 6);
+    public static final EnumMap<ArmorType, Integer> DEFENSE_MAP = Util.make(new EnumMap<>(ArmorType.class), map -> {
+	map.put(ArmorType.HELMET, 6);
+	map.put(ArmorType.CHESTPLATE, 12);
+	map.put(ArmorType.LEGGINGS, 16);
+	map.put(ArmorType.BOOTS, 6);
     });
 
     public static final ResourceLocation ARMOR_TEXTURE_LOCATION = Electrodynamics
@@ -76,7 +74,7 @@ public class ItemCombatArmor extends ItemVoltaicArmor implements IItemElectric {
 
     public static final float OFFSET = 0.2F;
 
-    public ItemCombatArmor(Properties properties, Type type, Holder<CreativeModeTab> creativeTab) {
+    public ItemCombatArmor(Properties properties, ArmorType type, Holder<CreativeModeTab> creativeTab) {
 	super(ElectrodynamicsArmorMaterials.COMBAT_ARMOR, type, properties, creativeTab);
 	switch (type) {
 	case HELMET, LEGGINGS:
@@ -159,7 +157,7 @@ public class ItemCombatArmor extends ItemVoltaicArmor implements IItemElectric {
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltips, TooltipFlag flagin) {
 	super.appendHoverText(stack, context, tooltips, flagin);
-	switch (((ArmorItem) stack.getItem()).getEquipmentSlot()) {
+	switch (((ItemVoltaicArmor) stack.getItem()).getEquipmentSlot()) {
 	case HEAD:
 	    tooltips.add(ElectroTextUtils.tooltip("item.electric.info",
 		    VoltaicTextUtils
@@ -266,6 +264,7 @@ public class ItemCombatArmor extends ItemVoltaicArmor implements IItemElectric {
 	    break;
 	case CHEST:
 	    ItemJetpack.wearingTick(stack, level, player, OFFSET, true);
+	    ItemJetpack.glideTick(stack, level, player);
 	    break;
 	case LEGS:
 	    ItemServoLeggings.wearingTick(stack, level, player);
@@ -304,16 +303,6 @@ public class ItemCombatArmor extends ItemVoltaicArmor implements IItemElectric {
     }
 
     @Override
-    public boolean isEnchantable(ItemStack stack) {
-	return false;
-    }
-
-    @Override
-    public boolean isValidRepairItem(ItemStack stack1, ItemStack stack2) {
-	return false;
-    }
-
-    @Override
     public boolean shouldCauseReequipAnimation(ItemStack oldStack, ItemStack newStack, boolean slotChanged) {
 	return !oldStack.is(newStack.getItem());
     }
@@ -323,15 +312,9 @@ public class ItemCombatArmor extends ItemVoltaicArmor implements IItemElectric {
 	return properties;
     }
 
-    @Override
-    public boolean canElytraFly(ItemStack stack, LivingEntity entity) {
-	return ItemJetpack.staticCanElytraFly(stack, entity);
-    }
-
-    @Override
-    public boolean elytraFlightTick(ItemStack stack, LivingEntity entity, int flightTicks) {
-	return ItemJetpack.staticElytraFlightTick(stack, entity, flightTicks);
-    }
+    // 1.21.4: canElytraFly/elytraFlightTick hooks removed; chest gliding runs
+    // through the
+    // GLIDER component (added at registration) plus ItemJetpack.glideTick below.
 
     @Override
     public Item getDefaultStorageBattery() {
@@ -361,9 +344,8 @@ public class ItemCombatArmor extends ItemVoltaicArmor implements IItemElectric {
 
     }
 
-    @Override
-    public @Nullable ResourceLocation getArmorTexture(ItemStack stack, Entity entity, EquipmentSlot slot,
-	    ArmorMaterial.Layer layer, boolean innerModel) {
-	return ARMOR_TEXTURE_LOCATION;
-    }
+    // 1.21.4: the legacy Item.getArmorTexture override is gone; the combat armor
+    // texture is
+    // bound via IClientItemExtensions.getArmorTexture registered in
+    // ElectrodynamicsClientRegister.
 }

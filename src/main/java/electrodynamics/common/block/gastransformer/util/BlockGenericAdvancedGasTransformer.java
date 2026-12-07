@@ -7,6 +7,7 @@ import com.mojang.serialization.MapCodec;
 import electrodynamics.registers.ElectrodynamicsBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -22,8 +23,9 @@ import voltaic.prefab.utilities.BlockEntityUtils;
 
 public abstract class BlockGenericAdvancedGasTransformer extends GenericMachineBlock {
 
-    public BlockGenericAdvancedGasTransformer(BlockEntitySupplier<BlockEntity> blockEntitySupplier) {
-	super(blockEntitySupplier, VoxelShapeProvider.DEFAULT);
+    public BlockGenericAdvancedGasTransformer(BlockEntitySupplier<BlockEntity> blockEntitySupplier,
+	    ResourceLocation id) {
+	super(blockEntitySupplier, VoxelShapeProvider.DEFAULT, id);
     }
 
     @Override

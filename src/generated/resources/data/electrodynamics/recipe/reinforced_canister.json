@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "A": {
-      "item": "electrodynamics:glassaluminum"
-    },
-    "S": {
-      "tag": "c:plates/stainlesssteel"
-    }
+    "A": "electrodynamics:glassaluminum",
+    "S": "#c:plates/stainlesssteel"
   },
   "pattern": [
     "S",

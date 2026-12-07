@@ -10,9 +10,7 @@
   "iteminputs": [
     {
       "count": 1,
-      "ingredient": {
-        "tag": "c:raw_materials/fluorite"
-      }
+      "ingredient": "#c:raw_materials/fluorite"
     }
   ],
   "output": {

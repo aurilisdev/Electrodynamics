@@ -3,13 +3,12 @@ package electrodynamics.datagen.client;
 import electrodynamics.Electrodynamics;
 import electrodynamics.registers.ElectrodynamicsSounds;
 import net.minecraft.data.PackOutput;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import voltaic.datagen.utils.client.BaseSoundProvider;
 
 public class ElectrodynamicsSoundProvider extends BaseSoundProvider {
 
-    public ElectrodynamicsSoundProvider(PackOutput output, ExistingFileHelper helper) {
-	super(output, helper, Electrodynamics.ID);
+    public ElectrodynamicsSoundProvider(PackOutput output) {
+	super(output, Electrodynamics.ID);
     }
 
     @Override

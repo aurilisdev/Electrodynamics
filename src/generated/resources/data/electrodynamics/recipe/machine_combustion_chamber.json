@@ -2,21 +2,11 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "C": {
-      "item": "minecraft:cauldron"
-    },
-    "G": {
-      "tag": "c:gears/iron"
-    },
-    "M": {
-      "item": "electrodynamics:motor"
-    },
-    "P": {
-      "tag": "c:plates/steel"
-    },
-    "W": {
-      "item": "electrodynamics:coil"
-    }
+    "C": "minecraft:cauldron",
+    "G": "#c:gears/iron",
+    "M": "electrodynamics:motor",
+    "P": "#c:plates/steel",
+    "W": "electrodynamics:coil"
   },
   "pattern": [
     "PMP",

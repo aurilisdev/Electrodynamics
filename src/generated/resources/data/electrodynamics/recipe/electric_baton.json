@@ -2,18 +2,10 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "B": {
-      "item": "electrodynamics:lithiumbattery"
-    },
-    "C": {
-      "tag": "c:circuits/advanced"
-    },
-    "P": {
-      "tag": "c:plastic"
-    },
-    "T": {
-      "tag": "c:rods/steel"
-    }
+    "B": "electrodynamics:lithiumbattery",
+    "C": "#c:circuits/advanced",
+    "P": "#c:plastic",
+    "T": "#c:rods/steel"
   },
   "pattern": [
     "  T",

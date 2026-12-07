@@ -7,6 +7,7 @@ import com.mojang.serialization.MapCodec;
 import electrodynamics.common.block.gastransformer.util.BlockGenericAdvancedGasTransformer;
 import electrodynamics.common.tile.pipelines.gas.gastransformer.compressor.GenericTileAdvancedCompressor;
 import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.BaseEntityBlock;
@@ -17,9 +18,9 @@ import voltaic.common.block.states.VoltaicBlockStates;
 
 public class BlockAdvancedCompressor extends BlockGenericAdvancedGasTransformer {
 
-    public BlockAdvancedCompressor(boolean isDecompressor) {
+    public BlockAdvancedCompressor(boolean isDecompressor, ResourceLocation id) {
 	super(isDecompressor ? GenericTileAdvancedCompressor.TileAdvancedDecompressor::new
-		: GenericTileAdvancedCompressor.TileAdvancedCompressor::new);
+		: GenericTileAdvancedCompressor.TileAdvancedCompressor::new, id);
 	registerDefaultState(stateDefinition.any().setValue(VoltaicBlockStates.LIT, false));
     }
 

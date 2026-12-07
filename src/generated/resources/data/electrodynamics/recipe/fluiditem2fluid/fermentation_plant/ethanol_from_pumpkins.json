@@ -10,9 +10,7 @@
   "iteminputs": [
     {
       "count": 12,
-      "ingredient": {
-        "item": "minecraft:pumpkin"
-      }
+      "ingredient": "minecraft:pumpkin"
     }
   ],
   "output": {

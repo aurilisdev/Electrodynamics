@@ -5,7 +5,6 @@ import java.util.List;
 import java.util.function.Function;
 import java.util.function.Predicate;
 
-import electrodynamics.Electrodynamics;
 import electrodynamics.prefab.utilities.ElectroTextUtils;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
@@ -16,10 +15,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.neoforged.neoforge.fluids.FluidStack;
 import voltaic.api.electricity.formatting.ChatFormatter;
 import voltaic.api.electricity.formatting.DisplayUnits;
@@ -122,37 +117,40 @@ public abstract class ItemRailgun extends ItemElectric implements IItemTemperate
 	return fluid -> fluid.getFluid().builtInRegistryHolder().is(VoltaicTags.Fluids.AMMONIA);
     }
 
-    @EventBusSubscriber(value = Dist.CLIENT, modid = Electrodynamics.ID)
-    private static class ColorHandler {
+// PARKED: RegisterColorHandlersEvent.Item was removed in NeoForge 21.4 (MC 1.21.4).
+// Item tinting is now data-driven via net.minecraft.client.color.item.ItemTintSource;
+// per-layer (index) tints have no direct equivalent. Redesign needed: custom
+// ItemTintSource + client item model wiring + runtime verification.
+//    @EventBusSubscriber(value = Dist.CLIENT, modid = Electrodynamics.ID)
+//    private static class ColorHandler {
 
-	@SubscribeEvent
-	public static void registerColoredBlocks(RegisterColorHandlersEvent.Item event) {
-	    ITEMS.forEach(item -> event.register((stack, index) -> {
+//	@SubscribeEvent
+//	public static void registerColoredBlocks(RegisterColorHandlersEvent.Item event) {
+//	    ITEMS.forEach(item -> event.register((stack, index) -> {
 
-		if (index != 1)
-		    return Color.WHITE.color();
+//		if (index != 1)
+//		    return Color.WHITE.color();
 
-		double currHeat = IItemTemperate.getTemperature(stack);
+//		double currHeat = IItemTemperate.getTemperature(stack);
 
-		if (currHeat <= 0)
-		    return HEAT_COLORS[0].color();
+//		if (currHeat <= 0)
+//		    return HEAT_COLORS[0].color();
 
-		double maxHeat = item.getMaxTemp();
+//		double maxHeat = item.getMaxTemp();
 
-		if (currHeat >= maxHeat)
-		    return HEAT_COLORS[HEAT_COLORS.length - 1].color();
+//		if (currHeat >= maxHeat)
+//		    return HEAT_COLORS[HEAT_COLORS.length - 1].color();
 
-		double amtPerTier = maxHeat / (HEAT_COLORS.length - 1);
+//		double amtPerTier = maxHeat / (HEAT_COLORS.length - 1);
 
-		int threshold = (int) (currHeat / amtPerTier);
+//		int threshold = (int) (currHeat / amtPerTier);
 
-		double amtNextTier = (currHeat - amtPerTier * threshold) / amtPerTier;
+//		double amtNextTier = (currHeat - amtPerTier * threshold) / amtPerTier;
 
-		return HEAT_COLORS[threshold].blend(HEAT_COLORS[threshold + 1], amtNextTier).color();
+//		return HEAT_COLORS[threshold].blend(HEAT_COLORS[threshold + 1], amtNextTier).color();
 
-	    }, item));
-	}
+//	    }, item));
+//	}
 
-    }
-
+//    }
 }

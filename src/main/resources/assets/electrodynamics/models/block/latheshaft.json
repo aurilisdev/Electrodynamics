@@ -2,6 +2,7 @@
 	"parent": "block/cube_all",
 	"credit":"skip999",
 	"textures":{
+		"all": "electrodynamics:block/model/latheshaft",
 		"0":"electrodynamics:block/model/latheshaft",
 		"particle":"voltaic:block/steelcasing"
 	},

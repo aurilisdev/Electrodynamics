@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "R": {
-      "tag": "c:raw_materials/titanium"
-    }
+    "R": "#c:raw_materials/titanium"
   },
   "pattern": [
     "RRR",

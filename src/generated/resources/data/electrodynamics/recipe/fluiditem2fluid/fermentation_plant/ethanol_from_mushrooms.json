@@ -10,9 +10,7 @@
   "iteminputs": [
     {
       "count": 11,
-      "ingredient": {
-        "tag": "c:mushrooms"
-      }
+      "ingredient": "#c:mushrooms"
     }
   ],
   "output": {

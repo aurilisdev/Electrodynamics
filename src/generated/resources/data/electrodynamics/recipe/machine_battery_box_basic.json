@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "B": {
-      "item": "electrodynamics:battery"
-    },
-    "S": {
-      "tag": "c:plates/steel"
-    },
-    "W": {
-      "tag": "c:wires/insulated_copper"
-    }
+    "B": "electrodynamics:battery",
+    "S": "#c:plates/steel",
+    "W": "#c:wires/insulated_copper"
   },
   "pattern": [
     "BBB",

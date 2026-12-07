@@ -3,6 +3,7 @@
 	"parent": "block/cube_all",
 	"texture_size": [128, 128],
 	"textures": {
+		"all": "electrodynamics:block/model/mineralwasher",
 		"0": "electrodynamics:block/model/mineralwasher",
 		"particle": "voltaic:block/steelcasing"
 	},
@@ -441,7 +442,7 @@
 						"south": {"uv": [14.5, 14.875, 16, 16], "texture": "#0"},
 						"west": {"uv": [14.5, 14.875, 16, 15.25], "texture": "#0"},
 						"up": {"uv": [14.125, 13.75, 14.25, 15.25], "texture": "#0"},
-						"down": {"uv": [0, 0, 1.5, 0.125], "rotation": 270, "texture": "#missing"}
+						"down": {"uv": [0, 0, 1.5, 0.125], "rotation": 270, "texture": "#0"}
 					}
 				},
 				{
@@ -451,8 +452,8 @@
 					"faces": {
 						"north": {"uv": [14.25, 14.5, 14.375, 16], "rotation": 90, "texture": "#0"},
 						"east": {"uv": [0, 0, 1.75, 0.125], "texture": "#0"},
-						"south": {"uv": [0, 0, 1.5, 0.125], "texture": "#missing"},
-						"west": {"uv": [0, 0, 1.75, 0.125], "texture": "#missing"},
+						"south": {"uv": [0, 0, 1.5, 0.125], "texture": "#0"},
+						"west": {"uv": [0, 0, 1.75, 0.125], "texture": "#0"},
 						"up": {"uv": [14.25, 14.5, 14.875, 16], "rotation": 90, "texture": "#0"},
 						"down": {"uv": [14.25, 14.5, 14.875, 16], "rotation": 90, "texture": "#0"}
 					}
@@ -462,10 +463,10 @@
 					"to": [14, 15.5, 6],
 					"rotation": {"angle": 0, "axis": "y", "origin": [7.7, 8.77988, 7.98459]},
 					"faces": {
-						"north": {"uv": [0, 0, 1.5, 0.125], "texture": "#missing"},
+						"north": {"uv": [0, 0, 1.5, 0.125], "texture": "#0"},
 						"east": {"uv": [0, 0, 1.75, 0.125], "texture": "#0"},
 						"south": {"uv": [14.25, 14.5, 14.375, 16], "rotation": 90, "texture": "#0"},
-						"west": {"uv": [0, 0, 1.75, 0.125], "texture": "#missing"},
+						"west": {"uv": [0, 0, 1.75, 0.125], "texture": "#0"},
 						"up": {"uv": [14.25, 14.5, 14.875, 16], "rotation": 90, "texture": "#0"},
 						"down": {"uv": [14.25, 14.5, 14.875, 16], "rotation": 90, "texture": "#0"}
 					}

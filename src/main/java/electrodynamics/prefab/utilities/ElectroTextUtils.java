@@ -5,6 +5,8 @@ import net.minecraft.client.resources.language.I18n;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
 public class ElectroTextUtils {
@@ -24,6 +26,14 @@ public class ElectroTextUtils {
 
     public static MutableComponent tooltip(String key, Object... additional) {
 	return translated(TOOLTIP_BASE, key, additional);
+    }
+
+    /**
+     * Display name of an item. 1.21.4 removed {@code Item.getDescription()}; names
+     * are data-driven and read off a stack.
+     */
+    public static Component itemName(Item item) {
+	return new ItemStack(item).getHoverName();
     }
 
     public static MutableComponent guidebook(String key, Object... additional) {

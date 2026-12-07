@@ -2,21 +2,11 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "C": {
-      "tag": "c:circuits/basic"
-    },
-    "I": {
-      "tag": "c:ingots/iron"
-    },
-    "P": {
-      "tag": "c:plates/steel"
-    },
-    "S": {
-      "item": "electrodynamics:solarpanelplate"
-    },
-    "W": {
-      "item": "electrodynamics:wirecopper"
-    }
+    "C": "#c:circuits/basic",
+    "I": "#c:ingots/iron",
+    "P": "#c:plates/steel",
+    "S": "electrodynamics:solarpanelplate",
+    "W": "electrodynamics:wirecopper"
   },
   "pattern": [
     "SPS",

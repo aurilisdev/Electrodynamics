@@ -6,6 +6,7 @@
 		128
 	],
 	"textures": {
+		"all": "electrodynamics:block/model/advancedthermoelectricmanipulatorheat",
 		"0": "electrodynamics:block/model/advancedthermoelectricmanipulatorheat",
 		"1": "electrodynamics:block/model/advancedthermoelectricmanipulatordials",
 		"particle": "voltaic:block/steelcasing"

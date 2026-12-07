@@ -30,14 +30,13 @@ import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.ItemTagsProvider;
 import net.minecraft.world.item.Item;
 import net.neoforged.neoforge.common.data.BlockTagsProvider;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import voltaic.common.tags.VoltaicTags;
 
 public class ElectrodynamicsItemTagsProvider extends ItemTagsProvider {
 
     public ElectrodynamicsItemTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider,
-	    BlockTagsProvider provider, ExistingFileHelper existingFileHelper) {
-	super(output, lookupProvider, provider.contentsGetter(), Electrodynamics.ID, existingFileHelper);
+	    BlockTagsProvider provider) {
+	super(output, lookupProvider, provider.contentsGetter(), Electrodynamics.ID);
     }
 
     @Override

@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "S": {
-      "tag": "c:rods/steel"
-    }
+    "S": "#c:rods/steel"
   },
   "pattern": [
     "SSS",

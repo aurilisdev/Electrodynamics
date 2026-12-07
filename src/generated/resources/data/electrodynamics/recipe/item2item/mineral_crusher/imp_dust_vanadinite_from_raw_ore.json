@@ -5,9 +5,7 @@
   "iteminputs": [
     {
       "count": 1,
-      "ingredient": {
-        "tag": "c:raw_materials/vanadinite"
-      }
+      "ingredient": "#c:raw_materials/vanadinite"
     }
   ],
   "output": {

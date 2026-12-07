@@ -45,7 +45,7 @@ public class ChapterOre extends Chapter {
 		ElectrodynamicsItems.ITEMS_ORE.getValue(SubtypeOre.aluminum),
 		//
 		new AbstractGraphicWrapper.GraphicTextDescriptor(40, 0,
-			ElectrodynamicsItems.ITEMS_ORE.getValue(SubtypeOre.aluminum).getDescription().copy()
+			ElectroTextUtils.itemName(ElectrodynamicsItems.ITEMS_ORE.getValue(SubtypeOre.aluminum)).copy()
 				.withStyle(ChatFormatting.ITALIC)),
 		//
 		new AbstractGraphicWrapper.GraphicTextDescriptor(40, 10,
@@ -92,7 +92,7 @@ public class ChapterOre extends Chapter {
 		ElectrodynamicsItems.ITEMS_ORE.getValue(SubtypeOre.chromium),
 		//
 		new AbstractGraphicWrapper.GraphicTextDescriptor(40, 0,
-			ElectrodynamicsItems.ITEMS_ORE.getValue(SubtypeOre.chromium).getDescription().copy()
+			ElectroTextUtils.itemName(ElectrodynamicsItems.ITEMS_ORE.getValue(SubtypeOre.chromium)).copy()
 				.withStyle(ChatFormatting.ITALIC)),
 		//
 		new AbstractGraphicWrapper.GraphicTextDescriptor(40, 10,
@@ -137,7 +137,7 @@ public class ChapterOre extends Chapter {
 		ElectrodynamicsItems.ITEMS_ORE.getValue(SubtypeOre.fluorite),
 		//
 		new AbstractGraphicWrapper.GraphicTextDescriptor(40, 0,
-			ElectrodynamicsItems.ITEMS_ORE.getValue(SubtypeOre.fluorite).getDescription().copy()
+			ElectroTextUtils.itemName(ElectrodynamicsItems.ITEMS_ORE.getValue(SubtypeOre.fluorite)).copy()
 				.withStyle(ChatFormatting.ITALIC)),
 		//
 		new AbstractGraphicWrapper.GraphicTextDescriptor(40, 10,
@@ -182,7 +182,7 @@ public class ChapterOre extends Chapter {
 		ElectrodynamicsItems.ITEMS_ORE.getValue(SubtypeOre.lead),
 		//
 		new AbstractGraphicWrapper.GraphicTextDescriptor(40, 0,
-			ElectrodynamicsItems.ITEMS_ORE.getValue(SubtypeOre.lead).getDescription().copy()
+			ElectroTextUtils.itemName(ElectrodynamicsItems.ITEMS_ORE.getValue(SubtypeOre.lead)).copy()
 				.withStyle(ChatFormatting.ITALIC)),
 		//
 		new AbstractGraphicWrapper.GraphicTextDescriptor(40, 10,
@@ -227,7 +227,7 @@ public class ChapterOre extends Chapter {
 		ElectrodynamicsItems.ITEMS_ORE.getValue(SubtypeOre.lithium),
 		//
 		new AbstractGraphicWrapper.GraphicTextDescriptor(40, 0,
-			ElectrodynamicsItems.ITEMS_ORE.getValue(SubtypeOre.lithium).getDescription().copy()
+			ElectroTextUtils.itemName(ElectrodynamicsItems.ITEMS_ORE.getValue(SubtypeOre.lithium)).copy()
 				.withStyle(ChatFormatting.ITALIC)),
 		//
 		new AbstractGraphicWrapper.GraphicTextDescriptor(40, 10,
@@ -272,7 +272,7 @@ public class ChapterOre extends Chapter {
 		ElectrodynamicsItems.ITEMS_ORE.getValue(SubtypeOre.molybdenum),
 		//
 		new AbstractGraphicWrapper.GraphicTextDescriptor(40, 0,
-			ElectrodynamicsItems.ITEMS_ORE.getValue(SubtypeOre.molybdenum).getDescription().copy()
+			ElectroTextUtils.itemName(ElectrodynamicsItems.ITEMS_ORE.getValue(SubtypeOre.molybdenum)).copy()
 				.withStyle(ChatFormatting.ITALIC)),
 		//
 		new AbstractGraphicWrapper.GraphicTextDescriptor(40, 10,
@@ -317,7 +317,7 @@ public class ChapterOre extends Chapter {
 		ElectrodynamicsItems.ITEMS_ORE.getValue(SubtypeOre.monazite),
 		//
 		new AbstractGraphicWrapper.GraphicTextDescriptor(40, 0,
-			ElectrodynamicsItems.ITEMS_ORE.getValue(SubtypeOre.monazite).getDescription().copy()
+			ElectroTextUtils.itemName(ElectrodynamicsItems.ITEMS_ORE.getValue(SubtypeOre.monazite)).copy()
 				.withStyle(ChatFormatting.ITALIC)),
 		//
 		new AbstractGraphicWrapper.GraphicTextDescriptor(40, 10,
@@ -362,7 +362,7 @@ public class ChapterOre extends Chapter {
 		ElectrodynamicsItems.ITEMS_ORE.getValue(SubtypeOre.niter),
 		//
 		new AbstractGraphicWrapper.GraphicTextDescriptor(40, 0,
-			ElectrodynamicsItems.ITEMS_ORE.getValue(SubtypeOre.niter).getDescription().copy()
+			ElectroTextUtils.itemName(ElectrodynamicsItems.ITEMS_ORE.getValue(SubtypeOre.niter)).copy()
 				.withStyle(ChatFormatting.ITALIC)),
 		//
 		new AbstractGraphicWrapper.GraphicTextDescriptor(40, 10,
@@ -407,7 +407,7 @@ public class ChapterOre extends Chapter {
 		ElectrodynamicsItems.ITEMS_ORE.getValue(SubtypeOre.salt),
 		//
 		new AbstractGraphicWrapper.GraphicTextDescriptor(40, 0,
-			ElectrodynamicsItems.ITEMS_ORE.getValue(SubtypeOre.salt).getDescription().copy()
+			ElectroTextUtils.itemName(ElectrodynamicsItems.ITEMS_ORE.getValue(SubtypeOre.salt)).copy()
 				.withStyle(ChatFormatting.ITALIC)),
 		//
 		new AbstractGraphicWrapper.GraphicTextDescriptor(40, 10,
@@ -452,7 +452,7 @@ public class ChapterOre extends Chapter {
 		ElectrodynamicsItems.ITEMS_ORE.getValue(SubtypeOre.silver),
 		//
 		new AbstractGraphicWrapper.GraphicTextDescriptor(40, 0,
-			ElectrodynamicsItems.ITEMS_ORE.getValue(SubtypeOre.silver).getDescription().copy()
+			ElectroTextUtils.itemName(ElectrodynamicsItems.ITEMS_ORE.getValue(SubtypeOre.silver)).copy()
 				.withStyle(ChatFormatting.ITALIC)),
 		//
 		new AbstractGraphicWrapper.GraphicTextDescriptor(40, 10,
@@ -497,7 +497,7 @@ public class ChapterOre extends Chapter {
 		ElectrodynamicsItems.ITEMS_ORE.getValue(SubtypeOre.sulfur),
 		//
 		new AbstractGraphicWrapper.GraphicTextDescriptor(40, 0,
-			ElectrodynamicsItems.ITEMS_ORE.getValue(SubtypeOre.sulfur).getDescription().copy()
+			ElectroTextUtils.itemName(ElectrodynamicsItems.ITEMS_ORE.getValue(SubtypeOre.sulfur)).copy()
 				.withStyle(ChatFormatting.ITALIC)),
 		//
 		new AbstractGraphicWrapper.GraphicTextDescriptor(40, 10,
@@ -542,7 +542,7 @@ public class ChapterOre extends Chapter {
 		ElectrodynamicsItems.ITEMS_ORE.getValue(SubtypeOre.sylvite),
 		//
 		new AbstractGraphicWrapper.GraphicTextDescriptor(40, 0,
-			ElectrodynamicsItems.ITEMS_ORE.getValue(SubtypeOre.sylvite).getDescription().copy()
+			ElectroTextUtils.itemName(ElectrodynamicsItems.ITEMS_ORE.getValue(SubtypeOre.sylvite)).copy()
 				.withStyle(ChatFormatting.ITALIC)),
 		//
 		new AbstractGraphicWrapper.GraphicTextDescriptor(40, 10,
@@ -587,8 +587,8 @@ public class ChapterOre extends Chapter {
 		new ItemWrapperObject(7, 10, 32, 32, 50, 2.0F, ElectrodynamicsItems.ITEMS_ORE.getValue(SubtypeOre.tin),
 			//
 			new AbstractGraphicWrapper.GraphicTextDescriptor(40, 0,
-				ElectrodynamicsItems.ITEMS_ORE.getValue(SubtypeOre.tin).getDescription().copy()
-					.withStyle(ChatFormatting.ITALIC)),
+				ElectroTextUtils.itemName(ElectrodynamicsItems.ITEMS_ORE.getValue(SubtypeOre.tin))
+					.copy().withStyle(ChatFormatting.ITALIC)),
 			//
 			new AbstractGraphicWrapper.GraphicTextDescriptor(40, 10,
 				ElectroTextUtils.guidebook("chapter.ores.material",
@@ -632,7 +632,7 @@ public class ChapterOre extends Chapter {
 		ElectrodynamicsItems.ITEMS_ORE.getValue(SubtypeOre.titanium),
 		//
 		new AbstractGraphicWrapper.GraphicTextDescriptor(40, 0,
-			ElectrodynamicsItems.ITEMS_ORE.getValue(SubtypeOre.titanium).getDescription().copy()
+			ElectroTextUtils.itemName(ElectrodynamicsItems.ITEMS_ORE.getValue(SubtypeOre.titanium)).copy()
 				.withStyle(ChatFormatting.ITALIC)),
 		//
 		new AbstractGraphicWrapper.GraphicTextDescriptor(40, 10,
@@ -677,7 +677,7 @@ public class ChapterOre extends Chapter {
 		ElectrodynamicsItems.ITEMS_ORE.getValue(SubtypeOre.thorium),
 		//
 		new AbstractGraphicWrapper.GraphicTextDescriptor(40, 0,
-			ElectrodynamicsItems.ITEMS_ORE.getValue(SubtypeOre.thorium).getDescription().copy()
+			ElectroTextUtils.itemName(ElectrodynamicsItems.ITEMS_ORE.getValue(SubtypeOre.thorium)).copy()
 				.withStyle(ChatFormatting.ITALIC)),
 		//
 		new AbstractGraphicWrapper.GraphicTextDescriptor(40, 10,
@@ -722,7 +722,7 @@ public class ChapterOre extends Chapter {
 		ElectrodynamicsItems.ITEMS_ORE.getValue(SubtypeOre.uranium),
 		//
 		new AbstractGraphicWrapper.GraphicTextDescriptor(40, 0,
-			ElectrodynamicsItems.ITEMS_ORE.getValue(SubtypeOre.uranium).getDescription().copy()
+			ElectroTextUtils.itemName(ElectrodynamicsItems.ITEMS_ORE.getValue(SubtypeOre.uranium)).copy()
 				.withStyle(ChatFormatting.ITALIC)),
 		//
 		new AbstractGraphicWrapper.GraphicTextDescriptor(40, 10,
@@ -767,7 +767,7 @@ public class ChapterOre extends Chapter {
 		ElectrodynamicsItems.ITEMS_ORE.getValue(SubtypeOre.vanadium),
 		//
 		new AbstractGraphicWrapper.GraphicTextDescriptor(40, 0,
-			ElectrodynamicsItems.ITEMS_ORE.getValue(SubtypeOre.vanadium).getDescription().copy()
+			ElectroTextUtils.itemName(ElectrodynamicsItems.ITEMS_ORE.getValue(SubtypeOre.vanadium)).copy()
 				.withStyle(ChatFormatting.ITALIC)),
 		//
 		new AbstractGraphicWrapper.GraphicTextDescriptor(40, 10,
@@ -813,9 +813,9 @@ public class ChapterOre extends Chapter {
 	pageData.add(new ItemWrapperObject(7, 10, 32, 32, 50, 2.0F,
 		ElectrodynamicsItems.ITEMS_DEEPSLATEORE.getValue(SubtypeOreDeepslate.aluminum),
 		//
-		new AbstractGraphicWrapper.GraphicTextDescriptor(40, 0,
-			ElectrodynamicsItems.ITEMS_DEEPSLATEORE.getValue(SubtypeOreDeepslate.aluminum).getDescription()
-				.copy().withStyle(ChatFormatting.ITALIC)),
+		new AbstractGraphicWrapper.GraphicTextDescriptor(40, 0, ElectroTextUtils
+			.itemName(ElectrodynamicsItems.ITEMS_DEEPSLATEORE.getValue(SubtypeOreDeepslate.aluminum)).copy()
+			.withStyle(ChatFormatting.ITALIC)),
 		//
 		new AbstractGraphicWrapper.GraphicTextDescriptor(40, 10,
 			ElectroTextUtils.guidebook("chapter.ores.material",
@@ -861,9 +861,9 @@ public class ChapterOre extends Chapter {
 	pageData.add(new ItemWrapperObject(7, 10, 32, 32, 50, 2.0F,
 		ElectrodynamicsItems.ITEMS_DEEPSLATEORE.getValue(SubtypeOreDeepslate.chromium),
 		//
-		new AbstractGraphicWrapper.GraphicTextDescriptor(40, 0,
-			ElectrodynamicsItems.ITEMS_DEEPSLATEORE.getValue(SubtypeOreDeepslate.chromium).getDescription()
-				.copy().withStyle(ChatFormatting.ITALIC)),
+		new AbstractGraphicWrapper.GraphicTextDescriptor(40, 0, ElectroTextUtils
+			.itemName(ElectrodynamicsItems.ITEMS_DEEPSLATEORE.getValue(SubtypeOreDeepslate.chromium)).copy()
+			.withStyle(ChatFormatting.ITALIC)),
 		//
 		new AbstractGraphicWrapper.GraphicTextDescriptor(40, 10,
 			ElectroTextUtils.guidebook("chapter.ores.material",
@@ -909,9 +909,9 @@ public class ChapterOre extends Chapter {
 	pageData.add(new ItemWrapperObject(7, 10, 32, 32, 50, 2.0F,
 		ElectrodynamicsItems.ITEMS_DEEPSLATEORE.getValue(SubtypeOreDeepslate.fluorite),
 		//
-		new AbstractGraphicWrapper.GraphicTextDescriptor(40, 0,
-			ElectrodynamicsItems.ITEMS_DEEPSLATEORE.getValue(SubtypeOreDeepslate.fluorite).getDescription()
-				.copy().withStyle(ChatFormatting.ITALIC)),
+		new AbstractGraphicWrapper.GraphicTextDescriptor(40, 0, ElectroTextUtils
+			.itemName(ElectrodynamicsItems.ITEMS_DEEPSLATEORE.getValue(SubtypeOreDeepslate.fluorite)).copy()
+			.withStyle(ChatFormatting.ITALIC)),
 		//
 		new AbstractGraphicWrapper.GraphicTextDescriptor(40, 10,
 			ElectroTextUtils.guidebook("chapter.ores.material",
@@ -958,7 +958,8 @@ public class ChapterOre extends Chapter {
 		ElectrodynamicsItems.ITEMS_DEEPSLATEORE.getValue(SubtypeOreDeepslate.lead),
 		//
 		new AbstractGraphicWrapper.GraphicTextDescriptor(40, 0,
-			ElectrodynamicsItems.ITEMS_DEEPSLATEORE.getValue(SubtypeOreDeepslate.lead).getDescription()
+			ElectroTextUtils
+				.itemName(ElectrodynamicsItems.ITEMS_DEEPSLATEORE.getValue(SubtypeOreDeepslate.lead))
 				.copy().withStyle(ChatFormatting.ITALIC)),
 		//
 		new AbstractGraphicWrapper.GraphicTextDescriptor(40, 10,
@@ -1005,7 +1006,8 @@ public class ChapterOre extends Chapter {
 		ElectrodynamicsItems.ITEMS_DEEPSLATEORE.getValue(SubtypeOreDeepslate.lithium),
 		//
 		new AbstractGraphicWrapper.GraphicTextDescriptor(40, 0,
-			ElectrodynamicsItems.ITEMS_DEEPSLATEORE.getValue(SubtypeOreDeepslate.lithium).getDescription()
+			ElectroTextUtils
+				.itemName(ElectrodynamicsItems.ITEMS_DEEPSLATEORE.getValue(SubtypeOreDeepslate.lithium))
 				.copy().withStyle(ChatFormatting.ITALIC)),
 		//
 		new AbstractGraphicWrapper.GraphicTextDescriptor(40, 10,
@@ -1052,9 +1054,9 @@ public class ChapterOre extends Chapter {
 	pageData.add(new ItemWrapperObject(7, 10, 32, 32, 50, 2.0F,
 		ElectrodynamicsItems.ITEMS_DEEPSLATEORE.getValue(SubtypeOreDeepslate.molybdenum),
 		//
-		new AbstractGraphicWrapper.GraphicTextDescriptor(40, 0,
-			ElectrodynamicsItems.ITEMS_DEEPSLATEORE.getValue(SubtypeOreDeepslate.molybdenum)
-				.getDescription().copy().withStyle(ChatFormatting.ITALIC)),
+		new AbstractGraphicWrapper.GraphicTextDescriptor(40, 0, ElectroTextUtils
+			.itemName(ElectrodynamicsItems.ITEMS_DEEPSLATEORE.getValue(SubtypeOreDeepslate.molybdenum))
+			.copy().withStyle(ChatFormatting.ITALIC)),
 		//
 		new AbstractGraphicWrapper.GraphicTextDescriptor(40, 10,
 			ElectroTextUtils.guidebook("chapter.ores.material",
@@ -1100,9 +1102,9 @@ public class ChapterOre extends Chapter {
 	pageData.add(new ItemWrapperObject(7, 10, 32, 32, 50, 2.0F,
 		ElectrodynamicsItems.ITEMS_DEEPSLATEORE.getValue(SubtypeOreDeepslate.monazite),
 		//
-		new AbstractGraphicWrapper.GraphicTextDescriptor(40, 0,
-			ElectrodynamicsItems.ITEMS_DEEPSLATEORE.getValue(SubtypeOreDeepslate.monazite).getDescription()
-				.copy().withStyle(ChatFormatting.ITALIC)),
+		new AbstractGraphicWrapper.GraphicTextDescriptor(40, 0, ElectroTextUtils
+			.itemName(ElectrodynamicsItems.ITEMS_DEEPSLATEORE.getValue(SubtypeOreDeepslate.monazite)).copy()
+			.withStyle(ChatFormatting.ITALIC)),
 		//
 		new AbstractGraphicWrapper.GraphicTextDescriptor(40, 10,
 			ElectroTextUtils.guidebook("chapter.ores.material",
@@ -1149,7 +1151,8 @@ public class ChapterOre extends Chapter {
 		ElectrodynamicsItems.ITEMS_DEEPSLATEORE.getValue(SubtypeOreDeepslate.niter),
 		//
 		new AbstractGraphicWrapper.GraphicTextDescriptor(40, 0,
-			ElectrodynamicsItems.ITEMS_DEEPSLATEORE.getValue(SubtypeOreDeepslate.niter).getDescription()
+			ElectroTextUtils
+				.itemName(ElectrodynamicsItems.ITEMS_DEEPSLATEORE.getValue(SubtypeOreDeepslate.niter))
 				.copy().withStyle(ChatFormatting.ITALIC)),
 		//
 		new AbstractGraphicWrapper.GraphicTextDescriptor(40, 10,
@@ -1196,7 +1199,8 @@ public class ChapterOre extends Chapter {
 		ElectrodynamicsItems.ITEMS_DEEPSLATEORE.getValue(SubtypeOreDeepslate.salt),
 		//
 		new AbstractGraphicWrapper.GraphicTextDescriptor(40, 0,
-			ElectrodynamicsItems.ITEMS_DEEPSLATEORE.getValue(SubtypeOreDeepslate.salt).getDescription()
+			ElectroTextUtils
+				.itemName(ElectrodynamicsItems.ITEMS_DEEPSLATEORE.getValue(SubtypeOreDeepslate.salt))
 				.copy().withStyle(ChatFormatting.ITALIC)),
 		//
 		new AbstractGraphicWrapper.GraphicTextDescriptor(40, 10,
@@ -1243,7 +1247,8 @@ public class ChapterOre extends Chapter {
 		ElectrodynamicsItems.ITEMS_DEEPSLATEORE.getValue(SubtypeOreDeepslate.silver),
 		//
 		new AbstractGraphicWrapper.GraphicTextDescriptor(40, 0,
-			ElectrodynamicsItems.ITEMS_DEEPSLATEORE.getValue(SubtypeOreDeepslate.silver).getDescription()
+			ElectroTextUtils
+				.itemName(ElectrodynamicsItems.ITEMS_DEEPSLATEORE.getValue(SubtypeOreDeepslate.silver))
 				.copy().withStyle(ChatFormatting.ITALIC)),
 		//
 		new AbstractGraphicWrapper.GraphicTextDescriptor(40, 10,
@@ -1290,7 +1295,8 @@ public class ChapterOre extends Chapter {
 		ElectrodynamicsItems.ITEMS_DEEPSLATEORE.getValue(SubtypeOreDeepslate.sulfur),
 		//
 		new AbstractGraphicWrapper.GraphicTextDescriptor(40, 0,
-			ElectrodynamicsItems.ITEMS_DEEPSLATEORE.getValue(SubtypeOreDeepslate.sulfur).getDescription()
+			ElectroTextUtils
+				.itemName(ElectrodynamicsItems.ITEMS_DEEPSLATEORE.getValue(SubtypeOreDeepslate.sulfur))
 				.copy().withStyle(ChatFormatting.ITALIC)),
 		//
 		new AbstractGraphicWrapper.GraphicTextDescriptor(40, 10,
@@ -1337,7 +1343,8 @@ public class ChapterOre extends Chapter {
 		ElectrodynamicsItems.ITEMS_DEEPSLATEORE.getValue(SubtypeOreDeepslate.sylvite),
 		//
 		new AbstractGraphicWrapper.GraphicTextDescriptor(40, 0,
-			ElectrodynamicsItems.ITEMS_DEEPSLATEORE.getValue(SubtypeOreDeepslate.sylvite).getDescription()
+			ElectroTextUtils
+				.itemName(ElectrodynamicsItems.ITEMS_DEEPSLATEORE.getValue(SubtypeOreDeepslate.sylvite))
 				.copy().withStyle(ChatFormatting.ITALIC)),
 		//
 		new AbstractGraphicWrapper.GraphicTextDescriptor(40, 10,
@@ -1385,7 +1392,8 @@ public class ChapterOre extends Chapter {
 		ElectrodynamicsItems.ITEMS_DEEPSLATEORE.getValue(SubtypeOreDeepslate.tin),
 		//
 		new AbstractGraphicWrapper.GraphicTextDescriptor(40, 0,
-			ElectrodynamicsItems.ITEMS_DEEPSLATEORE.getValue(SubtypeOreDeepslate.tin).getDescription()
+			ElectroTextUtils
+				.itemName(ElectrodynamicsItems.ITEMS_DEEPSLATEORE.getValue(SubtypeOreDeepslate.tin))
 				.copy().withStyle(ChatFormatting.ITALIC)),
 		//
 		new AbstractGraphicWrapper.GraphicTextDescriptor(40, 10,
@@ -1430,9 +1438,9 @@ public class ChapterOre extends Chapter {
 	pageData.add(new ItemWrapperObject(7, 10, 32, 32, 50, 2.0F,
 		ElectrodynamicsItems.ITEMS_DEEPSLATEORE.getValue(SubtypeOreDeepslate.titanium),
 		//
-		new AbstractGraphicWrapper.GraphicTextDescriptor(40, 0,
-			ElectrodynamicsItems.ITEMS_DEEPSLATEORE.getValue(SubtypeOreDeepslate.titanium).getDescription()
-				.copy().withStyle(ChatFormatting.ITALIC)),
+		new AbstractGraphicWrapper.GraphicTextDescriptor(40, 0, ElectroTextUtils
+			.itemName(ElectrodynamicsItems.ITEMS_DEEPSLATEORE.getValue(SubtypeOreDeepslate.titanium)).copy()
+			.withStyle(ChatFormatting.ITALIC)),
 		//
 		new AbstractGraphicWrapper.GraphicTextDescriptor(40, 10,
 			ElectroTextUtils.guidebook("chapter.ores.material",
@@ -1479,7 +1487,8 @@ public class ChapterOre extends Chapter {
 		ElectrodynamicsItems.ITEMS_DEEPSLATEORE.getValue(SubtypeOreDeepslate.thorium),
 		//
 		new AbstractGraphicWrapper.GraphicTextDescriptor(40, 0,
-			ElectrodynamicsItems.ITEMS_DEEPSLATEORE.getValue(SubtypeOreDeepslate.thorium).getDescription()
+			ElectroTextUtils
+				.itemName(ElectrodynamicsItems.ITEMS_DEEPSLATEORE.getValue(SubtypeOreDeepslate.thorium))
 				.copy().withStyle(ChatFormatting.ITALIC)),
 		//
 		new AbstractGraphicWrapper.GraphicTextDescriptor(40, 10,
@@ -1527,7 +1536,8 @@ public class ChapterOre extends Chapter {
 		ElectrodynamicsItems.ITEMS_DEEPSLATEORE.getValue(SubtypeOreDeepslate.uranium),
 		//
 		new AbstractGraphicWrapper.GraphicTextDescriptor(40, 0,
-			ElectrodynamicsItems.ITEMS_DEEPSLATEORE.getValue(SubtypeOreDeepslate.uranium).getDescription()
+			ElectroTextUtils
+				.itemName(ElectrodynamicsItems.ITEMS_DEEPSLATEORE.getValue(SubtypeOreDeepslate.uranium))
 				.copy().withStyle(ChatFormatting.ITALIC)),
 		//
 		new AbstractGraphicWrapper.GraphicTextDescriptor(40, 10,
@@ -1574,9 +1584,9 @@ public class ChapterOre extends Chapter {
 	pageData.add(new ItemWrapperObject(7, 10, 32, 32, 50, 2.0F,
 		ElectrodynamicsItems.ITEMS_DEEPSLATEORE.getValue(SubtypeOreDeepslate.vanadium),
 		//
-		new AbstractGraphicWrapper.GraphicTextDescriptor(40, 0,
-			ElectrodynamicsItems.ITEMS_DEEPSLATEORE.getValue(SubtypeOreDeepslate.vanadium).getDescription()
-				.copy().withStyle(ChatFormatting.ITALIC)),
+		new AbstractGraphicWrapper.GraphicTextDescriptor(40, 0, ElectroTextUtils
+			.itemName(ElectrodynamicsItems.ITEMS_DEEPSLATEORE.getValue(SubtypeOreDeepslate.vanadium)).copy()
+			.withStyle(ChatFormatting.ITALIC)),
 		//
 		new AbstractGraphicWrapper.GraphicTextDescriptor(40, 10,
 			ElectroTextUtils.guidebook("chapter.ores.material",

@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "c:wires/logistical_iron"
-    },
-    {
-      "tag": "c:dyes/orange"
-    }
+    "#c:wires/logistical_iron",
+    "#c:dyes/orange"
   ],
   "result": {
     "count": 1,

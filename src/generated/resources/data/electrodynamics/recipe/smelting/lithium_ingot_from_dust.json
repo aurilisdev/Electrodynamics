@@ -4,9 +4,7 @@
   "cookingtime": 200,
   "experience": 0.0,
   "group": "electrodynamics",
-  "ingredient": {
-    "tag": "c:dusts/lithium"
-  },
+  "ingredient": "#c:dusts/lithium",
   "result": {
     "count": 1,
     "id": "electrodynamics:ingotlithium"

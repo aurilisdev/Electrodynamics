@@ -14,9 +14,7 @@
   "iteminputs": [
     {
       "count": 1,
-      "ingredient": {
-        "tag": "minecraft:lapis_ores"
-      }
+      "ingredient": "#minecraft:lapis_ores"
     }
   ],
   "output": {

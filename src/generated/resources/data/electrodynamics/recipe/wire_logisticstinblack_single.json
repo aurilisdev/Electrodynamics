@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "c:wires/logistical_tin"
-    },
-    {
-      "tag": "c:dyes/black"
-    }
+    "#c:wires/logistical_tin",
+    "#c:dyes/black"
   ],
   "result": {
     "count": 1,

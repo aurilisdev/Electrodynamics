@@ -30,7 +30,8 @@ public class RenderMineralGrinder extends AbstractTileRenderer<TileMineralGrinde
 			: 0))
 		* 10;
 
-	BakedModel ibakedmodel = getModel(ElectrodynamicsClientRegister.MODEL_MINERALGRINDERWHEEL);
+	BakedModel ibakedmodel = minecraft().getModelManager()
+		.getStandaloneModel(ElectrodynamicsClientRegister.MODEL_MINERALGRINDERWHEEL);
 
 	matrixStackIn.pushPose();
 

@@ -11,13 +11,14 @@ import electrodynamics.common.tile.pipelines.fluid.TileFluidPipeFilter;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.FormattedCharSequence;
-import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
@@ -52,7 +53,7 @@ public class ScreenComponentFluidFilter extends ScreenComponentGeneric {
 	if (!fluid.isEmpty()) {
 	    ResourceLocation fluidTexture = IClientFluidTypeExtensions.of(fluid.getFluid()).getStillTexture();
 	    if (fluidTexture != null) {
-		TextureAtlasSprite sprite = Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS)
+		TextureAtlasSprite sprite = Minecraft.getInstance().getTextureAtlas(TextureAtlas.LOCATION_BLOCKS)
 			.apply(fluidTexture);
 		RenderingUtils.bindTexture(sprite.atlasLocation());
 		int scale = AbstractScreenComponentGauge.GaugeTextures.BACKGROUND_DEFAULT.textureHeight() - 2;
@@ -65,15 +66,16 @@ public class ScreenComponentFluidFilter extends ScreenComponentGeneric {
 			int drawX = guiWidth + xLocation + 1;
 			int drawY = guiHeight + yLocation - 1 + texture.textureHeight()
 				- Math.min(scale - j, texture.textureHeight());
-			graphics.blit(drawX, drawY, 0, drawWidth, drawHeight, sprite);
+			graphics.blitSprite(RenderType.GUI_TEXTURED, sprite, drawX, drawY, drawWidth, drawHeight);
 		    }
 		}
 		RenderSystem.setShaderColor(1, 1, 1, 1);
 	    }
 	}
 	AbstractScreenComponentGauge.GaugeTextures texture = AbstractScreenComponentGauge.GaugeTextures.LEVEL_DEFAULT;
-	graphics.blit(texture.getLocation(), guiWidth + xLocation, guiHeight + yLocation, texture.textureU(), 0,
-		texture.textureWidth(), texture.textureHeight(), texture.imageWidth(), texture.imageHeight());
+	graphics.blit(RenderType.GUI_TEXTURED, texture.getLocation(), guiWidth + xLocation, guiHeight + yLocation,
+		texture.textureU(), 0, texture.textureWidth(), texture.textureHeight(), texture.imageWidth(),
+		texture.imageHeight());
     }
 
     @Override

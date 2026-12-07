@@ -14,9 +14,7 @@
   "iteminputs": [
     {
       "count": 2,
-      "ingredient": {
-        "tag": "c:ingots/hslasteel"
-      }
+      "ingredient": "#c:ingots/hslasteel"
     }
   ],
   "output": {

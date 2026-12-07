@@ -1,71 +1,48 @@
 package electrodynamics.common.item.gear.tools.electric.utils;
 
-import java.util.List;
 import java.util.Locale;
 
+import electrodynamics.Electrodynamics;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
-import net.minecraft.world.item.Tier;
-import net.minecraft.world.item.Tiers;
-import net.minecraft.world.item.component.Tool;
-import net.minecraft.world.item.crafting.Ingredient;
-import net.minecraft.world.level.block.Block;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ToolMaterial;
 
-public enum ElectricItemTier implements Tier {
-    ELECTRIC_DRILL(BlockTags.INCORRECT_FOR_DIAMOND_TOOL, 0, Tiers.GOLD.getSpeed() * 3.5f,
-	    Tiers.IRON.getAttackDamageBonus() * 1.6f, 5),
-    ELECTRIC_CHAINSAW(BlockTags.INCORRECT_FOR_DIAMOND_TOOL, 0, Tiers.GOLD.getSpeed() * 3.5f,
-	    Tiers.IRON.getAttackDamageBonus() * 1.6f, 5),
-    ELECTRIC_BATON(BlockTags.INCORRECT_FOR_DIAMOND_TOOL, 0, Tiers.GOLD.getSpeed() * 3.5f,
-	    Tiers.IRON.getAttackDamageBonus() * 1.6f, 5);
+/**
+ * Tool configuration for the electric tools.
+ *
+ * MC 1.21.4 removed the {@code Tier} interface and the {@code Tiers} class;
+ * tools are now configured through the {@link ToolMaterial} record, which is
+ * applied by the {@code DiggerItem}/{@code SwordItem} constructors. The former
+ * enum constants are kept as plain markers that each expose the shared material
+ * configuration.
+ *
+ * Durability stays at 1 like the old {@code getUses()} override: electric tools
+ * never take durability damage (their {@code damageItem} returns 0), and the
+ * repair tag is intentionally empty so the tools cannot be repaired, matching
+ * the old unrepairable behaviour.
+ */
+public enum ElectricItemTier {
+    ELECTRIC_DRILL,
+    ELECTRIC_CHAINSAW,
+    ELECTRIC_BATON;
 
-    private final TagKey<Block> harvestLevel;
-    private final float efficency;
-    private final float attackDammage;
-    private final int enchantability;
+    /**
+     * Dummy tag that no datapack populates; an empty REPAIRABLE set means "not
+     * repairable".
+     */
+    private static final TagKey<Item> NO_REPAIR = TagKey.create(Registries.ITEM, Electrodynamics.rl("no_repair"));
 
-    ElectricItemTier(TagKey<Block> harvestLevel, int maxUses, float efficency, float attackDammage,
-	    int enchantability) {
-	this.harvestLevel = harvestLevel;
-	this.efficency = efficency;
-	this.attackDammage = attackDammage;
-	this.enchantability = enchantability;
+    private static final ToolMaterial MATERIAL = new ToolMaterial(BlockTags.INCORRECT_FOR_DIAMOND_TOOL, 1,
+	    ToolMaterial.GOLD.speed() * 3.5F, ToolMaterial.IRON.attackDamageBonus() * 1.6F, 5, NO_REPAIR);
+
+    public ToolMaterial material() {
+	return MATERIAL;
     }
 
-    @Override
-    public int getUses() {
-	return 1;
-    }
-
-    @Override
     public float getSpeed() {
-	return efficency;
-    }
-
-    @Override
-    public float getAttackDamageBonus() {
-	return attackDammage;
-    }
-
-    @Override
-    public TagKey<Block> getIncorrectBlocksForDrops() {
-	return harvestLevel;
-    }
-
-    @Override
-    public int getEnchantmentValue() {
-	return enchantability;
-    }
-
-    @Override
-    public Ingredient getRepairIngredient() {
-	return Ingredient.EMPTY;
-    }
-
-    @Override
-    public Tool createToolProperties(TagKey<Block> pBlock) {
-	return new Tool(List.of(Tool.Rule.deniesDrops(getIncorrectBlocksForDrops()),
-		Tool.Rule.minesAndDrops(pBlock, getSpeed())), 1.0F, 0);
+	return MATERIAL.speed();
     }
 
     public String tag() {

@@ -37,16 +37,16 @@ import net.minecraft.data.DataGenerator;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.loot.LootTableProvider;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
+import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.common.data.DatapackBuiltinEntriesProvider;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import voltaic.api.network.cable.type.IWire;
 import voltaic.datagen.utils.client.BaseLangKeyProvider;
 
-@EventBusSubscriber(modid = Electrodynamics.ID)
+@EventBusSubscriber(modid = Electrodynamics.ID, value = Dist.CLIENT)
 public class DataGenerators {
 
     public static final HashMap<IWire.IWireClass, HashSet<SubtypeWire>> WIRES = new HashMap<>();
@@ -78,60 +78,70 @@ public class DataGenerators {
 	return wires.toArray(SubtypeWire[]::new);
     }
 
+    /**
+     * MC 1.21.4 split datagen into GatherDataEvent.Client / GatherDataEvent.Server
+     * and replaced the Gradle "data" run with clientData / serverData. Split
+     * generation is supported but discouraged (two runs, two output folders), so
+     * Electrodynamics - like Voltaic - generates BOTH client assets and server data
+     * from one clientData run via GatherDataEvent.Client.
+     *
+     * Consequences of the split applied here: - event.includeClient() /
+     * event.includeServer() were removed; the run type alone decides what runs, so
+     * the two if-blocks collapsed into one. - event.getExistingFileHelper() was
+     * removed together with net.neoforged.neoforge.common.data.ExistingFileHelper;
+     * no helper is threaded in. - addProvider no longer takes a leading boolean
+     * "enabled" flag. - the listener is registered on the client dist only, since
+     * it hangs off GatherDataEvent.Client.
+     */
     @SubscribeEvent
-    public static void gatherData(GatherDataEvent event) {
+    public static void gatherData(GatherDataEvent.Client event) {
 	DataGenerator generator = event.getGenerator();
 
 	PackOutput output = generator.getPackOutput();
 
-	ExistingFileHelper helper = event.getExistingFileHelper();
-
 	CompletableFuture<HolderLookup.Provider> lookupProvider = event.getLookupProvider();
 
-	if (event.includeServer()) {
-	    generator
-		    .addProvider(true,
-			    new LootTableProvider(output, Collections.emptySet(),
-				    List.of(new LootTableProvider.SubProviderEntry(
-					    ElectrodynamicsLootTablesProvider::new, LootContextParamSets.BLOCK)),
-				    lookupProvider));
+	// --- server data (now generated from the same clientData run) ---
 
-	    generator.addProvider(true, new CombustionChamberFuelSourceProvider(output));
-	    generator.addProvider(true, new CoalGeneratorFuelSourceProvider(output));
-	    generator.addProvider(true, new ThermoelectricGenHeatSourceProvider(output));
-	    generator.addProvider(true, new GasCollectorChromoCardsProvider(output));
-	    generator.addProvider(true, new ElectrodynamicsRadioactiveBlocksProvider(output));
-	    generator.addProvider(true, new ElectrodynamicsRadioactiveItemsProvider(output));
-	    generator.addProvider(true, new ElectrodynamicsRadiationShieldingProvider(output));
+	event.addProvider(new LootTableProvider(output, Collections.emptySet(),
+		List.of(new LootTableProvider.SubProviderEntry(ElectrodynamicsLootTablesProvider::new,
+			LootContextParamSets.BLOCK)),
+		lookupProvider));
 
-	    DatapackBuiltinEntriesProvider datapacks = new DatapackBuiltinEntriesProvider(output, lookupProvider,
-		    new RegistrySetBuilder()
-			    //
-			    .add(Registries.DAMAGE_TYPE, ElectrodynamicsDamageTypes::registerTypes)
-			    //
-			    .add(Registries.CONFIGURED_FEATURE, ElectrodynamicsFeatures::registerConfigured)
-			    //
-			    .add(Registries.PLACED_FEATURE, ElectrodynamicsFeatures::registerPlaced)
-			    //
-			    .add(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ElectrodynamicsFeatures::registerModifiers)
-		    //
-		    , Set.of(Electrodynamics.ID));
+	event.addProvider(new CombustionChamberFuelSourceProvider(output));
+	event.addProvider(new CoalGeneratorFuelSourceProvider(output));
+	event.addProvider(new ThermoelectricGenHeatSourceProvider(output));
+	event.addProvider(new GasCollectorChromoCardsProvider(output));
+	event.addProvider(new ElectrodynamicsRadioactiveBlocksProvider(output));
+	event.addProvider(new ElectrodynamicsRadioactiveItemsProvider(output));
+	event.addProvider(new ElectrodynamicsRadiationShieldingProvider(output));
 
-	    generator.addProvider(true, datapacks);
-	    ElectrodynamicsTagsProvider.addTagProviders(generator, output, datapacks.getRegistryProvider(), helper);
-	    generator.addProvider(true, new ElectrodynamicsRecipeProvider(output, lookupProvider));
-	    generator.addProvider(true,
-		    new ElectrodynamicsAdvancementProvider(output, datapacks.getRegistryProvider()));
-	    generator.addProvider(true,
-		    new ElectrodynamicsMultiblockProvider(output, datapacks.getRegistryProvider(), helper));
-	}
-	if (event.includeClient()) {
-	    generator.addProvider(true, new ElectrodynamicsBlockStateProvider(output, helper));
-	    generator.addProvider(true, new ElectrodynamicsBlockModelsProvider(output, helper));
-	    generator.addProvider(true, new ElectrodynamicsItemModelsProvider(output, helper));
-	    generator.addProvider(true, new ElectrodynamicsLangKeyProvider(output, BaseLangKeyProvider.Locale.EN_US));
-	    generator.addProvider(true, new ElectrodynamicsSoundProvider(output, helper));
-	}
+	DatapackBuiltinEntriesProvider datapacks = new DatapackBuiltinEntriesProvider(output, lookupProvider,
+		new RegistrySetBuilder()
+			//
+			.add(Registries.DAMAGE_TYPE, ElectrodynamicsDamageTypes::registerTypes)
+			//
+			.add(Registries.CONFIGURED_FEATURE, ElectrodynamicsFeatures::registerConfigured)
+			//
+			.add(Registries.PLACED_FEATURE, ElectrodynamicsFeatures::registerPlaced)
+			//
+			.add(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ElectrodynamicsFeatures::registerModifiers)
+		//
+		, Set.of(Electrodynamics.ID));
+
+	event.addProvider(datapacks);
+	ElectrodynamicsTagsProvider.addTagProviders(event, output, datapacks.getRegistryProvider());
+	event.addProvider(new ElectrodynamicsRecipeProvider(output, lookupProvider));
+	event.addProvider(new ElectrodynamicsAdvancementProvider(output, datapacks.getRegistryProvider()));
+	event.addProvider(new ElectrodynamicsMultiblockProvider(output, datapacks.getRegistryProvider()));
+
+	// --- client assets ---
+
+	event.addProvider(new ElectrodynamicsBlockStateProvider(output));
+	event.addProvider(new ElectrodynamicsBlockModelsProvider(output));
+	event.addProvider(new ElectrodynamicsItemModelsProvider(output));
+	event.addProvider(new ElectrodynamicsLangKeyProvider(output, BaseLangKeyProvider.Locale.EN_US));
+	event.addProvider(new ElectrodynamicsSoundProvider(output));
     }
 
 }

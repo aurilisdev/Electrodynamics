@@ -2,18 +2,10 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "B": {
-      "item": "voltaic:upgradebasiccapacity"
-    },
-    "C": {
-      "tag": "c:circuits/advanced"
-    },
-    "P": {
-      "tag": "c:plates/steel"
-    },
-    "W": {
-      "tag": "c:wires/insulated_copper"
-    }
+    "B": "voltaic:upgradebasiccapacity",
+    "C": "#c:circuits/advanced",
+    "P": "#c:plates/steel",
+    "W": "#c:wires/insulated_copper"
   },
   "pattern": [
     "PBP",

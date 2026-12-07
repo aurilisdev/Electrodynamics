@@ -13,7 +13,7 @@ import electrodynamics.compatibility.jei.recipecategories.utils.psuedorecipes.ty
 import electrodynamics.prefab.utilities.ElectroTextUtils;
 import electrodynamics.registers.ElectrodynamicsBlocks;
 import mezz.jei.api.helpers.IGuiHelper;
-import mezz.jei.api.recipe.RecipeType;
+import mezz.jei.api.recipe.types.IRecipeType;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -63,7 +63,7 @@ public class EvaporatingFluidRecipeCategory extends AbstractRecipeCategory<Psued
 
     public static ItemStack INPUT_MACHINE = new ItemStack(ElectrodynamicsBlocks.BLOCK_THERMOELECTRICMANIPULATOR.get());
 
-    public static final RecipeType<PsuedoFluid2GasRecipe> RECIPE_TYPE = RecipeType.create(Electrodynamics.ID,
+    public static final IRecipeType<PsuedoFluid2GasRecipe> RECIPE_TYPE = IRecipeType.create(Electrodynamics.ID,
 	    RECIPE_GROUP, PsuedoFluid2GasRecipe.class);
 
     public EvaporatingFluidRecipeCategory(IGuiHelper guiHelper) {

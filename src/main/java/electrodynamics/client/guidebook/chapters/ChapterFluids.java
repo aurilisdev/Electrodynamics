@@ -123,21 +123,29 @@ public class ChapterFluids extends Chapter {
 		Electrodynamics.rl("textures/screen/guidebook/fluidio.png"))
 		.onTooltip((graphics, xAxis, yAxis, screen) -> {
 		    List<FormattedCharSequence> tooltips = new ArrayList<>();
-		    tooltips.add(ElectroTextUtils
-			    .guidebook("chapter.electricity.left",
-				    ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.mineralwasher)
-					    .getDescription().copy().withStyle(ChatFormatting.DARK_GRAY))
-			    .withStyle(ChatFormatting.GRAY).getVisualOrderText());
+		    tooltips.add(
+			    ElectroTextUtils
+				    .guidebook("chapter.electricity.left",
+					    ElectroTextUtils
+						    .itemName(ElectrodynamicsItems.ITEMS_MACHINE
+							    .getValue(SubtypeMachine.mineralwasher))
+						    .copy().withStyle(ChatFormatting.DARK_GRAY))
+				    .withStyle(ChatFormatting.GRAY).getVisualOrderText());
 		    tooltips.add(ElectroTextUtils
 			    .guidebook("chapter.electricity.middle",
-				    ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.chemicalcrystallizer)
-					    .getDescription().copy().withStyle(ChatFormatting.DARK_GRAY))
+				    ElectroTextUtils
+					    .itemName(ElectrodynamicsItems.ITEMS_MACHINE
+						    .getValue(SubtypeMachine.chemicalcrystallizer))
+					    .copy().withStyle(ChatFormatting.DARK_GRAY))
 			    .withStyle(ChatFormatting.GRAY).getVisualOrderText());
-		    tooltips.add(ElectroTextUtils
-			    .guidebook("chapter.electricity.right",
-				    ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.electricpump)
-					    .getDescription().copy().withStyle(ChatFormatting.DARK_GRAY))
-			    .withStyle(ChatFormatting.GRAY).getVisualOrderText());
+		    tooltips.add(
+			    ElectroTextUtils
+				    .guidebook("chapter.electricity.right",
+					    ElectroTextUtils
+						    .itemName(ElectrodynamicsItems.ITEMS_MACHINE
+							    .getValue(SubtypeMachine.electricpump))
+						    .copy().withStyle(ChatFormatting.DARK_GRAY))
+				    .withStyle(ChatFormatting.GRAY).getVisualOrderText());
 
 		    graphics.renderTooltip(screen.getFontRenderer(), tooltips, xAxis, yAxis);
 		}));
@@ -168,8 +176,8 @@ public class ChapterFluids extends Chapter {
 
 	// Reinforced Canister
 
-	pageData.add(new TextWrapperObject(ElectrodynamicsItems.ITEM_CANISTERREINFORCED.get().getDescription().copy()
-		.withStyle(ChatFormatting.BOLD)).setCentered().setNewPage());
+	pageData.add(new TextWrapperObject(ElectroTextUtils.itemName(ElectrodynamicsItems.ITEM_CANISTERREINFORCED.get())
+		.copy().withStyle(ChatFormatting.BOLD)).setCentered().setNewPage());
 	pageData.add(new ItemWrapperObject(7 + ScreenGuidebook.TEXT_WIDTH / 2 - 16, 5, 32, 30, 30, 2.0F,
 		ElectrodynamicsItems.ITEM_CANISTERREINFORCED.get()).onTooltip((graphics, xAxis, yAxis, screen) -> {
 		    if (JeiBuffer.isJeiInstalled()) {
@@ -199,8 +207,10 @@ public class ChapterFluids extends Chapter {
 
 	// Fluid Valve
 
-	pageData.add(new TextWrapperObject(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.fluidvalve)
-		.getDescription().copy().withStyle(ChatFormatting.BOLD)).setCentered().setNewPage());
+	pageData.add(new TextWrapperObject(
+		ElectroTextUtils.itemName(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.fluidvalve)).copy()
+			.withStyle(ChatFormatting.BOLD))
+		.setCentered().setNewPage());
 	pageData.add(new ItemWrapperObject(7 + ScreenGuidebook.TEXT_WIDTH / 2 - 16, 5, 32, 30, 30, 2.0F,
 		ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.fluidvalve))
 		.onTooltip((graphics, xAxis, yAxis, screen) -> {
@@ -237,8 +247,10 @@ public class ChapterFluids extends Chapter {
 
 	// Fluid Pipe Pump
 
-	pageData.add(new TextWrapperObject(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.fluidpipepump)
-		.getDescription().copy().withStyle(ChatFormatting.BOLD)).setCentered().setNewPage());
+	pageData.add(new TextWrapperObject(
+		ElectroTextUtils.itemName(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.fluidpipepump))
+			.copy().withStyle(ChatFormatting.BOLD))
+		.setCentered().setNewPage());
 	pageData.add(new ItemWrapperObject(7 + ScreenGuidebook.TEXT_WIDTH / 2 - 16, 5, 32, 30, 30, 2.0F,
 		ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.fluidpipepump))
 		.onTooltip((graphics, xAxis, yAxis, screen) -> {
@@ -277,8 +289,10 @@ public class ChapterFluids extends Chapter {
 
 	// Fluid Pipe Filter
 
-	pageData.add(new TextWrapperObject(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.fluidpipefilter)
-		.getDescription().copy().withStyle(ChatFormatting.BOLD)).setCentered().setNewPage());
+	pageData.add(new TextWrapperObject(
+		ElectroTextUtils.itemName(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.fluidpipefilter))
+			.copy().withStyle(ChatFormatting.BOLD))
+		.setCentered().setNewPage());
 	pageData.add(new ItemWrapperObject(7 + ScreenGuidebook.TEXT_WIDTH / 2 - 16, 5, 32, 30, 30, 2.0F,
 		ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.fluidpipefilter))
 		.onTooltip((graphics, xAxis, yAxis, screen) -> {
@@ -328,8 +342,10 @@ public class ChapterFluids extends Chapter {
 
 	// Fluid Void
 
-	pageData.add(new TextWrapperObject(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.fluidvoid)
-		.getDescription().copy().withStyle(ChatFormatting.BOLD)).setCentered().setNewPage());
+	pageData.add(new TextWrapperObject(
+		ElectroTextUtils.itemName(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.fluidvoid)).copy()
+			.withStyle(ChatFormatting.BOLD))
+		.setCentered().setNewPage());
 	pageData.add(new ItemWrapperObject(7 + ScreenGuidebook.TEXT_WIDTH / 2 - 16, 5, 32, 30, 30, 2.0F,
 		ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.fluidvoid))
 		.onTooltip((graphics, xAxis, yAxis, screen) -> {

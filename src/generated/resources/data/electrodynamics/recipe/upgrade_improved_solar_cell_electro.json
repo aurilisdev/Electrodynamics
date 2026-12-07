@@ -2,18 +2,10 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "B": {
-      "tag": "c:plates/bronze"
-    },
-    "C": {
-      "tag": "c:circuits/basic"
-    },
-    "P": {
-      "item": "electrodynamics:solarpanelplate"
-    },
-    "S": {
-      "tag": "c:plates/steel"
-    }
+    "B": "#c:plates/bronze",
+    "C": "#c:circuits/basic",
+    "P": "electrodynamics:solarpanelplate",
+    "S": "#c:plates/steel"
   },
   "pattern": [
     "PPP",

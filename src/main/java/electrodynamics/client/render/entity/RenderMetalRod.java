@@ -8,6 +8,7 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider.Context;
+import net.minecraft.client.renderer.entity.state.EntityRenderState;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.resources.ResourceLocation;
@@ -19,7 +20,7 @@ import voltaic.client.VoltaicClientRegister;
 import voltaic.prefab.utilities.RenderingUtils;
 
 @OnlyIn(Dist.CLIENT)
-public class RenderMetalRod extends EntityRenderer<EntityMetalRod> {
+public class RenderMetalRod extends EntityRenderer<EntityMetalRod, RenderMetalRod.RenderMetalRodState> {
 
     public static final float[] STEEL_COLOR = { 134.0F / 255.0F, 134.0F / 255.0F, 134.0F / 255.0F };
     public static final float[] STAINLESS_COLOR = { 211.0F / 255.0F, 218.0F / 255.0F, 218.0F / 255.0F };
@@ -27,20 +28,39 @@ public class RenderMetalRod extends EntityRenderer<EntityMetalRod> {
 
     public static final AABB ROD = new AABB(0.0625, 0.46875, 0.46875, 0.9375, 0.53125, 0.53125);
 
+    public static class RenderMetalRodState extends EntityRenderState {
+	public float xRot;
+	public float yRot;
+	public int number;
+    }
+
     public RenderMetalRod(Context renderManager) {
 	super(renderManager);
     }
 
     @Override
-    public void render(EntityMetalRod entity, float entityYaw, float partialTicks, PoseStack matrixStack,
-	    MultiBufferSource bufferIn, int packedLightIn) {
+    public RenderMetalRodState createRenderState() {
+	return new RenderMetalRodState();
+    }
+
+    @Override
+    public void extractRenderState(EntityMetalRod entity, RenderMetalRodState state, float partialTick) {
+	super.extractRenderState(entity, state, partialTick);
+	state.xRot = Mth.lerp(partialTick, entity.xRotO, entity.getXRot());
+	state.yRot = Mth.lerp(partialTick, entity.yRotO, entity.getYRot());
+	state.number = entity.getNumber();
+    }
+
+    @Override
+    public void render(RenderMetalRodState state, PoseStack matrixStack, MultiBufferSource bufferIn,
+	    int packedLightIn) {
 
 	matrixStack.pushPose();
 
 	TextureAtlasSprite sprite = VoltaicClientRegister.whiteSprite();
 
-	matrixStack.mulPose(Axis.YP.rotationDegrees(Mth.lerp(partialTicks, entity.yRotO, entity.getYRot()) - 90.0F));
-	matrixStack.mulPose(Axis.ZP.rotationDegrees(Mth.lerp(partialTicks, entity.xRotO, entity.getXRot())));
+	matrixStack.mulPose(Axis.YP.rotationDegrees(state.yRot - 90.0F));
+	matrixStack.mulPose(Axis.ZP.rotationDegrees(state.xRot));
 
 	matrixStack.translate(-0.5, -0.5, -0.5);
 
@@ -56,7 +76,7 @@ public class RenderMetalRod extends EntityRenderer<EntityMetalRod> {
 	// matrixStack.mulPose(new Quaternion(new Vector3f(0.0F, 0.0F, 1.0F), 90.0F,
 	// true));
 
-	float[] color = getColor(entity.getNumber());
+	float[] color = getColor(state.number);
 
 	RenderingUtils.renderFilledBoxNoOverlay(matrixStack, bufferIn.getBuffer(RenderType.solid()), ROD, color[0],
 		color[1], color[2], 1.0F, sprite.getU0(), sprite.getV0(), sprite.getU1(), sprite.getV1(), packedLightIn,
@@ -69,7 +89,6 @@ public class RenderMetalRod extends EntityRenderer<EntityMetalRod> {
 	matrixStack.popPose();
     }
 
-    @Override
     public ResourceLocation getTextureLocation(EntityMetalRod entity) {
 	return TextureAtlas.LOCATION_BLOCKS;
     }

@@ -1,18 +1,16 @@
 package electrodynamics.client.render.tile;
 
-import org.joml.Vector3f;
-
 import com.mojang.blaze3d.vertex.PoseStack;
 
 import electrodynamics.common.tile.machines.TileMineralWasher;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
@@ -77,12 +75,12 @@ public class RenderMineralWasher extends AbstractTileRenderer<TileMineralWasher>
 
 	IClientFluidTypeExtensions attributes = IClientFluidTypeExtensions.of(fluid.getFluid());
 
-	TextureAtlasSprite sp = minecraft().getTextureAtlas(InventoryMenu.BLOCK_ATLAS)
+	TextureAtlasSprite sp = minecraft().getTextureAtlas(TextureAtlas.LOCATION_BLOCKS)
 		.apply(attributes.getStillTexture());
 
-	Vector3f color = new Color(attributes.getTintColor(fluid)).multiply(Color.fromABGR(sp.getPixelRGBA(1,
+	int color = new Color(attributes.getTintColor(fluid)).multiply(Color.fromABGR(sp.getPixelRGBA(1,
 		level.getRandom().nextIntBetweenInclusive(0, 15), level.getRandom().nextIntBetweenInclusive(0, 15))))
-		.getFloatVector();
+		.color();
 
 	BlockPos pos = tile.getBlockPos();
 	RandomSource rand = level.random;

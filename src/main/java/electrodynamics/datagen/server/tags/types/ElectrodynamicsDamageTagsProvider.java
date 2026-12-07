@@ -8,13 +8,11 @@ import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.DamageTypeTagsProvider;
 import net.minecraft.tags.DamageTypeTags;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
 
 public class ElectrodynamicsDamageTagsProvider extends DamageTypeTagsProvider {
 
-    public ElectrodynamicsDamageTagsProvider(PackOutput output, CompletableFuture<Provider> lookupProvider,
-	    ExistingFileHelper existingFileHelper) {
-	super(output, lookupProvider, Electrodynamics.ID, existingFileHelper);
+    public ElectrodynamicsDamageTagsProvider(PackOutput output, CompletableFuture<Provider> lookupProvider) {
+	super(output, lookupProvider, Electrodynamics.ID);
     }
 
     @Override

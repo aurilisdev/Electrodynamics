@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "c:wires/thick_gold"
-    },
-    {
-      "tag": "c:dyes/lime"
-    }
+    "#c:wires/thick_gold",
+    "#c:dyes/lime"
   ],
   "result": {
     "count": 1,

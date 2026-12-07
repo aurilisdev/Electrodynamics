@@ -3,6 +3,7 @@
 	"parent": "block/cube_all",
 	"texture_size": [64, 64],
 	"textures": {
+		"all": "electrodynamics:block/model/circuitbreaker",
 		"0": "electrodynamics:block/model/circuitbreaker",
 		"particle": "voltaic:block/steelcasing"
 	},
@@ -136,7 +137,7 @@
 					"rotation": {"angle": 0, "axis": "y", "origin": [12, 19, 14]},
 					"faces": {
 						"up": {"uv": [7.75, 13, 10.75, 15.5], "texture": "#0"},
-						"down": {"uv": [0, 0, 3, 2.5], "texture": "#missing"}
+						"down": {"uv": [0, 0, 3, 2.5], "texture": "#0"}
 					}
 				},
 				{

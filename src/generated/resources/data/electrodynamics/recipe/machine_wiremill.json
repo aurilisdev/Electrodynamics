@@ -2,18 +2,10 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "B": {
-      "tag": "c:circuits/basic"
-    },
-    "G": {
-      "tag": "c:gears/bronze"
-    },
-    "M": {
-      "item": "electrodynamics:motor"
-    },
-    "P": {
-      "tag": "c:plates/steel"
-    }
+    "B": "#c:circuits/basic",
+    "G": "#c:gears/bronze",
+    "M": "electrodynamics:motor",
+    "P": "#c:plates/steel"
   },
   "pattern": [
     "PBP",

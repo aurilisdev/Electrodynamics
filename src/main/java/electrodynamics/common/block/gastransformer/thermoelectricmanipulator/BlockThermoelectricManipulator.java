@@ -6,6 +6,7 @@ import electrodynamics.common.block.states.ElectrodynamicsBlockStates;
 import electrodynamics.common.tile.pipelines.gas.gastransformer.thermoelectricmanipulator.TileBasicThermoelectricManipulator;
 import electrodynamics.registers.ElectrodynamicsBlocks;
 import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -18,8 +19,8 @@ import voltaic.common.block.voxelshapes.VoxelShapeProvider;
 import voltaic.prefab.block.GenericMachineBlock;
 
 public class BlockThermoelectricManipulator extends GenericMachineBlock {
-    public BlockThermoelectricManipulator() {
-	super(TileBasicThermoelectricManipulator::new, VoxelShapeProvider.DEFAULT);
+    public BlockThermoelectricManipulator(ResourceLocation id) {
+	super(TileBasicThermoelectricManipulator::new, VoxelShapeProvider.DEFAULT, id);
 	registerDefaultState(stateDefinition.any().setValue(VoltaicBlockStates.LIT, false)
 		.setValue(ElectrodynamicsBlockStates.MANIPULATOR_HEATING_STATUS,
 			ElectrodynamicsBlockStates.ManipulatorHeatingStatus.OFF)

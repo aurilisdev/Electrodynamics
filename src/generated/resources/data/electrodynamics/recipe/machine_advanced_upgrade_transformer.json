@@ -2,21 +2,11 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "C": {
-      "tag": "c:circuits/basic"
-    },
-    "O": {
-      "item": "electrodynamics:laminatedcoil"
-    },
-    "P": {
-      "tag": "c:plates/stainlesssteel"
-    },
-    "T": {
-      "item": "electrodynamics:upgradetransformer"
-    },
-    "W": {
-      "item": "electrodynamics:wirecopper"
-    }
+    "C": "#c:circuits/basic",
+    "O": "electrodynamics:laminatedcoil",
+    "P": "#c:plates/stainlesssteel",
+    "T": "electrodynamics:upgradetransformer",
+    "W": "electrodynamics:wirecopper"
   },
   "pattern": [
     "PPP",

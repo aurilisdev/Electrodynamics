@@ -10,9 +10,7 @@
   "iteminputs": [
     {
       "count": 1,
-      "ingredient": {
-        "tag": "minecraft:dirt"
-      }
+      "ingredient": "#minecraft:dirt"
     }
   ],
   "output": {

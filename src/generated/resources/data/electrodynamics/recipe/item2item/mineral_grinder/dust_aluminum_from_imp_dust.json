@@ -5,9 +5,7 @@
   "iteminputs": [
     {
       "count": 1,
-      "ingredient": {
-        "tag": "c:impuredusts/aluminum"
-      }
+      "ingredient": "#c:impuredusts/aluminum"
     }
   ],
   "output": {

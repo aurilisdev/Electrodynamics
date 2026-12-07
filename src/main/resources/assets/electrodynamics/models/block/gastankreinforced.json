@@ -6,6 +6,7 @@
 		128
 	],
 	"textures": {
+		"all": "electrodynamics:block/model/gascylinderreinforced",
 		"texture": "electrodynamics:block/model/gascylinderreinforced",
 		"particle": "voltaic:block/steelcasing"
 	},

@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "S": {
-      "tag": "c:plates/stainlesssteel"
-    },
-    "T": {
-      "item": "electrodynamics:gastanksteel"
-    }
+    "S": "#c:plates/stainlesssteel",
+    "T": "electrodynamics:gastanksteel"
   },
   "pattern": [
     "SSS",

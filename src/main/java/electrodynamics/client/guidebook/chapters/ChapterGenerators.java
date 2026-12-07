@@ -13,11 +13,13 @@ import electrodynamics.prefab.utilities.ElectroTextUtils;
 import electrodynamics.prefab.utilities.object.CombustionFuelSource;
 import electrodynamics.registers.ElectrodynamicsItems;
 import net.minecraft.ChatFormatting;
+import net.minecraft.client.Minecraft;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.entity.FuelValues;
 import voltaic.api.electricity.formatting.ChatFormatter;
 import voltaic.api.electricity.formatting.DisplayUnits;
 import voltaic.client.guidebook.ScreenGuidebook;
@@ -56,10 +58,9 @@ public class ChapterGenerators extends Chapter {
 	pageData.add(new TextWrapperObject(ElectroTextUtils.guidebook("chapter.generators.l1")));
 
 	// Thermoelectric Generator
-	pageData.add(new TextWrapperObject(
-		ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.thermoelectricgenerator).getDescription()
-			.copy().withStyle(ChatFormatting.BOLD))
-		.setCentered().setSeparateStart().setNewPage());
+	pageData.add(new TextWrapperObject(ElectroTextUtils
+		.itemName(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.thermoelectricgenerator)).copy()
+		.withStyle(ChatFormatting.BOLD)).setCentered().setSeparateStart().setNewPage());
 	pageData.add(new ItemWrapperObject(7 + ScreenGuidebook.TEXT_WIDTH / 2 - 16, 5, 32, 30, 30, 2.0F,
 		ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.thermoelectricgenerator))
 		.onTooltip((graphics, xAxis, yAxis, screen) -> {
@@ -109,8 +110,10 @@ public class ChapterGenerators extends Chapter {
 	});
 
 	// Solar Panel
-	pageData.add(new TextWrapperObject(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.solarpanel)
-		.getDescription().copy().withStyle(ChatFormatting.BOLD)).setCentered().setSeparateStart().setNewPage());
+	pageData.add(new TextWrapperObject(
+		ElectroTextUtils.itemName(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.solarpanel)).copy()
+			.withStyle(ChatFormatting.BOLD))
+		.setCentered().setSeparateStart().setNewPage());
 	pageData.add(new ItemWrapperObject(7 + ScreenGuidebook.TEXT_WIDTH / 2 - 16, 5, 32, 32, 32, 2.0F,
 		ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.solarpanel))
 		.onTooltip((graphics, xAxis, yAxis, screen) -> {
@@ -157,13 +160,13 @@ public class ChapterGenerators extends Chapter {
 		ElectroTextUtils.guidebook("chapter.generators.upgrades").withStyle(ChatFormatting.UNDERLINE))
 		.setSeparateStart());
 	pageData.add(new TextWrapperObject(
-		VoltaicItems.ITEMS_UPGRADE.getValue(SubtypeItemUpgrade.improvedsolarcell).getDescription())
+		ElectroTextUtils.itemName(VoltaicItems.ITEMS_UPGRADE.getValue(SubtypeItemUpgrade.improvedsolarcell)))
 		.setIndentions(1).setSeparateStart());
 
 	// Advanced Solar Panel
-	pageData.add(
-		new TextWrapperObject(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.advancedsolarpanel)
-			.getDescription().copy().withStyle(ChatFormatting.BOLD)).setCentered().setNewPage());
+	pageData.add(new TextWrapperObject(ElectroTextUtils
+		.itemName(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.advancedsolarpanel)).copy()
+		.withStyle(ChatFormatting.BOLD)).setCentered().setNewPage());
 	pageData.add(new ItemWrapperObject(7 + ScreenGuidebook.TEXT_WIDTH / 2 - 16, 5, 32, 32, 32, 2.0F,
 		ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.advancedsolarpanel))
 		.onTooltip((graphics, xAxis, yAxis, screen) -> {
@@ -211,12 +214,14 @@ public class ChapterGenerators extends Chapter {
 		ElectroTextUtils.guidebook("chapter.generators.upgrades").withStyle(ChatFormatting.UNDERLINE))
 		.setSeparateStart());
 	pageData.add(new TextWrapperObject(
-		VoltaicItems.ITEMS_UPGRADE.getValue(SubtypeItemUpgrade.improvedsolarcell).getDescription())
+		ElectroTextUtils.itemName(VoltaicItems.ITEMS_UPGRADE.getValue(SubtypeItemUpgrade.improvedsolarcell)))
 		.setIndentions(1).setSeparateStart());
 
 	// Windmill
-	pageData.add(new TextWrapperObject(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.windmill)
-		.getDescription().copy().withStyle(ChatFormatting.BOLD)).setCentered().setNewPage());
+	pageData.add(new TextWrapperObject(
+		ElectroTextUtils.itemName(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.windmill)).copy()
+			.withStyle(ChatFormatting.BOLD))
+		.setCentered().setNewPage());
 	pageData.add(new ItemWrapperObject(7 + ScreenGuidebook.TEXT_WIDTH / 2 - 16, 15, 32, 32, 32, 2.0F,
 		ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.windmill))
 		.onTooltip((graphics, xAxis, yAxis, screen) -> {
@@ -262,13 +267,15 @@ public class ChapterGenerators extends Chapter {
 	pageData.add(new TextWrapperObject(
 		ElectroTextUtils.guidebook("chapter.generators.upgrades").withStyle(ChatFormatting.UNDERLINE))
 		.setSeparateStart());
-	pageData.add(
-		new TextWrapperObject(VoltaicItems.ITEMS_UPGRADE.getValue(SubtypeItemUpgrade.stator).getDescription())
-			.setIndentions(1).setSeparateStart());
+	pageData.add(new TextWrapperObject(
+		ElectroTextUtils.itemName(VoltaicItems.ITEMS_UPGRADE.getValue(SubtypeItemUpgrade.stator)))
+		.setIndentions(1).setSeparateStart());
 
 	// Coal Generator
-	pageData.add(new TextWrapperObject(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.coalgenerator)
-		.getDescription().copy().withStyle(ChatFormatting.BOLD)).setCentered().setNewPage());
+	pageData.add(new TextWrapperObject(
+		ElectroTextUtils.itemName(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.coalgenerator))
+			.copy().withStyle(ChatFormatting.BOLD))
+		.setCentered().setNewPage());
 	pageData.add(new ItemWrapperObject(7 + ScreenGuidebook.TEXT_WIDTH / 2 - 16, 10, 32, 32, 32, 2.0F,
 		ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.coalgenerator))
 		.onTooltip((graphics, xAxis, yAxis, screen) -> {
@@ -307,17 +314,21 @@ public class ChapterGenerators extends Chapter {
 	pageData.add(new TextWrapperObject(
 		ElectroTextUtils.guidebook("chapter.generators.fuels").withStyle(ChatFormatting.UNDERLINE))
 		.setSeparateStart());
+	// The guidebook only opens in-game, so the client level and its synced fuel
+	// values always exist at this point (1.21.4 sources burn times from the level).
+	FuelValues fuelValues = Minecraft.getInstance().level.fuelValues();
 	for (Item item : CoalGeneratorFuelRegister.INSTANCE.getFuels()) {
-	    pageData.add(new TextWrapperObject(item.getDescription()).setSeparateStart());
-	    pageData.add(new TextWrapperObject(ElectroTextUtils.guidebook("chapter.generators.burntime", ChatFormatter
-		    .getChatDisplayShort(new ItemStack(item).getBurnTime(null) / 20.0, DisplayUnits.TIME_SECONDS)))
+	    pageData.add(new TextWrapperObject(ElectroTextUtils.itemName(item)).setSeparateStart());
+	    pageData.add(new TextWrapperObject(
+		    ElectroTextUtils.guidebook("chapter.generators.burntime", ChatFormatter.getChatDisplayShort(
+			    new ItemStack(item).getBurnTime(null, fuelValues) / 20.0, DisplayUnits.TIME_SECONDS)))
 		    .setIndentions(1).setSeparateStart());
 	}
 
 	// Hydroelectric Generator
-	pageData.add(
-		new TextWrapperObject(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.hydroelectricgenerator)
-			.getDescription().copy().withStyle(ChatFormatting.BOLD)).setCentered().setNewPage());
+	pageData.add(new TextWrapperObject(ElectroTextUtils
+		.itemName(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.hydroelectricgenerator)).copy()
+		.withStyle(ChatFormatting.BOLD)).setCentered().setNewPage());
 	pageData.add(new ItemWrapperObject(7 + ScreenGuidebook.TEXT_WIDTH / 2 - 16, 5, 32, 32, 32, 2.0F,
 		ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.hydroelectricgenerator))
 		.onTooltip((graphics, xAxis, yAxis, screen) -> {
@@ -356,13 +367,15 @@ public class ChapterGenerators extends Chapter {
 	pageData.add(new TextWrapperObject(
 		ElectroTextUtils.guidebook("chapter.generators.upgrades").withStyle(ChatFormatting.UNDERLINE))
 		.setSeparateStart());
-	pageData.add(
-		new TextWrapperObject(VoltaicItems.ITEMS_UPGRADE.getValue(SubtypeItemUpgrade.stator).getDescription())
-			.setIndentions(1).setSeparateStart());
+	pageData.add(new TextWrapperObject(
+		ElectroTextUtils.itemName(VoltaicItems.ITEMS_UPGRADE.getValue(SubtypeItemUpgrade.stator)))
+		.setIndentions(1).setSeparateStart());
 
 	// Combustion Chamber
-	pageData.add(new TextWrapperObject(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.combustionchamber)
-		.getDescription().copy().withStyle(ChatFormatting.BOLD)).setCentered().setNewPage());
+	pageData.add(new TextWrapperObject(
+		ElectroTextUtils.itemName(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.combustionchamber))
+			.copy().withStyle(ChatFormatting.BOLD))
+		.setCentered().setNewPage());
 	pageData.add(new ItemWrapperObject(7 + ScreenGuidebook.TEXT_WIDTH / 2 - 16, 5, 32, 32, 32, 2.0F,
 		ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.combustionchamber))
 		.onTooltip((graphics, xAxis, yAxis, screen) -> {
