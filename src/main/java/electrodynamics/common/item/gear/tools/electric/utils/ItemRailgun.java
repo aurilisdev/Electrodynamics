@@ -2,19 +2,24 @@ package electrodynamics.common.item.gear.tools.electric.utils;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.function.Predicate;
+
+import javax.annotation.Nullable;
 
 import electrodynamics.prefab.utilities.ElectroTextUtils;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.item.component.TooltipDisplay;
 import net.neoforged.neoforge.fluids.FluidStack;
 import voltaic.api.electricity.formatting.ChatFormatter;
 import voltaic.api.electricity.formatting.DisplayUnits;
@@ -59,21 +64,23 @@ public abstract class ItemRailgun extends ItemElectric implements IItemTemperate
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flagIn) {
-	super.appendHoverText(stack, context, tooltip, flagIn);
-	tooltip.add(ElectroTextUtils.tooltip("railguntemp", ChatFormatter
+    public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display,
+	    Consumer<Component> tooltip, TooltipFlag flagIn) {
+	super.appendHoverText(stack, context, display, tooltip, flagIn);
+	tooltip.accept(ElectroTextUtils.tooltip("railguntemp", ChatFormatter
 		.getChatDisplayShort(IItemTemperate.getTemperature(stack), DisplayUnits.TEMPERATURE_CELCIUS))
 		.withStyle(ChatFormatting.YELLOW));
-	tooltip.add(ElectroTextUtils
+	tooltip.accept(ElectroTextUtils
 		.tooltip("railgunmaxtemp",
 			ChatFormatter.getChatDisplayShort(overheatTemperature, DisplayUnits.TEMPERATURE_CELCIUS))
 		.withStyle(ChatFormatting.YELLOW));
 	if (IItemTemperate.getTemperature(stack) >= getOverheatTemp()) {
-	    tooltip.add(ElectroTextUtils.tooltip("railgunoverheat").withStyle(ChatFormatting.RED, ChatFormatting.BOLD));
+	    tooltip.accept(
+		    ElectroTextUtils.tooltip("railgunoverheat").withStyle(ChatFormatting.RED, ChatFormatting.BOLD));
 	}
 	FluidStack fluid = stack.getOrDefault(VoltaicDataComponentTypes.FLUID_STACK.get(),
 		FluidStackComponent.EMPTY).fluid;
-	tooltip.add(VoltaicTextUtils.ratio(ChatFormatter.formatFluidMilibuckets(fluid.getAmount()),
+	tooltip.accept(VoltaicTextUtils.ratio(ChatFormatter.formatFluidMilibuckets(fluid.getAmount()),
 		ChatFormatter.formatFluidMilibuckets(CAPACITY)).withStyle(ChatFormatting.GRAY));
     }
 
@@ -90,8 +97,8 @@ public abstract class ItemRailgun extends ItemElectric implements IItemTemperate
     }
 
     @Override
-    public void inventoryTick(ItemStack stack, Level worldIn, Entity entityIn, int itemSlot, boolean isSelected) {
-	super.inventoryTick(stack, worldIn, entityIn, itemSlot, isSelected);
+    public void inventoryTick(ItemStack stack, ServerLevel world, Entity entity, @Nullable EquipmentSlot slot) {
+	super.inventoryTick(stack, world, entity, slot);
 	((ItemRailgun) stack.getItem()).loseHeat(stack, tempPerTick, 0.0, false);
     }
 

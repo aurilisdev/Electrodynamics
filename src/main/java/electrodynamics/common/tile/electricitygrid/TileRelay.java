@@ -181,7 +181,7 @@ public class TileRelay extends GenericTile {
     @Override
     protected void loadAdditional(CompoundTag compound, HolderLookup.Provider registries) {
 	super.loadAdditional(compound, registries);
-	recievedRedstoneSignal = compound.getBoolean("hasredstonesignal");
+	recievedRedstoneSignal = compound.getBooleanOr("hasredstonesignal", false);
     }
 
     @Override

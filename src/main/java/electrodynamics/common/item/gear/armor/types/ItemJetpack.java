@@ -34,6 +34,7 @@ import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
@@ -109,12 +110,13 @@ public class ItemJetpack extends ItemVoltaicArmor {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flagIn) {
+    public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display,
+	    Consumer<Component> tooltip, TooltipFlag flagIn) {
 	staticAppendHoverText(stack, context, tooltip, flagIn);
-	super.appendHoverText(stack, context, tooltip, flagIn);
+	super.appendHoverText(stack, context, display, tooltip, flagIn);
     }
 
-    public static void staticAppendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltips,
+    public static void staticAppendHoverText(ItemStack stack, TooltipContext context, Consumer<Component> tooltips,
 	    TooltipFlag flagIn) {
 
 	IGasHandlerItem handler = stack.getCapability(VoltaicCapabilities.CAPABILITY_GASHANDLER_ITEM);
@@ -122,36 +124,36 @@ public class ItemJetpack extends ItemVoltaicArmor {
 	if (handler != null) {
 
 	    GasStack gas = handler.getGasInTank(0);
-	    // tooltips.add(gas.getGas().getDescription());
+	    // tooltips.accept(gas.getGas().getDescription());
 	    if (gas.isEmpty()) {
-		tooltips.add(VoltaicTextUtils
+		tooltips.accept(VoltaicTextUtils
 			.ratio(Component.literal("0"), ChatFormatter.formatFluidMilibuckets(MAX_CAPACITY))
 			.withStyle(ChatFormatting.GRAY));
 	    } else {
-		tooltips.add(
+		tooltips.accept(
 			VoltaicTextUtils
 				.ratio(ChatFormatter.formatFluidMilibuckets(gas.getAmount()),
 					ChatFormatter.formatFluidMilibuckets(MAX_CAPACITY))
 				.withStyle(ChatFormatting.GRAY));
-		tooltips.add(ChatFormatter.getChatDisplayShort(gas.getTemperature(), DisplayUnits.TEMPERATURE_KELVIN)
+		tooltips.accept(ChatFormatter.getChatDisplayShort(gas.getTemperature(), DisplayUnits.TEMPERATURE_KELVIN)
 			.withStyle(ChatFormatting.GRAY));
-		tooltips.add(ChatFormatter.getChatDisplayShort(gas.getPressure(), DisplayUnits.PRESSURE_ATM)
+		tooltips.accept(ChatFormatter.getChatDisplayShort(gas.getPressure(), DisplayUnits.PRESSURE_ATM)
 			.withStyle(ChatFormatting.GRAY));
 	    }
 
 	}
 
 	if (Screen.hasShiftDown()) {
-	    tooltips.add(ElectroTextUtils
+	    tooltips.accept(ElectroTextUtils
 		    .tooltip("maxpressure", ChatFormatter.getChatDisplayShort(MAX_PRESSURE, DisplayUnits.PRESSURE_ATM))
 		    .withStyle(ChatFormatting.GRAY));
-	    tooltips.add(ElectroTextUtils
+	    tooltips.accept(ElectroTextUtils
 		    .tooltip("maxtemperature",
 			    ChatFormatter.getChatDisplayShort(MAX_TEMPERATURE, DisplayUnits.TEMPERATURE_KELVIN))
 		    .withStyle(ChatFormatting.GRAY));
 	}
 	// cheesing sync issues one line of code at a time
-	tooltips.add(getModeText(stack.getOrDefault(VoltaicDataComponentTypes.MODE, 0)));
+	tooltips.accept(getModeText(stack.getOrDefault(VoltaicDataComponentTypes.MODE, 0)));
     }
 
     public static Component getModeText(int mode) {
@@ -169,8 +171,8 @@ public class ItemJetpack extends ItemVoltaicArmor {
     }
 
     @Override
-    public void onWearingTick(ItemStack stack, Level level, Player player, int slotId, boolean isSelected) {
-	super.onWearingTick(stack, level, player, slotId, isSelected);
+    public void onWearingTick(ItemStack stack, Level level, Player player, @Nullable EquipmentSlot slot) {
+	super.onWearingTick(stack, level, player, slot);
 	wearingTick(stack, level, player, OFFSET, false);
 	glideTick(stack, level, player);
     }

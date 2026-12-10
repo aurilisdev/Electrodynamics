@@ -18,6 +18,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.SlotAccess;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
@@ -29,6 +30,7 @@ import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.level.Level;
 import voltaic.api.electricity.formatting.ChatFormatter;
@@ -83,9 +85,10 @@ public class ItemServoLeggings extends ItemVoltaicArmor implements IItemElectric
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flagIn) {
-	super.appendHoverText(stack, context, tooltip, flagIn);
-	tooltip.add(
+    public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display,
+	    Consumer<Component> tooltip, TooltipFlag flagIn) {
+	super.appendHoverText(stack, context, display, tooltip, flagIn);
+	tooltip.accept(
 		ElectroTextUtils
 			.tooltip("item.electric.info",
 				VoltaicTextUtils.ratio(
@@ -94,25 +97,25 @@ public class ItemServoLeggings extends ItemVoltaicArmor implements IItemElectric
 						DisplayUnits.JOULES))
 					.withStyle(ChatFormatting.GRAY))
 			.withStyle(ChatFormatting.DARK_GRAY));
-	tooltip.add(ElectroTextUtils.tooltip("item.electric.voltage",
+	tooltip.accept(ElectroTextUtils.tooltip("item.electric.voltage",
 		ChatFormatter.getChatDisplayShort(properties.receive.getVoltage(), DisplayUnits.VOLTAGE)
 			.withStyle(ChatFormatting.GRAY))
 		.withStyle(ChatFormatting.DARK_GRAY));
 	staticAppendTooltips(stack, context, tooltip, flagIn);
     }
 
-    protected static void staticAppendTooltips(ItemStack stack, TooltipContext context, List<Component> tooltip,
+    protected static void staticAppendTooltips(ItemStack stack, TooltipContext context, Consumer<Component> tooltip,
 	    TooltipFlag flagIn) {
-	IItemElectric.addBatteryTooltip(stack, context, tooltip);
+	ElectroTextUtils.addBatteryTooltip(stack, context, tooltip);
 	if (stack.getOrDefault(VoltaicDataComponentTypes.ON, false)) {
-	    tooltip.add(ElectroTextUtils.tooltip("nightvisiongoggles.status").withStyle(ChatFormatting.DARK_GRAY)
+	    tooltip.accept(ElectroTextUtils.tooltip("nightvisiongoggles.status").withStyle(ChatFormatting.DARK_GRAY)
 		    .append(ElectroTextUtils.tooltip("nightvisiongoggles.on").withStyle(ChatFormatting.GREEN)));
 	} else {
-	    tooltip.add(ElectroTextUtils.tooltip("nightvisiongoggles.status").withStyle(ChatFormatting.DARK_GRAY)
+	    tooltip.accept(ElectroTextUtils.tooltip("nightvisiongoggles.status").withStyle(ChatFormatting.DARK_GRAY)
 		    .append(ElectroTextUtils.tooltip("nightvisiongoggles.off").withStyle(ChatFormatting.RED)));
 	}
 
-	tooltip.add(getModeText(stack.getOrDefault(VoltaicDataComponentTypes.MODE, 0)));
+	tooltip.accept(getModeText(stack.getOrDefault(VoltaicDataComponentTypes.MODE, 0)));
     }
 
     public static Component getModeText(int mode) {
@@ -143,8 +146,8 @@ public class ItemServoLeggings extends ItemVoltaicArmor implements IItemElectric
     }
 
     @Override
-    public void onWearingTick(ItemStack stack, Level level, Player player, int slotId, boolean isSelected) {
-	super.onWearingTick(stack, level, player, slotId, isSelected);
+    public void onWearingTick(ItemStack stack, Level level, Player player, @Nullable EquipmentSlot slot) {
+	super.onWearingTick(stack, level, player, slot);
 	wearingTick(stack, level, player);
     }
 
@@ -217,8 +220,7 @@ public class ItemServoLeggings extends ItemVoltaicArmor implements IItemElectric
     }
 
     private static void addSpeedEffect(Player player) {
-	player.addEffect(
-		new MobEffectInstance(MobEffects.MOVEMENT_SPEED, DURATION_SECONDS * 20, 0, false, false, false));
+	player.addEffect(new MobEffectInstance(MobEffects.SPEED, DURATION_SECONDS * 20, 0, false, false, false));
     }
 
     @Override

@@ -104,6 +104,7 @@
 			"render_type": "minecraft:solid",
 			"parent": "block/cube_all",
 			"textures": {
+			  "all": "electrodynamics:block/model/coolantresavoir",
 				"0": "electrodynamics:block/model/coolantresavoir",
 				"particle": "electrodynamics:block/model/coolantresavoir"
 			},
@@ -1543,6 +1544,7 @@
 			"render_type": "minecraft:translucent",
 			"parent": "block/cube_all",
 			"textures": {
+			  "all": "electrodynamics:block/model/coolantresavoir",
 				"0": "electrodynamics:block/model/coolantresavoir",
 				"particle": "electrodynamics:block/model/coolantresavoir"
 			},

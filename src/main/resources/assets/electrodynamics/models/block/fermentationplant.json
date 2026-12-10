@@ -79,6 +79,7 @@
 			"render_type": "minecraft:solid",
 			"parent": "block/cube_all",
 			"textures": {
+			  "all": "electrodynamics:block/model/fermentationplant",
 				"0": "electrodynamics:block/model/fermentationplant",
 				"particle": "electrodynamics:block/model/fermentationplant"
 			},
@@ -789,6 +790,7 @@
 			"render_type": "minecraft:translucent",
 			"parent": "block/cube_all",
 			"textures": {
+			  "all": "electrodynamics:block/model/fermentationplant",
 				"0": "electrodynamics:block/model/fermentationplant",
 				"particle": "electrodynamics:block/model/fermentationplant"
 			},

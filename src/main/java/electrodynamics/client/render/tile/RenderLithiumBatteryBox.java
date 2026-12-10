@@ -6,8 +6,9 @@ import electrodynamics.client.ElectrodynamicsClientRegister;
 import electrodynamics.common.tile.electricitygrid.batteries.TileLithiumBatteryBox;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.block.model.SimpleModelWrapper;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
-import net.minecraft.client.resources.model.BakedModel;
+import net.minecraft.world.phys.Vec3;
 import voltaic.client.render.AbstractTileRenderer;
 import voltaic.prefab.tile.components.IComponentType;
 import voltaic.prefab.tile.components.type.ComponentElectrodynamic;
@@ -22,8 +23,8 @@ public class RenderLithiumBatteryBox extends AbstractTileRenderer<TileLithiumBat
 
     @Override
     public void render(TileLithiumBatteryBox tileEntityIn, float partialTicks, PoseStack matrixStackIn,
-	    MultiBufferSource bufferIn, int combinedLightIn, int combinedOverlayIn) {
-	BakedModel ibakedmodel;
+	    MultiBufferSource bufferIn, int combinedLightIn, int combinedOverlayIn, Vec3 cameraPos) {
+	SimpleModelWrapper ibakedmodel;
 	ComponentElectrodynamic el = tileEntityIn.requireComponent(IComponentType.Electrodynamic);
 	int stored = (int) (el.getJoulesStored() / el.getMaxJoulesStored() * 6);
 	ibakedmodel = switch (stored) {

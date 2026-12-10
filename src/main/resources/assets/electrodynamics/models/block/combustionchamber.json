@@ -41,6 +41,7 @@
 			"render_type": "minecraft:solid",
 			"parent": "block/cube_all",
 			"textures": {
+			  "all": "electrodynamics:block/model/combustionchamber",
 				"0": "electrodynamics:block/model/combustionchamber",
 				"particle": "electrodynamics:block/model/combustionchamber"
 			},
@@ -708,6 +709,7 @@
 			"render_type": "minecraft:translucent",
 			"parent": "block/cube_all",
 			"textures": {
+			  "all": "electrodynamics:block/model/combustionchamber",
 				"0": "electrodynamics:block/model/combustionchamber",
 				"particle": "electrodynamics:block/model/combustionchamber"
 			},

@@ -10,6 +10,7 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 import voltaic.client.render.AbstractTileRenderer;
@@ -32,7 +33,7 @@ public class RenderElectrolyticSeparator extends AbstractTileRenderer<TileElectr
 
     @Override
     public void render(TileElectrolyticSeparator entity, float ticks, PoseStack stack, MultiBufferSource source,
-	    int light, int overlay) {
+	    int light, int overlay, Vec3 cameraPos) {
 	FluidTank tank = entity.<ComponentFluidHandlerMulti>requireComponent(IComponentType.FluidHandler)
 		.getInputTanks()[0];
 	if (!tank.isEmpty() && tank.getFluidAmount() > 0) {

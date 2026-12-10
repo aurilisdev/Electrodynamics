@@ -125,7 +125,7 @@ public class TileSeismicRelay extends GenericTile {
     @Override
     protected void loadAdditional(CompoundTag compound, HolderLookup.Provider registries) {
 	super.loadAdditional(compound, registries);
-	cornerOnRight = compound.getBoolean("onRight");
+	cornerOnRight = compound.getBooleanOr("onRight", false);
     }
 
 }

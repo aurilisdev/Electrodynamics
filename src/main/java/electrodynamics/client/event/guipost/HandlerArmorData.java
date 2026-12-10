@@ -7,6 +7,7 @@ import javax.annotation.Nullable;
 import electrodynamics.common.item.gear.armor.types.ItemJetpack;
 import electrodynamics.common.item.gear.armor.types.ItemServoLeggings;
 import electrodynamics.common.settings.ElectrodynamicsConfig;
+import electrodynamics.prefab.utilities.ElectroEntityUtils;
 import electrodynamics.prefab.utilities.ElectroTextUtils;
 import electrodynamics.registers.ElectrodynamicsItems;
 import net.minecraft.ChatFormatting;
@@ -58,7 +59,7 @@ public class HandlerArmorData extends AbstractPostGuiOverlayHandler {
 	LocalPlayer player = minecraft.player;
 	if (!ElectrodynamicsConfig.INSTANCE.RENDER_COMBAT_ARMOR_STATUS.get() || player == null)
 	    return;
-	List<ItemStack> armor = player.getInventory().armor;
+	List<ItemStack> armor = ElectroEntityUtils.armorStacks(player);
 	int heightOffset = graphics.guiHeight();
 	if (!armor.get(0).isEmpty() && handleBoots(armor.get(0), graphics, minecraft, heightOffset))
 	    heightOffset -= 30;

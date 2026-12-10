@@ -12,7 +12,6 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.SlotAccess;
 import net.minecraft.world.entity.player.Player;
@@ -21,8 +20,8 @@ import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.component.TooltipDisplay;
 import voltaic.api.creativetab.CreativeTabSupplier;
 import voltaic.api.electricity.formatting.ChatFormatter;
 import voltaic.api.electricity.formatting.DisplayUnits;
@@ -30,13 +29,13 @@ import voltaic.api.item.IItemElectric;
 import voltaic.prefab.item.ElectricItemProperties;
 import voltaic.prefab.utilities.VoltaicTextUtils;
 
-public class ItemElectricBaton extends SwordItem implements IItemElectric, CreativeTabSupplier {
+public class ItemElectricBaton extends Item implements IItemElectric, CreativeTabSupplier {
 
     private final ElectricItemProperties properties;
     private final Holder<CreativeModeTab> creativeTab;
 
     public ItemElectricBaton(ElectricItemProperties properties, Holder<CreativeModeTab> creativeTab) {
-	super(ElectricItemTier.ELECTRIC_BATON.material(), 12, -2.4F, properties);
+	super(properties.sword(ElectricItemTier.ELECTRIC_BATON.material(), 12, -2.4F));
 	this.properties = properties;
 	this.creativeTab = creativeTab;
     }
@@ -81,9 +80,9 @@ public class ItemElectricBaton extends SwordItem implements IItemElectric, Creat
     }
 
     @Override
-    public boolean onLeftClickEntity(ItemStack stack, Player player, Entity entity) {
+    public void hurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
+	super.hurtEnemy(stack, target, attacker);
 	extractPower(stack, properties.extract.getJoules(), false);
-	return super.onLeftClickEntity(stack, player, entity);
     }
 
     @Override
@@ -97,9 +96,10 @@ public class ItemElectricBaton extends SwordItem implements IItemElectric, Creat
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flagIn) {
-	super.appendHoverText(stack, context, tooltip, flagIn);
-	tooltip.add(
+    public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display,
+	    Consumer<Component> tooltip, TooltipFlag flagIn) {
+	super.appendHoverText(stack, context, display, tooltip, flagIn);
+	tooltip.accept(
 		ElectroTextUtils
 			.tooltip("item.electric.info",
 				VoltaicTextUtils.ratio(
@@ -108,11 +108,11 @@ public class ItemElectricBaton extends SwordItem implements IItemElectric, Creat
 						DisplayUnits.JOULES))
 					.withStyle(ChatFormatting.GRAY))
 			.withStyle(ChatFormatting.DARK_GRAY));
-	tooltip.add(ElectroTextUtils.tooltip("item.electric.voltage",
+	tooltip.accept(ElectroTextUtils.tooltip("item.electric.voltage",
 		ChatFormatter.getChatDisplayShort(properties.receive.getVoltage(), DisplayUnits.VOLTAGE)
 			.withStyle(ChatFormatting.GRAY))
 		.withStyle(ChatFormatting.DARK_GRAY));
-	IItemElectric.addBatteryTooltip(stack, context, tooltip);
+	ElectroTextUtils.addBatteryTooltip(stack, context, tooltip);
     }
 
     @Override
@@ -130,7 +130,7 @@ public class ItemElectricBaton extends SwordItem implements IItemElectric, Creat
 	    Player player, SlotAccess access) {
 
 	if (!IItemElectric.overrideOtherStackedOnMe(stack, other, slot, action, player, access))
-	    return super.overrideOtherStackedOnMe(stack, other, slot, action, player, access);
+	    return IItemElectric.overrideOtherStackedOnMe(stack, other, slot, action, player, access);
 
 	return true;
 

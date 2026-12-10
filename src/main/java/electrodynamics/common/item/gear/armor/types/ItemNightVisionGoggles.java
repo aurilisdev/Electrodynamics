@@ -17,6 +17,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.SlotAccess;
 import net.minecraft.world.entity.player.Player;
@@ -26,6 +27,7 @@ import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.level.Level;
 import voltaic.api.electricity.formatting.ChatFormatter;
@@ -61,8 +63,8 @@ public class ItemNightVisionGoggles extends ItemVoltaicArmor implements IItemEle
     }
 
     @Override
-    public void onWearingTick(ItemStack stack, Level level, Player player, int slotId, boolean isSelected) {
-	super.onWearingTick(stack, level, player, slotId, isSelected);
+    public void onWearingTick(ItemStack stack, Level level, Player player, @Nullable EquipmentSlot slot) {
+	super.onWearingTick(stack, level, player, slot);
 	wearingTick(stack, level, player);
     }
 
@@ -100,9 +102,10 @@ public class ItemNightVisionGoggles extends ItemVoltaicArmor implements IItemEle
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flagIn) {
-	super.appendHoverText(stack, context, tooltip, flagIn);
-	tooltip.add(
+    public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display,
+	    Consumer<Component> tooltip, TooltipFlag flagIn) {
+	super.appendHoverText(stack, context, display, tooltip, flagIn);
+	tooltip.accept(
 		ElectroTextUtils
 			.tooltip("item.electric.info",
 				VoltaicTextUtils.ratio(
@@ -111,17 +114,17 @@ public class ItemNightVisionGoggles extends ItemVoltaicArmor implements IItemEle
 						DisplayUnits.JOULES))
 					.withStyle(ChatFormatting.GRAY))
 			.withStyle(ChatFormatting.DARK_GRAY));
-	tooltip.add(ElectroTextUtils.tooltip("item.electric.voltage",
+	tooltip.accept(ElectroTextUtils.tooltip("item.electric.voltage",
 		ChatFormatter.getChatDisplayShort(properties.receive.getVoltage(), DisplayUnits.VOLTAGE)
 			.withStyle(ChatFormatting.GRAY))
 		.withStyle(ChatFormatting.DARK_GRAY));
-	IItemElectric.addBatteryTooltip(stack, context, tooltip);
+	ElectroTextUtils.addBatteryTooltip(stack, context, tooltip);
 	if (stack.getOrDefault(VoltaicDataComponentTypes.ON, false)) {
-	    tooltip.add(ElectroTextUtils.tooltip("nightvisiongoggles.status").withStyle(ChatFormatting.GRAY)
+	    tooltip.accept(ElectroTextUtils.tooltip("nightvisiongoggles.status").withStyle(ChatFormatting.GRAY)
 		    .append(ElectroTextUtils.tooltip("nightvisiongoggles.on").withStyle(ChatFormatting.GREEN))
 		    .withStyle(ChatFormatting.DARK_GRAY));
 	} else {
-	    tooltip.add(ElectroTextUtils.tooltip("nightvisiongoggles.status").withStyle(ChatFormatting.GRAY)
+	    tooltip.accept(ElectroTextUtils.tooltip("nightvisiongoggles.status").withStyle(ChatFormatting.GRAY)
 		    .append(ElectroTextUtils.tooltip("nightvisiongoggles.off").withStyle(ChatFormatting.RED))
 		    .withStyle(ChatFormatting.DARK_GRAY));
 	}

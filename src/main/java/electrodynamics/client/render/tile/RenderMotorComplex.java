@@ -6,9 +6,10 @@ import electrodynamics.client.ElectrodynamicsClientRegister;
 import electrodynamics.common.tile.machines.quarry.TileMotorComplex;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.block.model.SimpleModelWrapper;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
-import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.core.Direction;
+import net.minecraft.world.phys.Vec3;
 import voltaic.client.render.AbstractTileRenderer;
 import voltaic.prefab.tile.components.IComponentType;
 import voltaic.prefab.tile.components.type.ComponentTickable;
@@ -23,7 +24,7 @@ public class RenderMotorComplex extends AbstractTileRenderer<TileMotorComplex> {
 
     @Override
     public void render(TileMotorComplex tile, float ticks, PoseStack stack, MultiBufferSource source, int light,
-	    int overlay) {
+	    int overlay, Vec3 cameraPos) {
 
 	stack.pushPose();
 
@@ -35,7 +36,7 @@ public class RenderMotorComplex extends AbstractTileRenderer<TileMotorComplex> {
 	    progressDegrees = 360.0f * (float) Math.sin(clientTicks / tile.speed.getValue());
 	}
 
-	BakedModel shaft = minecraft().getModelManager()
+	SimpleModelWrapper shaft = minecraft().getModelManager()
 		.getStandaloneModel(ElectrodynamicsClientRegister.MODEL_MOTORCOMPLEXROTOR);
 
 	switch (facing) {

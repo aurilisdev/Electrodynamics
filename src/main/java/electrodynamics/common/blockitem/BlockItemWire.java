@@ -1,7 +1,7 @@
 package electrodynamics.common.blockitem;
 
 import java.util.HashSet;
-import java.util.List;
+import java.util.function.Consumer;
 
 import electrodynamics.common.block.connect.BlockWire;
 import electrodynamics.prefab.utilities.ElectroTextUtils;
@@ -11,6 +11,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.component.TooltipDisplay;
 import voltaic.api.electricity.formatting.ChatFormatter;
 import voltaic.api.electricity.formatting.DisplayUnits;
 import voltaic.common.blockitem.BlockItemDescriptable;
@@ -28,18 +29,19 @@ public class BlockItemWire extends BlockItemDescriptable {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flagIn) {
-	super.appendHoverText(stack, context, tooltip, flagIn);
-	tooltip.add(ElectroTextUtils.tooltip("itemwire.resistance", ChatFormatter
+    public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display,
+	    Consumer<Component> tooltip, TooltipFlag flagIn) {
+	super.appendHoverText(stack, context, display, tooltip, flagIn);
+	tooltip.accept(ElectroTextUtils.tooltip("itemwire.resistance", ChatFormatter
 		.getChatDisplayShort(wire.wire.getResistance(), DisplayUnits.RESISTANCE).withStyle(ChatFormatting.GRAY))
 		.withStyle(ChatFormatting.DARK_GRAY));
-	tooltip.add(ElectroTextUtils.tooltip("itemwire.maxamps", ChatFormatter
+	tooltip.accept(ElectroTextUtils.tooltip("itemwire.maxamps", ChatFormatter
 		.getChatDisplayShort(wire.wire.getAmpacity(), DisplayUnits.AMPERE).withStyle(ChatFormatting.GRAY))
 		.withStyle(ChatFormatting.DARK_GRAY));
 	if (wire.wire.getInsulation().shockVoltage() == 0) {
-	    tooltip.add(ElectroTextUtils.tooltip("itemwire.info.uninsulated").withStyle(ChatFormatting.GRAY));
+	    tooltip.accept(ElectroTextUtils.tooltip("itemwire.info.uninsulated").withStyle(ChatFormatting.GRAY));
 	} else {
-	    tooltip.add(
+	    tooltip.accept(
 		    ElectroTextUtils
 			    .tooltip("itemwire.info.insulationrating",
 				    ChatFormatter.getChatDisplayShort(wire.wire.getInsulation().shockVoltage(),

@@ -230,8 +230,8 @@ public class TileRotaryUnifier extends GenericGasTile implements ITickableSound 
     @Override
     protected void loadAdditional(CompoundTag compound, HolderLookup.Provider registries) {
 	super.loadAdditional(compound, registries);
-	gasIO = Direction.values()[compound.getInt("gasio")];
-	chemicalIO = Direction.values()[compound.getInt("chemicalio")];
+	gasIO = Direction.values()[compound.getIntOr("gasio", 0)];
+	chemicalIO = Direction.values()[compound.getIntOr("chemicalio", 0)];
     }
 
     @Override

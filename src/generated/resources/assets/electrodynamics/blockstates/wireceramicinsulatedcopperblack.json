@@ -1,7 +1,10 @@
 {
   "variants": {
     "": {
-      "model": "electrodynamics:block/wireceramicinsulatedcopperblack"
+      "type": "voltaic:voltaiccableloader",
+      "inventory": "electrodynamics:block/wire/wireceramicinsulatedcopperblack_side",
+      "none": "electrodynamics:block/wire/wireceramicinsulatedcopperblack_none",
+      "wire": "electrodynamics:block/wire/wireceramicinsulatedcopperblack_side"
     }
   }
 }

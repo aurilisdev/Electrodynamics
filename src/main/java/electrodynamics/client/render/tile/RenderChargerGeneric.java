@@ -2,13 +2,15 @@ package electrodynamics.client.render.tile;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 
+import electrodynamics.common.item.gear.tools.electric.ItemElectricChainsaw;
+import electrodynamics.common.item.gear.tools.electric.ItemElectricDrill;
 import electrodynamics.common.tile.machines.charger.GenericTileCharger;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.core.Direction;
-import net.minecraft.world.item.DiggerItem;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.phys.Vec3;
 import voltaic.api.item.IItemElectric;
 import voltaic.client.render.AbstractTileRenderer;
 import voltaic.prefab.tile.components.IComponentType;
@@ -23,7 +25,7 @@ public class RenderChargerGeneric extends AbstractTileRenderer<GenericTileCharge
 
     @Override
     public void render(GenericTileCharger tileEntityIn, float partialTicks, PoseStack matrixStackIn,
-	    MultiBufferSource bufferIn, int combinedLightIn, int combinedOverlayIn) {
+	    MultiBufferSource bufferIn, int combinedLightIn, int combinedOverlayIn, Vec3 cameraPos) {
 	Direction dir = tileEntityIn.getFacing();
 	ComponentInventory inv = tileEntityIn.requireComponent(IComponentType.Inventory);
 	ItemStack chargingItem = inv.getItem(0);
@@ -32,7 +34,11 @@ public class RenderChargerGeneric extends AbstractTileRenderer<GenericTileCharge
 	}
 	if (!chargingItem.isEmpty() && chargingItem.getItem() instanceof IItemElectric) {
 	    matrixStackIn.pushPose();
-	    if (chargingItem.getItem() instanceof DiggerItem) {
+	    // 1.21.5 deleted DiggerItem, so the powered digging tools are named directly.
+	    // Only the drill and
+	    // chainsaw ever were one - the baton was a sword.
+	    if (chargingItem.getItem() instanceof ItemElectricDrill
+		    || chargingItem.getItem() instanceof ItemElectricChainsaw) {
 		switch (dir) {
 		case NORTH -> {
 		    matrixStackIn.translate(0.5f, 1.25f, 0.47f);

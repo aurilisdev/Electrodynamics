@@ -64,7 +64,8 @@ public class ElectrodynamicsMultiblockProvider extends BaseMultiblockProvider {
 
 	addMultiblock(Electrodynamics.rl("testing"),
 		List.of(new MultiblockSlaveNode(slave, Blocks.OAK_LOG.defaultBlockState(), BlockTags.ACACIA_LOGS,
-			new Vec3i(0, 0, 1), Shapes.block(), ElectrodynamicsClientRegister.MODEL_BATTERYBOX)));
+			new Vec3i(0, 0, 1), Shapes.block(),
+			ElectrodynamicsClientRegister.MODEL_BATTERYBOX.getModelId())));
 
 	addMultiblock(TileElectrolosisChamber.ID, List.of(
 

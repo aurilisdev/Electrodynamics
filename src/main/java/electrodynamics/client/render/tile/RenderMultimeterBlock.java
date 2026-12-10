@@ -13,6 +13,7 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.phys.Vec3;
 import voltaic.api.electricity.formatting.ChatFormatter;
 import voltaic.api.electricity.formatting.DisplayUnits;
 import voltaic.client.render.AbstractTileRenderer;
@@ -30,7 +31,7 @@ public class RenderMultimeterBlock extends AbstractTileRenderer<TileMultimeterBl
 
     @Override
     public void render(TileMultimeterBlock multimeter, float partialTicks, PoseStack stack, MultiBufferSource buffer,
-	    int combinedLight, int combinedOverlay) {
+	    int combinedLight, int combinedOverlay, Vec3 cameraPos) {
 
 	for (Direction dir : DIRS_TO_CHECK) {
 

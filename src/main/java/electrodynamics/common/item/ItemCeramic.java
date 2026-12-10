@@ -5,6 +5,7 @@ import java.util.List;
 
 import electrodynamics.Electrodynamics;
 import electrodynamics.common.item.subtype.SubtypeCeramic;
+import electrodynamics.prefab.utilities.ElectroEntityUtils;
 import electrodynamics.registers.ElectrodynamicsCreativeTabs;
 import electrodynamics.registers.ElectrodynamicsItems;
 import electrodynamics.registers.ElectrodynamicsSounds;
@@ -44,7 +45,7 @@ public class ItemCeramic extends ItemVoltaic {
 	    return InteractionResult.PASS;
 
 	List<ItemStack> armorPieces = new ArrayList<>();
-	player.getArmorSlots().forEach(armorPieces::add);
+	ElectroEntityUtils.forEachArmorSlot(player, armorPieces::add);
 
 	ItemStack chestplate = armorPieces.get(2);
 	if (chestplate.getItem() == ElectrodynamicsItems.ITEM_COMPOSITECHESTPLATE.get()

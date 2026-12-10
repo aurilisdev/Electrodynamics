@@ -19,11 +19,11 @@ import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.Sheets;
+import net.minecraft.client.renderer.block.model.SimpleModelWrapper;
 import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
@@ -175,9 +175,9 @@ public class HandlerQuarryArm extends AbstractLevelStageHandler {
 	buffer.endBatch(Sheets.solidBlockSheet());
 
 	armsToRender.forEach((pos, data) -> {
-	    BakedModel wheelStill = Minecraft.getInstance().getModelManager()
+	    SimpleModelWrapper wheelStill = Minecraft.getInstance().getModelManager()
 		    .getStandaloneModel(ElectrodynamicsClientRegister.MODEL_QUARRYWHEEL_STILL);
-	    BakedModel wheelRot = Minecraft.getInstance().getModelManager()
+	    SimpleModelWrapper wheelRot = Minecraft.getInstance().getModelManager()
 		    .getStandaloneModel(ElectrodynamicsClientRegister.MODEL_QUARRYWHEEL_ROT);
 
 	    stack.pushPose();

@@ -11,6 +11,7 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.phys.Vec3;
 import voltaic.client.render.AbstractTileRenderer;
 import voltaic.prefab.utilities.math.Color;
 import voltaic.prefab.utilities.math.MathUtils;
@@ -23,7 +24,7 @@ public abstract class RenderAdvancedTransformer extends AbstractTileRenderer<Til
 
     @Override
     public void render(TileAdvancedTransformer tile, float partialTick, PoseStack poseStack,
-	    MultiBufferSource bufferSource, int packedLight, int packedOverlay) {
+	    MultiBufferSource bufferSource, int packedLight, int packedOverlay, Vec3 cameraPos) {
 
 	Direction facing = tile.getFacing();
 

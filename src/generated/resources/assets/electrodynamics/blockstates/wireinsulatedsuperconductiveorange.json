@@ -1,7 +1,10 @@
 {
   "variants": {
     "": {
-      "model": "electrodynamics:block/wireinsulatedsuperconductiveorange"
+      "type": "voltaic:voltaiccableloader",
+      "inventory": "electrodynamics:block/wire/wireinsulatedsuperconductiveorange_side",
+      "none": "electrodynamics:block/wire/wireinsulatedsuperconductiveorange_none",
+      "wire": "electrodynamics:block/wire/wireinsulatedsuperconductiveorange_side"
     }
   }
 }

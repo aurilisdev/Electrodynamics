@@ -1,7 +1,10 @@
 {
   "variants": {
     "": {
-      "model": "electrodynamics:block/wirehighlyinsulatedsuperconductivewhite"
+      "type": "voltaic:voltaiccableloader",
+      "inventory": "electrodynamics:block/wire/wirehighlyinsulatedsuperconductivewhite_side",
+      "none": "electrodynamics:block/wire/wirehighlyinsulatedsuperconductivewhite_none",
+      "wire": "electrodynamics:block/wire/wirehighlyinsulatedsuperconductivewhite_side"
     }
   }
 }

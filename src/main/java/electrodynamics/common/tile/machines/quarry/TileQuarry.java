@@ -19,15 +19,17 @@ import electrodynamics.common.inventory.container.tile.ContainerQuarry;
 import electrodynamics.common.item.ItemDrillHead;
 import electrodynamics.common.item.subtype.SubtypeDrillHead;
 import electrodynamics.common.settings.ElectrodynamicsConfig;
+import electrodynamics.prefab.utilities.ElectroNbtUtils;
 import electrodynamics.registers.ElectrodynamicsBlocks;
 import electrodynamics.registers.ElectrodynamicsTiles;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.UUIDUtil;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.NbtUtils;
+import net.minecraft.nbt.IntArrayTag;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -551,7 +553,8 @@ public class TileQuarry extends GenericTile implements IPlayerStorable {
 	    if (!head.isUnbreakable) {
 		int durabilityUsed = (int) (Math.ceil(strength) / (unbreakingLevel.getValue() + 1.0F));
 		if (drillHead.getDamageValue() + durabilityUsed >= drillHead.getMaxDamage()) {
-		    world.playSound(null, getBlockPos(), SoundEvents.ITEM_BREAK, SoundSource.BLOCKS, 1.0F, 1.0F);
+		    world.playSound(null, getBlockPos(), SoundEvents.ITEM_BREAK.value(), SoundSource.BLOCKS, 1.0F,
+			    1.0F);
 		    drillHead.shrink(1);
 		} else {
 		    drillHead.setDamageValue(drillHead.getDamageValue() + durabilityUsed);
@@ -1016,13 +1019,17 @@ public class TileQuarry extends GenericTile implements IPlayerStorable {
 	data.putInt("widthShiftMaintainMining", widthShiftMaintainMining);
 
 	if (placedBy != null) {
-	    data.putUUID("placedBy", placedBy);
+	    // 1.21.5 removed CompoundTag#putUUID together with NbtUtils' UUID helpers. The
+	    // old pair stored an
+	    // IntArrayTag of four ints, so write exactly that and already-saved quarries
+	    // keep loading.
+	    data.put("placedBy", new IntArrayTag(UUIDUtil.uuidToIntArray(placedBy)));
 	}
 
 	data.putBoolean("continue", cont);
 	int i = 0;
 	for (Entry<BlockPos, BlockState> entry : brokenFrames.entrySet()) {
-	    data.put("brokenframe" + i, NbtUtils.writeBlockPos(entry.getKey()));
+	    data.put("brokenframe" + i, ElectroNbtUtils.writeBlockPos(entry.getKey()));
 	    BlockFrame.writeToNbt(data, "brokenstate" + i, entry.getValue());
 	    i++;
 	}
@@ -1030,7 +1037,7 @@ public class TileQuarry extends GenericTile implements IPlayerStorable {
 
 	i = 0;
 	for (BlockPos pos : repairedFrames) {
-	    data.put("repairedframe" + i, NbtUtils.writeBlockPos(pos));
+	    data.put("repairedframe" + i, ElectroNbtUtils.writeBlockPos(pos));
 	    i++;
 	}
 	data.putInt("repairedframecount", i);
@@ -1041,62 +1048,62 @@ public class TileQuarry extends GenericTile implements IPlayerStorable {
     @Override
     protected void loadAdditional(CompoundTag compound, HolderLookup.Provider registries) {
 	super.loadAdditional(compound, registries);
-	CompoundTag data = compound.getCompound("quarrydata");
+	CompoundTag data = compound.getCompoundOrEmpty("quarrydata");
 
-	hasBottomStrip = data.getBoolean("bottomStrip");
-	hasTopStrip = data.getBoolean("topStrip");
-	hasLeftStrip = data.getBoolean("leftStrip");
-	hasRightStrip = data.getBoolean("rightStrip");
+	hasBottomStrip = data.getBooleanOr("bottomStrip", false);
+	hasTopStrip = data.getBooleanOr("topStrip", false);
+	hasLeftStrip = data.getBooleanOr("leftStrip", false);
+	hasRightStrip = data.getBooleanOr("rightStrip", false);
 
 	if (data.contains("currX")) {
-	    currPos = new BlockPos(data.getInt("currX"), data.getInt("currY"), data.getInt("currZ"));
+	    currPos = new BlockPos(data.getIntOr("currX", 0), data.getIntOr("currY", 0), data.getIntOr("currZ", 0));
 	} else {
 	    currPos = null;
 	}
 
 	if (data.contains("prevY")) {
-	    prevPos = new BlockPos(data.getInt("prevX"), data.getInt("prevY"), data.getInt("prevZ"));
+	    prevPos = new BlockPos(data.getIntOr("prevX", 0), data.getIntOr("prevY", 0), data.getIntOr("prevZ", 0));
 	} else {
 	    prevPos = null;
 	}
 
-	prevIsCorner = data.getBoolean("prevIsCorner");
-	lastIsCorner = data.getBoolean("lastIsCorner");
+	prevIsCorner = data.getBooleanOr("prevIsCorner", false);
+	lastIsCorner = data.getBooleanOr("lastIsCorner", false);
 
-	hasHandledDecay = data.getBoolean("hasDecayed");
+	hasHandledDecay = data.getBooleanOr("hasDecayed", false);
 
-	heightShiftCA = data.getInt("heightShiftCA");
-	widthShiftCA = data.getInt("widthShiftCA");
-	tickDelayCA = data.getInt("tickDelayCA");
+	heightShiftCA = data.getIntOr("heightShiftCA", 0);
+	widthShiftCA = data.getIntOr("widthShiftCA", 0);
+	tickDelayCA = data.getIntOr("tickDelayCA", 0);
 
-	lengthShiftMiner = data.getInt("lengthShiftMiner");
-	heightShiftMiner = data.getInt("heightShiftMiner");
-	widthShiftMiner = data.getInt("widthShiftMiner");
-	tickDelayMiner = data.getInt("tickDelayMiner");
+	lengthShiftMiner = data.getIntOr("lengthShiftMiner", 0);
+	heightShiftMiner = data.getIntOr("heightShiftMiner", 0);
+	widthShiftMiner = data.getIntOr("widthShiftMiner", 0);
+	tickDelayMiner = data.getIntOr("tickDelayMiner", 0);
 
-	lengthReverse = data.getBoolean("lengthReverse");
-	widthReverse = data.getBoolean("widthReverse");
+	lengthReverse = data.getBooleanOr("lengthReverse", false);
+	widthReverse = data.getBooleanOr("widthReverse", false);
 
-	widthShiftCR = data.getInt("widthShiftCR");
+	widthShiftCR = data.getIntOr("widthShiftCR", 0);
 
-	widthShiftMaintainMining = data.getInt("widthShiftMaintainMining");
+	widthShiftMaintainMining = data.getIntOr("widthShiftMaintainMining", 0);
 
-	if (data.contains("placedBy")) {
-	    placedBy = data.getUUID("placedBy");
+	if (data.get("placedBy") instanceof IntArrayTag placedByTag) {
+	    placedBy = UUIDUtil.uuidFromIntArray(placedByTag.getAsIntArray());
 	}
 
-	cont = data.getBoolean("continue");
+	cont = data.getBooleanOr("continue", false);
 
-	int brokenSize = data.getInt("brokenframecount");
+	int brokenSize = data.getIntOr("brokenframecount", 0);
 	for (int i = 0; i < brokenSize; i++) {
-	    BlockPos pos = NbtUtils.readBlockPos(data, "brokenframe" + i).get();
-	    BlockState state = BlockFrame.readFromNbt(data.getCompound("brokenstate" + i));
+	    BlockPos pos = ElectroNbtUtils.readBlockPos(data, "brokenframe" + i).get();
+	    BlockState state = BlockFrame.readFromNbt(data.getCompoundOrEmpty("brokenstate" + i));
 	    brokenFrames.put(pos, state);
 	}
 
-	int repairSize = data.getInt("repairedframecount");
+	int repairSize = data.getIntOr("repairedframecount", 0);
 	for (int i = 0; i < repairSize; i++) {
-	    repairedFrames.add(NbtUtils.readBlockPos(data, "repairedframe" + i).get());
+	    repairedFrames.add(ElectroNbtUtils.readBlockPos(data, "repairedframe" + i).get());
 	}
 
 	compound.remove("quarrydata");

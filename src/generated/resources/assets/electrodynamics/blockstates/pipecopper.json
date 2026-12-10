@@ -1,7 +1,10 @@
 {
   "variants": {
     "": {
-      "model": "electrodynamics:block/pipecopper"
+      "type": "voltaic:voltaiccableloader",
+      "inventory": "electrodynamics:block/pipe/pipecopper_side",
+      "none": "electrodynamics:block/pipe/pipecopper_none",
+      "wire": "electrodynamics:block/pipe/pipecopper_side"
     }
   }
 }

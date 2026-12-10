@@ -31,11 +31,11 @@ public class RecipeUtils {
 	clientRecipeMap = map;
     }
 
-    @SuppressWarnings("unchecked")
     public static <T extends Recipe<?>> List<RecipeHolder<T>> getAllRecipes(Level level, RecipeType<T> type) {
 	if (level.isClientSide()) {
 	    RecipeType<? extends Recipe<net.minecraft.world.item.crafting.RecipeInput>> anyType = (RecipeType<? extends Recipe<net.minecraft.world.item.crafting.RecipeInput>>) (RecipeType<?>) type;
-	    return List.copyOf((java.util.Collection<RecipeHolder<T>>) (java.util.Collection<?>) clientRecipeMap.byType(anyType));
+	    return List.copyOf(
+		    (java.util.Collection<RecipeHolder<T>>) (java.util.Collection<?>) clientRecipeMap.byType(anyType));
 	}
 
 	List<RecipeHolder<T>> recipes = new ArrayList<>();

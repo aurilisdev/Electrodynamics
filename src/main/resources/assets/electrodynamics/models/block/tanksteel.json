@@ -13,6 +13,7 @@
       "render_type" : "minecraft:solid",
       "parent" : "block/cube_all",
       "textures" : {
+        "all" : "electrodynamics:block/model/tanksteel",
         "1" : "electrodynamics:block/model/tanksteel"
       },
       "elements" : [ {
@@ -267,6 +268,7 @@
       "render_type": "minecraft:translucent",
       "parent" : "block/cube_all",
       "textures" : {
+        "all" : "electrodynamics:block/model/tanksteel",
         "1" : "electrodynamics:block/model/tanksteel"
       },
       "elements" : [ {

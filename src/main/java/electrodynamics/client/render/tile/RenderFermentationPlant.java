@@ -11,6 +11,7 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.core.Direction;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 import voltaic.client.render.AbstractTileRenderer;
@@ -26,7 +27,7 @@ public class RenderFermentationPlant extends AbstractTileRenderer<TileFermentati
 
     @Override
     public void render(TileFermentationPlant tileEntityIn, float partialTicks, PoseStack matrixStackIn,
-	    MultiBufferSource bufferIn, int combinedLightIn, int combinedOverlayIn) {
+	    MultiBufferSource bufferIn, int combinedLightIn, int combinedOverlayIn, Vec3 cameraPos) {
 	matrixStackIn.pushPose();
 	ComponentFluidHandlerMulti multi = tileEntityIn.requireComponent(IComponentType.FluidHandler);
 

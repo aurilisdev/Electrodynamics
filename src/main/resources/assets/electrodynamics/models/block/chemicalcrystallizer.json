@@ -41,6 +41,7 @@
 			"render_type": "minecraft:solid",
 			"parent": "block/cube_all",
 			"textures": {
+			  "all": "electrodynamics:block/model/chemicalcrystallizer",
 				"1": "electrodynamics:block/model/chemicalcrystallizer",
 				"particle": "electrodynamics:block/model/chemicalcrystallizer"
 			},
@@ -561,6 +562,7 @@
 			"render_type": "minecraft:translucent",
 			"parent": "block/cube_all",
 			"textures": {
+			  "all": "electrodynamics:block/model/chemicalcrystallizer",
 				"1": "electrodynamics:block/model/chemicalcrystallizer",
 				"particle": "electrodynamics:block/model/chemicalcrystallizer"
 			},

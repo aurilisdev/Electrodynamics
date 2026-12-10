@@ -1,7 +1,10 @@
 {
   "variants": {
     "": {
-      "model": "electrodynamics:block/logisticalmanager"
+      "type": "voltaic:voltaiccableloader",
+      "inventory": "electrodynamics:block/logisticalmanager_inventory",
+      "none": "electrodynamics:block/logisticalmanager_none",
+      "wire": "electrodynamics:block/logisticalmanager_inventory"
     }
   }
 }

@@ -1,7 +1,10 @@
 {
   "variants": {
     "": {
-      "model": "electrodynamics:block/gaspipeuninsulatedplastic"
+      "type": "voltaic:voltaiccableloader",
+      "inventory": "electrodynamics:block/gaspipe/gaspipeuninsulatedplasticside",
+      "none": "electrodynamics:block/gaspipe/gaspipeuninsulatedplasticcenter",
+      "wire": "electrodynamics:block/gaspipe/gaspipeuninsulatedplasticside"
     }
   }
 }

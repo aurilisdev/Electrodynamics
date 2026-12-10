@@ -10,6 +10,7 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.fluids.FluidStack;
 import voltaic.client.render.AbstractTileRenderer;
 import voltaic.prefab.tile.components.IComponentType;
@@ -31,7 +32,7 @@ public class RenderCoolantResavoir extends AbstractTileRenderer<TileCoolantResav
 
     @Override
     public void render(TileCoolantResavoir entity, float tick, PoseStack stack, MultiBufferSource source, int light,
-	    int overlay) {
+	    int overlay, Vec3 cameraPos) {
 	ComponentFluidHandlerSimple tank = entity.requireComponent(IComponentType.FluidHandler);
 	if (!tank.isEmpty() && tank.getFluidAmount() > 0) {
 	    FluidStack fluid = tank.getFluid();

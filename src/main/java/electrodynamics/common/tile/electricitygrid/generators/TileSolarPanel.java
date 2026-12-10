@@ -58,7 +58,7 @@ public class TileSolarPanel extends GenericGeneratorTile {
 	}
 	if (tickable.getTicks() % 40 == 0)
 	    generating.setValue(level.canSeeSky(worldPosition.above()));
-	if (!level.isDay() || !generating.getValue())
+	if (!level.isBrightOutside() || !generating.getValue())
 	    return;
 	BlockEntity target = level.getBlockEntity(worldPosition.below());
 	if (target != null && !target.isRemoved())

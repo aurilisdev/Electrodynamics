@@ -112,6 +112,7 @@
       "render_type": "minecraft:solid",
       "parent": "minecraft:block/cube_all",
       "textures": {
+        "all": "electrodynamics:block/model/chemicalreactor",
         "0": "electrodynamics:block/model/chemicalreactor",
         "particle": "voltaic:block/steelcasing"
       },
@@ -2597,6 +2598,7 @@
       "render_type": "minecraft:translucent",
       "parent": "minecraft:block/cube_all",
       "textures": {
+        "all": "electrodynamics:block/model/chemicalreactor",
         "0": "electrodynamics:block/model/chemicalreactor",
         "particle": "voltaic:block/steelcasing"
       },

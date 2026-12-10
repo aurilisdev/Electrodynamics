@@ -1,7 +1,10 @@
 {
   "variants": {
     "": {
-      "model": "electrodynamics:block/gaspipeuninsulatedcopper"
+      "type": "voltaic:voltaiccableloader",
+      "inventory": "electrodynamics:block/gaspipe/gaspipeuninsulatedcopperside",
+      "none": "electrodynamics:block/gaspipe/gaspipeuninsulatedcoppercenter",
+      "wire": "electrodynamics:block/gaspipe/gaspipeuninsulatedcopperside"
     }
   }
 }

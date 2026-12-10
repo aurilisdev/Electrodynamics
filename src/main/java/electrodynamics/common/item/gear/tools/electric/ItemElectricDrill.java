@@ -28,10 +28,10 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ClickAction;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.CreativeModeTab;
-import net.minecraft.world.item.DiggerItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.capabilities.Capabilities;
@@ -46,7 +46,7 @@ import voltaic.prefab.item.ElectricItemProperties;
 import voltaic.prefab.utilities.VoltaicTextUtils;
 import voltaic.registers.VoltaicDataComponentTypes;
 
-public class ItemElectricDrill extends DiggerItem implements IItemElectric, CreativeTabSupplier {
+public class ItemElectricDrill extends Item implements IItemElectric, CreativeTabSupplier {
 
     private final Holder<CreativeModeTab> creativeTab;
 
@@ -61,8 +61,8 @@ public class ItemElectricDrill extends DiggerItem implements IItemElectric, Crea
     private final ElectricItemProperties properties;
 
     public ItemElectricDrill(ElectricItemProperties properties, Holder<CreativeModeTab> creativeTab) {
-	super(ElectricItemTier.ELECTRIC_DRILL.material(), VoltaicTags.Blocks.ELECTRIC_DRILL_BLOCKS, 4, -2.4F,
-		properties);
+	super(properties.tool(ElectricItemTier.ELECTRIC_DRILL.material(), VoltaicTags.Blocks.ELECTRIC_DRILL_BLOCKS, 4,
+		-2.4F, 0.0F));
 	this.properties = properties;
 	this.creativeTab = creativeTab;
 	DRILLS.add(this);
@@ -129,8 +129,9 @@ public class ItemElectricDrill extends DiggerItem implements IItemElectric, Crea
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flagIn) {
-	tooltip.add(
+    public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display,
+	    Consumer<Component> tooltip, TooltipFlag flagIn) {
+	tooltip.accept(
 		ElectroTextUtils
 			.tooltip("item.electric.info",
 				VoltaicTextUtils.ratio(
@@ -139,28 +140,28 @@ public class ItemElectricDrill extends DiggerItem implements IItemElectric, Crea
 						DisplayUnits.JOULES))
 					.withStyle(ChatFormatting.GRAY))
 			.withStyle(ChatFormatting.DARK_GRAY));
-	tooltip.add(ElectroTextUtils.tooltip("item.electric.voltage",
+	tooltip.accept(ElectroTextUtils.tooltip("item.electric.voltage",
 		ChatFormatter.getChatDisplayShort(properties.receive.getVoltage(), DisplayUnits.VOLTAGE)
 			.withStyle(ChatFormatting.GRAY))
 		.withStyle(ChatFormatting.DARK_GRAY));
 
-	IItemElectric.addBatteryTooltip(stack, context, tooltip);
-	tooltip.add(ElectroTextUtils.tooltip("electricdrill.miningspeed",
+	ElectroTextUtils.addBatteryTooltip(stack, context, tooltip);
+	tooltip.accept(ElectroTextUtils.tooltip("electricdrill.miningspeed",
 		ChatFormatter.getChatDisplayShort(getHead(stack).speedBoost * 100, DisplayUnits.PERCENTAGE)
 			.withStyle(ChatFormatting.GRAY))
 		.withStyle(ChatFormatting.DARK_GRAY));
-	tooltip.add(ElectroTextUtils
+	tooltip.accept(ElectroTextUtils
 		.tooltip("electricdrill.usage",
 			ChatFormatter.getChatDisplayShort(
 				stack.getOrDefault(VoltaicDataComponentTypes.POWER_USAGE, POWER_USAGE),
 				DisplayUnits.JOULES).withStyle(ChatFormatting.GRAY))
 		.withStyle(ChatFormatting.DARK_GRAY));
 
-	tooltip.add(ElectroTextUtils.tooltip("electricdrill.overclock",
+	tooltip.accept(ElectroTextUtils.tooltip("electricdrill.overclock",
 		ChatFormatter.getChatDisplayShort(getSpeedBoost(stack) * 100, DisplayUnits.PERCENTAGE)
 			.withStyle(ChatFormatting.GRAY))
 		.withStyle(ChatFormatting.DARK_GRAY));
-	super.appendHoverText(stack, context, tooltip, flagIn);
+	super.appendHoverText(stack, context, display, tooltip, flagIn);
     }
 
     @Override
@@ -216,7 +217,7 @@ public class ItemElectricDrill extends DiggerItem implements IItemElectric, Crea
 	}
 
 	if (!IItemElectric.overrideOtherStackedOnMe(stack, other, slot, action, player, access))
-	    return super.overrideOtherStackedOnMe(stack, other, slot, action, player, access);
+	    return IItemElectric.overrideOtherStackedOnMe(stack, other, slot, action, player, access);
 
 	return true;
 

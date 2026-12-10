@@ -16,6 +16,7 @@ import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
 import net.neoforged.neoforge.fluids.FluidStack;
 import voltaic.client.render.AbstractTileRenderer;
@@ -33,7 +34,7 @@ public class RenderMineralWasher extends AbstractTileRenderer<TileMineralWasher>
 
     @Override
     public void render(TileMineralWasher tile, float partialTicks, PoseStack matrix, MultiBufferSource bufferIn,
-	    int combinedLightIn, int combinedOverlayIn) {
+	    int combinedLightIn, int combinedOverlayIn, Vec3 cameraPos) {
 	Level level = level();
 	if (level == null)
 	    return;

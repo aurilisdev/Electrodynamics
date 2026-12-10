@@ -30,6 +30,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.capabilities.Capabilities;
@@ -155,40 +156,43 @@ public class ItemCombatArmor extends ItemVoltaicArmor implements IItemElectric {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltips, TooltipFlag flagin) {
-	super.appendHoverText(stack, context, tooltips, flagin);
+    public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display,
+	    Consumer<Component> tooltips, TooltipFlag flagin) {
+	super.appendHoverText(stack, context, display, tooltips, flagin);
 	switch (((ItemVoltaicArmor) stack.getItem()).getEquipmentSlot()) {
 	case HEAD:
-	    tooltips.add(ElectroTextUtils.tooltip("item.electric.info",
+	    tooltips.accept(ElectroTextUtils.tooltip("item.electric.info",
 		    VoltaicTextUtils
 			    .ratio(ChatFormatter.getChatDisplayShort(getJoulesStored(stack), DisplayUnits.JOULES),
 				    ChatFormatter.getChatDisplayShort(getMaximumCapacity(stack), DisplayUnits.JOULES))
 			    .withStyle(ChatFormatting.GRAY))
 		    .withStyle(ChatFormatting.DARK_GRAY));
-	    tooltips.add(ElectroTextUtils.tooltip("item.electric.voltage",
+	    tooltips.accept(ElectroTextUtils.tooltip("item.electric.voltage",
 		    ChatFormatter.getChatDisplayShort(properties.receive.getVoltage(), DisplayUnits.VOLTAGE)
 			    .withStyle(ChatFormatting.GRAY))
 		    .withStyle(ChatFormatting.DARK_GRAY));
-	    IItemElectric.addBatteryTooltip(stack, context, tooltips);
+	    ElectroTextUtils.addBatteryTooltip(stack, context, tooltips);
 	    if (stack.getOrDefault(VoltaicDataComponentTypes.ON, false)) {
-		tooltips.add(ElectroTextUtils.tooltip("nightvisiongoggles.status").withStyle(ChatFormatting.DARK_GRAY)
+		tooltips.accept(ElectroTextUtils.tooltip("nightvisiongoggles.status")
+			.withStyle(ChatFormatting.DARK_GRAY)
 			.append(ElectroTextUtils.tooltip("nightvisiongoggles.on").withStyle(ChatFormatting.GREEN)));
 	    } else {
-		tooltips.add(ElectroTextUtils.tooltip("nightvisiongoggles.status").withStyle(ChatFormatting.DARK_GRAY)
+		tooltips.accept(ElectroTextUtils.tooltip("nightvisiongoggles.status")
+			.withStyle(ChatFormatting.DARK_GRAY)
 			.append(ElectroTextUtils.tooltip("nightvisiongoggles.off").withStyle(ChatFormatting.RED)));
 	    }
 	    GasStack gas = stack.getOrDefault(VoltaicDataComponentTypes.GAS_STACK.get(), GasStack.EMPTY);
-	    tooltips.add(
+	    tooltips.accept(
 		    VoltaicTextUtils
 			    .ratio(ChatFormatter.formatFluidMilibuckets(gas.getAmount()),
 				    ChatFormatter.formatFluidMilibuckets(HELMET_CAPACITY))
 			    .withStyle(ChatFormatting.GRAY));
 	    if (Screen.hasShiftDown()) {
-		tooltips.add(ElectroTextUtils
+		tooltips.accept(ElectroTextUtils
 			.tooltip("maxpressure",
 				ChatFormatter.getChatDisplayShort(HELMET_MAX_PRESSURE, DisplayUnits.PRESSURE_ATM))
 			.withStyle(ChatFormatting.GRAY));
-		tooltips.add(ElectroTextUtils
+		tooltips.accept(ElectroTextUtils
 			.tooltip("maxtemperature",
 				ChatFormatter.getChatDisplayShort(HELMET_MAX_TEMP, DisplayUnits.TEMPERATURE_KELVIN))
 			.withStyle(ChatFormatting.GRAY));
@@ -199,29 +203,29 @@ public class ItemCombatArmor extends ItemVoltaicArmor implements IItemElectric {
 	    ItemCompositeArmor.staticAppendHoverText(stack, context, tooltips, flagin);
 	    break;
 	case LEGS:
-	    tooltips.add(ElectroTextUtils.tooltip("item.electric.info",
+	    tooltips.accept(ElectroTextUtils.tooltip("item.electric.info",
 		    VoltaicTextUtils
 			    .ratio(ChatFormatter.getChatDisplayShort(getJoulesStored(stack), DisplayUnits.JOULES),
 				    ChatFormatter.getChatDisplayShort(getMaximumCapacity(stack), DisplayUnits.JOULES))
 			    .withStyle(ChatFormatting.GRAY))
 		    .withStyle(ChatFormatting.DARK_GRAY));
-	    tooltips.add(ElectroTextUtils.tooltip("item.electric.voltage",
+	    tooltips.accept(ElectroTextUtils.tooltip("item.electric.voltage",
 		    ChatFormatter.getChatDisplayShort(properties.receive.getVoltage(), DisplayUnits.VOLTAGE)
 			    .withStyle(ChatFormatting.GRAY))
 		    .withStyle(ChatFormatting.DARK_GRAY));
 	    ItemServoLeggings.staticAppendTooltips(stack, context, tooltips, flagin);
 	    gas = stack.getOrDefault(VoltaicDataComponentTypes.GAS_STACK.get(), GasStack.EMPTY);
-	    tooltips.add(
+	    tooltips.accept(
 		    VoltaicTextUtils
 			    .ratio(ChatFormatter.formatFluidMilibuckets(gas.getAmount()),
 				    ChatFormatter.formatFluidMilibuckets(HELMET_CAPACITY))
 			    .withStyle(ChatFormatting.GRAY));
 	    if (Screen.hasShiftDown()) {
-		tooltips.add(ElectroTextUtils
+		tooltips.accept(ElectroTextUtils
 			.tooltip("maxpressure",
 				ChatFormatter.getChatDisplayShort(LEGGINGS_MAX_PRESSURE, DisplayUnits.PRESSURE_ATM))
 			.withStyle(ChatFormatting.GRAY));
-		tooltips.add(ElectroTextUtils
+		tooltips.accept(ElectroTextUtils
 			.tooltip("maxtemperature",
 				ChatFormatter.getChatDisplayShort(LEGGINGS_MAX_TEMP, DisplayUnits.TEMPERATURE_KELVIN))
 			.withStyle(ChatFormatting.GRAY));
@@ -235,7 +239,7 @@ public class ItemCombatArmor extends ItemVoltaicArmor implements IItemElectric {
 	    if (handler == null)
 		return;
 
-	    tooltips.add(VoltaicTextUtils
+	    tooltips.accept(VoltaicTextUtils
 		    .ratio(ChatFormatter.formatFluidMilibuckets(handler.getFluidInTank(0).getAmount()),
 			    ChatFormatter.formatFluidMilibuckets(ItemHydraulicBoots.MAX_CAPACITY))
 		    .withStyle(ChatFormatting.GRAY));
@@ -246,8 +250,8 @@ public class ItemCombatArmor extends ItemVoltaicArmor implements IItemElectric {
     }
 
     @Override
-    public void onWearingTick(ItemStack stack, Level level, Player player, int slotId, boolean isSelected) {
-	super.onWearingTick(stack, level, player, slotId, isSelected);
+    public void onWearingTick(ItemStack stack, Level level, Player player, @Nullable EquipmentSlot slot) {
+	super.onWearingTick(stack, level, player, slot);
 	ItemCombatArmor combat = (ItemCombatArmor) stack.getItem();
 	switch (combat.getEquipmentSlot()) {
 	case HEAD:

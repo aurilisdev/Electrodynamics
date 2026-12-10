@@ -101,7 +101,7 @@ configurations {
 }
 
 dependencies {
-    implementation "voltaic:Voltaic:1.21.4-1.2.4"
+    implementation "voltaic:Voltaic:1.21.5-1.2.4"
     implementation libs.neo.neoforge
     compileOnly libs.bundles.jeiApi
     localRuntime libs.jei

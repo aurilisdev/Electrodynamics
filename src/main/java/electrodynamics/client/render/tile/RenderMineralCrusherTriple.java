@@ -6,12 +6,13 @@ import electrodynamics.client.ElectrodynamicsClientRegister;
 import electrodynamics.common.tile.machines.mineralcrusher.TileMineralCrusherTriple;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.block.model.SimpleModelWrapper;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
-import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.phys.Vec3;
 import voltaic.client.render.AbstractTileRenderer;
 import voltaic.prefab.tile.components.IComponentType;
 import voltaic.prefab.tile.components.type.ComponentInventory;
@@ -27,7 +28,7 @@ public class RenderMineralCrusherTriple extends AbstractTileRenderer<TileMineral
 
     @Override
     public void render(TileMineralCrusherTriple tile, float partialTicks, PoseStack matrixStackIn,
-	    MultiBufferSource bufferIn, int combinedLightIn, int combinedOverlayIn) {
+	    MultiBufferSource bufferIn, int combinedLightIn, int combinedOverlayIn, Vec3 cameraPos) {
 
 	matrixStackIn.pushPose();
 
@@ -45,7 +46,7 @@ public class RenderMineralCrusherTriple extends AbstractTileRenderer<TileMineral
 
 	matrixStackIn.translate(0, progress / 8.0 - 1 / 8.0, 0);
 
-	BakedModel ibakedmodel = minecraft().getModelManager()
+	SimpleModelWrapper ibakedmodel = minecraft().getModelManager()
 		.getStandaloneModel(ElectrodynamicsClientRegister.MODEL_MINERALCRUSHERTRIPLEHANDLE);
 
 	RenderingUtils.renderModel(ibakedmodel, RenderType.solid(), matrixStackIn, bufferIn, combinedLightIn,

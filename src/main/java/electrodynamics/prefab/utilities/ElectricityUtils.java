@@ -32,7 +32,7 @@ public class ElectricityUtils {
 		    .map(set -> Ingredient.of(set)).orElse(null);
 	    if (insulatingItems == null)
 		return;
-	    for (ItemStack armor : living.getArmorSlots()) {
+	    for (ItemStack armor : ElectroEntityUtils.armorStacks(living)) {
 		if (ItemUtils.isIngredientMember(insulatingItems, armor.getItem())) {
 		    float damage = (float) transfer.getAmps() / 10.0f;
 		    if (Math.random() < damage) {

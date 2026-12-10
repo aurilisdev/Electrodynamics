@@ -2,11 +2,12 @@ package electrodynamics.common.tile.machines.quarry;
 
 import javax.annotation.Nullable;
 
+import electrodynamics.common.block.states.ElectrodynamicsBlockStates;
+import electrodynamics.prefab.utilities.ElectroNbtUtils;
 import electrodynamics.registers.ElectrodynamicsTiles;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.NbtUtils;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -20,6 +21,24 @@ public class TileFrame extends GenericTile {
 
     public TileFrame(BlockPos pos, BlockState state) {
 	super(ElectrodynamicsTiles.TILE_QUARRY_FRAME.get(), pos, state);
+    }
+
+    /**
+     * 1.21.5 removed {@code Block#onRemove}, which used to raise this when a quarry
+     * frame turned into air. This is the last hook that still sees a valid block
+     * entity at the position. {@code LevelChunk#setBlockState} writes the new state
+     * before invoking it, so reading the position here yields the state it is
+     * turning into and the original "only when it becomes air" guard is preserved
+     * rather than broadened to every replacement.
+     */
+    @Override
+    public void preRemoveSideEffects(BlockPos pos, BlockState state) {
+	super.preRemoveSideEffects(pos, state);
+	Level level = getLevel();
+	if (level != null && !level.isClientSide && level.getBlockState(pos).isAir()
+		&& !state.getValue(ElectrodynamicsBlockStates.QUARRY_FRAME_DECAY)) {
+	    purposefullyDestroyed(level);
+	}
     }
 
     public void purposefullyDestroyed(Level level) {
@@ -42,7 +61,7 @@ public class TileFrame extends GenericTile {
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
 	super.saveAdditional(tag, registries);
 	if (ownerQuarryPos != null) {
-	    tag.put(KEY, NbtUtils.writeBlockPos(ownerQuarryPos));
+	    tag.put(KEY, ElectroNbtUtils.writeBlockPos(ownerQuarryPos));
 	}
     }
 
@@ -50,7 +69,7 @@ public class TileFrame extends GenericTile {
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider pRegistries) {
 	super.loadAdditional(tag, pRegistries);
 	if (tag.contains(KEY)) {
-	    ownerQuarryPos = NbtUtils.readBlockPos(tag, KEY).get();
+	    ownerQuarryPos = ElectroNbtUtils.readBlockPos(tag, KEY).get();
 	}
     }
 

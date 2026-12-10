@@ -1,7 +1,10 @@
 {
   "variants": {
     "": {
-      "model": "electrodynamics:block/wireceramicinsulatedironlime"
+      "type": "voltaic:voltaiccableloader",
+      "inventory": "electrodynamics:block/wire/wireceramicinsulatedironlime_side",
+      "none": "electrodynamics:block/wire/wireceramicinsulatedironlime_none",
+      "wire": "electrodynamics:block/wire/wireceramicinsulatedironlime_side"
     }
   }
 }

@@ -1,7 +1,10 @@
 {
   "variants": {
     "": {
-      "model": "electrodynamics:block/wirelogisticswiresuperconductivecyan"
+      "type": "voltaic:voltaiccableloader",
+      "inventory": "electrodynamics:block/wire/wirelogisticswiresuperconductivecyan_side",
+      "none": "electrodynamics:block/wire/wirelogisticswiresuperconductivecyan_none",
+      "wire": "electrodynamics:block/wire/wirelogisticswiresuperconductivecyan_side"
     }
   }
 }

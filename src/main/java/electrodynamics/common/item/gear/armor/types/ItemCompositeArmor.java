@@ -25,6 +25,7 @@ import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.level.Level;
 import voltaic.common.item.gear.ItemVoltaicArmor;
@@ -73,25 +74,26 @@ public class ItemCompositeArmor extends ItemVoltaicArmor {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flagIn) {
-	super.appendHoverText(stack, context, tooltip, flagIn);
+    public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display,
+	    Consumer<Component> tooltip, TooltipFlag flagIn) {
+	super.appendHoverText(stack, context, display, tooltip, flagIn);
 	if (((ItemVoltaicArmor) stack.getItem()).getEquipmentSlot() == EquipmentSlot.CHEST) {
 	    staticAppendHoverText(stack, context, tooltip, flagIn);
 	}
     }
 
-    protected static void staticAppendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip,
+    protected static void staticAppendHoverText(ItemStack stack, TooltipContext context, Consumer<Component> tooltip,
 	    TooltipFlag flagIn) {
-	tooltip.add(ElectroTextUtils
+	tooltip.accept(ElectroTextUtils
 		.tooltip("ceramicplatecount",
 			Component.translatable(stack.getOrDefault(VoltaicDataComponentTypes.PLATES, 0) + ""))
 		.withStyle(ChatFormatting.AQUA));
     }
 
     @Override
-    public void onWearingTick(ItemStack stack, Level world, Player player, int slotId, boolean isSelected) {
-	super.onWearingTick(stack, world, player, slotId, isSelected);
-	player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 20));
+    public void onWearingTick(ItemStack stack, Level level, Player player, @Nullable EquipmentSlot slot) {
+	super.onWearingTick(stack, level, player, slot);
+	player.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 20));
     }
 
     @Override

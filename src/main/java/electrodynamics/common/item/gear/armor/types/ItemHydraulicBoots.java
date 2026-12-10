@@ -22,6 +22,7 @@ import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.equipment.ArmorType;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -77,11 +78,12 @@ public class ItemHydraulicBoots extends ItemVoltaicArmor {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flagIn) {
+    public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display,
+	    Consumer<Component> tooltip, TooltipFlag flagIn) {
 
 	if (Capabilities.FluidHandler.ITEM == null) {
 
-	    super.appendHoverText(stack, context, tooltip, flagIn);
+	    super.appendHoverText(stack, context, display, tooltip, flagIn);
 
 	    return;
 
@@ -91,16 +93,17 @@ public class ItemHydraulicBoots extends ItemVoltaicArmor {
 
 	if (handler == null) {
 
-	    super.appendHoverText(stack, context, tooltip, flagIn);
+	    super.appendHoverText(stack, context, display, tooltip, flagIn);
 
 	    return;
 
 	}
 
-	tooltip.add(VoltaicTextUtils.ratio(ChatFormatter.formatFluidMilibuckets(handler.getFluidInTank(0).getAmount()),
-		ChatFormatter.formatFluidMilibuckets(MAX_CAPACITY)).withStyle(ChatFormatting.GRAY));
+	tooltip.accept(
+		VoltaicTextUtils.ratio(ChatFormatter.formatFluidMilibuckets(handler.getFluidInTank(0).getAmount()),
+			ChatFormatter.formatFluidMilibuckets(MAX_CAPACITY)).withStyle(ChatFormatting.GRAY));
 
-	super.appendHoverText(stack, context, tooltip, flagIn);
+	super.appendHoverText(stack, context, display, tooltip, flagIn);
     }
 
     @Override

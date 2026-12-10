@@ -3,6 +3,7 @@ package electrodynamics.common.event.types.living.livingdamage;
 import java.util.ArrayList;
 import java.util.List;
 
+import electrodynamics.prefab.utilities.ElectroEntityUtils;
 import electrodynamics.registers.ElectrodynamicsItems;
 import electrodynamics.registers.ElectrodynamicsSounds;
 import net.minecraft.sounds.SoundSource;
@@ -31,7 +32,7 @@ public class HandlerCompositeArmor extends AbstractLivingDamageHandler {
 	    return;
 
 	List<ItemStack> armorPieces = new ArrayList<>();
-	event.getEntity().getArmorSlots().forEach(piece -> armorPieces.add(piece));
+	ElectroEntityUtils.forEachArmorSlot(event.getEntity(), armorPieces::add);
 
 	if (compareArmor(armorPieces, COMPOSITE_ARMOR) || compareArmor(armorPieces, COMBAT_ARMOR)) {
 	    ItemStack stack = armorPieces.get(2);

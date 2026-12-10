@@ -36,6 +36,7 @@
 			"render_type": "minecraft:solid",
 			"parent": "block/cube_all",
 			"textures": {
+			  "all": "electrodynamics:block/model/circuitbreaker",
 				"0": "electrodynamics:block/model/circuitbreaker",
 				"particle": "electrodynamics:block/model/circuitbreaker"
 			},
@@ -359,6 +360,7 @@
 			"render_type": "minecraft:translucent",
 			"parent": "block/cube_all",
 			"textures": {
+			  "all": "electrodynamics:block/model/circuitbreaker",
 				"0": "electrodynamics:block/model/circuitbreaker",
 				"particle": "electrodynamics:block/model/circuitbreaker"
 			},

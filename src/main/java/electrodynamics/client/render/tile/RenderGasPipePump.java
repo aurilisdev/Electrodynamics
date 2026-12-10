@@ -11,6 +11,7 @@ import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import voltaic.client.VoltaicClientRegister;
 import voltaic.client.render.AbstractTileRenderer;
 import voltaic.prefab.utilities.RenderingUtils;
@@ -23,7 +24,7 @@ public class RenderGasPipePump extends AbstractTileRenderer<TileGasPipePump> {
 
     @Override
     public void render(TileGasPipePump tile, float partialTick, PoseStack poseStack, MultiBufferSource bufferSource,
-	    int packedLight, int packedOverlay) {
+	    int packedLight, int packedOverlay, Vec3 cameraPos) {
 
 	poseStack.pushPose();
 

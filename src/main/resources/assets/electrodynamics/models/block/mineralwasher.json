@@ -36,6 +36,7 @@
 			"render_type": "minecraft:solid",
 			"parent": "block/cube_all",
 			"textures": {
+			  "all": "electrodynamics:block/model/mineralwasher",
 				"0": "electrodynamics:block/model/mineralwasher",
 				"particle": "electrodynamics:block/model/mineralwasher"
 			},
@@ -415,6 +416,7 @@
 			"render_type": "minecraft:translucent",
 			"parent": "block/cube_all",
 			"textures": {
+			  "all": "electrodynamics:block/model/mineralwasher",
 				"0": "electrodynamics:block/model/mineralwasher",
 				"particle": "electrodynamics:block/model/mineralwasher"
 			},

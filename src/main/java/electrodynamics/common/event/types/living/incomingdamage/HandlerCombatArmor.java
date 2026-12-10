@@ -3,6 +3,7 @@ package electrodynamics.common.event.types.living.incomingdamage;
 import java.util.ArrayList;
 import java.util.List;
 
+import electrodynamics.prefab.utilities.ElectroEntityUtils;
 import electrodynamics.registers.ElectrodynamicsItems;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.item.ItemStack;
@@ -25,7 +26,7 @@ public class HandlerCombatArmor extends AbstractIncomingDamageHandler {
 	    return;
 
 	List<ItemStack> armorPieces = new ArrayList<>();
-	event.getEntity().getArmorSlots().forEach(piece -> armorPieces.add(piece));
+	ElectroEntityUtils.forEachArmorSlot(event.getEntity(), armorPieces::add);
 
 	if (!compareArmor(armorPieces, COMBAT_ARMOR))
 	    return;

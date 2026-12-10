@@ -3,12 +3,12 @@ package electrodynamics.common.tile.pipelines.gas.gastransformer;
 import java.util.Optional;
 
 import electrodynamics.common.settings.ElectrodynamicsConfig;
+import electrodynamics.prefab.utilities.ElectroNbtUtils;
 import electrodynamics.registers.ElectrodynamicsBlocks;
 import electrodynamics.registers.ElectrodynamicsTiles;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.NbtUtils;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -92,13 +92,13 @@ public class TileGasTransformerAddonTank extends GenericTile {
     @Override
     protected void saveAdditional(CompoundTag compound, HolderLookup.Provider registries) {
 	super.saveAdditional(compound, registries);
-	compound.put("owner", NbtUtils.writeBlockPos(ownerPos));
+	compound.put("owner", ElectroNbtUtils.writeBlockPos(ownerPos));
     }
 
     @Override
     protected void loadAdditional(CompoundTag compound, HolderLookup.Provider registries) {
 	super.loadAdditional(compound, registries);
-	Optional<BlockPos> optional = NbtUtils.readBlockPos(compound, "owner");
+	Optional<BlockPos> optional = ElectroNbtUtils.readBlockPos(compound, "owner");
 	ownerPos = optional.isPresent() ? optional.get() : BlockEntityUtils.OUT_OF_REACH;
     }
 

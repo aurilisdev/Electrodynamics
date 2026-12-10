@@ -68,6 +68,6 @@ public class GenericTileValve extends GenericTile {
     @Override
     protected void loadAdditional(CompoundTag compound, HolderLookup.Provider registries) {
 	super.loadAdditional(compound, registries);
-	isClosed = compound.getBoolean("valveisclosed");
+	isClosed = compound.getBooleanOr("valveisclosed", false);
     }
 }

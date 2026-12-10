@@ -14,6 +14,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -21,7 +22,6 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ScheduledTickAccess;
@@ -140,16 +140,10 @@ public class BlockFrame extends BaseEntityBlock {
 	return new TileFrame(pos, state);
     }
 
-    @Override
-    public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean isMoving) {
-	if (newState.isAir() && !state.getValue(ElectrodynamicsBlockStates.QUARRY_FRAME_DECAY) && !level.isClientSide) {
-	    BlockEntity entity = level.getBlockEntity(pos);
-	    if (entity != null && entity instanceof TileFrame frame) {
-		frame.purposefullyDestroyed(level);
-	    }
-	}
-	super.onRemove(state, level, pos, newState, isMoving);
-    }
+    // 1.21.5 removed Block#onRemove. The "a quarry frame is gone" notification now
+    // lives in
+    // TileFrame#preRemoveSideEffects, the last hook that still sees a valid block
+    // entity.
 
     public static void writeToNbt(CompoundTag tag, String key, BlockState state) {
 	CompoundTag data = new CompoundTag();
@@ -164,8 +158,13 @@ public class BlockFrame extends BaseEntityBlock {
     public static BlockState readFromNbt(CompoundTag tag) {
 	BlockState state = ElectrodynamicsBlocks.BLOCK_FRAME.get().defaultBlockState();
 	int dir = 0;
-	if (tag.contains("facing", 8)) {
-	    String name = tag.getString("facing");
+	// 1.21.5 removed CompoundTag#contains(key, type); inspect the tag instead. The
+	// old literal 8 was
+	// TAG_STRING, i.e. older saves stored the facing as a name rather than as an
+	// ordinal.
+	Tag facing = tag.get("facing");
+	if (facing != null && facing.getId() == Tag.TAG_STRING) {
+	    String name = tag.getStringOr("facing", "");
 	    dir = switch (name) {
 	    case "DOWN" -> 0;
 	    case "UP" -> 1;
@@ -175,11 +174,11 @@ public class BlockFrame extends BaseEntityBlock {
 	    default -> 5;
 	    };
 	} else {
-	    dir = tag.getInt("facing");
+	    dir = tag.getIntOr("facing", 0);
 	}
 	state.setValue(VoltaicBlockStates.FACING, Direction.values()[dir]);
-	state.setValue(VoltaicBlockStates.WATERLOGGED, tag.getBoolean("waterlogged"));
-	state.setValue(ElectrodynamicsBlockStates.QUARRY_FRAME_DECAY, tag.getBoolean("decay"));
+	state.setValue(VoltaicBlockStates.WATERLOGGED, tag.getBooleanOr("waterlogged", false));
+	state.setValue(ElectrodynamicsBlockStates.QUARRY_FRAME_DECAY, tag.getBooleanOr("decay", false));
 	return state;
     }
 

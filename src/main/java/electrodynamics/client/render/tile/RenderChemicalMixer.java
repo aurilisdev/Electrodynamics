@@ -8,10 +8,11 @@ import electrodynamics.common.tile.machines.TileChemicalMixer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.block.model.SimpleModelWrapper;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.texture.TextureAtlas;
-import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 import voltaic.client.render.AbstractTileRenderer;
@@ -29,9 +30,9 @@ public class RenderChemicalMixer extends AbstractTileRenderer<TileChemicalMixer>
 
     @Override
     public void render(TileChemicalMixer tileEntityIn, float partialTicks, PoseStack matrixStackIn,
-	    MultiBufferSource bufferIn, int combinedLightIn, int combinedOverlayIn) {
+	    MultiBufferSource bufferIn, int combinedLightIn, int combinedOverlayIn, Vec3 cameraPos) {
 
-	BakedModel ibakedmodel = minecraft().getModelManager()
+	SimpleModelWrapper ibakedmodel = minecraft().getModelManager()
 		.getStandaloneModel(ElectrodynamicsClientRegister.MODEL_CHEMICALMIXERBASE);
 	matrixStackIn.pushPose();
 	RenderingUtils.prepareRotationalTileModel(tileEntityIn, matrixStackIn);

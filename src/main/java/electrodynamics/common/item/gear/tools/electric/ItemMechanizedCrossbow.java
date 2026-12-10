@@ -1,6 +1,7 @@
 package electrodynamics.common.item.gear.tools.electric;
 
 import java.util.List;
+import java.util.function.Consumer;
 import java.util.function.Predicate;
 
 import javax.annotation.Nullable;
@@ -33,6 +34,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ProjectileWeaponItem;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import voltaic.api.creativetab.CreativeTabSupplier;
@@ -66,10 +68,10 @@ public class ItemMechanizedCrossbow extends ProjectileWeaponItem implements IIte
     }
 
     @Override
-    public boolean hurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
+    public void hurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
 	if (getJoulesStored(stack) < properties.extract.getJoules())
-	    return false;
-	return super.hurtEnemy(stack, target, attacker);
+	    return;
+	super.hurtEnemy(stack, target, attacker);
     }
 
     @Override
@@ -139,7 +141,7 @@ public class ItemMechanizedCrossbow extends ProjectileWeaponItem implements IIte
 
     private ItemStack getAmmo(Player player) {
 	Inventory playerInv = player.getInventory();
-	for (ItemStack stack : playerInv.items) {
+	for (ItemStack stack : playerInv.getNonEquipmentItems()) {
 	    if (getAllSupportedProjectiles().test(stack))
 		return stack;
 	}
@@ -177,9 +179,10 @@ public class ItemMechanizedCrossbow extends ProjectileWeaponItem implements IIte
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flagIn) {
-	super.appendHoverText(stack, context, tooltip, flagIn);
-	tooltip.add(
+    public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display,
+	    Consumer<Component> tooltip, TooltipFlag flagIn) {
+	super.appendHoverText(stack, context, display, tooltip, flagIn);
+	tooltip.accept(
 		ElectroTextUtils
 			.tooltip("item.electric.info",
 				VoltaicTextUtils.ratio(
@@ -188,11 +191,11 @@ public class ItemMechanizedCrossbow extends ProjectileWeaponItem implements IIte
 						DisplayUnits.JOULES))
 					.withStyle(ChatFormatting.GRAY))
 			.withStyle(ChatFormatting.DARK_GRAY));
-	tooltip.add(ElectroTextUtils.tooltip("item.electric.voltage",
+	tooltip.accept(ElectroTextUtils.tooltip("item.electric.voltage",
 		ChatFormatter.getChatDisplayShort(properties.receive.getVoltage(), DisplayUnits.VOLTAGE)
 			.withStyle(ChatFormatting.GRAY))
 		.withStyle(ChatFormatting.DARK_GRAY));
-	IItemElectric.addBatteryTooltip(stack, context, tooltip);
+	ElectroTextUtils.addBatteryTooltip(stack, context, tooltip);
     }
 
     @Override

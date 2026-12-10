@@ -13,6 +13,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import voltaic.client.VoltaicClientRegister;
 import voltaic.client.render.AbstractTileRenderer;
 import voltaic.prefab.utilities.RenderingUtils;
@@ -30,7 +31,7 @@ public class RenderSeismicRelay extends AbstractTileRenderer<TileSeismicRelay> {
 
     @Override
     public void render(TileSeismicRelay tile, float tick, PoseStack stack, MultiBufferSource source, int light,
-	    int overlay) {
+	    int overlay, Vec3 cameraPos) {
 	Level level = level();
 	if (level == null)
 	    return;

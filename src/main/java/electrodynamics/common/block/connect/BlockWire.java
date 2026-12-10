@@ -33,6 +33,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.InsideBlockEffectApplier;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
@@ -88,7 +89,8 @@ public class BlockWire extends AbstractRefreshingConnectBlock<GenericTileWire> {
     }
 
     @Override
-    public void entityInside(BlockState state, Level worldIn, BlockPos pos, Entity entityIn) {
+    public void entityInside(BlockState state, Level worldIn, BlockPos pos, Entity entityIn,
+	    InsideBlockEffectApplier applier) {
 	if (worldIn.getBlockEntity(pos) instanceof TileWire wire) {
 	    ElectricNetwork network = wire.getNetwork();
 	    if (network.getActiveTransmitted() > 0) {
@@ -264,9 +266,9 @@ public class BlockWire extends AbstractRefreshingConnectBlock<GenericTileWire> {
     }
 
     @Override
-    public void onCaughtFire(BlockState state, Level world, BlockPos pos, @Nullable Direction face,
+    public boolean onCaughtFire(BlockState state, Level world, BlockPos pos, @Nullable Direction face,
 	    @Nullable LivingEntity igniter) {
-	super.onCaughtFire(state, world, pos, face, igniter);
+	boolean caughtFire = super.onCaughtFire(state, world, pos, face, igniter);
 	Scheduler.schedule(5, () -> {
 
 	    BlockWire wire = SubtypeWire.getWire(this.wire.getWireMaterial(), InsulationMaterial.BARE, WireClass.BARE,
@@ -281,6 +283,7 @@ public class BlockWire extends AbstractRefreshingConnectBlock<GenericTileWire> {
 	    }
 
 	});
+	return caughtFire;
     }
 
     @Override

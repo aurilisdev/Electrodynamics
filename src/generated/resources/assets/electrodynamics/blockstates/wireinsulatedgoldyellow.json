@@ -1,7 +1,10 @@
 {
   "variants": {
     "": {
-      "model": "electrodynamics:block/wireinsulatedgoldyellow"
+      "type": "voltaic:voltaiccableloader",
+      "inventory": "electrodynamics:block/wire/wireinsulatedgoldyellow_side",
+      "none": "electrodynamics:block/wire/wireinsulatedgoldyellow_none",
+      "wire": "electrodynamics:block/wire/wireinsulatedgoldyellow_side"
     }
   }
 }

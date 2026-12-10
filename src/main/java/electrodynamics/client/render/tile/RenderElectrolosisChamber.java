@@ -13,6 +13,7 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.fluids.FluidStack;
 import voltaic.Voltaic;
 import voltaic.client.render.AbstractTileRenderer;
@@ -141,7 +142,7 @@ public class RenderElectrolosisChamber extends AbstractTileRenderer<TileElectrol
 
     @Override
     public void render(TileElectrolosisChamber tile, float partialTick, PoseStack poseStack,
-	    MultiBufferSource bufferSource, int packedLight, int packedOverlay) {
+	    MultiBufferSource bufferSource, int packedLight, int packedOverlay, Vec3 cameraPos) {
 	Level level = level();
 	if (level == null || !tile.isFormed.getValue())
 	    return;

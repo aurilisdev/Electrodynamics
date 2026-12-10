@@ -1,5 +1,8 @@
 package electrodynamics.datagen.client;
 
+import com.google.gson.JsonArray;
+import com.google.gson.JsonObject;
+
 import electrodynamics.Electrodynamics;
 import electrodynamics.common.block.subtype.SubtypeFluidPipe;
 import electrodynamics.common.block.subtype.SubtypeGasPipe;
@@ -23,9 +26,6 @@ import electrodynamics.common.item.subtype.SubtypeOxide;
 import electrodynamics.common.item.subtype.SubtypePlate;
 import electrodynamics.common.item.subtype.SubtypeRawOre;
 import electrodynamics.common.item.subtype.SubtypeRod;
-import com.google.gson.JsonArray;
-import com.google.gson.JsonObject;
-
 import electrodynamics.datagen.DataGenerators;
 import electrodynamics.registers.ElectrodynamicsBlocks;
 import electrodynamics.registers.ElectrodynamicsItems;
@@ -309,11 +309,11 @@ public class ElectrodynamicsItemModelsProvider extends BaseItemModelsProvider {
     /**
      * 1.21.4 replacement for the parked {@code RegisterColorHandlersEvent.Item}
      * handler in {@code BlockItemWire}: MC tinted model layer <i>n</i> with the
-     * colour the handler returned for index <i>n</i>. Wire items kept layer 0
-     * white and coloured the second texture (the coil/colour-tips) with the wire
-     * colour, so the definition gets a constant-white tint at index 0 and a
-     * constant wire-colour tint at index 1. Vanilla's {@code minecraft:constant}
-     * tint source covers both; no custom {@code ItemTintSource} is needed.
+     * colour the handler returned for index <i>n</i>. Wire items kept layer 0 white
+     * and coloured the second texture (the coil/colour-tips) with the wire colour,
+     * so the definition gets a constant-white tint at index 0 and a constant
+     * wire-colour tint at index 1. Vanilla's {@code minecraft:constant} tint source
+     * covers both; no custom {@code ItemTintSource} is needed.
      */
     private void tintWireLayer1(Item item, SubtypeWire wire) {
 	if (wire.getWireColor() == WireColor.NONE)

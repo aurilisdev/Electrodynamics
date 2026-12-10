@@ -11,6 +11,7 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.fluids.FluidStack;
 import voltaic.client.render.AbstractTileRenderer;
 import voltaic.prefab.tile.components.IComponentType;
@@ -32,7 +33,7 @@ public class RenderTankGeneric extends AbstractTileRenderer<GenericTileFluidTank
 
     @Override
     public void render(GenericTileFluidTank entity, float ticks, PoseStack stack, MultiBufferSource source, int light,
-	    int overlay) {
+	    int overlay, Vec3 cameraPos) {
 	ComponentFluidHandlerSimple tank = entity.requireComponent(IComponentType.FluidHandler);
 	if (!tank.isEmpty() && tank.getFluidAmount() > 0) {
 	    FluidStack fluid = tank.getFluid();

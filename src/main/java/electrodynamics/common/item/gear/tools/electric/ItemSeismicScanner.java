@@ -1,6 +1,8 @@
 package electrodynamics.common.item.gear.tools.electric;
 
-import java.util.List;
+import java.util.function.Consumer;
+
+import javax.annotation.Nullable;
 
 import electrodynamics.common.inventory.container.item.ContainerSeismicScanner;
 import electrodynamics.common.packet.types.client.PacketAddClientRenderInfo;
@@ -10,6 +12,7 @@ import electrodynamics.registers.ElectrodynamicsSounds;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
@@ -17,11 +20,13 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -62,15 +67,16 @@ public class ItemSeismicScanner extends ItemElectric {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltips, TooltipFlag flag) {
-	super.appendHoverText(stack, context, tooltips, flag);
-	tooltips.add(ElectroTextUtils
+    public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display,
+	    Consumer<Component> tooltips, TooltipFlag flag) {
+	super.appendHoverText(stack, context, display, tooltips, flag);
+	tooltips.accept(ElectroTextUtils
 		.tooltip("seismicscanner.range",
 			stack.getOrDefault(VoltaicDataComponentTypes.RANGE.get(), 1) * RADUIS_BLOCKS)
 		.withStyle(ChatFormatting.YELLOW));
 	int cooldown = stack.getOrDefault(VoltaicDataComponentTypes.TIMER, 0);
 	if (cooldown > 0) {
-	    tooltips.add(ElectroTextUtils
+	    tooltips.accept(ElectroTextUtils
 		    .tooltip("seismicscanner.cooldown", ChatFormatter.getChatDisplay(cooldown, DisplayUnits.TIME_TICKS))
 		    .withStyle(ChatFormatting.BOLD, ChatFormatting.RED));
 	}
@@ -116,7 +122,7 @@ public class ItemSeismicScanner extends ItemElectric {
     }
 
     @Override
-    public void inventoryTick(ItemStack stack, Level world, Entity entity, int itemSlot, boolean isSelected) {
+    public void inventoryTick(ItemStack stack, ServerLevel world, Entity entity, @Nullable EquipmentSlot slot) {
 	if (!world.isClientSide) {
 
 	    int time = stack.getOrDefault(VoltaicDataComponentTypes.TIMER, 0);
@@ -134,7 +140,7 @@ public class ItemSeismicScanner extends ItemElectric {
 		stack.set(VoltaicDataComponentTypes.TIMER, time - 1);
 	    }
 	}
-	super.inventoryTick(stack, world, entity, itemSlot, isSelected);
+	super.inventoryTick(stack, world, entity, slot);
     }
 
     @Override

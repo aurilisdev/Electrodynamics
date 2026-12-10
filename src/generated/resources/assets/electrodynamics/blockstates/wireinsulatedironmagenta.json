@@ -1,7 +1,10 @@
 {
   "variants": {
     "": {
-      "model": "electrodynamics:block/wireinsulatedironmagenta"
+      "type": "voltaic:voltaiccableloader",
+      "inventory": "electrodynamics:block/wire/wireinsulatedironmagenta_side",
+      "none": "electrodynamics:block/wire/wireinsulatedironmagenta_none",
+      "wire": "electrodynamics:block/wire/wireinsulatedironmagenta_side"
     }
   }
 }

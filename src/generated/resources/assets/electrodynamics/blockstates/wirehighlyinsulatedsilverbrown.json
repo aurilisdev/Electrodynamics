@@ -1,7 +1,10 @@
 {
   "variants": {
     "": {
-      "model": "electrodynamics:block/wirehighlyinsulatedsilverbrown"
+      "type": "voltaic:voltaiccableloader",
+      "inventory": "electrodynamics:block/wire/wirehighlyinsulatedsilverbrown_side",
+      "none": "electrodynamics:block/wire/wirehighlyinsulatedsilverbrown_none",
+      "wire": "electrodynamics:block/wire/wirehighlyinsulatedsilverbrown_side"
     }
   }
 }

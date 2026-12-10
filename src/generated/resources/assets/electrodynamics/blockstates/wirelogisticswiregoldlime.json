@@ -1,7 +1,10 @@
 {
   "variants": {
     "": {
-      "model": "electrodynamics:block/wirelogisticswiregoldlime"
+      "type": "voltaic:voltaiccableloader",
+      "inventory": "electrodynamics:block/wire/wirelogisticswiregoldlime_side",
+      "none": "electrodynamics:block/wire/wirelogisticswiregoldlime_none",
+      "wire": "electrodynamics:block/wire/wirelogisticswiregoldlime_side"
     }
   }
 }

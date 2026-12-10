@@ -1,7 +1,10 @@
 {
   "variants": {
     "": {
-      "model": "electrodynamics:block/wireinsulatedtincyan"
+      "type": "voltaic:voltaiccableloader",
+      "inventory": "electrodynamics:block/wire/wireinsulatedtincyan_side",
+      "none": "electrodynamics:block/wire/wireinsulatedtincyan_none",
+      "wire": "electrodynamics:block/wire/wireinsulatedtincyan_side"
     }
   }
 }

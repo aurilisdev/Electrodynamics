@@ -2,6 +2,7 @@ package electrodynamics.common.event.types.living.knockback;
 
 import java.util.ArrayList;
 
+import electrodynamics.prefab.utilities.ElectroEntityUtils;
 import electrodynamics.registers.ElectrodynamicsItems;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
@@ -24,7 +25,7 @@ public class HandlerJetpackKnockbackImpulse extends AbstractLivingKnockbackHandl
 
 	LivingEntity entity = event.getEntity();
 	ArrayList<ItemStack> armor = new ArrayList<>();
-	entity.getArmorSlots().forEach(armor::add);
+	ElectroEntityUtils.forEachArmorSlot(entity, armor::add);
 	if (armor.size() < 3)
 	    return;
 	ItemStack chestplate = armor.get(3);

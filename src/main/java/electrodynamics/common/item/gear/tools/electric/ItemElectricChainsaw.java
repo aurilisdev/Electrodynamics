@@ -20,10 +20,10 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ClickAction;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.CreativeModeTab;
-import net.minecraft.world.item.DiggerItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.common.ItemAbilities;
@@ -35,13 +35,14 @@ import voltaic.api.item.IItemElectric;
 import voltaic.prefab.item.ElectricItemProperties;
 import voltaic.prefab.utilities.VoltaicTextUtils;
 
-public class ItemElectricChainsaw extends DiggerItem implements IItemElectric, CreativeTabSupplier {
+public class ItemElectricChainsaw extends Item implements IItemElectric, CreativeTabSupplier {
 
     private final ElectricItemProperties properties;
     private final Holder<CreativeModeTab> creativeTab;
 
     public ItemElectricChainsaw(ElectricItemProperties properties, Holder<CreativeModeTab> creativeTab) {
-	super(ElectricItemTier.ELECTRIC_CHAINSAW.material(), BlockTags.MINEABLE_WITH_AXE, 4, -2.4F, properties);
+	super(properties.tool(ElectricItemTier.ELECTRIC_CHAINSAW.material(), BlockTags.MINEABLE_WITH_AXE, 4, -2.4F,
+		0.0F));
 	this.properties = properties;
 	this.creativeTab = creativeTab;
     }
@@ -114,9 +115,10 @@ public class ItemElectricChainsaw extends DiggerItem implements IItemElectric, C
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flagIn) {
-	super.appendHoverText(stack, context, tooltip, flagIn);
-	tooltip.add(
+    public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display,
+	    Consumer<Component> tooltip, TooltipFlag flagIn) {
+	super.appendHoverText(stack, context, display, tooltip, flagIn);
+	tooltip.accept(
 		ElectroTextUtils
 			.tooltip("item.electric.info",
 				VoltaicTextUtils.ratio(
@@ -125,11 +127,11 @@ public class ItemElectricChainsaw extends DiggerItem implements IItemElectric, C
 						DisplayUnits.JOULES))
 					.withStyle(ChatFormatting.GRAY))
 			.withStyle(ChatFormatting.DARK_GRAY));
-	tooltip.add(ElectroTextUtils.tooltip("item.electric.voltage",
+	tooltip.accept(ElectroTextUtils.tooltip("item.electric.voltage",
 		ChatFormatter.getChatDisplayShort(properties.receive.getVoltage(), DisplayUnits.VOLTAGE)
 			.withStyle(ChatFormatting.GRAY))
 		.withStyle(ChatFormatting.DARK_GRAY));
-	IItemElectric.addBatteryTooltip(stack, context, tooltip);
+	ElectroTextUtils.addBatteryTooltip(stack, context, tooltip);
     }
 
     @Override
@@ -147,7 +149,7 @@ public class ItemElectricChainsaw extends DiggerItem implements IItemElectric, C
 	    Player player, SlotAccess access) {
 
 	if (!IItemElectric.overrideOtherStackedOnMe(stack, other, slot, action, player, access))
-	    return super.overrideOtherStackedOnMe(stack, other, slot, action, player, access);
+	    return IItemElectric.overrideOtherStackedOnMe(stack, other, slot, action, player, access);
 
 	return true;
 

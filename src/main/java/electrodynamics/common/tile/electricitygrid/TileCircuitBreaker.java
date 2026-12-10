@@ -264,9 +264,9 @@ public class TileCircuitBreaker extends GenericTile {
     @Override
     protected void loadAdditional(CompoundTag compound, HolderLookup.Provider registries) {
 	super.loadAdditional(compound, registries);
-	recievedRedstoneSignal = compound.getBoolean("hasredstonesignal");
-	tripped = compound.getBoolean("tripped");
-	tripCurveTimer = compound.getInt("timer");
+	recievedRedstoneSignal = compound.getBooleanOr("hasredstonesignal", false);
+	tripped = compound.getBooleanOr("tripped", false);
+	tripCurveTimer = compound.getIntOr("timer", 0);
     }
 
     @Override

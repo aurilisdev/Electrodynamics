@@ -55,7 +55,6 @@ public class ScreenComponentFluidFilter extends ScreenComponentGeneric {
 	    if (fluidTexture != null) {
 		TextureAtlasSprite sprite = Minecraft.getInstance().getTextureAtlas(TextureAtlas.LOCATION_BLOCKS)
 			.apply(fluidTexture);
-		RenderingUtils.bindTexture(sprite.atlasLocation());
 		int scale = AbstractScreenComponentGauge.GaugeTextures.BACKGROUND_DEFAULT.textureHeight() - 2;
 		RenderingUtils
 			.setShaderColor(new Color(IClientFluidTypeExtensions.of(fluid.getFluid()).getTintColor(fluid)));

@@ -1,7 +1,10 @@
 {
   "variants": {
     "": {
-      "model": "electrodynamics:block/wirehighlyinsulatedcoppercyan"
+      "type": "voltaic:voltaiccableloader",
+      "inventory": "electrodynamics:block/wire/wirehighlyinsulatedcoppercyan_side",
+      "none": "electrodynamics:block/wire/wirehighlyinsulatedcoppercyan_none",
+      "wire": "electrodynamics:block/wire/wirehighlyinsulatedcoppercyan_side"
     }
   }
 }

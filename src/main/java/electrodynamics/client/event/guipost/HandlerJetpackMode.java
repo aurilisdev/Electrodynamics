@@ -9,6 +9,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
 import voltaic.api.electricity.formatting.ChatFormatter;
 import voltaic.api.electricity.formatting.DisplayUnits;
@@ -45,7 +46,7 @@ public class HandlerJetpackMode extends AbstractPostGuiOverlayHandler {
 	LocalPlayer player = minecraft.player;
 	if (player == null || minecraft.level == null)
 	    return;
-	ItemStack chestSlot = player.getInventory().armor.get(2);
+	ItemStack chestSlot = player.getItemBySlot(EquipmentSlot.CHEST);
 	if (!ItemUtils.testItems(chestSlot.getItem(), ElectrodynamicsItems.ITEM_JETPACK.get(),
 		ElectrodynamicsItems.ITEM_COMBATCHESTPLATE.get()))
 	    return;

@@ -16,7 +16,6 @@ import electrodynamics.registers.ElectrodynamicsBlocks;
 import electrodynamics.registers.ElectrodynamicsRecipes;
 import electrodynamics.registers.UnifiedElectrodynamicsRegister;
 import net.minecraft.resources.ResourceLocation;
-import net.neoforged.neoforge.event.OnDatapackSyncEvent;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import net.neoforged.bus.api.IEventBus;
@@ -31,6 +30,7 @@ import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
+import net.neoforged.neoforge.event.OnDatapackSyncEvent;
 
 @Mod(Electrodynamics.ID)
 @EventBusSubscriber(modid = Electrodynamics.ID)

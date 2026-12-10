@@ -1,7 +1,10 @@
 {
   "variants": {
     "": {
-      "model": "electrodynamics:block/wirehighlyinsulatedtinlime"
+      "type": "voltaic:voltaiccableloader",
+      "inventory": "electrodynamics:block/wire/wirehighlyinsulatedtinlime_side",
+      "none": "electrodynamics:block/wire/wirehighlyinsulatedtinlime_none",
+      "wire": "electrodynamics:block/wire/wirehighlyinsulatedtinlime_side"
     }
   }
 }

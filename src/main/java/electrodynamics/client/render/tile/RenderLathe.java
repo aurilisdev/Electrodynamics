@@ -6,11 +6,12 @@ import electrodynamics.client.ElectrodynamicsClientRegister;
 import electrodynamics.common.tile.machines.TileLathe;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.block.model.SimpleModelWrapper;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
-import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.phys.Vec3;
 import voltaic.client.render.AbstractTileRenderer;
 import voltaic.prefab.tile.components.IComponentType;
 import voltaic.prefab.tile.components.type.ComponentInventory;
@@ -26,7 +27,7 @@ public class RenderLathe extends AbstractTileRenderer<TileLathe> {
 
     @Override
     public void render(TileLathe tile, float partialTicks, PoseStack poseStack, MultiBufferSource bufferIn,
-	    int combinedLightIn, int combinedOverlayIn) {
+	    int combinedLightIn, int combinedOverlayIn, Vec3 cameraPos) {
 
 	poseStack.pushPose();
 
@@ -48,7 +49,7 @@ public class RenderLathe extends AbstractTileRenderer<TileLathe> {
 	// matrixStackIn.mulPose(new Quaternion(new Vector3f(0.0F, 1.0F, 0.0F),
 	// progressDegrees, true));
 
-	BakedModel lathe = minecraft().getModelManager()
+	SimpleModelWrapper lathe = minecraft().getModelManager()
 		.getStandaloneModel(ElectrodynamicsClientRegister.MODEL_LATHESHAFT);
 
 	RenderingUtils.renderModel(lathe, RenderType.solid(), poseStack, bufferIn, combinedLightIn, combinedOverlayIn);

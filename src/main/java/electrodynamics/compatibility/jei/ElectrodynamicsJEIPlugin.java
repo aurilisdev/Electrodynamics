@@ -113,8 +113,7 @@ public class ElectrodynamicsJEIPlugin implements IModPlugin {
 		new ItemStack(ElectrodynamicsBlocks.BLOCKS_MACHINE.getValue(SubtypeMachine.electricfurnacedouble)));
 	registration.addCraftingStation(ElectricFurnaceRecipeCategory.RECIPE_TYPE,
 		new ItemStack(ElectrodynamicsBlocks.BLOCKS_MACHINE.getValue(SubtypeMachine.electricfurnacetriple)));
-	registration.addCraftingStation(WireMillRecipeCategory.RECIPE_TYPE,
-		WireMillRecipeCategory.INPUT_MACHINE);
+	registration.addCraftingStation(WireMillRecipeCategory.RECIPE_TYPE, WireMillRecipeCategory.INPUT_MACHINE);
 	registration.addCraftingStation(WireMillRecipeCategory.RECIPE_TYPE,
 		new ItemStack(ElectrodynamicsBlocks.BLOCKS_MACHINE.getValue(SubtypeMachine.wiremilldouble)));
 	registration.addCraftingStation(WireMillRecipeCategory.RECIPE_TYPE,
@@ -141,8 +140,7 @@ public class ElectrodynamicsJEIPlugin implements IModPlugin {
 		OxidationFurnaceRecipeCategory.INPUT_MACHINE);
 	registration.addCraftingStation(EnergizedAlloyerRecipeCategory.RECIPE_TYPE,
 		EnergizedAlloyerRecipeCategory.INPUT_MACHINE);
-	registration.addCraftingStation(LatheRecipeCategory.RECIPE_TYPE,
-		LatheRecipeCategory.INPUT_MACHINE);
+	registration.addCraftingStation(LatheRecipeCategory.RECIPE_TYPE, LatheRecipeCategory.INPUT_MACHINE);
 	registration.addCraftingStation(MineralWasherRecipeCategory.RECIPE_TYPE,
 		MineralWasherRecipeCategory.INPUT_MACHINE);
 	registration.addCraftingStation(ChemicalCrystallizerRecipeCategory.RECIPE_TYPE,

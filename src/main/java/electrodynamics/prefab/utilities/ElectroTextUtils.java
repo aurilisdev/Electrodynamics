@@ -1,5 +1,9 @@
 package electrodynamics.prefab.utilities;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Consumer;
+
 import electrodynamics.Electrodynamics;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.network.chat.Component;
@@ -8,6 +12,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import voltaic.api.item.IItemElectric;
 
 public class ElectroTextUtils {
 
@@ -26,6 +31,18 @@ public class ElectroTextUtils {
 
     public static MutableComponent tooltip(String key, Object... additional) {
 	return translated(TOOLTIP_BASE, key, additional);
+    }
+
+    /**
+     * 1.21.5 hands tooltips out as a {@code Consumer<Component>} instead of a list,
+     * while Volt's battery helper still collects into one. Bridging here keeps the
+     * emitted line in its original position and every call site a single line,
+     * without changing an API that is already verified for 1.21.5 in Volt.
+     */
+    public static void addBatteryTooltip(ItemStack stack, Item.TooltipContext context, Consumer<Component> tooltips) {
+	List<Component> lines = new ArrayList<>();
+	IItemElectric.addBatteryTooltip(stack, context, lines);
+	lines.forEach(tooltips::accept);
     }
 
     /**

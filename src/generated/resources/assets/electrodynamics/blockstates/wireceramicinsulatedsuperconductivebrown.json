@@ -1,7 +1,10 @@
 {
   "variants": {
     "": {
-      "model": "electrodynamics:block/wireceramicinsulatedsuperconductivebrown"
+      "type": "voltaic:voltaiccableloader",
+      "inventory": "electrodynamics:block/wire/wireceramicinsulatedsuperconductivebrown_side",
+      "none": "electrodynamics:block/wire/wireceramicinsulatedsuperconductivebrown_none",
+      "wire": "electrodynamics:block/wire/wireceramicinsulatedsuperconductivebrown_side"
     }
   }
 }

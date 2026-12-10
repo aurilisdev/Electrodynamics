@@ -6,8 +6,9 @@ import electrodynamics.client.ElectrodynamicsClientRegister;
 import electrodynamics.common.tile.machines.mineralgrinder.TileMineralGrinder;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.block.model.SimpleModelWrapper;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
-import net.minecraft.client.resources.model.BakedModel;
+import net.minecraft.world.phys.Vec3;
 import voltaic.client.render.AbstractTileRenderer;
 import voltaic.prefab.tile.components.IComponentType;
 import voltaic.prefab.tile.components.type.ComponentProcessor;
@@ -22,7 +23,7 @@ public class RenderMineralGrinder extends AbstractTileRenderer<TileMineralGrinde
 
     @Override
     public void render(TileMineralGrinder tile, float partialTicks, PoseStack matrixStackIn, MultiBufferSource bufferIn,
-	    int combinedLightIn, int combinedOverlayIn) {
+	    int combinedLightIn, int combinedOverlayIn, Vec3 cameraPos) {
 
 	double progress = (tile.clientRunningTicks
 		+ (tile.<ComponentProcessor>requireComponent(IComponentType.Processor).operatingTicks.getValue()[0] > 0
@@ -30,7 +31,7 @@ public class RenderMineralGrinder extends AbstractTileRenderer<TileMineralGrinde
 			: 0))
 		* 10;
 
-	BakedModel ibakedmodel = minecraft().getModelManager()
+	SimpleModelWrapper ibakedmodel = minecraft().getModelManager()
 		.getStandaloneModel(ElectrodynamicsClientRegister.MODEL_MINERALGRINDERWHEEL);
 
 	matrixStackIn.pushPose();
