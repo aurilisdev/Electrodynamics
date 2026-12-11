@@ -1,0 +1,88 @@
+{
+  "render_type": "minecraft:translucent",
+  "parent": "block/cube_all",
+  "textures": {
+    "all": "electrodynamics:block/model/chemicalcrystallizer",
+    "1": "electrodynamics:block/model/chemicalcrystallizer",
+    "particle": "electrodynamics:block/model/chemicalcrystallizer"
+  },
+  "elements": [
+    {
+      "from": [
+        11,
+        5,
+        6
+      ],
+      "to": [
+        14,
+        12,
+        9
+      ],
+      "rotation": {
+        "angle": 0,
+        "axis": "y",
+        "origin": [
+          1,
+          -2,
+          0
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            9.25,
+            5.75,
+            10,
+            7.5
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            9.25,
+            7.5,
+            10,
+            9.25
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            9.25,
+            9.25,
+            10,
+            11
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            0,
+            9.75,
+            0.75,
+            11.5
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            12,
+            9.25,
+            11.25,
+            8.5
+          ],
+          "texture": "#1"
+        },
+        "down": {
+          "uv": [
+            12,
+            9.25,
+            11.25,
+            10
+          ],
+          "texture": "#1"
+        }
+      }
+    }
+  ]
+}

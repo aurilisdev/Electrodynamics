@@ -6,11 +6,13 @@ import electrodynamics.common.block.states.ElectrodynamicsBlockStates;
 import electrodynamics.prefab.utilities.ElectroNbtUtils;
 import electrodynamics.registers.ElectrodynamicsTiles;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import voltaic.prefab.tile.GenericTile;
 
 public class TileFrame extends GenericTile {
@@ -58,16 +60,22 @@ public class TileFrame extends GenericTile {
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-	super.saveAdditional(tag, registries);
+    protected void saveAdditional(ValueOutput output) {
+	super.saveAdditional(output);
+	CompoundTag tag = new CompoundTag();
 	if (ownerQuarryPos != null) {
 	    tag.put(KEY, ElectroNbtUtils.writeBlockPos(ownerQuarryPos));
+	    output.store(tag);
 	}
     }
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider pRegistries) {
-	super.loadAdditional(tag, pRegistries);
+    protected void loadAdditional(ValueInput input) {
+	super.loadAdditional(input);
+	CompoundTag tag = new CompoundTag();
+	for (String key : input.keySet()) {
+	    input.read(key, ExtraCodecs.NBT).ifPresent(nbt -> tag.put(key, nbt));
+	}
 	if (tag.contains(KEY)) {
 	    ownerQuarryPos = ElectroNbtUtils.readBlockPos(tag, KEY).get();
 	}

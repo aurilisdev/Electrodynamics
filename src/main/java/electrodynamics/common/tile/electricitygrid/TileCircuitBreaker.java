@@ -4,14 +4,14 @@ import electrodynamics.common.settings.ElectrodynamicsConfig;
 import electrodynamics.registers.ElectrodynamicsTiles;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import voltaic.Voltaic;
 import voltaic.api.electricity.ICapabilityElectrodynamic;
 import voltaic.prefab.tile.GenericTile;
@@ -254,19 +254,19 @@ public class TileCircuitBreaker extends GenericTile {
     }
 
     @Override
-    public void saveAdditional(CompoundTag compound, HolderLookup.Provider registries) {
-	super.saveAdditional(compound, registries);
-	compound.putBoolean("hasredstonesignal", recievedRedstoneSignal);
-	compound.putBoolean("tripped", tripped);
-	compound.putInt("timer", tripCurveTimer);
+    public void saveAdditional(ValueOutput output) {
+	super.saveAdditional(output);
+	output.putBoolean("hasredstonesignal", recievedRedstoneSignal);
+	output.putBoolean("tripped", tripped);
+	output.putInt("timer", tripCurveTimer);
     }
 
     @Override
-    protected void loadAdditional(CompoundTag compound, HolderLookup.Provider registries) {
-	super.loadAdditional(compound, registries);
-	recievedRedstoneSignal = compound.getBooleanOr("hasredstonesignal", false);
-	tripped = compound.getBooleanOr("tripped", false);
-	tripCurveTimer = compound.getIntOr("timer", 0);
+    protected void loadAdditional(ValueInput input) {
+	super.loadAdditional(input);
+	recievedRedstoneSignal = input.getBooleanOr("hasredstonesignal", false);
+	tripped = input.getBooleanOr("tripped", false);
+	tripCurveTimer = input.getIntOr("timer", 0);
     }
 
     @Override

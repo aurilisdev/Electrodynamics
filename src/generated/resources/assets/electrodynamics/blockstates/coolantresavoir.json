@@ -1,19 +1,54 @@
 {
   "variants": {
     "facing=east": {
-      "model": "electrodynamics:block/coolantresavoir"
+      "type": "neoforge:composite",
+      "models": [
+        {
+          "model": "electrodynamics:block/coolantresavoir"
+        },
+        {
+          "model": "electrodynamics:block/coolantresavoir_translucent"
+        }
+      ]
     },
     "facing=north": {
-      "model": "electrodynamics:block/coolantresavoir",
-      "y": 270
+      "type": "neoforge:composite",
+      "models": [
+        {
+          "model": "electrodynamics:block/coolantresavoir",
+          "y": 270
+        },
+        {
+          "model": "electrodynamics:block/coolantresavoir_translucent",
+          "y": 270
+        }
+      ]
     },
     "facing=south": {
-      "model": "electrodynamics:block/coolantresavoir",
-      "y": 90
+      "type": "neoforge:composite",
+      "models": [
+        {
+          "model": "electrodynamics:block/coolantresavoir",
+          "y": 90
+        },
+        {
+          "model": "electrodynamics:block/coolantresavoir_translucent",
+          "y": 90
+        }
+      ]
     },
     "facing=west": {
-      "model": "electrodynamics:block/coolantresavoir",
-      "y": 180
+      "type": "neoforge:composite",
+      "models": [
+        {
+          "model": "electrodynamics:block/coolantresavoir",
+          "y": 180
+        },
+        {
+          "model": "electrodynamics:block/coolantresavoir_translucent",
+          "y": 180
+        }
+      ]
     }
   }
 }

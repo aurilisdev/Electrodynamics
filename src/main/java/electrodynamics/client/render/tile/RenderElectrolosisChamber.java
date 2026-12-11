@@ -7,6 +7,7 @@ import electrodynamics.common.tile.machines.TileElectrolosisChamber;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -156,8 +157,20 @@ public class RenderElectrolosisChamber extends AbstractTileRenderer<TileElectrol
 	poseStack.pushPose();
 	Direction facing = tile.getFacing();
 	for (Pair<AABB, boolean[]> pair : getFluidAABBs(facing)) {
-	    RenderingUtils.renderFluidBox(poseStack, minecraft(), bufferSource.getBuffer(RenderType.TRANSLUCENT),
-		    pair.getFirst(), new FluidStack(Fluids.WATER, 100), packedLight, packedOverlay, pair.getSecond());
+	    // TODO(1.21.8-open-question): RenderType.TRANSLUCENT (terrain pipeline +
+	    // mipmapped block sheet +
+	    // TRANSLUCENT_TARGET) is gone in 1.21.8 and Sheets has no translucent *block*
+	    // sheet any more.
+	    // entityTranslucent over the block atlas is what vanilla's own
+	    // SkullBlockRenderer uses for a
+	    // translucent BER buffer, so it is the nearest blend/depth/lightmap match here.
+	    // It swaps the
+	    // terrain pipeline for the entity one and drops mipmapping; visual parity
+	    // unverified.
+	    // See PORTING_NOTES_1.21.8.md.
+	    RenderingUtils.renderFluidBox(poseStack, minecraft(),
+		    bufferSource.getBuffer(RenderType.entityTranslucent(TextureAtlas.LOCATION_BLOCKS)), pair.getFirst(),
+		    new FluidStack(Fluids.WATER, 100), packedLight, packedOverlay, pair.getSecond());
 	}
 	if (!tile.isActive.getValue() || level.getRandom().nextDouble() > 0.5) {
 	    poseStack.popPose();
@@ -226,7 +239,7 @@ public class RenderElectrolosisChamber extends AbstractTileRenderer<TileElectrol
     }
 
     @Override
-    public boolean shouldRenderOffScreen(TileElectrolosisChamber blockEntity) {
+    public boolean shouldRenderOffScreen() {
 	return true;
     }
 }

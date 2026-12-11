@@ -27,16 +27,13 @@ import electrodynamics.registers.ElectrodynamicsItems;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.data.PackOutput;
-import net.minecraft.data.tags.ItemTagsProvider;
-import net.minecraft.world.item.Item;
-import net.neoforged.neoforge.common.data.BlockTagsProvider;
+import net.neoforged.neoforge.common.data.ItemTagsProvider;
 import voltaic.common.tags.VoltaicTags;
 
 public class ElectrodynamicsItemTagsProvider extends ItemTagsProvider {
 
-    public ElectrodynamicsItemTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider,
-	    BlockTagsProvider provider) {
-	super(output, lookupProvider, provider.contentsGetter(), Electrodynamics.ID);
+    public ElectrodynamicsItemTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
+	super(output, lookupProvider, Electrodynamics.ID);
     }
 
     @Override
@@ -98,19 +95,19 @@ public class ElectrodynamicsItemTagsProvider extends ItemTagsProvider {
 	    tag(block.itemTag).add(ElectrodynamicsItems.ITEMS_RAWOREBLOCK.getValue(block));
 	}
 
-	TagAppender<Item> gears = tag(VoltaicTags.Items.GEARS);
+	var gears = tag(VoltaicTags.Items.GEARS);
 
 	for (SubtypeGear gear : SubtypeGear.values()) {
 	    gears.addTag(gear.tag);
 	}
 
-	TagAppender<Item> ingots = tag(VoltaicTags.Items.INGOTS);
+	var ingots = tag(VoltaicTags.Items.INGOTS);
 
 	for (SubtypeIngot ingot : SubtypeIngot.values()) {
 	    ingots.addTag(ingot.tag);
 	}
 
-	TagAppender<Item> ores = tag(VoltaicTags.Items.ORES);
+	var ores = tag(VoltaicTags.Items.ORES);
 
 	for (SubtypeOre ore : SubtypeOre.values()) {
 	    ores.addTag(ore.itemTag);

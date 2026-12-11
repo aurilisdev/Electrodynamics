@@ -99,8 +99,8 @@ public class HandlerArmorData extends AbstractPostGuiOverlayHandler {
 	    return true;
 	}
 	if (ItemUtils.testItems(chestplate.getItem(), ElectrodynamicsItems.ITEM_COMBATCHESTPLATE.get())) {
-	    graphics.pose().pushPose();
-	    graphics.pose().scale(SMALL_SCALE, SMALL_SCALE, SMALL_SCALE);
+	    graphics.pose().pushMatrix();
+	    graphics.pose().scale(SMALL_SCALE, SMALL_SCALE);
 	    int scaledX = (int) (TEXT_X / SMALL_SCALE);
 	    int scaledY0 = (int) ((heightOffset - 34) / SMALL_SCALE);
 	    int scaledY1 = (int) ((heightOffset - 25) / SMALL_SCALE);
@@ -115,7 +115,7 @@ public class HandlerArmorData extends AbstractPostGuiOverlayHandler {
 		drawNullableString(graphics, minecraft, ceramicPlateCountCached.get(plates), scaledX, scaledY2,
 			Color.WHITE.color());
 	    }
-	    graphics.pose().popPose();
+	    graphics.pose().popMatrix();
 	    RenderingUtils.renderItemScaled(graphics, chestplate.getItem(), ICON_X, heightOffset - 30, 1.5F);
 	    return true;
 	}
@@ -138,14 +138,14 @@ public class HandlerArmorData extends AbstractPostGuiOverlayHandler {
 	Component mode = servoModeCached.get(leggings.getOrDefault(VoltaicDataComponentTypes.MODE, -1));
 	double joules = ((IItemElectric) leggings.getItem()).getJoulesStored(leggings);
 	int scaledX = (int) (TEXT_X / SMALL_SCALE);
-	graphics.pose().pushPose();
-	graphics.pose().scale(SMALL_SCALE, SMALL_SCALE, SMALL_SCALE);
+	graphics.pose().pushMatrix();
+	graphics.pose().scale(SMALL_SCALE, SMALL_SCALE);
 	drawNullableString(graphics, minecraft, status, scaledX, (int) ((heightOffset - 34) / SMALL_SCALE), 0);
 	drawNullableString(graphics, minecraft, mode, scaledX, (int) ((heightOffset - 25) / SMALL_SCALE),
 		Color.BLACK.color(), false);
 	drawNullableString(graphics, minecraft, joulesStorageCached.get(joules), scaledX,
 		(int) ((heightOffset - 16) / SMALL_SCALE), Color.WHITE.color(), false);
-	graphics.pose().popPose();
+	graphics.pose().popMatrix();
 	RenderingUtils.renderItemScaled(graphics, leggings.getItem(), ICON_X, heightOffset - 30, 1.5F);
 	return true;
     }

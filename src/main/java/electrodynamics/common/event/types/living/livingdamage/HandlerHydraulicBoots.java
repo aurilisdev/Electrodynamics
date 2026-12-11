@@ -38,7 +38,7 @@ public class HandlerHydraulicBoots extends AbstractLivingDamageHandler {
 
 	handler.drain(fluidRequired, FluidAction.EXECUTE);
 
-	entity.getCommandSenderWorld().playSound(null, event.getEntity().blockPosition(),
+	entity.level().playSound(null, event.getEntity().blockPosition(),
 		ElectrodynamicsSounds.SOUND_HYDRAULICBOOTS.get(), SoundSource.PLAYERS, 1, 1);
 
     }

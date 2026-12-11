@@ -40,6 +40,7 @@ public class ElectrodynamicsItemModelsProvider extends BaseItemModelsProvider {
 
     public ElectrodynamicsItemModelsProvider(PackOutput output) {
 	super(output, Electrodynamics.ID);
+	models.layeredBlockModels("chemicalreactoritem");
     }
 
     // 1.21.4: BaseModelProvider declares getName() abstract, so every provider must

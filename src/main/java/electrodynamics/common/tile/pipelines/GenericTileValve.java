@@ -1,12 +1,12 @@
 package electrodynamics.common.tile.pipelines;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import voltaic.prefab.tile.GenericTile;
 import voltaic.prefab.utilities.BlockEntityUtils;
 
@@ -59,15 +59,15 @@ public class GenericTileValve extends GenericTile {
     }
 
     @Override
-    protected void saveAdditional(CompoundTag compound, HolderLookup.Provider registries) {
-	super.saveAdditional(compound, registries);
+    protected void saveAdditional(ValueOutput output) {
+	super.saveAdditional(output);
 
-	compound.putBoolean("valveisclosed", isClosed);
+	output.putBoolean("valveisclosed", isClosed);
     }
 
     @Override
-    protected void loadAdditional(CompoundTag compound, HolderLookup.Provider registries) {
-	super.loadAdditional(compound, registries);
-	isClosed = compound.getBooleanOr("valveisclosed", false);
+    protected void loadAdditional(ValueInput input) {
+	super.loadAdditional(input);
+	isClosed = input.getBooleanOr("valveisclosed", false);
     }
 }

@@ -56,15 +56,44 @@ public class ElectrodynamicsClientEvents {
 		event.getPartialTick(), Minecraft.getInstance()));
     }
 
+    // 1.21.8: RenderLevelStageEvent became abstract and lost getStage(); each
+    // render stage is now its
+    // own event subclass (AfterTranslucentBlocks, AfterTripwireBlocks, ...). Stage
+    // gating therefore moved
+    // from shouldRender(Stage) into per-subclass subscription: each handler is
+    // invoked only at the stage
+    // it previously targeted. HandlerQuarryArm rendered at
+    // AFTER_TRANSLUCENT_BLOCKS; HandlerMarkerLines
+    // and HandlerSeismicScanner both rendered at AFTER_TRIPWIRE_BLOCKS. See
+    // PORTING_NOTES_1.21.8.md.
     @SubscribeEvent
-    public static void handleRenderEvents(RenderLevelStageEvent event) {
-	LEVEL_STAGE_RENDER_HANDLERS.forEach(handler -> {
-	    if (handler.shouldRender(event.getStage())) {
+    public static void handleRenderAfterTranslucentBlocks(RenderLevelStageEvent.AfterTranslucentBlocks event) {
+	renderLevelStage(event, HandlerQuarryArm.INSTANCE);
+    }
+
+    @SubscribeEvent
+    public static void handleRenderAfterTripwireBlocks(RenderLevelStageEvent.AfterTripwireBlocks event) {
+	renderLevelStage(event, HandlerMarkerLines.INSTANCE, HandlerSeismicScanner.INSTANCE);
+    }
+
+    private static void renderLevelStage(RenderLevelStageEvent event, AbstractLevelStageHandler... handlers) {
+	for (AbstractLevelStageHandler handler : handlers) {
+	    if (handler.shouldRender()) {
+		// TODO(1.21.8-open-question): RenderLevelStageEvent.getProjectionMatrix() was
+		// removed in
+		// 1.21.8; only getModelViewMatrix() remains on the event. These level-stage
+		// handlers draw
+		// through the event PoseStack and do not consume this matrix directly, so the
+		// substitution is
+		// expected to preserve behaviour, but visual parity is unverified (a fresh
+		// world has no quarry
+		// arm or seismic scanner to exercise it). See PORTING_NOTES_1.21.8.md
+		// §Electrodynamics.
 		handler.render(event.getCamera(), event.getFrustum(), event.getLevelRenderer(), event.getPoseStack(),
-			event.getProjectionMatrix(), Minecraft.getInstance(), event.getRenderTick(),
+			event.getModelViewMatrix(), Minecraft.getInstance(), event.getRenderTick(),
 			event.getPartialTick());
 	    }
-	});
+	}
     }
 
     @SubscribeEvent

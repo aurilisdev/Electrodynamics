@@ -23,6 +23,7 @@ import net.minecraft.world.item.ToolMaterial;
  * repair tag is intentionally empty so the tools cannot be repaired, matching
  * the old unrepairable behaviour.
  */
+@SuppressWarnings("static-method")
 public enum ElectricItemTier {
     ELECTRIC_DRILL,
     ELECTRIC_CHAINSAW,

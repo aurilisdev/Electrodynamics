@@ -66,7 +66,7 @@ public class ChapterOre extends Chapter {
 			ElectroTextUtils.guidebook("chapter.ores.miningteir", SubtypeOre.aluminum.harvestLevel)))
 		.onTooltip((graphics, xAxis, yAxis, screen) -> {
 		    if (JeiBuffer.isJeiInstalled()) {
-			graphics.renderTooltip(screen.getFontRenderer(),
+			graphics.setTooltipForNextFrame(screen.getFontRenderer(),
 				ElectroTextUtils.tooltip("guidebookjeiuse").withStyle(ChatFormatting.GRAY), xAxis,
 				yAxis);
 		    }
@@ -113,7 +113,7 @@ public class ChapterOre extends Chapter {
 			ElectroTextUtils.guidebook("chapter.ores.miningteir", SubtypeOre.chromium.harvestLevel)))
 		.onTooltip((graphics, xAxis, yAxis, screen) -> {
 		    if (JeiBuffer.isJeiInstalled()) {
-			graphics.renderTooltip(screen.getFontRenderer(),
+			graphics.setTooltipForNextFrame(screen.getFontRenderer(),
 				ElectroTextUtils.tooltip("guidebookjeiuse").withStyle(ChatFormatting.GRAY), xAxis,
 				yAxis);
 		    }
@@ -158,7 +158,7 @@ public class ChapterOre extends Chapter {
 			ElectroTextUtils.guidebook("chapter.ores.miningteir", SubtypeOre.fluorite.harvestLevel)))
 		.onTooltip((graphics, xAxis, yAxis, screen) -> {
 		    if (JeiBuffer.isJeiInstalled()) {
-			graphics.renderTooltip(screen.getFontRenderer(),
+			graphics.setTooltipForNextFrame(screen.getFontRenderer(),
 				ElectroTextUtils.tooltip("guidebookjeiuse").withStyle(ChatFormatting.GRAY), xAxis,
 				yAxis);
 		    }
@@ -203,7 +203,7 @@ public class ChapterOre extends Chapter {
 			ElectroTextUtils.guidebook("chapter.ores.miningteir", SubtypeOre.lead.harvestLevel)))
 		.onTooltip((graphics, xAxis, yAxis, screen) -> {
 		    if (JeiBuffer.isJeiInstalled()) {
-			graphics.renderTooltip(screen.getFontRenderer(),
+			graphics.setTooltipForNextFrame(screen.getFontRenderer(),
 				ElectroTextUtils.tooltip("guidebookjeiuse").withStyle(ChatFormatting.GRAY), xAxis,
 				yAxis);
 		    }
@@ -248,7 +248,7 @@ public class ChapterOre extends Chapter {
 			ElectroTextUtils.guidebook("chapter.ores.miningteir", SubtypeOre.lithium.harvestLevel)))
 		.onTooltip((graphics, xAxis, yAxis, screen) -> {
 		    if (JeiBuffer.isJeiInstalled()) {
-			graphics.renderTooltip(screen.getFontRenderer(),
+			graphics.setTooltipForNextFrame(screen.getFontRenderer(),
 				ElectroTextUtils.tooltip("guidebookjeiuse").withStyle(ChatFormatting.GRAY), xAxis,
 				yAxis);
 		    }
@@ -293,7 +293,7 @@ public class ChapterOre extends Chapter {
 			ElectroTextUtils.guidebook("chapter.ores.miningteir", SubtypeOre.molybdenum.harvestLevel)))
 		.onTooltip((graphics, xAxis, yAxis, screen) -> {
 		    if (JeiBuffer.isJeiInstalled()) {
-			graphics.renderTooltip(screen.getFontRenderer(),
+			graphics.setTooltipForNextFrame(screen.getFontRenderer(),
 				ElectroTextUtils.tooltip("guidebookjeiuse").withStyle(ChatFormatting.GRAY), xAxis,
 				yAxis);
 		    }
@@ -338,7 +338,7 @@ public class ChapterOre extends Chapter {
 			ElectroTextUtils.guidebook("chapter.ores.miningteir", SubtypeOre.monazite.harvestLevel)))
 		.onTooltip((graphics, xAxis, yAxis, screen) -> {
 		    if (JeiBuffer.isJeiInstalled()) {
-			graphics.renderTooltip(screen.getFontRenderer(),
+			graphics.setTooltipForNextFrame(screen.getFontRenderer(),
 				ElectroTextUtils.tooltip("guidebookjeiuse").withStyle(ChatFormatting.GRAY), xAxis,
 				yAxis);
 		    }
@@ -383,7 +383,7 @@ public class ChapterOre extends Chapter {
 			ElectroTextUtils.guidebook("chapter.ores.miningteir", SubtypeOre.niter.harvestLevel)))
 		.onTooltip((graphics, xAxis, yAxis, screen) -> {
 		    if (JeiBuffer.isJeiInstalled()) {
-			graphics.renderTooltip(screen.getFontRenderer(),
+			graphics.setTooltipForNextFrame(screen.getFontRenderer(),
 				ElectroTextUtils.tooltip("guidebookjeiuse").withStyle(ChatFormatting.GRAY), xAxis,
 				yAxis);
 		    }
@@ -428,7 +428,7 @@ public class ChapterOre extends Chapter {
 			ElectroTextUtils.guidebook("chapter.ores.miningteir", SubtypeOre.salt.harvestLevel)))
 		.onTooltip((graphics, xAxis, yAxis, screen) -> {
 		    if (JeiBuffer.isJeiInstalled()) {
-			graphics.renderTooltip(screen.getFontRenderer(),
+			graphics.setTooltipForNextFrame(screen.getFontRenderer(),
 				ElectroTextUtils.tooltip("guidebookjeiuse").withStyle(ChatFormatting.GRAY), xAxis,
 				yAxis);
 		    }
@@ -473,7 +473,7 @@ public class ChapterOre extends Chapter {
 			ElectroTextUtils.guidebook("chapter.ores.miningteir", SubtypeOre.silver.harvestLevel)))
 		.onTooltip((graphics, xAxis, yAxis, screen) -> {
 		    if (JeiBuffer.isJeiInstalled()) {
-			graphics.renderTooltip(screen.getFontRenderer(),
+			graphics.setTooltipForNextFrame(screen.getFontRenderer(),
 				ElectroTextUtils.tooltip("guidebookjeiuse").withStyle(ChatFormatting.GRAY), xAxis,
 				yAxis);
 		    }
@@ -518,7 +518,7 @@ public class ChapterOre extends Chapter {
 			ElectroTextUtils.guidebook("chapter.ores.miningteir", SubtypeOre.sulfur.harvestLevel)))
 		.onTooltip((graphics, xAxis, yAxis, screen) -> {
 		    if (JeiBuffer.isJeiInstalled()) {
-			graphics.renderTooltip(screen.getFontRenderer(),
+			graphics.setTooltipForNextFrame(screen.getFontRenderer(),
 				ElectroTextUtils.tooltip("guidebookjeiuse").withStyle(ChatFormatting.GRAY), xAxis,
 				yAxis);
 		    }
@@ -563,7 +563,7 @@ public class ChapterOre extends Chapter {
 			ElectroTextUtils.guidebook("chapter.ores.miningteir", SubtypeOre.sylvite.harvestLevel)))
 		.onTooltip((graphics, xAxis, yAxis, screen) -> {
 		    if (JeiBuffer.isJeiInstalled()) {
-			graphics.renderTooltip(screen.getFontRenderer(),
+			graphics.setTooltipForNextFrame(screen.getFontRenderer(),
 				ElectroTextUtils.tooltip("guidebookjeiuse").withStyle(ChatFormatting.GRAY), xAxis,
 				yAxis);
 		    }
@@ -608,7 +608,7 @@ public class ChapterOre extends Chapter {
 				ElectroTextUtils.guidebook("chapter.ores.miningteir", SubtypeOre.tin.harvestLevel)))
 			.onTooltip((graphics, xAxis, yAxis, screen) -> {
 			    if (JeiBuffer.isJeiInstalled()) {
-				graphics.renderTooltip(screen.getFontRenderer(),
+				graphics.setTooltipForNextFrame(screen.getFontRenderer(),
 					ElectroTextUtils.tooltip("guidebookjeiuse").withStyle(ChatFormatting.GRAY),
 					xAxis, yAxis);
 			    }
@@ -653,7 +653,7 @@ public class ChapterOre extends Chapter {
 			ElectroTextUtils.guidebook("chapter.ores.miningteir", SubtypeOre.titanium.harvestLevel)))
 		.onTooltip((graphics, xAxis, yAxis, screen) -> {
 		    if (JeiBuffer.isJeiInstalled()) {
-			graphics.renderTooltip(screen.getFontRenderer(),
+			graphics.setTooltipForNextFrame(screen.getFontRenderer(),
 				ElectroTextUtils.tooltip("guidebookjeiuse").withStyle(ChatFormatting.GRAY), xAxis,
 				yAxis);
 		    }
@@ -698,7 +698,7 @@ public class ChapterOre extends Chapter {
 			ElectroTextUtils.guidebook("chapter.ores.miningteir", SubtypeOre.thorium.harvestLevel)))
 		.onTooltip((graphics, xAxis, yAxis, screen) -> {
 		    if (JeiBuffer.isJeiInstalled()) {
-			graphics.renderTooltip(screen.getFontRenderer(),
+			graphics.setTooltipForNextFrame(screen.getFontRenderer(),
 				ElectroTextUtils.tooltip("guidebookjeiuse").withStyle(ChatFormatting.GRAY), xAxis,
 				yAxis);
 		    }
@@ -743,7 +743,7 @@ public class ChapterOre extends Chapter {
 			ElectroTextUtils.guidebook("chapter.ores.miningteir", SubtypeOre.uranium.harvestLevel)))
 		.onTooltip((graphics, xAxis, yAxis, screen) -> {
 		    if (JeiBuffer.isJeiInstalled()) {
-			graphics.renderTooltip(screen.getFontRenderer(),
+			graphics.setTooltipForNextFrame(screen.getFontRenderer(),
 				ElectroTextUtils.tooltip("guidebookjeiuse").withStyle(ChatFormatting.GRAY), xAxis,
 				yAxis);
 		    }
@@ -788,7 +788,7 @@ public class ChapterOre extends Chapter {
 			ElectroTextUtils.guidebook("chapter.ores.miningteir", SubtypeOre.vanadium.harvestLevel)))
 		.onTooltip((graphics, xAxis, yAxis, screen) -> {
 		    if (JeiBuffer.isJeiInstalled()) {
-			graphics.renderTooltip(screen.getFontRenderer(),
+			graphics.setTooltipForNextFrame(screen.getFontRenderer(),
 				ElectroTextUtils.tooltip("guidebookjeiuse").withStyle(ChatFormatting.GRAY), xAxis,
 				yAxis);
 		    }
@@ -837,7 +837,7 @@ public class ChapterOre extends Chapter {
 				SubtypeOreDeepslate.aluminum.harvestLevel)))
 		.onTooltip((graphics, xAxis, yAxis, screen) -> {
 		    if (JeiBuffer.isJeiInstalled()) {
-			graphics.renderTooltip(screen.getFontRenderer(),
+			graphics.setTooltipForNextFrame(screen.getFontRenderer(),
 				ElectroTextUtils.tooltip("guidebookjeiuse").withStyle(ChatFormatting.GRAY), xAxis,
 				yAxis);
 		    }
@@ -885,7 +885,7 @@ public class ChapterOre extends Chapter {
 				SubtypeOreDeepslate.chromium.harvestLevel)))
 		.onTooltip((graphics, xAxis, yAxis, screen) -> {
 		    if (JeiBuffer.isJeiInstalled()) {
-			graphics.renderTooltip(screen.getFontRenderer(),
+			graphics.setTooltipForNextFrame(screen.getFontRenderer(),
 				ElectroTextUtils.tooltip("guidebookjeiuse").withStyle(ChatFormatting.GRAY), xAxis,
 				yAxis);
 		    }
@@ -933,7 +933,7 @@ public class ChapterOre extends Chapter {
 				SubtypeOreDeepslate.fluorite.harvestLevel)))
 		.onTooltip((graphics, xAxis, yAxis, screen) -> {
 		    if (JeiBuffer.isJeiInstalled()) {
-			graphics.renderTooltip(screen.getFontRenderer(),
+			graphics.setTooltipForNextFrame(screen.getFontRenderer(),
 				ElectroTextUtils.tooltip("guidebookjeiuse").withStyle(ChatFormatting.GRAY), xAxis,
 				yAxis);
 		    }
@@ -981,7 +981,7 @@ public class ChapterOre extends Chapter {
 			ElectroTextUtils.guidebook("chapter.ores.miningteir", SubtypeOreDeepslate.lead.harvestLevel)))
 		.onTooltip((graphics, xAxis, yAxis, screen) -> {
 		    if (JeiBuffer.isJeiInstalled()) {
-			graphics.renderTooltip(screen.getFontRenderer(),
+			graphics.setTooltipForNextFrame(screen.getFontRenderer(),
 				ElectroTextUtils.tooltip("guidebookjeiuse").withStyle(ChatFormatting.GRAY), xAxis,
 				yAxis);
 		    }
@@ -1030,7 +1030,7 @@ public class ChapterOre extends Chapter {
 				SubtypeOreDeepslate.lithium.harvestLevel)))
 		.onTooltip((graphics, xAxis, yAxis, screen) -> {
 		    if (JeiBuffer.isJeiInstalled()) {
-			graphics.renderTooltip(screen.getFontRenderer(),
+			graphics.setTooltipForNextFrame(screen.getFontRenderer(),
 				ElectroTextUtils.tooltip("guidebookjeiuse").withStyle(ChatFormatting.GRAY), xAxis,
 				yAxis);
 		    }
@@ -1078,7 +1078,7 @@ public class ChapterOre extends Chapter {
 				SubtypeOreDeepslate.molybdenum.harvestLevel)))
 		.onTooltip((graphics, xAxis, yAxis, screen) -> {
 		    if (JeiBuffer.isJeiInstalled()) {
-			graphics.renderTooltip(screen.getFontRenderer(),
+			graphics.setTooltipForNextFrame(screen.getFontRenderer(),
 				ElectroTextUtils.tooltip("guidebookjeiuse").withStyle(ChatFormatting.GRAY), xAxis,
 				yAxis);
 		    }
@@ -1126,7 +1126,7 @@ public class ChapterOre extends Chapter {
 				SubtypeOreDeepslate.monazite.harvestLevel)))
 		.onTooltip((graphics, xAxis, yAxis, screen) -> {
 		    if (JeiBuffer.isJeiInstalled()) {
-			graphics.renderTooltip(screen.getFontRenderer(),
+			graphics.setTooltipForNextFrame(screen.getFontRenderer(),
 				ElectroTextUtils.tooltip("guidebookjeiuse").withStyle(ChatFormatting.GRAY), xAxis,
 				yAxis);
 		    }
@@ -1174,7 +1174,7 @@ public class ChapterOre extends Chapter {
 			ElectroTextUtils.guidebook("chapter.ores.miningteir", SubtypeOreDeepslate.niter.harvestLevel)))
 		.onTooltip((graphics, xAxis, yAxis, screen) -> {
 		    if (JeiBuffer.isJeiInstalled()) {
-			graphics.renderTooltip(screen.getFontRenderer(),
+			graphics.setTooltipForNextFrame(screen.getFontRenderer(),
 				ElectroTextUtils.tooltip("guidebookjeiuse").withStyle(ChatFormatting.GRAY), xAxis,
 				yAxis);
 		    }
@@ -1222,7 +1222,7 @@ public class ChapterOre extends Chapter {
 			ElectroTextUtils.guidebook("chapter.ores.miningteir", SubtypeOreDeepslate.salt.harvestLevel)))
 		.onTooltip((graphics, xAxis, yAxis, screen) -> {
 		    if (JeiBuffer.isJeiInstalled()) {
-			graphics.renderTooltip(screen.getFontRenderer(),
+			graphics.setTooltipForNextFrame(screen.getFontRenderer(),
 				ElectroTextUtils.tooltip("guidebookjeiuse").withStyle(ChatFormatting.GRAY), xAxis,
 				yAxis);
 		    }
@@ -1270,7 +1270,7 @@ public class ChapterOre extends Chapter {
 			ElectroTextUtils.guidebook("chapter.ores.miningteir", SubtypeOreDeepslate.silver.harvestLevel)))
 		.onTooltip((graphics, xAxis, yAxis, screen) -> {
 		    if (JeiBuffer.isJeiInstalled()) {
-			graphics.renderTooltip(screen.getFontRenderer(),
+			graphics.setTooltipForNextFrame(screen.getFontRenderer(),
 				ElectroTextUtils.tooltip("guidebookjeiuse").withStyle(ChatFormatting.GRAY), xAxis,
 				yAxis);
 		    }
@@ -1318,7 +1318,7 @@ public class ChapterOre extends Chapter {
 			ElectroTextUtils.guidebook("chapter.ores.miningteir", SubtypeOreDeepslate.sulfur.harvestLevel)))
 		.onTooltip((graphics, xAxis, yAxis, screen) -> {
 		    if (JeiBuffer.isJeiInstalled()) {
-			graphics.renderTooltip(screen.getFontRenderer(),
+			graphics.setTooltipForNextFrame(screen.getFontRenderer(),
 				ElectroTextUtils.tooltip("guidebookjeiuse").withStyle(ChatFormatting.GRAY), xAxis,
 				yAxis);
 		    }
@@ -1367,7 +1367,7 @@ public class ChapterOre extends Chapter {
 				SubtypeOreDeepslate.sylvite.harvestLevel)))
 		.onTooltip((graphics, xAxis, yAxis, screen) -> {
 		    if (JeiBuffer.isJeiInstalled()) {
-			graphics.renderTooltip(screen.getFontRenderer(),
+			graphics.setTooltipForNextFrame(screen.getFontRenderer(),
 				ElectroTextUtils.tooltip("guidebookjeiuse").withStyle(ChatFormatting.GRAY), xAxis,
 				yAxis);
 		    }
@@ -1415,7 +1415,7 @@ public class ChapterOre extends Chapter {
 			ElectroTextUtils.guidebook("chapter.ores.miningteir", SubtypeOreDeepslate.tin.harvestLevel)))
 		.onTooltip((graphics, xAxis, yAxis, screen) -> {
 		    if (JeiBuffer.isJeiInstalled()) {
-			graphics.renderTooltip(screen.getFontRenderer(),
+			graphics.setTooltipForNextFrame(screen.getFontRenderer(),
 				ElectroTextUtils.tooltip("guidebookjeiuse").withStyle(ChatFormatting.GRAY), xAxis,
 				yAxis);
 		    }
@@ -1462,7 +1462,7 @@ public class ChapterOre extends Chapter {
 				SubtypeOreDeepslate.titanium.harvestLevel)))
 		.onTooltip((graphics, xAxis, yAxis, screen) -> {
 		    if (JeiBuffer.isJeiInstalled()) {
-			graphics.renderTooltip(screen.getFontRenderer(),
+			graphics.setTooltipForNextFrame(screen.getFontRenderer(),
 				ElectroTextUtils.tooltip("guidebookjeiuse").withStyle(ChatFormatting.GRAY), xAxis,
 				yAxis);
 		    }
@@ -1511,7 +1511,7 @@ public class ChapterOre extends Chapter {
 				SubtypeOreDeepslate.thorium.harvestLevel)))
 		.onTooltip((graphics, xAxis, yAxis, screen) -> {
 		    if (JeiBuffer.isJeiInstalled()) {
-			graphics.renderTooltip(screen.getFontRenderer(),
+			graphics.setTooltipForNextFrame(screen.getFontRenderer(),
 				ElectroTextUtils.tooltip("guidebookjeiuse").withStyle(ChatFormatting.GRAY), xAxis,
 				yAxis);
 		    }
@@ -1560,7 +1560,7 @@ public class ChapterOre extends Chapter {
 				SubtypeOreDeepslate.uranium.harvestLevel)))
 		.onTooltip((graphics, xAxis, yAxis, screen) -> {
 		    if (JeiBuffer.isJeiInstalled()) {
-			graphics.renderTooltip(screen.getFontRenderer(),
+			graphics.setTooltipForNextFrame(screen.getFontRenderer(),
 				ElectroTextUtils.tooltip("guidebookjeiuse").withStyle(ChatFormatting.GRAY), xAxis,
 				yAxis);
 		    }
@@ -1608,7 +1608,7 @@ public class ChapterOre extends Chapter {
 				SubtypeOreDeepslate.vanadium.harvestLevel)))
 		.onTooltip((graphics, xAxis, yAxis, screen) -> {
 		    if (JeiBuffer.isJeiInstalled()) {
-			graphics.renderTooltip(screen.getFontRenderer(),
+			graphics.setTooltipForNextFrame(screen.getFontRenderer(),
 				ElectroTextUtils.tooltip("guidebookjeiuse").withStyle(ChatFormatting.GRAY), xAxis,
 				yAxis);
 		    }

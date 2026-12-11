@@ -18,7 +18,6 @@ import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.client.event.RenderLevelStageEvent.Stage;
 import voltaic.client.event.AbstractLevelStageHandler;
 import voltaic.prefab.utilities.RenderingUtils;
 
@@ -29,8 +28,9 @@ public class HandlerMarkerLines extends AbstractLevelStageHandler {
     private final HashMap<BlockPos, List<AABB>> markerLines = new HashMap<>();
 
     @Override
-    public boolean shouldRender(Stage stage) {
-	return stage == Stage.AFTER_TRIPWIRE_BLOCKS;
+    public boolean shouldRender() {
+	return true; // 1.21.8: stage gating moved to per-subclass event subscription (see
+		     // ElectrodynamicsClientEvents + PORTING_NOTES_1.21.8.md)
     }
 
     @Override

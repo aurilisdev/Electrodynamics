@@ -9,8 +9,6 @@ import electrodynamics.registers.ElectrodynamicsItems;
 import electrodynamics.registers.ElectrodynamicsTiles;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.item.ItemStack;
@@ -18,6 +16,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import voltaic.prefab.properties.types.PropertyTypes;
 import voltaic.prefab.properties.variant.ListProperty;
 import voltaic.prefab.tile.GenericTile;
@@ -117,15 +117,15 @@ public class TileSeismicRelay extends GenericTile {
     }
 
     @Override
-    protected void saveAdditional(CompoundTag compound, HolderLookup.Provider registries) {
-	super.saveAdditional(compound, registries);
-	compound.putBoolean("onRight", cornerOnRight);
+    protected void saveAdditional(ValueOutput output) {
+	super.saveAdditional(output);
+	output.putBoolean("onRight", cornerOnRight);
     }
 
     @Override
-    protected void loadAdditional(CompoundTag compound, HolderLookup.Provider registries) {
-	super.loadAdditional(compound, registries);
-	cornerOnRight = compound.getBooleanOr("onRight", false);
+    protected void loadAdditional(ValueInput input) {
+	super.loadAdditional(input);
+	cornerOnRight = input.getBooleanOr("onRight", false);
     }
 
 }

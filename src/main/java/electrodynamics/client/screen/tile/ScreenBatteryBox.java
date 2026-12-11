@@ -36,22 +36,22 @@ public class ScreenBatteryBox extends GenericScreen<ContainerBatteryBox> {
 	    graphics.drawString(font,
 		    ElectroTextUtils.gui("machine.current",
 			    ChatFormatter.getChatDisplayShort(watts / electro.getVoltage(), DisplayUnits.AMPERE)),
-		    inventoryLabelX, inventoryLabelY - 55, 4210752, false);
+		    inventoryLabelX, inventoryLabelY - 55, 0xFF404040, false);
 	    graphics.drawString(font,
 		    ElectroTextUtils.gui("machine.transfer",
 			    ChatFormatter.getChatDisplayShort(watts, DisplayUnits.WATT)),
-		    inventoryLabelX, inventoryLabelY - 42, 4210752, false);
+		    inventoryLabelX, inventoryLabelY - 42, 0xFF404040, false);
 	    graphics.drawString(font,
 		    ElectroTextUtils.gui("machine.voltage",
 			    ChatFormatter.getChatDisplayShort(electro.getVoltage(), DisplayUnits.VOLTAGE)),
-		    inventoryLabelX, inventoryLabelY - 29, 4210752, false);
+		    inventoryLabelX, inventoryLabelY - 29, 0xFF404040, false);
 	    graphics.drawString(font,
 		    ElectroTextUtils.gui("machine.stored",
 			    VoltaicTextUtils.ratio(
 				    ChatFormatter.getChatDisplayShort(electro.getJoulesStored(), DisplayUnits.JOULES),
 				    ChatFormatter.getChatDisplayShort(box.maxJoules.getValue() * multiplier,
 					    DisplayUnits.JOULES))),
-		    inventoryLabelX, inventoryLabelY - 16, 4210752, false);
+		    inventoryLabelX, inventoryLabelY - 16, 0xFF404040, false);
 	})));
     }
 

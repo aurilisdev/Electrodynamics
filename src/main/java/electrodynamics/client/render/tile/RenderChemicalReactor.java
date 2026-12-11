@@ -7,6 +7,7 @@ import electrodynamics.common.tile.machines.chemicalreactor.TileChemicalReactor;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.BlockPos;
@@ -77,7 +78,7 @@ public class RenderChemicalReactor extends AbstractTileRenderer<TileChemicalReac
 	RenderingUtils.renderModel(
 		minecraft().getModelManager()
 			.getStandaloneModel(ElectrodynamicsClientRegister.MODEL_CHEMICALREACTOR_ROTOR),
-		RenderType.solid(), poseStack, bufferSource, packedLight, packedOverlay);
+		ChunkSectionLayer.SOLID, poseStack, bufferSource, packedLight, packedOverlay);
 
 	poseStack.popPose();
 	poseStack.pushPose();

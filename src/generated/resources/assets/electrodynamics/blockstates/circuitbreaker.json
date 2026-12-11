@@ -1,19 +1,54 @@
 {
   "variants": {
     "facing=east": {
-      "model": "electrodynamics:block/circuitbreaker"
+      "type": "neoforge:composite",
+      "models": [
+        {
+          "model": "electrodynamics:block/circuitbreaker"
+        },
+        {
+          "model": "electrodynamics:block/circuitbreaker_translucent"
+        }
+      ]
     },
     "facing=north": {
-      "model": "electrodynamics:block/circuitbreaker",
-      "y": 270
+      "type": "neoforge:composite",
+      "models": [
+        {
+          "model": "electrodynamics:block/circuitbreaker",
+          "y": 270
+        },
+        {
+          "model": "electrodynamics:block/circuitbreaker_translucent",
+          "y": 270
+        }
+      ]
     },
     "facing=south": {
-      "model": "electrodynamics:block/circuitbreaker",
-      "y": 90
+      "type": "neoforge:composite",
+      "models": [
+        {
+          "model": "electrodynamics:block/circuitbreaker",
+          "y": 90
+        },
+        {
+          "model": "electrodynamics:block/circuitbreaker_translucent",
+          "y": 90
+        }
+      ]
     },
     "facing=west": {
-      "model": "electrodynamics:block/circuitbreaker",
-      "y": 180
+      "type": "neoforge:composite",
+      "models": [
+        {
+          "model": "electrodynamics:block/circuitbreaker",
+          "y": 180
+        },
+        {
+          "model": "electrodynamics:block/circuitbreaker_translucent",
+          "y": 180
+        }
+      ]
     }
   }
 }

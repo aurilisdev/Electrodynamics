@@ -4,7 +4,6 @@ import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
 import electrodynamics.Electrodynamics;
-import electrodynamics.client.ElectrodynamicsClientRegister;
 import electrodynamics.common.block.subtype.SubtypeGlass;
 import electrodynamics.common.block.subtype.SubtypeMachine;
 import electrodynamics.common.tile.machines.TileElectrolosisChamber;
@@ -65,7 +64,10 @@ public class ElectrodynamicsMultiblockProvider extends BaseMultiblockProvider {
 	addMultiblock(Electrodynamics.rl("testing"),
 		List.of(new MultiblockSlaveNode(slave, Blocks.OAK_LOG.defaultBlockState(), BlockTags.ACACIA_LOGS,
 			new Vec3i(0, 0, 1), Shapes.block(),
-			ElectrodynamicsClientRegister.MODEL_BATTERYBOX.getModelId())));
+			// StandaloneModelKey no longer exposes the model id in 1.21.8; reference the
+			// battery-box model directly (mirrors
+			// ElectrodynamicsClientRegister.MODEL_BATTERYBOX).
+			Electrodynamics.rl("block/batterybox"))));
 
 	addMultiblock(TileElectrolosisChamber.ID, List.of(
 

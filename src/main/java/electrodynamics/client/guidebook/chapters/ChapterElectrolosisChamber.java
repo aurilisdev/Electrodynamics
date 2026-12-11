@@ -76,7 +76,7 @@ public class ChapterElectrolosisChamber extends Chapter {
 		.setNewPage());
 	pageData.add(new ImageWrapperObject(0, 0, 0, 0, 150, 79, 150, 79, 81,
 		Electrodynamics.rl("textures/screen/guidebook/electrolosischamber1.png"))
-		.onTooltip((graphics, xAxis, yAxis, screen) -> graphics.renderTooltip(screen.getFontRenderer(),
+		.onTooltip((graphics, xAxis, yAxis, screen) -> graphics.setTooltipForNextFrame(screen.getFontRenderer(),
 			Component.literal("25 ").append(ElectrodynamicsBlocks.BLOCK_STEELSCAFFOLDING.get().getName()),
 			xAxis, yAxis)));
 	pageData.add(new TextWrapperObject(
@@ -92,14 +92,14 @@ public class ChapterElectrolosisChamber extends Chapter {
 			    .append(ElectrodynamicsBlocks.BLOCKS_CUSTOMGLASS.getValue(SubtypeGlass.aluminum).getName())
 			    .getVisualOrderText());
 
-		    graphics.renderTooltip(screen.getFontRenderer(), tooltips, xAxis, yAxis);
+		    graphics.setTooltipForNextFrame(screen.getFontRenderer(), tooltips, xAxis, yAxis);
 		}));
 	pageData.add(new TextWrapperObject(
 		ElectroTextUtils.guidebook("chapter.electrolosischamber.step", 3).withStyle(ChatFormatting.BOLD))
 		.setNewPage());
 	pageData.add(new ImageWrapperObject(0, 0, 0, 0, 150, 79, 150, 79, 81,
 		Electrodynamics.rl("textures/screen/guidebook/electrolosischamber3.png"))
-		.onTooltip((graphics, xAxis, yAxis, screen) -> graphics.renderTooltip(screen.getFontRenderer(),
+		.onTooltip((graphics, xAxis, yAxis, screen) -> graphics.setTooltipForNextFrame(screen.getFontRenderer(),
 			Component.literal("8 ").append(
 				ElectrodynamicsBlocks.BLOCKS_MACHINE.getValue(SubtypeMachine.tanksteel).getName()),
 			xAxis, yAxis)));
@@ -117,7 +117,7 @@ public class ChapterElectrolosisChamber extends Chapter {
 					    .getValue(SubtypeMachine.electrolyticseparator).getName())
 				    .getVisualOrderText());
 
-		    graphics.renderTooltip(screen.getFontRenderer(), tooltips, xAxis, yAxis);
+		    graphics.setTooltipForNextFrame(screen.getFontRenderer(), tooltips, xAxis, yAxis);
 		}));
 	pageData.add(new TextWrapperObject(ElectroTextUtils.guidebook("chapter.electrolosischamber.seperatororient")
 		.withStyle(ChatFormatting.ITALIC)));
@@ -126,7 +126,7 @@ public class ChapterElectrolosisChamber extends Chapter {
 		.setNewPage());
 	pageData.add(new ImageWrapperObject(0, 0, 0, 0, 150, 79, 150, 79, 81,
 		Electrodynamics.rl("textures/screen/guidebook/electrolosischamber5.png"))
-		.onTooltip((graphics, xAxis, yAxis, screen) -> graphics.renderTooltip(screen.getFontRenderer(),
+		.onTooltip((graphics, xAxis, yAxis, screen) -> graphics.setTooltipForNextFrame(screen.getFontRenderer(),
 			Component.literal("16 ").append(ElectrodynamicsBlocks.BLOCK_STEELSCAFFOLDING.get().getName()),
 			xAxis, yAxis)));
 	pageData.add(new TextWrapperObject(
@@ -134,7 +134,7 @@ public class ChapterElectrolosisChamber extends Chapter {
 		.setNewPage());
 	pageData.add(new ImageWrapperObject(0, 0, 0, 0, 150, 79, 150, 79, 81,
 		Electrodynamics.rl("textures/screen/guidebook/electrolosischamber6.png"))
-		.onTooltip((graphics, xAxis, yAxis, screen) -> graphics.renderTooltip(screen.getFontRenderer(),
+		.onTooltip((graphics, xAxis, yAxis, screen) -> graphics.setTooltipForNextFrame(screen.getFontRenderer(),
 			Component.literal("9 ").append(
 				ElectrodynamicsBlocks.BLOCKS_CUSTOMGLASS.getValue(SubtypeGlass.aluminum).getName()),
 			xAxis, yAxis)));

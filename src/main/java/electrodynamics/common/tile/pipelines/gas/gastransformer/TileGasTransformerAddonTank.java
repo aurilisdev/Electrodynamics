@@ -7,8 +7,8 @@ import electrodynamics.prefab.utilities.ElectroNbtUtils;
 import electrodynamics.registers.ElectrodynamicsBlocks;
 import electrodynamics.registers.ElectrodynamicsTiles;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -16,6 +16,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.BlockHitResult;
 import voltaic.prefab.tile.GenericTile;
 import voltaic.prefab.utilities.BlockEntityUtils;
@@ -90,14 +92,20 @@ public class TileGasTransformerAddonTank extends GenericTile {
     }
 
     @Override
-    protected void saveAdditional(CompoundTag compound, HolderLookup.Provider registries) {
-	super.saveAdditional(compound, registries);
+    protected void saveAdditional(ValueOutput output) {
+	super.saveAdditional(output);
+	CompoundTag compound = new CompoundTag();
 	compound.put("owner", ElectroNbtUtils.writeBlockPos(ownerPos));
+	output.store(compound);
     }
 
     @Override
-    protected void loadAdditional(CompoundTag compound, HolderLookup.Provider registries) {
-	super.loadAdditional(compound, registries);
+    protected void loadAdditional(ValueInput input) {
+	super.loadAdditional(input);
+	CompoundTag compound = new CompoundTag();
+	for (String key : input.keySet()) {
+	    input.read(key, ExtraCodecs.NBT).ifPresent(nbt -> compound.put(key, nbt));
+	}
 	Optional<BlockPos> optional = ElectroNbtUtils.readBlockPos(compound, "owner");
 	ownerPos = optional.isPresent() ? optional.get() : BlockEntityUtils.OUT_OF_REACH;
     }

@@ -5,9 +5,9 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import electrodynamics.client.ElectrodynamicsClientRegister;
 import electrodynamics.common.tile.machines.TileLathe;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.model.SimpleModelWrapper;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
@@ -52,7 +52,8 @@ public class RenderLathe extends AbstractTileRenderer<TileLathe> {
 	SimpleModelWrapper lathe = minecraft().getModelManager()
 		.getStandaloneModel(ElectrodynamicsClientRegister.MODEL_LATHESHAFT);
 
-	RenderingUtils.renderModel(lathe, RenderType.solid(), poseStack, bufferIn, combinedLightIn, combinedOverlayIn);
+	RenderingUtils.renderModel(lathe, ChunkSectionLayer.SOLID, poseStack, bufferIn, combinedLightIn,
+		combinedOverlayIn);
 
 	poseStack.popPose();
 

@@ -58,7 +58,7 @@ public class ScreenGasCollector extends GenericMaterialScreen<ContainerGasCollec
 			    .withStyle(ChatFormatting.DARK_GRAY).getVisualOrderText());
 		    text.add(ChatFormatter.getChatDisplayShort(stack.getPressure(), DisplayUnits.PRESSURE_ATM)
 			    .withStyle(ChatFormatting.DARK_GRAY).getVisualOrderText());
-		    graphics.renderTooltip(getFontRenderer(), text, xAxis, yAxis);
+		    graphics.setTooltipForNextFrame(getFontRenderer(), text, xAxis, yAxis);
 		})));
 	addComponent(new ScreenComponentGasTemperature(-AbstractScreenComponentInfo.SIZE + 1,
 		2 + AbstractScreenComponentInfo.SIZE * 2));

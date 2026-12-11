@@ -10,7 +10,7 @@ import electrodynamics.registers.ElectrodynamicsSounds;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.item.ItemStack;
@@ -46,7 +46,7 @@ public class ScreenComponentGasFilter extends ScreenComponentGeneric {
 	    ScreenComponentGasGauge.renderMercuryTexture(graphics, guiWidth + xLocation + 1, guiHeight + yLocation + 1,
 		    1);
 	ScreenComponentGasGauge.GasGaugeTextures texture = ScreenComponentGasGauge.GasGaugeTextures.LEVEL_DEFAULT;
-	graphics.blit(RenderType.GUI_TEXTURED, texture.getLocation(), guiWidth + xLocation, guiHeight + yLocation,
+	graphics.blit(RenderPipelines.GUI_TEXTURED, texture.getLocation(), guiWidth + xLocation, guiHeight + yLocation,
 		texture.textureU(), texture.textureV(), texture.textureWidth(), texture.textureHeight(),
 		texture.imageWidth(), texture.imageHeight());
     }
@@ -64,7 +64,7 @@ public class ScreenComponentGasFilter extends ScreenComponentGeneric {
 	    return;
 	List<FormattedCharSequence> tooltips = new ArrayList<>();
 	tooltips.add(gas.getGas().getDescription().getVisualOrderText());
-	graphics.renderTooltip(screen.getFontRenderer(), tooltips, xAxis, yAxis);
+	graphics.setTooltipForNextFrame(screen.getFontRenderer(), tooltips, xAxis, yAxis);
     }
 
     @Override

@@ -1,19 +1,54 @@
 {
   "variants": {
     "facing=east": {
-      "model": "electrodynamics:block/tankhsla"
+      "type": "neoforge:composite",
+      "models": [
+        {
+          "model": "electrodynamics:block/tankhsla"
+        },
+        {
+          "model": "electrodynamics:block/tankhsla_translucent"
+        }
+      ]
     },
     "facing=north": {
-      "model": "electrodynamics:block/tankhsla",
-      "y": 270
+      "type": "neoforge:composite",
+      "models": [
+        {
+          "model": "electrodynamics:block/tankhsla",
+          "y": 270
+        },
+        {
+          "model": "electrodynamics:block/tankhsla_translucent",
+          "y": 270
+        }
+      ]
     },
     "facing=south": {
-      "model": "electrodynamics:block/tankhsla",
-      "y": 90
+      "type": "neoforge:composite",
+      "models": [
+        {
+          "model": "electrodynamics:block/tankhsla",
+          "y": 90
+        },
+        {
+          "model": "electrodynamics:block/tankhsla_translucent",
+          "y": 90
+        }
+      ]
     },
     "facing=west": {
-      "model": "electrodynamics:block/tankhsla",
-      "y": 180
+      "type": "neoforge:composite",
+      "models": [
+        {
+          "model": "electrodynamics:block/tankhsla",
+          "y": 180
+        },
+        {
+          "model": "electrodynamics:block/tankhsla_translucent",
+          "y": 180
+        }
+      ]
     }
   }
 }

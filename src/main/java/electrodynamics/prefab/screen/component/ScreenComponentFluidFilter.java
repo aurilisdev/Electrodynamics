@@ -5,13 +5,11 @@ import java.util.List;
 
 import javax.annotation.Nullable;
 
-import com.mojang.blaze3d.systems.RenderSystem;
-
 import electrodynamics.common.tile.pipelines.fluid.TileFluidPipeFilter;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
@@ -30,7 +28,6 @@ import voltaic.prefab.properties.variant.SingleProperty;
 import voltaic.prefab.screen.GenericScreen;
 import voltaic.prefab.screen.component.ScreenComponentGeneric;
 import voltaic.prefab.screen.component.types.gauges.AbstractScreenComponentGauge;
-import voltaic.prefab.utilities.RenderingUtils;
 import voltaic.prefab.utilities.math.Color;
 
 public class ScreenComponentFluidFilter extends ScreenComponentGeneric {
@@ -56,8 +53,11 @@ public class ScreenComponentFluidFilter extends ScreenComponentGeneric {
 		TextureAtlasSprite sprite = Minecraft.getInstance().getTextureAtlas(TextureAtlas.LOCATION_BLOCKS)
 			.apply(fluidTexture);
 		int scale = AbstractScreenComponentGauge.GaugeTextures.BACKGROUND_DEFAULT.textureHeight() - 2;
-		RenderingUtils
-			.setShaderColor(new Color(IClientFluidTypeExtensions.of(fluid.getFluid()).getTintColor(fluid)));
+		// MC 1.21.8 removed RenderSystem.setShaderColor and GuiGraphics has no global
+		// tint state,
+		// so the fluid tint goes through the colour-taking blitSprite overload per
+		// blit.
+		int tint = new Color(IClientFluidTypeExtensions.of(fluid.getFluid()).getTintColor(fluid)).color();
 		for (int i = 0; i < 16; i += 16) {
 		    for (int j = 0; j < scale; j += 16) {
 			int drawWidth = Math.min(texture.textureWidth() - 2 - i, 16);
@@ -65,14 +65,14 @@ public class ScreenComponentFluidFilter extends ScreenComponentGeneric {
 			int drawX = guiWidth + xLocation + 1;
 			int drawY = guiHeight + yLocation - 1 + texture.textureHeight()
 				- Math.min(scale - j, texture.textureHeight());
-			graphics.blitSprite(RenderType.GUI_TEXTURED, sprite, drawX, drawY, drawWidth, drawHeight);
+			graphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, drawX, drawY, drawWidth, drawHeight,
+				tint);
 		    }
 		}
-		RenderSystem.setShaderColor(1, 1, 1, 1);
 	    }
 	}
 	AbstractScreenComponentGauge.GaugeTextures texture = AbstractScreenComponentGauge.GaugeTextures.LEVEL_DEFAULT;
-	graphics.blit(RenderType.GUI_TEXTURED, texture.getLocation(), guiWidth + xLocation, guiHeight + yLocation,
+	graphics.blit(RenderPipelines.GUI_TEXTURED, texture.getLocation(), guiWidth + xLocation, guiHeight + yLocation,
 		texture.textureU(), 0, texture.textureWidth(), texture.textureHeight(), texture.imageWidth(),
 		texture.imageHeight());
     }
@@ -90,7 +90,7 @@ public class ScreenComponentFluidFilter extends ScreenComponentGeneric {
 	    return;
 	List<FormattedCharSequence> tooltips = new ArrayList<>();
 	tooltips.add(Component.translatable(fluid.getFluidType().getDescriptionId()).getVisualOrderText());
-	graphics.renderTooltip(screen.getFontRenderer(), tooltips, xAxis, yAxis);
+	graphics.setTooltipForNextFrame(screen.getFontRenderer(), tooltips, xAxis + guiWidth, yAxis + guiHeight);
     }
 
     @Override

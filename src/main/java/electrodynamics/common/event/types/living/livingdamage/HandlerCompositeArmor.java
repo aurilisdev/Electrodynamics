@@ -40,7 +40,7 @@ public class HandlerCompositeArmor extends AbstractLivingDamageHandler {
 	    if (event.getOriginalDamage() >= LETHAL_DAMAGE_AMOUNT && stored > 0) {
 		event.setNewDamage((float) Math.sqrt(event.getOriginalDamage()));
 		stack.set(VoltaicDataComponentTypes.PLATES, stored - 1);
-		event.getEntity().getCommandSenderWorld().playSound(null, event.getEntity().blockPosition(),
+		event.getEntity().level().playSound(null, event.getEntity().blockPosition(),
 			ElectrodynamicsSounds.SOUND_CERAMICPLATEBREAKING.get(), SoundSource.PLAYERS, 1, 1);
 	    }
 	}

@@ -1,19 +1,54 @@
 {
   "variants": {
     "facing=east": {
-      "model": "electrodynamics:block/tanksteel"
+      "type": "neoforge:composite",
+      "models": [
+        {
+          "model": "electrodynamics:block/tanksteel"
+        },
+        {
+          "model": "electrodynamics:block/tanksteel_translucent"
+        }
+      ]
     },
     "facing=north": {
-      "model": "electrodynamics:block/tanksteel",
-      "y": 270
+      "type": "neoforge:composite",
+      "models": [
+        {
+          "model": "electrodynamics:block/tanksteel",
+          "y": 270
+        },
+        {
+          "model": "electrodynamics:block/tanksteel_translucent",
+          "y": 270
+        }
+      ]
     },
     "facing=south": {
-      "model": "electrodynamics:block/tanksteel",
-      "y": 90
+      "type": "neoforge:composite",
+      "models": [
+        {
+          "model": "electrodynamics:block/tanksteel",
+          "y": 90
+        },
+        {
+          "model": "electrodynamics:block/tanksteel_translucent",
+          "y": 90
+        }
+      ]
     },
     "facing=west": {
-      "model": "electrodynamics:block/tanksteel",
-      "y": 180
+      "type": "neoforge:composite",
+      "models": [
+        {
+          "model": "electrodynamics:block/tanksteel",
+          "y": 180
+        },
+        {
+          "model": "electrodynamics:block/tanksteel_translucent",
+          "y": 180
+        }
+      ]
     }
   }
 }

@@ -9,7 +9,7 @@ import electrodynamics.common.packet.types.server.PacketSeismicScanner;
 import electrodynamics.prefab.utilities.ElectroTextUtils;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.InteractionHand;
@@ -17,7 +17,7 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.neoforged.neoforge.network.PacketDistributor;
+import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 import voltaic.api.electricity.formatting.ChatFormatter;
 import voltaic.api.electricity.formatting.DisplayUnits;
 import voltaic.prefab.inventory.container.slot.itemhandler.SlotItemHandlerGeneric;
@@ -62,7 +62,7 @@ public class ScreenSeismicScanner extends GenericScreen<ContainerSeismicScanner>
 				.withStyle(ChatFormatting.ITALIC, ChatFormatting.GRAY));
 		    }
 
-		    graphics.renderComponentTooltip(getFontRenderer(), tooltips, xAxis, yAxis);
+		    graphics.setComponentTooltipForNextFrame(getFontRenderer(), tooltips, xAxis, yAxis);
 		}).setOnPress(but -> {
 
 		    ScreenComponentButton<?> button = but;
@@ -132,7 +132,7 @@ public class ScreenSeismicScanner extends GenericScreen<ContainerSeismicScanner>
 		    InteractionHand hand = menu.getHand();
 		    if (hand == null)
 			return;
-		    PacketDistributor.sendToServer(new PacketSeismicScanner(inv.player.getUUID(),
+		    ClientPacketDistributor.sendToServer(new PacketSeismicScanner(inv.player.getUUID(),
 			    PacketSeismicScanner.Type.manualping, 0, hand.ordinal()));
 		})));
 	componentsToHide.add(addComponent(new ScreenComponentButton<>(15, 46, 120, 20)
@@ -151,7 +151,7 @@ public class ScreenSeismicScanner extends GenericScreen<ContainerSeismicScanner>
 		    } else {
 			mode = ItemSeismicScanner.ScannerMode.PASSIVE;
 		    }
-		    PacketDistributor.sendToServer(new PacketSeismicScanner(inv.player.getUUID(),
+		    ClientPacketDistributor.sendToServer(new PacketSeismicScanner(inv.player.getUUID(),
 			    PacketSeismicScanner.Type.switchsonarmode, mode.ordinal(), hand.ordinal()));
 		}).setLabel(() -> {
 		    //
@@ -195,7 +195,7 @@ public class ScreenSeismicScanner extends GenericScreen<ContainerSeismicScanner>
 
 	if (pattern == Blocks.AIR) {
 	    ScreenComponentSlot.IconType icon = ScreenComponentSlot.IconType.CUBE_OUTLINE;
-	    graphics.blit(RenderType.GUI_TEXTURED, icon.getLocation(), x, y, icon.textureU(), icon.textureV(),
+	    graphics.blit(RenderPipelines.GUI_TEXTURED, icon.getLocation(), x, y, icon.textureU(), icon.textureV(),
 		    icon.textureWidth(), icon.textureHeight(), icon.imageWidth(), icon.imageHeight());
 	} else {
 	    RenderingUtils.renderItemScaled(graphics, new ItemStack(pattern).getItem(), x, y, 1.0F);

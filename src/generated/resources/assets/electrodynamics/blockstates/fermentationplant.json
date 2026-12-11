@@ -1,19 +1,54 @@
 {
   "variants": {
     "facing=east": {
-      "model": "electrodynamics:block/fermentationplant"
+      "type": "neoforge:composite",
+      "models": [
+        {
+          "model": "electrodynamics:block/fermentationplant"
+        },
+        {
+          "model": "electrodynamics:block/fermentationplant_translucent"
+        }
+      ]
     },
     "facing=north": {
-      "model": "electrodynamics:block/fermentationplant",
-      "y": 270
+      "type": "neoforge:composite",
+      "models": [
+        {
+          "model": "electrodynamics:block/fermentationplant",
+          "y": 270
+        },
+        {
+          "model": "electrodynamics:block/fermentationplant_translucent",
+          "y": 270
+        }
+      ]
     },
     "facing=south": {
-      "model": "electrodynamics:block/fermentationplant",
-      "y": 90
+      "type": "neoforge:composite",
+      "models": [
+        {
+          "model": "electrodynamics:block/fermentationplant",
+          "y": 90
+        },
+        {
+          "model": "electrodynamics:block/fermentationplant_translucent",
+          "y": 90
+        }
+      ]
     },
     "facing=west": {
-      "model": "electrodynamics:block/fermentationplant",
-      "y": 180
+      "type": "neoforge:composite",
+      "models": [
+        {
+          "model": "electrodynamics:block/fermentationplant",
+          "y": 180
+        },
+        {
+          "model": "electrodynamics:block/fermentationplant_translucent",
+          "y": 180
+        }
+      ]
     }
   }
 }

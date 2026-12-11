@@ -1,0 +1,52 @@
+{
+  "render_type": "minecraft:translucent",
+  "parent": "block/cube_all",
+  "textures": {
+    "all": "electrodynamics:block/model/circuitbreaker",
+    "0": "electrodynamics:block/model/circuitbreaker",
+    "particle": "electrodynamics:block/model/circuitbreaker"
+  },
+  "elements": [
+    {
+      "from": [
+        2,
+        15,
+        3
+      ],
+      "to": [
+        14,
+        15,
+        13
+      ],
+      "rotation": {
+        "angle": 0,
+        "axis": "y",
+        "origin": [
+          8,
+          15,
+          8
+        ]
+      },
+      "faces": {
+        "up": {
+          "uv": [
+            0.25,
+            12.25,
+            3.25,
+            14.75
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            0.25,
+            12.25,
+            3.5,
+            14.75
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

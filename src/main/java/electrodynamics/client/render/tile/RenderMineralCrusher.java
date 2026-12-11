@@ -5,9 +5,9 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import electrodynamics.client.ElectrodynamicsClientRegister;
 import electrodynamics.common.tile.machines.mineralcrusher.TileMineralCrusher;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.model.SimpleModelWrapper;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemDisplayContext;
@@ -45,7 +45,7 @@ public class RenderMineralCrusher extends AbstractTileRenderer<TileMineralCrushe
 	matrixStackIn.translate(0, progress / 8.0 - 1 / 8.0, 0);
 	SimpleModelWrapper ibakedmodel = minecraft().getModelManager()
 		.getStandaloneModel(ElectrodynamicsClientRegister.MODEL_MINERALCRUSHERHANDLE);
-	RenderingUtils.renderModel(ibakedmodel, RenderType.solid(), matrixStackIn, bufferIn, combinedLightIn,
+	RenderingUtils.renderModel(ibakedmodel, ChunkSectionLayer.SOLID, matrixStackIn, bufferIn, combinedLightIn,
 		combinedOverlayIn);
 	matrixStackIn.popPose();
 	ComponentInventory inv = tile.requireComponent(IComponentType.Inventory);

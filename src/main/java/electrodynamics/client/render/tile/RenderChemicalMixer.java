@@ -10,6 +10,7 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.model.SimpleModelWrapper;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -32,17 +33,8 @@ public class RenderChemicalMixer extends AbstractTileRenderer<TileChemicalMixer>
     public void render(TileChemicalMixer tileEntityIn, float partialTicks, PoseStack matrixStackIn,
 	    MultiBufferSource bufferIn, int combinedLightIn, int combinedOverlayIn, Vec3 cameraPos) {
 
-	SimpleModelWrapper ibakedmodel = minecraft().getModelManager()
-		.getStandaloneModel(ElectrodynamicsClientRegister.MODEL_CHEMICALMIXERBASE);
 	matrixStackIn.pushPose();
-	RenderingUtils.prepareRotationalTileModel(tileEntityIn, matrixStackIn);
-	matrixStackIn.translate(0, 1 / 16.0, 0);
-	RenderingUtils.renderModel(ibakedmodel, RenderType.solid(), matrixStackIn, bufferIn, combinedLightIn,
-		combinedOverlayIn);
-	matrixStackIn.popPose();
-
-	matrixStackIn.pushPose();
-	ibakedmodel = minecraft().getModelManager()
+	SimpleModelWrapper blades = minecraft().getModelManager()
 		.getStandaloneModel(ElectrodynamicsClientRegister.MODEL_CHEMICALMIXERBLADES);
 	matrixStackIn.translate(0.5, 7.0 / 16.0, 0.5);
 
@@ -58,7 +50,7 @@ public class RenderChemicalMixer extends AbstractTileRenderer<TileChemicalMixer>
 
 	matrixStackIn.mulPose(MathUtils.rotQuaternionDeg(0, degrees, 0));
 	// matrixStackIn.mulPose(new Quaternion(0, degrees, 0, true));
-	RenderingUtils.renderModel(ibakedmodel, RenderType.solid(), matrixStackIn, bufferIn, combinedLightIn,
+	RenderingUtils.renderModel(blades, ChunkSectionLayer.SOLID, matrixStackIn, bufferIn, combinedLightIn,
 		combinedOverlayIn);
 	matrixStackIn.popPose();
 

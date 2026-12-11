@@ -5,9 +5,9 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import electrodynamics.client.ElectrodynamicsClientRegister;
 import electrodynamics.common.tile.machines.quarry.TileMotorComplex;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.model.SimpleModelWrapper;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
 import net.minecraft.core.Direction;
 import net.minecraft.world.phys.Vec3;
 import voltaic.client.render.AbstractTileRenderer;
@@ -72,7 +72,7 @@ public class RenderMotorComplex extends AbstractTileRenderer<TileMotorComplex> {
 	}
 	}
 
-	RenderingUtils.renderModel(shaft, RenderType.solid(), stack, source, light, overlay);
+	RenderingUtils.renderModel(shaft, ChunkSectionLayer.SOLID, stack, source, light, overlay);
 
 	stack.popPose();
     }

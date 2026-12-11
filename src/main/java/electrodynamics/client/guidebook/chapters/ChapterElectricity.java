@@ -138,7 +138,7 @@ public class ChapterElectricity extends Chapter {
 						    .copy().withStyle(ChatFormatting.DARK_GRAY))
 				    .withStyle(ChatFormatting.GRAY).getVisualOrderText());
 
-		    graphics.renderTooltip(screen.getFontRenderer(), tooltips, xAxis, yAxis);
+		    graphics.setTooltipForNextFrame(screen.getFontRenderer(), tooltips, xAxis, yAxis);
 		}));
 	pageData.add(new TextWrapperObject(ElectroTextUtils.guidebook("chapter.electricity.voltageexamplenote")));
 
@@ -169,7 +169,7 @@ public class ChapterElectricity extends Chapter {
 					    .copy().withStyle(ChatFormatting.DARK_GRAY))
 			    .withStyle(ChatFormatting.GRAY).getVisualOrderText());
 
-		    graphics.renderTooltip(screen.getFontRenderer(), tooltips, xAxis, yAxis);
+		    graphics.setTooltipForNextFrame(screen.getFontRenderer(), tooltips, xAxis, yAxis);
 		}));
 
 	pageData.add(new TextWrapperObject(ElectroTextUtils.guidebook("chapter.electricity.voltageexample", 480))
@@ -201,7 +201,7 @@ public class ChapterElectricity extends Chapter {
 					    .copy().withStyle(ChatFormatting.DARK_GRAY))
 			    .withStyle(ChatFormatting.GRAY).getVisualOrderText());
 
-		    graphics.renderTooltip(screen.getFontRenderer(), tooltips, xAxis, yAxis);
+		    graphics.setTooltipForNextFrame(screen.getFontRenderer(), tooltips, xAxis, yAxis);
 		}));
 
 	pageData.add(new TextWrapperObject(ElectroTextUtils.guidebook("chapter.electricity.voltageexample", 960))
@@ -225,7 +225,7 @@ public class ChapterElectricity extends Chapter {
 					    .copy().withStyle(ChatFormatting.DARK_GRAY))
 			    .withStyle(ChatFormatting.GRAY).getVisualOrderText());
 
-		    graphics.renderTooltip(screen.getFontRenderer(), tooltips, xAxis, yAxis);
+		    graphics.setTooltipForNextFrame(screen.getFontRenderer(), tooltips, xAxis, yAxis);
 		}));
 
 	pageData.add(new TextWrapperObject(ElectroTextUtils.guidebook("chapter.electricity.l6")).setNewPage()
@@ -271,7 +271,7 @@ public class ChapterElectricity extends Chapter {
 					    .copy().withStyle(ChatFormatting.DARK_GRAY))
 			    .withStyle(ChatFormatting.GRAY).getVisualOrderText());
 
-		    graphics.renderTooltip(screen.getFontRenderer(), tooltips, xAxis, yAxis);
+		    graphics.setTooltipForNextFrame(screen.getFontRenderer(), tooltips, xAxis, yAxis);
 		}));
 
 	/* Wire Basics */
@@ -421,7 +421,7 @@ public class ChapterElectricity extends Chapter {
 			List<FormattedCharSequence> tooltips = new ArrayList<>();
 			tooltips.add(ElectroTextUtils.tooltip("guidebookjeirecipe").withStyle(ChatFormatting.GRAY)
 				.getVisualOrderText());
-			graphics.renderTooltip(screen.getFontRenderer(), tooltips, xAxis, yAxis);
+			graphics.setTooltipForNextFrame(screen.getFontRenderer(), tooltips, xAxis, yAxis);
 		    }
 
 		}).onKeyPress(new OnKeyPress() {
@@ -459,7 +459,7 @@ public class ChapterElectricity extends Chapter {
 			List<FormattedCharSequence> tooltips = new ArrayList<>();
 			tooltips.add(ElectroTextUtils.tooltip("guidebookjeirecipe").withStyle(ChatFormatting.GRAY)
 				.getVisualOrderText());
-			graphics.renderTooltip(screen.getFontRenderer(), tooltips, xAxis, yAxis);
+			graphics.setTooltipForNextFrame(screen.getFontRenderer(), tooltips, xAxis, yAxis);
 		    }
 
 		}).onKeyPress(new OnKeyPress() {
@@ -494,7 +494,7 @@ public class ChapterElectricity extends Chapter {
 			List<FormattedCharSequence> tooltips = new ArrayList<>();
 			tooltips.add(ElectroTextUtils.tooltip("guidebookjeirecipe").withStyle(ChatFormatting.GRAY)
 				.getVisualOrderText());
-			graphics.renderTooltip(screen.getFontRenderer(), tooltips, xAxis, yAxis);
+			graphics.setTooltipForNextFrame(screen.getFontRenderer(), tooltips, xAxis, yAxis);
 		    }
 
 		}).onKeyPress(new OnKeyPress() {
@@ -534,7 +534,7 @@ public class ChapterElectricity extends Chapter {
 			List<FormattedCharSequence> tooltips = new ArrayList<>();
 			tooltips.add(ElectroTextUtils.tooltip("guidebookjeirecipe").withStyle(ChatFormatting.GRAY)
 				.getVisualOrderText());
-			graphics.renderTooltip(screen.getFontRenderer(), tooltips, xAxis, yAxis);
+			graphics.setTooltipForNextFrame(screen.getFontRenderer(), tooltips, xAxis, yAxis);
 		    }
 
 		}).onKeyPress(new OnKeyPress() {
@@ -574,7 +574,7 @@ public class ChapterElectricity extends Chapter {
 			List<FormattedCharSequence> tooltips = new ArrayList<>();
 			tooltips.add(ElectroTextUtils.tooltip("guidebookjeirecipe").withStyle(ChatFormatting.GRAY)
 				.getVisualOrderText());
-			graphics.renderTooltip(screen.getFontRenderer(), tooltips, xAxis, yAxis);
+			graphics.setTooltipForNextFrame(screen.getFontRenderer(), tooltips, xAxis, yAxis);
 		    }
 
 		}).onKeyPress(new OnKeyPress() {
@@ -609,7 +609,7 @@ public class ChapterElectricity extends Chapter {
 			List<FormattedCharSequence> tooltips = new ArrayList<>();
 			tooltips.add(ElectroTextUtils.tooltip("guidebookjeirecipe").withStyle(ChatFormatting.GRAY)
 				.getVisualOrderText());
-			graphics.renderTooltip(screen.getFontRenderer(), tooltips, xAxis, yAxis);
+			graphics.setTooltipForNextFrame(screen.getFontRenderer(), tooltips, xAxis, yAxis);
 		    }
 
 		}).onKeyPress(new OnKeyPress() {
@@ -658,7 +658,7 @@ public class ChapterElectricity extends Chapter {
 			List<FormattedCharSequence> tooltips = new ArrayList<>();
 			tooltips.add(ElectroTextUtils.tooltip("guidebookjeirecipe").withStyle(ChatFormatting.GRAY)
 				.getVisualOrderText());
-			graphics.renderTooltip(screen.getFontRenderer(), tooltips, xAxis, yAxis);
+			graphics.setTooltipForNextFrame(screen.getFontRenderer(), tooltips, xAxis, yAxis);
 		    }
 
 		}).onKeyPress(new OnKeyPress() {

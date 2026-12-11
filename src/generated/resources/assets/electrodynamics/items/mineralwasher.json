@@ -1,6 +1,15 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "electrodynamics:item/mineralwasher"
+    "type": "minecraft:composite",
+    "models": [
+      {
+        "type": "minecraft:model",
+        "model": "electrodynamics:item/mineralwasher"
+      },
+      {
+        "type": "minecraft:model",
+        "model": "electrodynamics:block/mineralwasher_translucent"
+      }
+    ]
   }
 }

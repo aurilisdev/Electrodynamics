@@ -1,19 +1,54 @@
 {
   "variants": {
     "facing=east": {
-      "model": "electrodynamics:block/mineralwasher"
+      "type": "neoforge:composite",
+      "models": [
+        {
+          "model": "electrodynamics:block/mineralwasher"
+        },
+        {
+          "model": "electrodynamics:block/mineralwasher_translucent"
+        }
+      ]
     },
     "facing=north": {
-      "model": "electrodynamics:block/mineralwasher",
-      "y": 270
+      "type": "neoforge:composite",
+      "models": [
+        {
+          "model": "electrodynamics:block/mineralwasher",
+          "y": 270
+        },
+        {
+          "model": "electrodynamics:block/mineralwasher_translucent",
+          "y": 270
+        }
+      ]
     },
     "facing=south": {
-      "model": "electrodynamics:block/mineralwasher",
-      "y": 90
+      "type": "neoforge:composite",
+      "models": [
+        {
+          "model": "electrodynamics:block/mineralwasher",
+          "y": 90
+        },
+        {
+          "model": "electrodynamics:block/mineralwasher_translucent",
+          "y": 90
+        }
+      ]
     },
     "facing=west": {
-      "model": "electrodynamics:block/mineralwasher",
-      "y": 180
+      "type": "neoforge:composite",
+      "models": [
+        {
+          "model": "electrodynamics:block/mineralwasher",
+          "y": 180
+        },
+        {
+          "model": "electrodynamics:block/mineralwasher_translucent",
+          "y": 180
+        }
+      ]
     }
   }
 }

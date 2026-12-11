@@ -9,7 +9,7 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.client.event.InputEvent.Key;
-import net.neoforged.neoforge.network.PacketDistributor;
+import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 import voltaic.client.event.AbstractKeyPressHandler;
 import voltaic.prefab.utilities.ItemUtils;
 
@@ -25,7 +25,7 @@ public class HandlerToggleNVGoggles extends AbstractKeyPressHandler {
 	    ItemStack playerHead = player.getItemBySlot(EquipmentSlot.HEAD);
 	    if (ItemUtils.testItems(playerHead.getItem(), ElectrodynamicsItems.ITEM_NIGHTVISIONGOGGLES.get())
 		    || ItemUtils.testItems(playerHead.getItem(), ElectrodynamicsItems.ITEM_COMBATHELMET.get())) {
-		PacketDistributor.sendToServer(new PacketToggleOnServer(player.getUUID(), Type.NVGS));
+		ClientPacketDistributor.sendToServer(new PacketToggleOnServer(player.getUUID(), Type.NVGS));
 	    }
 	}
     }

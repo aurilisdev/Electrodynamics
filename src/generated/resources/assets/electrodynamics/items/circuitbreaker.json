@@ -1,6 +1,15 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "electrodynamics:item/circuitbreaker"
+    "type": "minecraft:composite",
+    "models": [
+      {
+        "type": "minecraft:model",
+        "model": "electrodynamics:item/circuitbreaker"
+      },
+      {
+        "type": "minecraft:model",
+        "model": "electrodynamics:block/circuitbreaker_translucent"
+      }
+    ]
   }
 }

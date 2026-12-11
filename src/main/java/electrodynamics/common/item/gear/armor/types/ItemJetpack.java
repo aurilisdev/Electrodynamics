@@ -38,6 +38,7 @@ import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 import net.neoforged.neoforge.network.PacketDistributor;
 import voltaic.api.electricity.formatting.ChatFormatter;
 import voltaic.api.electricity.formatting.DisplayUnits;
@@ -412,7 +413,7 @@ public class ItemJetpack extends ItemVoltaicArmor {
     }
 
     protected static void sendPacket(Player player, boolean state, double prevDeltaMove) {
-	PacketDistributor.sendToServer(new PacketJetpackFlightServer(player.getUUID(), state, prevDeltaMove));
+	ClientPacketDistributor.sendToServer(new PacketJetpackFlightServer(player.getUUID(), state, prevDeltaMove));
     }
 
     protected static double getPrevDeltaY(ItemStack stack) {

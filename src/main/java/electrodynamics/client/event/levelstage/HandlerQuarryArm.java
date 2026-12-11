@@ -20,6 +20,7 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.Sheets;
 import net.minecraft.client.renderer.block.model.SimpleModelWrapper;
+import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
 import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.texture.TextureAtlas;
@@ -28,7 +29,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.client.event.RenderLevelStageEvent.Stage;
 import voltaic.client.VoltaicClientRegister;
 import voltaic.client.event.AbstractLevelStageHandler;
 import voltaic.prefab.utilities.RenderingUtils;
@@ -43,8 +43,9 @@ public class HandlerQuarryArm extends AbstractLevelStageHandler {
     private final HashMap<BlockPos, QuarryArmDataHolder> armsToRender = new HashMap<>();
 
     @Override
-    public boolean shouldRender(Stage stage) {
-	return stage == Stage.AFTER_TRANSLUCENT_BLOCKS;
+    public boolean shouldRender() {
+	return true; // 1.21.8: stage gating moved to per-subclass event subscription (see
+		     // ElectrodynamicsClientEvents + PORTING_NOTES_1.21.8.md)
     }
 
     @Override
@@ -187,7 +188,7 @@ public class HandlerQuarryArm extends AbstractLevelStageHandler {
 	    stack.mulPose(MathUtils.rotQuaternionDeg(0, data.leftWheel().yAxisRotation(), 0));
 	    // stack.mulPose(new Quaternion(0, data.leftWheel().yAxisRotation(), 0, true));
 
-	    RenderingUtils.renderModel(wheelStill, RenderType.solid(), stack, buffer,
+	    RenderingUtils.renderModel(wheelStill, ChunkSectionLayer.SOLID, stack, buffer,
 		    LevelRenderer.getLightColor(level, new BlockPos(vec.x, vec.y, vec.z)), OverlayTexture.NO_OVERLAY);
 
 	    stack.pushPose();
@@ -198,7 +199,7 @@ public class HandlerQuarryArm extends AbstractLevelStageHandler {
 	    // data.leftWheel().zAxisRotation(), true));
 	    stack.translate(0.0, -0.0625, 0.0);
 
-	    RenderingUtils.renderModel(wheelRot, RenderType.solid(), stack, buffer,
+	    RenderingUtils.renderModel(wheelRot, ChunkSectionLayer.SOLID, stack, buffer,
 		    LevelRenderer.getLightColor(level, new BlockPos(vec.x, vec.y, vec.z)), OverlayTexture.NO_OVERLAY);
 
 	    stack.popPose();
@@ -212,7 +213,7 @@ public class HandlerQuarryArm extends AbstractLevelStageHandler {
 	    stack.mulPose(MathUtils.rotQuaternionDeg(0, data.rightWheel().yAxisRotation(), 0));
 	    // stack.mulPose(new Quaternion(0, data.rightWheel().yAxisRotation(), 0, true));
 
-	    RenderingUtils.renderModel(wheelStill, RenderType.solid(), stack, buffer,
+	    RenderingUtils.renderModel(wheelStill, ChunkSectionLayer.SOLID, stack, buffer,
 		    LevelRenderer.getLightColor(level, new BlockPos(vec.x, vec.y, vec.z)), OverlayTexture.NO_OVERLAY);
 
 	    stack.pushPose();
@@ -223,7 +224,7 @@ public class HandlerQuarryArm extends AbstractLevelStageHandler {
 	    // data.rightWheel().zAxisRotation(), true));
 	    stack.translate(0.0, -0.0625, 0.0);
 
-	    RenderingUtils.renderModel(wheelRot, RenderType.solid(), stack, buffer,
+	    RenderingUtils.renderModel(wheelRot, ChunkSectionLayer.SOLID, stack, buffer,
 		    LevelRenderer.getLightColor(level, new BlockPos(vec.x, vec.y, vec.z)), OverlayTexture.NO_OVERLAY);
 
 	    stack.popPose();
@@ -238,7 +239,7 @@ public class HandlerQuarryArm extends AbstractLevelStageHandler {
 	    // stack.mulPose(new Quaternion(0, data.bottomWheel().yAxisRotation(), 0,
 	    // true));
 
-	    RenderingUtils.renderModel(wheelStill, RenderType.solid(), stack, buffer,
+	    RenderingUtils.renderModel(wheelStill, ChunkSectionLayer.SOLID, stack, buffer,
 		    LevelRenderer.getLightColor(level, new BlockPos(vec.x, vec.y, vec.z)), OverlayTexture.NO_OVERLAY);
 
 	    stack.pushPose();
@@ -249,7 +250,7 @@ public class HandlerQuarryArm extends AbstractLevelStageHandler {
 	    // data.bottomWheel().zAxisRotation(), true));
 	    stack.translate(0.0, -0.0625, 0.0);
 
-	    RenderingUtils.renderModel(wheelRot, RenderType.solid(), stack, buffer,
+	    RenderingUtils.renderModel(wheelRot, ChunkSectionLayer.SOLID, stack, buffer,
 		    LevelRenderer.getLightColor(level, new BlockPos(vec.x, vec.y, vec.z)), OverlayTexture.NO_OVERLAY);
 
 	    stack.popPose();
@@ -263,7 +264,7 @@ public class HandlerQuarryArm extends AbstractLevelStageHandler {
 	    stack.mulPose(MathUtils.rotQuaternionDeg(0, data.topWheel().yAxisRotation(), 0));
 	    // stack.mulPose(new Quaternion(0, data.topWheel().yAxisRotation(), 0, true));
 
-	    RenderingUtils.renderModel(wheelStill, RenderType.solid(), stack, buffer,
+	    RenderingUtils.renderModel(wheelStill, ChunkSectionLayer.SOLID, stack, buffer,
 		    LevelRenderer.getLightColor(level, new BlockPos(vec.x, vec.y, vec.z)), OverlayTexture.NO_OVERLAY);
 
 	    stack.pushPose();
@@ -274,7 +275,7 @@ public class HandlerQuarryArm extends AbstractLevelStageHandler {
 	    // data.topWheel().zAxisRotation(), true));
 	    stack.translate(0.0, -0.0625, 0.0);
 
-	    RenderingUtils.renderModel(wheelRot, RenderType.solid(), stack, buffer,
+	    RenderingUtils.renderModel(wheelRot, ChunkSectionLayer.SOLID, stack, buffer,
 		    LevelRenderer.getLightColor(level, new BlockPos(vec.x, vec.y, vec.z)), OverlayTexture.NO_OVERLAY);
 
 	    stack.popPose();

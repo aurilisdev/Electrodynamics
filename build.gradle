@@ -2,7 +2,7 @@ plugins {
     id 'java-library'
     id 'idea'
     id 'maven-publish'
-    alias(libs.plugins.userdev)
+    alias(libs.plugins.moddev)
 }
 
 tasks.named('wrapper', Wrapper).configure {
@@ -13,6 +13,7 @@ tasks.named('wrapper', Wrapper).configure {
     // (Verify by checking gradle/wrapper/gradle-wrapper.properties to see if distributionUrl now points to `-all`)
     distributionType = Wrapper.DistributionType.BIN
 }
+
 var minecraft_version = libs.versions.minecraft.get()
 var minecraft_version_range = libs.versions.minecraftRange.get()
 var neo_version = libs.versions.neoforge.get()
@@ -22,15 +23,19 @@ var loader_version_range = libs.versions.loaderRange.get()
 group = mod_group_id
 version = "${minecraft_version}-" + mod_version
 
-libsDirName = "../output"
-distsDirName = "../output"
-
 repositories {
     mavenLocal()
 }
 
 base {
-    archivesName = mod_id
+    libsDirectory = layout.projectDirectory.dir('output')
+    distsDirectory = libsDirectory
+
+    // Publish under the canonical `electrodynamics:Electrodynamics` Maven coordinate that every
+    // dependant (Nuclear-Science, Modular-Forcefields, Ballistix, Assembly-Line, Blastcraft)
+    // resolves against. This is deliberately decoupled from `mod_id` (`electrodynamics`), which is
+    // the in-game registry namespace, NOT the Maven artifactId. Keep this as `Electrodynamics`.
+    archivesName = 'Electrodynamics'
 }
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
@@ -40,57 +45,64 @@ tasks.withType(JavaCompile).configureEach {
     options.compilerArgs.addAll(['-Xmaxerrs', '10000', '-Xmaxwarns', '10000'])
 }
 
+// ModDevGradle. NeoForge is placed on the compile/runtime classpath automatically from
+// `neoForge.version`; access transformers are auto-detected from
+// src/main/resources/META-INF/accesstransformer.cfg, so no explicit AT wiring is needed.
+neoForge {
+    version = neo_version
 
-minecraft.accessTransformers.file rootProject.file('src/main/resources/META-INF/accesstransformer.cfg')
+    runs {
 
-runs {
+        configureEach {
 
-    configureEach {
+            systemProperty 'forge.logging.markers', 'REGISTRIES'
 
-        systemProperty 'forge.logging.markers', 'REGISTRIES'
+            // NeoForge 21.8 removed runtime member-stripping for @OnlyIn and raises a
+            // blocking mod-loading warnings dialog for any mod that still uses it, halting
+            // the dev client before the main menu. These mods use @OnlyIn only as a dist
+            // marker and never relied on the stripped behaviour, so hide the dialog via the
+            // loader flag; diagnostics still log to file (see OnlyInWarningsHandler).
+            systemProperty 'neoforge.warnings.onlyin.hide', 'true'
 
-        systemProperty 'forge.logging.console.level', 'debug'
+            logLevel = org.slf4j.event.Level.DEBUG
+        }
 
-        modSource project.sourceSets.main
+        client {
+            client()
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        }
+
+        server {
+            server()
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+            programArgument '--nogui'
+        }
+
+        gameTestServer {
+            type = "gameTestServer"
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        }
+
+        // Datagen. ModDevGradle names this run "data", so the task is `gradlew runData`
+        // (the 1.21.5 NeoGradle port used `runClientData`). Generate BOTH client assets and
+        // server data from a single client-data run; split datagen is discouraged.
+        //
+        // The program arguments are NOT optional. DatagenModLoader.begin() only fires
+        // GatherDataEvent for mod ids present in its own mod set, so without '--mod' the
+        // event never fires for electrodynamics and the run silently produces zero providers
+        // ("Initializing Data Gatherer for mods []" / "All providers took: 0 ms").
+        // '--all' alongside '--mod' keeps the historical behaviour of generating for every
+        // loaded mod, and '--existing' lets providers see resources already in the project.
+        data {
+            clientData()
+            programArguments.addAll '--mod', project.mod_id, '--all', '--output', file('src/generated/resources/').getAbsolutePath(), '--existing', file('src/main/resources/').getAbsolutePath()
+        }
     }
 
-    client {
-
-        systemProperty 'forge.enabledGameTestNamespaces', project.mod_id
-
-    }
-
-    server {
-
-        systemProperty 'forge.enabledGameTestNamespaces', project.mod_id
-        argument '--nogui'
-
-    }
-
-    gameTestServer {
-
-        systemProperty 'forge.enabledGameTestNamespaces', project.mod_id
-
-    }
-
-    // MC 1.21.4 split data generation in two. The old 'data' run type no longer exists;
-    // it is replaced by clientData and serverData. NeoGradle infers the run type from the
-    // run name, so this exposes `gradlew runClientData`.
-    //
-    // Per the NeoForge 21.4 release notes, split datagen is supported but discouraged:
-    // it needs two runs and writes two output folders. The recommended setup is to
-    // generate BOTH client assets and server data from a single clientData run, which is
-    // what Electrodynamics does - DataGenerators registers every provider on
-    // GatherDataEvent.Client (same approach as the already-ported Voltaic).
-    //
-    // The program arguments are NOT optional. DatagenModLoader.begin() only fires
-    // GatherDataEvent for mod ids present in its own mod set, so without '--mod' the
-    // event never fires for electrodynamics and the run silently produces zero providers
-    // ("Initializing Data Gatherer for mods []" / "All providers took: 0 ms").
-    // '--all' alongside '--mod' keeps the historical behaviour of generating for every
-    // loaded mod, and '--existing' lets providers see resources already in the project.
-    clientData {
-        arguments.addAll '--mod', project.mod_id, '--all', '--output', file('src/generated/resources/').getAbsolutePath(), '--existing', file('src/main/resources/').getAbsolutePath()
+    mods {
+        "${mod_id}" {
+            sourceSet(sourceSets.main)
+        }
     }
 }
 
@@ -101,14 +113,13 @@ configurations {
 }
 
 dependencies {
-    implementation "voltaic:Voltaic:1.21.5-1.2.4"
-    implementation libs.neo.neoforge
+    // Volt is the shared framework; resolve it against the 1.21.8 build published to mavenLocal.
+    implementation "voltaic:Voltaic:1.21.8-1.2.4"
+    // NeoForge is supplied by the ModDevGradle `neoForge { version }` block, not an explicit dep.
     compileOnly libs.bundles.jeiApi
-    localRuntime libs.jei
     // PARKED: Mekanism - no 1.21.4+ build available. Will be restored when Mekanism ports.
     // compileOnly libs.mekanism
-    //localRuntime libs.mekanism
-   
+    localRuntime libs.jei
 }
 
 tasks.register('sourcesJar', Jar).configure {
@@ -122,9 +133,8 @@ tasks.register('deobfJar', Jar).configure {
     archiveClassifier = 'deobf'
 }
 
-tasks.named('publish').configure {
-    dependsOn 'reobfJar'
-}
+// ModDevGradle produces the mod jar directly (no separate reobfJar task as in NeoGradle),
+// so publish no longer needs to depend on a reobfuscation step.
 
 
 tasks.withType(ProcessResources).configureEach {
@@ -167,14 +177,8 @@ publishing {
     }
 }
 
-tasks.withType(JavaCompile).configureEach {
-    options.encoding = 'UTF-8' // Use the UTF-8 charset for Java compilation
-}
-
-// Populate the IDE's NeoForge sources archive alongside normal build outputs.
-tasks.named('build') {
-    dependsOn "selectSourceArtifactNg_dummy_ng.net.neoforged_neoforge_${neo_version}"
-}
+// ModDevGradle wires IDE source/javadoc downloads via the `idea {}` block below; the
+// NeoGradle-only `selectSourceArtifactNg_...` task does not exist here.
 
 idea {
     module {

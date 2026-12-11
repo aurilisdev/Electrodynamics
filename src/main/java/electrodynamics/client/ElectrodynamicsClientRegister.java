@@ -5,6 +5,7 @@ import java.util.List;
 
 import electrodynamics.Electrodynamics;
 import electrodynamics.client.guidebook.ModuleElectrodynamics;
+import electrodynamics.client.model.SimpleModelStandalone;
 import electrodynamics.client.model.armor.ModelCombatArmor;
 import electrodynamics.client.model.armor.ModelCompositeArmor;
 import electrodynamics.client.model.armor.ModelHydraulicBoots;
@@ -145,7 +146,6 @@ import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.event.TextureAtlasStitchedEvent;
 import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
-import net.neoforged.neoforge.client.model.standalone.StandaloneModelBaker;
 import net.neoforged.neoforge.client.model.standalone.StandaloneModelKey;
 import voltaic.client.VoltaicClientRegister;
 import voltaic.client.guidebook.ScreenGuidebook;
@@ -183,76 +183,74 @@ public class ElectrodynamicsClientRegister {
     public static final LayerDefinition COMBAT_ARMOR_LAYER_COMB_CHEST = ModelCombatArmor.createBodyLayer(3, false);
 
     public static final StandaloneModelKey<SimpleModelWrapper> MODEL_ADVSOLARTOP = new StandaloneModelKey<>(
-	    Electrodynamics.rl("block/advancedsolarpaneltop"));
+	    () -> Electrodynamics.rl("block/advancedsolarpaneltop").toString());
     public static final StandaloneModelKey<SimpleModelWrapper> MODEL_BATTERYBOX = new StandaloneModelKey<>(
-	    Electrodynamics.rl("block/batterybox"));
+	    () -> Electrodynamics.rl("block/batterybox").toString());
     public static final StandaloneModelKey<SimpleModelWrapper> MODEL_BATTERYBOX2 = new StandaloneModelKey<>(
-	    Electrodynamics.rl("block/batterybox2"));
+	    () -> Electrodynamics.rl("block/batterybox2").toString());
     public static final StandaloneModelKey<SimpleModelWrapper> MODEL_BATTERYBOX3 = new StandaloneModelKey<>(
-	    Electrodynamics.rl("block/batterybox3"));
+	    () -> Electrodynamics.rl("block/batterybox3").toString());
     public static final StandaloneModelKey<SimpleModelWrapper> MODEL_BATTERYBOX4 = new StandaloneModelKey<>(
-	    Electrodynamics.rl("block/batterybox4"));
+	    () -> Electrodynamics.rl("block/batterybox4").toString());
     public static final StandaloneModelKey<SimpleModelWrapper> MODEL_BATTERYBOX5 = new StandaloneModelKey<>(
-	    Electrodynamics.rl("block/batterybox5"));
+	    () -> Electrodynamics.rl("block/batterybox5").toString());
     public static final StandaloneModelKey<SimpleModelWrapper> MODEL_BATTERYBOX6 = new StandaloneModelKey<>(
-	    Electrodynamics.rl("block/batterybox6"));
+	    () -> Electrodynamics.rl("block/batterybox6").toString());
     public static final StandaloneModelKey<SimpleModelWrapper> MODEL_BATTERYBOX7 = new StandaloneModelKey<>(
-	    Electrodynamics.rl("block/batterybox7"));
+	    () -> Electrodynamics.rl("block/batterybox7").toString());
     public static final StandaloneModelKey<SimpleModelWrapper> MODEL_LITHIUMBATTERYBOX = new StandaloneModelKey<>(
-	    Electrodynamics.rl("block/lithiumbatterybox"));
+	    () -> Electrodynamics.rl("block/lithiumbatterybox").toString());
     public static final StandaloneModelKey<SimpleModelWrapper> MODEL_LITHIUMBATTERYBOX2 = new StandaloneModelKey<>(
-	    Electrodynamics.rl("block/lithiumbatterybox2"));
+	    () -> Electrodynamics.rl("block/lithiumbatterybox2").toString());
     public static final StandaloneModelKey<SimpleModelWrapper> MODEL_LITHIUMBATTERYBOX3 = new StandaloneModelKey<>(
-	    Electrodynamics.rl("block/lithiumbatterybox3"));
+	    () -> Electrodynamics.rl("block/lithiumbatterybox3").toString());
     public static final StandaloneModelKey<SimpleModelWrapper> MODEL_LITHIUMBATTERYBOX4 = new StandaloneModelKey<>(
-	    Electrodynamics.rl("block/lithiumbatterybox4"));
+	    () -> Electrodynamics.rl("block/lithiumbatterybox4").toString());
     public static final StandaloneModelKey<SimpleModelWrapper> MODEL_LITHIUMBATTERYBOX5 = new StandaloneModelKey<>(
-	    Electrodynamics.rl("block/lithiumbatterybox5"));
+	    () -> Electrodynamics.rl("block/lithiumbatterybox5").toString());
     public static final StandaloneModelKey<SimpleModelWrapper> MODEL_LITHIUMBATTERYBOX6 = new StandaloneModelKey<>(
-	    Electrodynamics.rl("block/lithiumbatterybox6"));
+	    () -> Electrodynamics.rl("block/lithiumbatterybox6").toString());
     public static final StandaloneModelKey<SimpleModelWrapper> MODEL_LITHIUMBATTERYBOX7 = new StandaloneModelKey<>(
-	    Electrodynamics.rl("block/lithiumbatterybox7"));
+	    () -> Electrodynamics.rl("block/lithiumbatterybox7").toString());
     public static final StandaloneModelKey<SimpleModelWrapper> MODEL_CARBYNEBATTERYBOX = new StandaloneModelKey<>(
-	    Electrodynamics.rl("block/carbynebatterybox"));
+	    () -> Electrodynamics.rl("block/carbynebatterybox").toString());
     public static final StandaloneModelKey<SimpleModelWrapper> MODEL_CARBYNEBATTERYBOX2 = new StandaloneModelKey<>(
-	    Electrodynamics.rl("block/carbynebatterybox2"));
+	    () -> Electrodynamics.rl("block/carbynebatterybox2").toString());
     public static final StandaloneModelKey<SimpleModelWrapper> MODEL_CARBYNEBATTERYBOX3 = new StandaloneModelKey<>(
-	    Electrodynamics.rl("block/carbynebatterybox3"));
+	    () -> Electrodynamics.rl("block/carbynebatterybox3").toString());
     public static final StandaloneModelKey<SimpleModelWrapper> MODEL_CARBYNEBATTERYBOX4 = new StandaloneModelKey<>(
-	    Electrodynamics.rl("block/carbynebatterybox4"));
+	    () -> Electrodynamics.rl("block/carbynebatterybox4").toString());
     public static final StandaloneModelKey<SimpleModelWrapper> MODEL_CARBYNEBATTERYBOX5 = new StandaloneModelKey<>(
-	    Electrodynamics.rl("block/carbynebatterybox5"));
+	    () -> Electrodynamics.rl("block/carbynebatterybox5").toString());
     public static final StandaloneModelKey<SimpleModelWrapper> MODEL_CARBYNEBATTERYBOX6 = new StandaloneModelKey<>(
-	    Electrodynamics.rl("block/carbynebatterybox6"));
+	    () -> Electrodynamics.rl("block/carbynebatterybox6").toString());
     public static final StandaloneModelKey<SimpleModelWrapper> MODEL_CARBYNEBATTERYBOX7 = new StandaloneModelKey<>(
-	    Electrodynamics.rl("block/carbynebatterybox7"));
-    public static final StandaloneModelKey<SimpleModelWrapper> MODEL_CHEMICALMIXERBASE = new StandaloneModelKey<>(
-	    Electrodynamics.rl("block/chemicalmixerbase"));
+	    () -> Electrodynamics.rl("block/carbynebatterybox7").toString());
     public static final StandaloneModelKey<SimpleModelWrapper> MODEL_HYDROELECTRICGENERATORBLADES = new StandaloneModelKey<>(
-	    Electrodynamics.rl("block/hydroelectricgeneratorblades"));
+	    () -> Electrodynamics.rl("block/hydroelectricgeneratorblades").toString());
     public static final StandaloneModelKey<SimpleModelWrapper> MODEL_WINDMILLBLADES = new StandaloneModelKey<>(
-	    Electrodynamics.rl("block/windmillblades"));
+	    () -> Electrodynamics.rl("block/windmillblades").toString());
     public static final StandaloneModelKey<SimpleModelWrapper> MODEL_MINERALCRUSHERHANDLE = new StandaloneModelKey<>(
-	    Electrodynamics.rl("block/mineralcrusherhandle"));
+	    () -> Electrodynamics.rl("block/mineralcrusherhandle").toString());
     public static final StandaloneModelKey<SimpleModelWrapper> MODEL_MINERALCRUSHERDOUBLEHANDLE = new StandaloneModelKey<>(
-	    Electrodynamics.rl("block/mineralcrusherdoublehandle"));
+	    () -> Electrodynamics.rl("block/mineralcrusherdoublehandle").toString());
     public static final StandaloneModelKey<SimpleModelWrapper> MODEL_MINERALCRUSHERTRIPLEHANDLE = new StandaloneModelKey<>(
-	    Electrodynamics.rl("block/mineralcrushertriplehandle"));
+	    () -> Electrodynamics.rl("block/mineralcrushertriplehandle").toString());
     public static final StandaloneModelKey<SimpleModelWrapper> MODEL_MINERALGRINDERWHEEL = new StandaloneModelKey<>(
-	    Electrodynamics.rl("block/mineralgrinderwheel"));
+	    () -> Electrodynamics.rl("block/mineralgrinderwheel").toString());
     public static final StandaloneModelKey<SimpleModelWrapper> MODEL_CHEMICALMIXERBLADES = new StandaloneModelKey<>(
-	    Electrodynamics.rl("block/chemicalmixerblades"));
+	    () -> Electrodynamics.rl("block/chemicalmixerblades").toString());
     public static final StandaloneModelKey<SimpleModelWrapper> MODEL_LATHESHAFT = new StandaloneModelKey<>(
-	    Electrodynamics.rl("block/latheshaft"));
+	    () -> Electrodynamics.rl("block/latheshaft").toString());
     public static final StandaloneModelKey<SimpleModelWrapper> MODEL_MOTORCOMPLEXROTOR = new StandaloneModelKey<>(
-	    Electrodynamics.rl("block/motorcomplexrotor"));
+	    () -> Electrodynamics.rl("block/motorcomplexrotor").toString());
     public static final StandaloneModelKey<SimpleModelWrapper> MODEL_CHEMICALREACTOR_ROTOR = new StandaloneModelKey<>(
-	    Electrodynamics.rl("block/chemicalreactormodelrotor"));
+	    () -> Electrodynamics.rl("block/chemicalreactormodelrotor").toString());
 
     public static final StandaloneModelKey<SimpleModelWrapper> MODEL_QUARRYWHEEL_STILL = new StandaloneModelKey<>(
-	    Electrodynamics.rl("block/quarrywheelstill"));
+	    () -> Electrodynamics.rl("block/quarrywheelstill").toString());
     public static final StandaloneModelKey<SimpleModelWrapper> MODEL_QUARRYWHEEL_ROT = new StandaloneModelKey<>(
-	    Electrodynamics.rl("block/quarrywheelrot"));
+	    () -> Electrodynamics.rl("block/quarrywheelrot").toString());
 
     // Custom Textures
     public static final ResourceLocation TEXTURE_QUARRYARM = Electrodynamics.rl("block/custom/quarryarm");
@@ -284,41 +282,63 @@ public class ElectrodynamicsClientRegister {
 
     @SubscribeEvent
     public static void onModelEvent(RegisterStandalone event) {
-	event.register(MODEL_ADVSOLARTOP, StandaloneModelBaker.simpleModelWrapper());
-	event.register(MODEL_BATTERYBOX, StandaloneModelBaker.simpleModelWrapper());
-	event.register(MODEL_BATTERYBOX2, StandaloneModelBaker.simpleModelWrapper());
-	event.register(MODEL_BATTERYBOX3, StandaloneModelBaker.simpleModelWrapper());
-	event.register(MODEL_BATTERYBOX4, StandaloneModelBaker.simpleModelWrapper());
-	event.register(MODEL_BATTERYBOX5, StandaloneModelBaker.simpleModelWrapper());
-	event.register(MODEL_BATTERYBOX6, StandaloneModelBaker.simpleModelWrapper());
-	event.register(MODEL_BATTERYBOX7, StandaloneModelBaker.simpleModelWrapper());
-	event.register(MODEL_LITHIUMBATTERYBOX, StandaloneModelBaker.simpleModelWrapper());
-	event.register(MODEL_LITHIUMBATTERYBOX2, StandaloneModelBaker.simpleModelWrapper());
-	event.register(MODEL_LITHIUMBATTERYBOX3, StandaloneModelBaker.simpleModelWrapper());
-	event.register(MODEL_LITHIUMBATTERYBOX4, StandaloneModelBaker.simpleModelWrapper());
-	event.register(MODEL_LITHIUMBATTERYBOX5, StandaloneModelBaker.simpleModelWrapper());
-	event.register(MODEL_LITHIUMBATTERYBOX6, StandaloneModelBaker.simpleModelWrapper());
-	event.register(MODEL_LITHIUMBATTERYBOX7, StandaloneModelBaker.simpleModelWrapper());
-	event.register(MODEL_CHEMICALMIXERBASE, StandaloneModelBaker.simpleModelWrapper());
-	event.register(MODEL_CARBYNEBATTERYBOX, StandaloneModelBaker.simpleModelWrapper());
-	event.register(MODEL_CARBYNEBATTERYBOX2, StandaloneModelBaker.simpleModelWrapper());
-	event.register(MODEL_CARBYNEBATTERYBOX3, StandaloneModelBaker.simpleModelWrapper());
-	event.register(MODEL_CARBYNEBATTERYBOX4, StandaloneModelBaker.simpleModelWrapper());
-	event.register(MODEL_CARBYNEBATTERYBOX5, StandaloneModelBaker.simpleModelWrapper());
-	event.register(MODEL_CARBYNEBATTERYBOX6, StandaloneModelBaker.simpleModelWrapper());
-	event.register(MODEL_CARBYNEBATTERYBOX7, StandaloneModelBaker.simpleModelWrapper());
-	event.register(MODEL_HYDROELECTRICGENERATORBLADES, StandaloneModelBaker.simpleModelWrapper());
-	event.register(MODEL_WINDMILLBLADES, StandaloneModelBaker.simpleModelWrapper());
-	event.register(MODEL_MINERALCRUSHERHANDLE, StandaloneModelBaker.simpleModelWrapper());
-	event.register(MODEL_MINERALCRUSHERDOUBLEHANDLE, StandaloneModelBaker.simpleModelWrapper());
-	event.register(MODEL_MINERALCRUSHERTRIPLEHANDLE, StandaloneModelBaker.simpleModelWrapper());
-	event.register(MODEL_MINERALGRINDERWHEEL, StandaloneModelBaker.simpleModelWrapper());
-	event.register(MODEL_CHEMICALMIXERBLADES, StandaloneModelBaker.simpleModelWrapper());
-	event.register(MODEL_LATHESHAFT, StandaloneModelBaker.simpleModelWrapper());
-	event.register(MODEL_MOTORCOMPLEXROTOR, StandaloneModelBaker.simpleModelWrapper());
-	event.register(MODEL_QUARRYWHEEL_STILL, StandaloneModelBaker.simpleModelWrapper());
-	event.register(MODEL_QUARRYWHEEL_ROT, StandaloneModelBaker.simpleModelWrapper());
-	event.register(MODEL_CHEMICALREACTOR_ROTOR, StandaloneModelBaker.simpleModelWrapper());
+	event.register(MODEL_ADVSOLARTOP, new SimpleModelStandalone(Electrodynamics.rl("block/advancedsolarpaneltop")));
+	event.register(MODEL_BATTERYBOX, new SimpleModelStandalone(Electrodynamics.rl("block/batterybox")));
+	event.register(MODEL_BATTERYBOX2, new SimpleModelStandalone(Electrodynamics.rl("block/batterybox2")));
+	event.register(MODEL_BATTERYBOX3, new SimpleModelStandalone(Electrodynamics.rl("block/batterybox3")));
+	event.register(MODEL_BATTERYBOX4, new SimpleModelStandalone(Electrodynamics.rl("block/batterybox4")));
+	event.register(MODEL_BATTERYBOX5, new SimpleModelStandalone(Electrodynamics.rl("block/batterybox5")));
+	event.register(MODEL_BATTERYBOX6, new SimpleModelStandalone(Electrodynamics.rl("block/batterybox6")));
+	event.register(MODEL_BATTERYBOX7, new SimpleModelStandalone(Electrodynamics.rl("block/batterybox7")));
+	event.register(MODEL_LITHIUMBATTERYBOX,
+		new SimpleModelStandalone(Electrodynamics.rl("block/lithiumbatterybox")));
+	event.register(MODEL_LITHIUMBATTERYBOX2,
+		new SimpleModelStandalone(Electrodynamics.rl("block/lithiumbatterybox2")));
+	event.register(MODEL_LITHIUMBATTERYBOX3,
+		new SimpleModelStandalone(Electrodynamics.rl("block/lithiumbatterybox3")));
+	event.register(MODEL_LITHIUMBATTERYBOX4,
+		new SimpleModelStandalone(Electrodynamics.rl("block/lithiumbatterybox4")));
+	event.register(MODEL_LITHIUMBATTERYBOX5,
+		new SimpleModelStandalone(Electrodynamics.rl("block/lithiumbatterybox5")));
+	event.register(MODEL_LITHIUMBATTERYBOX6,
+		new SimpleModelStandalone(Electrodynamics.rl("block/lithiumbatterybox6")));
+	event.register(MODEL_LITHIUMBATTERYBOX7,
+		new SimpleModelStandalone(Electrodynamics.rl("block/lithiumbatterybox7")));
+	event.register(MODEL_CARBYNEBATTERYBOX,
+		new SimpleModelStandalone(Electrodynamics.rl("block/carbynebatterybox")));
+	event.register(MODEL_CARBYNEBATTERYBOX2,
+		new SimpleModelStandalone(Electrodynamics.rl("block/carbynebatterybox2")));
+	event.register(MODEL_CARBYNEBATTERYBOX3,
+		new SimpleModelStandalone(Electrodynamics.rl("block/carbynebatterybox3")));
+	event.register(MODEL_CARBYNEBATTERYBOX4,
+		new SimpleModelStandalone(Electrodynamics.rl("block/carbynebatterybox4")));
+	event.register(MODEL_CARBYNEBATTERYBOX5,
+		new SimpleModelStandalone(Electrodynamics.rl("block/carbynebatterybox5")));
+	event.register(MODEL_CARBYNEBATTERYBOX6,
+		new SimpleModelStandalone(Electrodynamics.rl("block/carbynebatterybox6")));
+	event.register(MODEL_CARBYNEBATTERYBOX7,
+		new SimpleModelStandalone(Electrodynamics.rl("block/carbynebatterybox7")));
+	event.register(MODEL_HYDROELECTRICGENERATORBLADES,
+		new SimpleModelStandalone(Electrodynamics.rl("block/hydroelectricgeneratorblades")));
+	event.register(MODEL_WINDMILLBLADES, new SimpleModelStandalone(Electrodynamics.rl("block/windmillblades")));
+	event.register(MODEL_MINERALCRUSHERHANDLE,
+		new SimpleModelStandalone(Electrodynamics.rl("block/mineralcrusherhandle")));
+	event.register(MODEL_MINERALCRUSHERDOUBLEHANDLE,
+		new SimpleModelStandalone(Electrodynamics.rl("block/mineralcrusherdoublehandle")));
+	event.register(MODEL_MINERALCRUSHERTRIPLEHANDLE,
+		new SimpleModelStandalone(Electrodynamics.rl("block/mineralcrushertriplehandle")));
+	event.register(MODEL_MINERALGRINDERWHEEL,
+		new SimpleModelStandalone(Electrodynamics.rl("block/mineralgrinderwheel")));
+	event.register(MODEL_CHEMICALMIXERBLADES,
+		new SimpleModelStandalone(Electrodynamics.rl("block/chemicalmixerblades")));
+	event.register(MODEL_LATHESHAFT, new SimpleModelStandalone(Electrodynamics.rl("block/latheshaft")));
+	event.register(MODEL_MOTORCOMPLEXROTOR,
+		new SimpleModelStandalone(Electrodynamics.rl("block/motorcomplexrotor")));
+	event.register(MODEL_QUARRYWHEEL_STILL,
+		new SimpleModelStandalone(Electrodynamics.rl("block/quarrywheelstill")));
+	event.register(MODEL_QUARRYWHEEL_ROT, new SimpleModelStandalone(Electrodynamics.rl("block/quarrywheelrot")));
+	event.register(MODEL_CHEMICALREACTOR_ROTOR,
+		new SimpleModelStandalone(Electrodynamics.rl("block/chemicalreactormodelrotor")));
     }
 
     @SubscribeEvent

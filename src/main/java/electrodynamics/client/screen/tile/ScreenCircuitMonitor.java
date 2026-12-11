@@ -34,7 +34,7 @@ public class ScreenCircuitMonitor extends GenericScreen<ContainerCircuitMonitor>
 		    .append(ChatFormatter.getChatDisplayShort(monitor.value.getValue(), units))
 		    .withStyle(ChatFormatting.BOLD);
 	    int offset = (int) ((150 - font.width(combined)) / 2.0);
-	    graphics.drawString(font, combined, 13 + offset, 22, 0, false);
+	    graphics.drawString(font, combined, 13 + offset, 22, 0xFF000000, false);
 	    Component symbol = units.getSymbol();
 	    graphics.drawString(font, symbol, 163 - font.width(symbol), 175, Color.TEXT_GRAY.color(), false);
 	})));

@@ -45,19 +45,19 @@ public class ScreenCoalGenerator extends GenericScreen<ContainerCoalGenerator> {
 		    ElectroTextUtils.gui("coalgenerator.timeleft",
 			    ChatFormatter.getChatDisplayShort(coal.burnTime.getValue() / 20.0,
 				    DisplayUnits.TIME_SECONDS)),
-		    inventoryLabelX + 60, inventoryLabelY - 53, 4210752, false);
+		    inventoryLabelX + 60, inventoryLabelY - 53, 0xFF404040, false);
 	    graphics.drawString(font,
 		    ElectroTextUtils.gui("machine.current",
 			    ChatFormatter.getChatDisplayShort(output.getAmps(), DisplayUnits.AMPERE)),
-		    inventoryLabelX + 60, inventoryLabelY - 40, 4210752, false);
+		    inventoryLabelX + 60, inventoryLabelY - 40, 0xFF404040, false);
 	    graphics.drawString(font,
 		    ElectroTextUtils.gui("machine.output",
 			    ChatFormatter.getChatDisplayShort(output.getWatts(), DisplayUnits.WATT)),
-		    inventoryLabelX + 60, inventoryLabelY - 27, 4210752, false);
+		    inventoryLabelX + 60, inventoryLabelY - 27, 0xFF404040, false);
 	    graphics.drawString(font,
 		    ElectroTextUtils.gui("machine.voltage",
 			    ChatFormatter.getChatDisplayShort(output.getVoltage(), DisplayUnits.VOLTAGE)),
-		    inventoryLabelX + 60, inventoryLabelY - 14, 4210752, false);
+		    inventoryLabelX + 60, inventoryLabelY - 14, 0xFF404040, false);
 	})));
 	new WrapperInventoryIO(this, -AbstractScreenComponentInfo.SIZE + 1, AbstractScreenComponentInfo.SIZE * 2 + 2,
 		75, 82, 8, 72);

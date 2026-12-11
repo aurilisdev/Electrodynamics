@@ -9,7 +9,7 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.client.event.InputEvent.Key;
-import net.neoforged.neoforge.network.PacketDistributor;
+import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 import voltaic.client.event.AbstractKeyPressHandler;
 import voltaic.prefab.utilities.ItemUtils;
 
@@ -26,7 +26,7 @@ public class HandlerModeSwitchJetpack extends AbstractKeyPressHandler {
 	    ItemStack chest = player.getItemBySlot(EquipmentSlot.CHEST);
 	    if (ItemUtils.testItems(chest.getItem(), ElectrodynamicsItems.ITEM_JETPACK.get())
 		    || ItemUtils.testItems(chest.getItem(), ElectrodynamicsItems.ITEM_COMBATCHESTPLATE.get())) {
-		PacketDistributor.sendToServer(new PacketModeSwitchServer(player.getUUID(), Mode.JETPACK));
+		ClientPacketDistributor.sendToServer(new PacketModeSwitchServer(player.getUUID(), Mode.JETPACK));
 	    }
 	}
     }

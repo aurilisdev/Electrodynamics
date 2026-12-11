@@ -204,7 +204,7 @@ public class ElectrodynamicsBlockTagsProvider extends BlockTagsProvider {
 	    tag(block.blockTag).add(ElectrodynamicsBlocks.BLOCKS_RAWORE.getValue(block));
 	}
 
-	TagAppender<Block> ores = tag(VoltaicTags.Blocks.ORES);
+	var ores = tag(VoltaicTags.Blocks.ORES);
 
 	for (SubtypeOre ore : SubtypeOre.values()) {
 	    ores.addTag(ore.blockTag);

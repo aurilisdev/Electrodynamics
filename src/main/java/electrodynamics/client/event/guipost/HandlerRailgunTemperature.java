@@ -59,22 +59,22 @@ public class HandlerRailgunTemperature extends AbstractPostGuiOverlayHandler {
 	double temperature = IItemTemperate.getTemperature(item);
 	Component currentTemperature = CURR_TEMP.get(temperature);
 	if (currentTemperature != null)
-	    graphics.drawString(minecraft.font, currentTemperature, X, Y0, 0);
+	    graphics.drawString(minecraft.font, currentTemperature, X, Y0, 0xFF000000);
 	Component maximumTemperature = MAX_TEMP.get(railgun.getMaxTemp());
 	if (maximumTemperature != null)
-	    graphics.drawString(minecraft.font, maximumTemperature, X, Y0 + LINE, 0);
+	    graphics.drawString(minecraft.font, maximumTemperature, X, Y0 + LINE, 0xFF000000);
 	int lineIndex = 2;
 	var fluidHandler = item.getCapability(Capabilities.FluidHandler.ITEM);
 	if (fluidHandler != null) {
 	    Component fluid = FLUID.get(fluidHandler.getFluidInTank(0).getAmount());
 	    if (fluid != null)
-		graphics.drawString(minecraft.font, fluid, X, Y0 + LINE * lineIndex, 0);
+		graphics.drawString(minecraft.font, fluid, X, Y0 + LINE * lineIndex, 0xFF000000);
 	    lineIndex++;
 	}
 	if (temperature >= railgun.getOverheatTemp()) {
 	    Component warning = OVERHEAT.get(Boolean.TRUE);
 	    if (warning != null)
-		graphics.drawString(minecraft.font, warning, X, Y0 + LINE * lineIndex, 0);
+		graphics.drawString(minecraft.font, warning, X, Y0 + LINE * lineIndex, 0xFF000000);
 	}
     }
 }

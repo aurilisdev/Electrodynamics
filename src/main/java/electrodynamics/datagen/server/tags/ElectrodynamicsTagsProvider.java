@@ -21,7 +21,7 @@ public class ElectrodynamicsTagsProvider {
 	    CompletableFuture<HolderLookup.Provider> lookupProvider) {
 	ElectrodynamicsBlockTagsProvider blockProvider = new ElectrodynamicsBlockTagsProvider(output, lookupProvider);
 	event.addProvider(blockProvider);
-	event.addProvider(new ElectrodynamicsItemTagsProvider(output, lookupProvider, blockProvider));
+	event.addProvider(new ElectrodynamicsItemTagsProvider(output, lookupProvider));
 	event.addProvider(new ElectrodynamicsFluidTagsProvider(output, lookupProvider));
 	event.addProvider(new ElectrodynamicsGasTagsProvider(output, lookupProvider));
 	event.addProvider(new ElectrodynamicsDamageTagsProvider(output, lookupProvider));

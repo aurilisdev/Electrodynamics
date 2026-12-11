@@ -25,7 +25,6 @@ import electrodynamics.registers.ElectrodynamicsTiles;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
@@ -34,6 +33,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -49,6 +49,8 @@ import net.minecraft.world.level.block.BubbleColumnBlock;
 import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.neoforged.neoforge.common.util.FakePlayer;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
 import voltaic.api.tile.IPlayerStorable;
@@ -975,8 +977,9 @@ public class TileQuarry extends GenericTile implements IPlayerStorable {
     }
 
     @Override
-    protected void saveAdditional(CompoundTag compound, HolderLookup.Provider registries) {
-	super.saveAdditional(compound, registries);
+    protected void saveAdditional(ValueOutput output) {
+	super.saveAdditional(output);
+	CompoundTag compound = new CompoundTag();
 	CompoundTag data = new CompoundTag();
 
 	data.putBoolean("bottomStrip", hasBottomStrip);
@@ -1043,11 +1046,16 @@ public class TileQuarry extends GenericTile implements IPlayerStorable {
 	data.putInt("repairedframecount", i);
 
 	compound.put("quarrydata", data);
+	output.store(compound);
     }
 
     @Override
-    protected void loadAdditional(CompoundTag compound, HolderLookup.Provider registries) {
-	super.loadAdditional(compound, registries);
+    protected void loadAdditional(ValueInput input) {
+	super.loadAdditional(input);
+	CompoundTag compound = new CompoundTag();
+	for (String key : input.keySet()) {
+	    input.read(key, ExtraCodecs.NBT).ifPresent(nbt -> compound.put(key, nbt));
+	}
 	CompoundTag data = compound.getCompoundOrEmpty("quarrydata");
 
 	hasBottomStrip = data.getBooleanOr("bottomStrip", false);

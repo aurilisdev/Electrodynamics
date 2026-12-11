@@ -1,19 +1,54 @@
 {
   "variants": {
     "facing=east": {
-      "model": "electrodynamics:block/tankreinforced"
+      "type": "neoforge:composite",
+      "models": [
+        {
+          "model": "electrodynamics:block/tankreinforced"
+        },
+        {
+          "model": "electrodynamics:block/tankreinforced_translucent"
+        }
+      ]
     },
     "facing=north": {
-      "model": "electrodynamics:block/tankreinforced",
-      "y": 270
+      "type": "neoforge:composite",
+      "models": [
+        {
+          "model": "electrodynamics:block/tankreinforced",
+          "y": 270
+        },
+        {
+          "model": "electrodynamics:block/tankreinforced_translucent",
+          "y": 270
+        }
+      ]
     },
     "facing=south": {
-      "model": "electrodynamics:block/tankreinforced",
-      "y": 90
+      "type": "neoforge:composite",
+      "models": [
+        {
+          "model": "electrodynamics:block/tankreinforced",
+          "y": 90
+        },
+        {
+          "model": "electrodynamics:block/tankreinforced_translucent",
+          "y": 90
+        }
+      ]
     },
     "facing=west": {
-      "model": "electrodynamics:block/tankreinforced",
-      "y": 180
+      "type": "neoforge:composite",
+      "models": [
+        {
+          "model": "electrodynamics:block/tankreinforced",
+          "y": 180
+        },
+        {
+          "model": "electrodynamics:block/tankreinforced_translucent",
+          "y": 180
+        }
+      ]
     }
   }
 }

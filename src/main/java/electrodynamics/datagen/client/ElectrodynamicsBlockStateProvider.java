@@ -32,6 +32,9 @@ public class ElectrodynamicsBlockStateProvider extends BaseBlockstateProvider {
 
     public ElectrodynamicsBlockStateProvider(PackOutput output) {
 	super(output, Electrodynamics.ID);
+	models.layeredBlockModels("chemicalcrystallizer", "chemicalreactormiddle", "circuitbreaker",
+		"combustionchamber", "coolantresavoir", "fermentationplant", "mineralwasher", "tankhsla",
+		"tankreinforced", "tanksteel");
     }
 
     // 1.21.4: BaseModelProvider declares getName() abstract, so every provider must
@@ -86,8 +89,11 @@ public class ElectrodynamicsBlockStateProvider extends BaseBlockstateProvider {
 	horrRotatedBlock(ElectrodynamicsBlocks.BLOCKS_MACHINE.getValue(SubtypeMachine.chemicalcrystallizer),
 		existingBlock(ElectrodynamicsBlocks.BLOCKS_MACHINE.getValue(SubtypeMachine.chemicalcrystallizer)),
 		true);
-	horrRotatedBlock(ElectrodynamicsBlocks.BLOCKS_MACHINE.getValue(SubtypeMachine.chemicalmixer),
-		existingBlock(ElectrodynamicsBlocks.BLOCKS_MACHINE.getValue(SubtypeMachine.chemicalmixer)), true);
+	var chemicalMixer = ElectrodynamicsBlocks.BLOCKS_MACHINE.getValue(SubtypeMachine.chemicalmixer);
+	// The placed model is just the housing; the BER owns the rotating blades and
+	// fluid.
+	horrRotatedBlock(chemicalMixer, existingBlock(blockLoc("chemicalmixerbase")), false);
+	itemForBlock(chemicalMixer, existingBlock(blockLoc("chemicalmixer")));
 	horrRotatedBlock(ElectrodynamicsBlocks.BLOCKS_MACHINE.getValue(SubtypeMachine.circuitbreaker),
 		existingBlock(ElectrodynamicsBlocks.BLOCKS_MACHINE.getValue(SubtypeMachine.circuitbreaker)), true);
 	horrRotatedLitBlock(ElectrodynamicsBlocks.BLOCKS_MACHINE.getValue(SubtypeMachine.coalgenerator),

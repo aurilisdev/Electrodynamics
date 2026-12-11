@@ -58,14 +58,14 @@ public class HandlerJetpackMode extends AbstractPostGuiOverlayHandler {
 	GasStack gas = handler.getGasInTank(0);
 	if (gas.isEmpty()) {
 	    Component ratio = GAS_RATIO_TEXT.get(packInts(0, ItemJetpack.MAX_CAPACITY));
-	    drawString(graphics, minecraft, mode, height - 30, 0);
+	    drawString(graphics, minecraft, mode, height - 30, 0xFF000000);
 	    drawString(graphics, minecraft, ratio, height - 20, -1);
 	    return;
 	}
 	Component ratio = GAS_RATIO_TEXT.get(packInts(gas.getAmount(), ItemJetpack.MAX_CAPACITY));
 	Component temperature = GAS_TEMP_TEXT.get(gas.getTemperature());
 	Component pressure = GAS_PRESSURE_TEXT.get(gas.getPressure());
-	drawString(graphics, minecraft, mode, height - 50, 0);
+	drawString(graphics, minecraft, mode, height - 50, 0xFF000000);
 	drawString(graphics, minecraft, ratio, height - 40, -1);
 	drawString(graphics, minecraft, temperature, height - 30, -1);
 	drawString(graphics, minecraft, pressure, height - 20, -1);

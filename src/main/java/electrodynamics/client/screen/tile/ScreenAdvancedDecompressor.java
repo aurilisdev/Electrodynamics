@@ -23,7 +23,7 @@ public class ScreenAdvancedDecompressor extends GenericMaterialScreen<ContainerA
 	inventoryLabelY += 47;
 	imageHeight += 47;
 	addComponent(new ScreenComponentGeneric(ScreenComponentProgress.ProgressTextures.DECOMPRESS_ARROW_OFF, 65, 40)
-		.onTooltip((graphics, component, xAxis, yAxis) -> graphics.renderTooltip(getFontRenderer(),
+		.onTooltip((graphics, component, xAxis, yAxis) -> graphics.setTooltipForNextFrame(getFontRenderer(),
 			Component.literal("1.0 / " + container.getSafeHost()
 				.map(compressor -> 1.0 / compressor.pressureMultiplier.getValue()).orElse(1.0)),
 			xAxis, yAxis)));

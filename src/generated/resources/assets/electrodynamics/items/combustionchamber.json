@@ -1,6 +1,15 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "electrodynamics:item/combustionchamber"
+    "type": "minecraft:composite",
+    "models": [
+      {
+        "type": "minecraft:model",
+        "model": "electrodynamics:item/combustionchamber"
+      },
+      {
+        "type": "minecraft:model",
+        "model": "electrodynamics:item/combustionchamber_translucent"
+      }
+    ]
   }
 }

@@ -10,13 +10,13 @@ import electrodynamics.registers.ElectrodynamicsSounds;
 import electrodynamics.registers.ElectrodynamicsTiles;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.BlockHitResult;
 import voltaic.Voltaic;
 import voltaic.api.gas.GasAction;
@@ -221,17 +221,17 @@ public class TileRotaryUnifier extends GenericGasTile implements ITickableSound 
     }
 
     @Override
-    protected void saveAdditional(CompoundTag compound, HolderLookup.Provider registries) {
-	super.saveAdditional(compound, registries);
-	compound.putInt("gasio", gasIO.ordinal());
-	compound.putInt("chemicalio", chemicalIO.ordinal());
+    protected void saveAdditional(ValueOutput output) {
+	super.saveAdditional(output);
+	output.putInt("gasio", gasIO.ordinal());
+	output.putInt("chemicalio", chemicalIO.ordinal());
     }
 
     @Override
-    protected void loadAdditional(CompoundTag compound, HolderLookup.Provider registries) {
-	super.loadAdditional(compound, registries);
-	gasIO = Direction.values()[compound.getIntOr("gasio", 0)];
-	chemicalIO = Direction.values()[compound.getIntOr("chemicalio", 0)];
+    protected void loadAdditional(ValueInput input) {
+	super.loadAdditional(input);
+	gasIO = Direction.values()[input.getIntOr("gasio", 0)];
+	chemicalIO = Direction.values()[input.getIntOr("chemicalio", 0)];
     }
 
     @Override

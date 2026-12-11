@@ -58,7 +58,7 @@ public class ChapterTools extends Chapter {
 			List<FormattedCharSequence> tooltips = new ArrayList<>();
 			tooltips.add(ElectroTextUtils.tooltip("guidebookjeirecipe").withStyle(ChatFormatting.GRAY)
 				.getVisualOrderText());
-			graphics.renderTooltip(screen.getFontRenderer(), tooltips, xAxis, yAxis);
+			graphics.setTooltipForNextFrame(screen.getFontRenderer(), tooltips, xAxis, yAxis);
 		    }
 
 		}).onKeyPress(new OnKeyPress() {
@@ -111,7 +111,7 @@ public class ChapterTools extends Chapter {
 			List<FormattedCharSequence> tooltips = new ArrayList<>();
 			tooltips.add(ElectroTextUtils.tooltip("guidebookjeirecipe").withStyle(ChatFormatting.GRAY)
 				.getVisualOrderText());
-			graphics.renderTooltip(screen.getFontRenderer(), tooltips, xAxis, yAxis);
+			graphics.setTooltipForNextFrame(screen.getFontRenderer(), tooltips, xAxis, yAxis);
 		    }
 
 		}).onKeyPress(new OnKeyPress() {
@@ -157,7 +157,7 @@ public class ChapterTools extends Chapter {
 			List<FormattedCharSequence> tooltips = new ArrayList<>();
 			tooltips.add(ElectroTextUtils.tooltip("guidebookjeirecipe").withStyle(ChatFormatting.GRAY)
 				.getVisualOrderText());
-			graphics.renderTooltip(screen.getFontRenderer(), tooltips, xAxis, yAxis);
+			graphics.setTooltipForNextFrame(screen.getFontRenderer(), tooltips, xAxis, yAxis);
 		    }
 
 		}).onKeyPress(new OnKeyPress() {
@@ -186,7 +186,7 @@ public class ChapterTools extends Chapter {
 			List<FormattedCharSequence> tooltips = new ArrayList<>();
 			tooltips.add(ElectroTextUtils.tooltip("guidebookjeirecipe").withStyle(ChatFormatting.GRAY)
 				.getVisualOrderText());
-			graphics.renderTooltip(screen.getFontRenderer(), tooltips, xAxis, yAxis);
+			graphics.setTooltipForNextFrame(screen.getFontRenderer(), tooltips, xAxis, yAxis);
 		    }
 
 		}).onKeyPress(new OnKeyPress() {
