@@ -130,12 +130,11 @@ import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.EquipmentClientInfo;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.ClientHooks;
@@ -154,7 +153,6 @@ import voltaic.common.fluid.SimpleWaterBasedFluidType;
 import voltaic.common.item.gear.ItemVoltaicArmor;
 import voltaic.registers.VoltaicDataComponentTypes;
 
-@OnlyIn(Dist.CLIENT)
 @EventBusSubscriber(modid = Electrodynamics.ID, value = { Dist.CLIENT })
 public class ElectrodynamicsClientRegister {
 
@@ -253,12 +251,12 @@ public class ElectrodynamicsClientRegister {
 	    () -> Electrodynamics.rl("block/quarrywheelrot").toString());
 
     // Custom Textures
-    public static final ResourceLocation TEXTURE_QUARRYARM = Electrodynamics.rl("block/custom/quarryarm");
-    public static final ResourceLocation TEXTURE_QUARRYARM_DARK = Electrodynamics.rl("block/custom/quarrydark");
+    public static final Identifier TEXTURE_QUARRYARM = Electrodynamics.rl("block/custom/quarryarm");
+    public static final Identifier TEXTURE_QUARRYARM_DARK = Electrodynamics.rl("block/custom/quarrydark");
 
-    private static final HashMap<ResourceLocation, TextureAtlasSprite> CACHED_TEXTUREATLASSPRITES = new HashMap<>();
+    private static final HashMap<Identifier, TextureAtlasSprite> CACHED_TEXTUREATLASSPRITES = new HashMap<>();
     // for registration purposes only!
-    private static final List<ResourceLocation> CUSTOM_TEXTURES = List
+    private static final List<Identifier> CUSTOM_TEXTURES = List
 	    .of(ElectrodynamicsClientRegister.TEXTURE_QUARRYARM, ElectrodynamicsClientRegister.TEXTURE_QUARRYARM_DARK);
 
     public static void setup() {
@@ -486,7 +484,7 @@ public class ElectrodynamicsClientRegister {
     public static void cacheCustomTextureAtlases(TextureAtlasStitchedEvent event) {
 	if (event.getAtlas().location().equals(TextureAtlas.LOCATION_BLOCKS)) {
 	    CACHED_TEXTUREATLASSPRITES.clear();
-	    for (ResourceLocation loc : CUSTOM_TEXTURES) {
+	    for (Identifier loc : CUSTOM_TEXTURES) {
 		ElectrodynamicsClientRegister.CACHED_TEXTUREATLASSPRITES.put(loc, event.getAtlas().getSprite(loc));
 	    }
 	}
@@ -559,8 +557,8 @@ public class ElectrodynamicsClientRegister {
 	    }
 
 	    @Override
-	    public ResourceLocation getArmorTexture(ItemStack stack, EquipmentClientInfo.LayerType type,
-		    EquipmentClientInfo.Layer layer, ResourceLocation _default) {
+	    public Identifier getArmorTexture(ItemStack stack, EquipmentClientInfo.LayerType type,
+		    EquipmentClientInfo.Layer layer, Identifier _default) {
 		return ItemCombatArmor.ARMOR_TEXTURE_LOCATION;
 	    }
 	}, ElectrodynamicsItems.ITEM_COMBATHELMET, ElectrodynamicsItems.ITEM_COMBATCHESTPLATE,
@@ -606,8 +604,8 @@ public class ElectrodynamicsClientRegister {
 	    }
 
 	    @Override
-	    public ResourceLocation getArmorTexture(ItemStack stack, EquipmentClientInfo.LayerType type,
-		    EquipmentClientInfo.Layer layer, ResourceLocation _default) {
+	    public Identifier getArmorTexture(ItemStack stack, EquipmentClientInfo.LayerType type,
+		    EquipmentClientInfo.Layer layer, Identifier _default) {
 		return ItemCompositeArmor.ARMOR_TEXTURE_LOCATION;
 	    }
 	}, ElectrodynamicsItems.ITEM_COMPOSITEHELMET, ElectrodynamicsItems.ITEM_COMPOSITECHESTPLATE,
@@ -629,8 +627,8 @@ public class ElectrodynamicsClientRegister {
 	    }
 
 	    @Override
-	    public ResourceLocation getArmorTexture(ItemStack stack, EquipmentClientInfo.LayerType type,
-		    EquipmentClientInfo.Layer layer, ResourceLocation _default) {
+	    public Identifier getArmorTexture(ItemStack stack, EquipmentClientInfo.LayerType type,
+		    EquipmentClientInfo.Layer layer, Identifier _default) {
 		if (stack.getOrDefault(VoltaicDataComponentTypes.ON, false))
 		    return ItemNightVisionGoggles.ARMOR_TEXTURE_ON;
 		return ItemNightVisionGoggles.ARMOR_TEXTURE_OFF;
@@ -652,8 +650,8 @@ public class ElectrodynamicsClientRegister {
 	    }
 
 	    @Override
-	    public ResourceLocation getArmorTexture(ItemStack stack, EquipmentClientInfo.LayerType type,
-		    EquipmentClientInfo.Layer layer, ResourceLocation _default) {
+	    public Identifier getArmorTexture(ItemStack stack, EquipmentClientInfo.LayerType type,
+		    EquipmentClientInfo.Layer layer, Identifier _default) {
 		return ItemJetpack.ARMOR_TEXTURE_LOCATION;
 	    }
 	}, ElectrodynamicsItems.ITEM_JETPACK);
@@ -673,8 +671,8 @@ public class ElectrodynamicsClientRegister {
 	    }
 
 	    @Override
-	    public ResourceLocation getArmorTexture(ItemStack stack, EquipmentClientInfo.LayerType type,
-		    EquipmentClientInfo.Layer layer, ResourceLocation _default) {
+	    public Identifier getArmorTexture(ItemStack stack, EquipmentClientInfo.LayerType type,
+		    EquipmentClientInfo.Layer layer, Identifier _default) {
 		return ItemServoLeggings.ARMOR_TEXTURE;
 	    }
 	}, ElectrodynamicsItems.ITEM_SERVOLEGGINGS);
@@ -694,8 +692,8 @@ public class ElectrodynamicsClientRegister {
 	    }
 
 	    @Override
-	    public ResourceLocation getArmorTexture(ItemStack stack, EquipmentClientInfo.LayerType type,
-		    EquipmentClientInfo.Layer layer, ResourceLocation _default) {
+	    public Identifier getArmorTexture(ItemStack stack, EquipmentClientInfo.LayerType type,
+		    EquipmentClientInfo.Layer layer, Identifier _default) {
 		return ItemHydraulicBoots.TEXTURE_LOCATION;
 	    }
 	}, ElectrodynamicsItems.ITEM_HYDRAULICBOOTS);
@@ -708,7 +706,7 @@ public class ElectrodynamicsClientRegister {
 
     }
 
-    public static TextureAtlasSprite getSprite(ResourceLocation sprite) {
+    public static TextureAtlasSprite getSprite(Identifier sprite) {
 	return CACHED_TEXTUREATLASSPRITES.getOrDefault(sprite, VoltaicClientRegister.whiteSprite());
     }
 

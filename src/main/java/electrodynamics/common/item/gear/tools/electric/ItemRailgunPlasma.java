@@ -48,7 +48,7 @@ public class ItemRailgunPlasma extends ItemRailgun {
 	    gunStack = player.getOffhandItem();
 	}
 
-	if (world.isClientSide)
+	if (world.isClientSide())
 	    return InteractionResult.PASS;
 
 	ItemRailgunPlasma railgun = (ItemRailgunPlasma) gunStack.getItem();

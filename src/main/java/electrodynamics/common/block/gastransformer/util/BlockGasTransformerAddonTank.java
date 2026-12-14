@@ -8,7 +8,7 @@ import electrodynamics.common.block.states.ElectrodynamicsBlockStates;
 import electrodynamics.common.tile.pipelines.gas.gastransformer.TileGasTransformerAddonTank;
 import electrodynamics.registers.ElectrodynamicsBlocks;
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
@@ -28,7 +28,7 @@ public class BlockGasTransformerAddonTank extends GenericMachineBlock {
     //
     );
 
-    public BlockGasTransformerAddonTank(ResourceLocation id) {
+    public BlockGasTransformerAddonTank(Identifier id) {
 	super(TileGasTransformerAddonTank::new, SHAPE, id);
 	registerDefaultState(stateDefinition.any().setValue(ElectrodynamicsBlockStates.ADDONTANK_NEIGHBOR_STATUS,
 		ElectrodynamicsBlockStates.AddonTankNeighborType.NONE));

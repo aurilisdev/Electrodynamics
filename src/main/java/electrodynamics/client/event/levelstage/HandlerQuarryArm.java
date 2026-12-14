@@ -17,13 +17,15 @@ import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.Sheets;
 import net.minecraft.client.renderer.block.model.SimpleModelWrapper;
 import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
 import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.texture.TextureAtlas;
+import net.minecraft.data.AtlasIds;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
@@ -57,7 +59,7 @@ public class HandlerQuarryArm extends AbstractLevelStageHandler {
 	    return;
 
 	MultiBufferSource.BufferSource buffer = minecraft.renderBuffers().bufferSource();
-	Vec3 camPos = camera.getPosition();
+	Vec3 camPos = camera.position();
 
 	TextureAtlasSprite armTexture = ElectrodynamicsClientRegister
 		.getSprite(ElectrodynamicsClientRegister.TEXTURE_QUARRYARM);
@@ -75,8 +77,8 @@ public class HandlerQuarryArm extends AbstractLevelStageHandler {
 	float v1FrameDark = darkArmTexture.getV1();
 	Color colorFrameDark = new Color(armTexture.getPixelRGBA(0, 10, 10));
 
-	TextureAtlasSprite titaniumTexture = minecraft.getTextureAtlas(TextureAtlas.LOCATION_BLOCKS)
-		.apply(SubtypeDrillHead.titanium.blockTextureLoc);
+	TextureAtlasSprite titaniumTexture = minecraft.getAtlasManager()
+		.getAtlasOrThrow(AtlasIds.BLOCKS).getSprite(SubtypeDrillHead.titanium.blockTextureLoc);
 	float u0Titanium = titaniumTexture.getU0();
 	float u1Titanium = titaniumTexture.getU1();
 	float v0Titanium = titaniumTexture.getV0();
@@ -143,8 +145,8 @@ public class HandlerQuarryArm extends AbstractLevelStageHandler {
 		if (!frustum.isVisible(vec.shiftWhole(aabb)))
 		    return;
 
-		TextureAtlasSprite headText = minecraft.getTextureAtlas(TextureAtlas.LOCATION_BLOCKS)
-			.apply(headType.blockTextureLoc);
+		TextureAtlasSprite headText = minecraft.getAtlasManager()
+			.getAtlasOrThrow(AtlasIds.BLOCKS).getSprite(headType.blockTextureLoc);
 		float u0Head = headText.getU0();
 		float u1Head = headText.getU1();
 		float v0Head = headText.getV0();
@@ -283,7 +285,7 @@ public class HandlerQuarryArm extends AbstractLevelStageHandler {
 	    stack.popPose();
 	});
 
-	VertexConsumer lineBuilder = buffer.getBuffer(RenderType.entityTranslucent(TextureAtlas.LOCATION_BLOCKS));
+	VertexConsumer lineBuilder = buffer.getBuffer(RenderTypes.entityTranslucent(TextureAtlas.LOCATION_BLOCKS));
 
 	armsToRender.forEach((pos, data) -> {
 	    BlockPos start = data.corners().get(0);
@@ -362,7 +364,7 @@ public class HandlerQuarryArm extends AbstractLevelStageHandler {
 
 	});
 
-	buffer.endBatch(RenderType.entityTranslucent(TextureAtlas.LOCATION_BLOCKS));
+	buffer.endBatch(RenderTypes.entityTranslucent(TextureAtlas.LOCATION_BLOCKS));
 
 	stack.popPose();
     }

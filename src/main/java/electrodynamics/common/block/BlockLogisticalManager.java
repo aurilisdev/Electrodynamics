@@ -9,7 +9,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -44,7 +44,7 @@ public class BlockLogisticalManager extends GenericEntityBlockWaterloggable {
     int maxValue = 0b1000000;
     protected VoxelShape[] shapestates = new VoxelShape[maxValue];
 
-    public BlockLogisticalManager(ResourceLocation id) {
+    public BlockLogisticalManager(Identifier id) {
 	super(Properties.ofFullCopy(Blocks.IRON_BLOCK).strength(3.5F).sound(SoundType.METAL).noOcclusion()
 		.requiresCorrectToolForDrops().setId(ResourceKey.create(Registries.BLOCK, id)));
 	generateBoundingBoxes(3);
@@ -112,7 +112,7 @@ public class BlockLogisticalManager extends GenericEntityBlockWaterloggable {
     @Override
     public void onPlace(BlockState newState, Level level, BlockPos pos, BlockState oldState, boolean isMoving) {
 	super.onPlace(newState, level, pos, oldState, isMoving);
-	if (level.isClientSide)
+	if (level.isClientSide())
 	    return;
 	TileLogisticalManager tile = (TileLogisticalManager) level.getBlockEntity(pos);
 	if (tile == null)

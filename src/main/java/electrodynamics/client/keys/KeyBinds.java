@@ -4,6 +4,7 @@ import com.mojang.blaze3d.platform.InputConstants;
 
 import electrodynamics.Electrodynamics;
 import net.minecraft.client.KeyMapping;
+import net.minecraft.resources.Identifier;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -13,7 +14,11 @@ import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 public class KeyBinds {
 
     // Category
-    private static final String ELECTRODYNAMICS_CATEGORY = "keycategory.electrodynamics";
+    // MC 1.21.9+: categories became records resolved through key.category.<namespace>.<path>
+    // lang keys; register via RegisterKeyMappingsEvent instead of the deprecated static
+    // KeyMapping.Category.register(). The lang key was updated to match in all locales.
+    public static final KeyMapping.Category ELECTRODYNAMICS_CATEGORY = new KeyMapping.Category(
+	    Identifier.fromNamespaceAndPath(Electrodynamics.ID, "keybinds"));
 
     // KEYS
     public static KeyMapping jetpackAscend = createKeyMapping("jetpackascend", InputConstants.KEY_SPACE);
@@ -25,6 +30,7 @@ public class KeyBinds {
 
     @SubscribeEvent
     public static void keyEvent(RegisterKeyMappingsEvent event) {
+	event.registerCategory(ELECTRODYNAMICS_CATEGORY);
 	event.register(jetpackAscend);
 	event.register(switchJetpackMode);
 	event.register(toggleNvgs);

@@ -30,7 +30,7 @@ import electrodynamics.datagen.DataGenerators;
 import electrodynamics.registers.ElectrodynamicsBlocks;
 import electrodynamics.registers.ElectrodynamicsItems;
 import net.minecraft.data.PackOutput;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.level.material.Fluids;
@@ -113,15 +113,15 @@ public class ElectrodynamicsItemModelsProvider extends BaseItemModelsProvider {
 	layeredItem(ElectrodynamicsItems.ITEM_PORTABLECYLINDER, Parent.GENERATED, itemLoc("portablecylinder"));
 	// TODO make this toggleable?
 	toggleableItem(ElectrodynamicsItems.ITEM_ELECTRICBATON, "on", Parent.HANDHELD, Parent.HANDHELD,
-		new ResourceLocation[] { itemLoc("tools/electricbaton") },
-		new ResourceLocation[] { itemLoc("tools/electricbatonon") });
+		new Identifier[] { itemLoc("tools/electricbaton") },
+		new Identifier[] { itemLoc("tools/electricbatonon") });
 	toggleableItem(ElectrodynamicsItems.ITEM_ELECTRICCHAINSAW, "on", Parent.HANDHELD, Parent.HANDHELD,
-		new ResourceLocation[] { itemLoc("tools/electricchainsaw") },
-		new ResourceLocation[] { itemLoc("tools/electricchainsawon") });
+		new Identifier[] { itemLoc("tools/electricchainsaw") },
+		new Identifier[] { itemLoc("tools/electricchainsawon") });
 
 	toggleableItem(ElectrodynamicsItems.ITEM_ELECTRICDRILL, "on", Parent.HANDHELD, Parent.HANDHELD,
-		new ResourceLocation[] { itemLoc("tools/electricdrilloffbase"), itemLoc("tools/electricdrilloffhead") },
-		new ResourceLocation[] { itemLoc("tools/electricdrillonbase"), itemLoc("tools/electricdrillonhead") });
+		new Identifier[] { itemLoc("tools/electricdrilloffbase"), itemLoc("tools/electricdrilloffhead") },
+		new Identifier[] { itemLoc("tools/electricdrillonbase"), itemLoc("tools/electricdrillonhead") });
 
 	layeredBuilder(ElectrodynamicsItems.ITEM_MECHANIZEDCROSSBOW.get(), Parent.GENERATED,
 		itemLoc("tools/mechanizedcrossbow")).transforms().transform(ItemDisplayContext.THIRD_PERSON_RIGHT_HAND)

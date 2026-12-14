@@ -10,8 +10,6 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.entity.player.Inventory;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
 import voltaic.api.electricity.formatting.ChatFormatter;
 import voltaic.api.electricity.formatting.DisplayUnits;
 import voltaic.prefab.screen.GenericScreen;
@@ -24,7 +22,6 @@ import voltaic.prefab.screen.component.utils.AbstractScreenComponentInfo;
 import voltaic.prefab.utilities.object.TransferPack;
 import voltaic.registers.VoltaicCapabilities;
 
-@OnlyIn(Dist.CLIENT)
 public class ScreenCoalGenerator extends GenericScreen<ContainerCoalGenerator> {
 
     public ScreenCoalGenerator(ContainerCoalGenerator container, Inventory playerInventory, Component title) {

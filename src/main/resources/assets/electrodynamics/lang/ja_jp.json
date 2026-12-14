@@ -469,7 +469,7 @@
   "subtitles.electrodynamics.nightvisiongogglesoff" : "暗視ゴーグルの終了音",
   "subtitles.electrodynamics.jetpackswitchmode" : "ジェットパックの作動モード変更音",
   "subtitles.electrodynamics.jetpack" : "ジェットパックのエンジン音",
-  "keycategory.electrodynamics" : "Electrodynamics",
+  "key.category.electrodynamics.keybinds" : "Electrodynamics",
   "key.electrodynamics.jetpackascend" : "ジェットパックで上昇する",
   "key.electrodynamics.togglenvgs" : "暗視ゴーグルを使用する",
   "key.electrodynamics.jetpackmode" : "ジェットパックのモードを切り替える",

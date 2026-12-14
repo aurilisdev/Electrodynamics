@@ -14,7 +14,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.energy.IEnergyStorage;
+import net.neoforged.neoforge.transfer.energy.EnergyHandler;
 import voltaic.api.electricity.ICapabilityElectrodynamic;
 import voltaic.api.network.cable.type.IWire;
 import voltaic.common.network.NetworkRegistry;
@@ -438,13 +438,15 @@ public class ElectricNetwork extends AbstractNetwork<GenericTileWire, IWire, Tra
 
 		if (electro == null) {
 
-		    IEnergyStorage fe = level.getCapability(Capabilities.EnergyStorage.BLOCK, tile.getBlockPos(),
+		    EnergyHandler fe = level.getCapability(Capabilities.Energy.BLOCK, tile.getBlockPos(),
 			    tile.getBlockState(), tile, direction);
 
 		    if (fe == null) {
 			capLoad = TransferPack.EMPTY;
 		    } else {
-			capLoad = TransferPack.joulesVoltage(fe.receiveEnergy(Integer.MAX_VALUE, true),
+			// MC 1.21.9+: pure headroom query replaces receiveEnergy(MAX, true); acceptors are
+			// receivers by construction, so capacity minus stored is the absorbable amount.
+			capLoad = TransferPack.joulesVoltage(fe.getCapacityAsLong() - fe.getAmountAsLong(),
 				VoltaicCapabilities.DEFAULT_VOLTAGE);
 		    }
 

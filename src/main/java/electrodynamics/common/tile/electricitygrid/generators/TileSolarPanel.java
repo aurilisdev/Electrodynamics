@@ -70,8 +70,11 @@ public class TileSolarPanel extends GenericGeneratorTile {
 	Level level = this.level;
 	if (level == null)
 	    return TransferPack.EMPTY;
+	// MC 1.21.9 removed Level#getTimeOfDay(float); (dayTime % 24000) / 24000 is the
+	// same normalised day fraction.
 	double sunlight = 1.0F - Mth
-		.clamp(1.0F - (Mth.cos(level.getTimeOfDay(1.0F) * ((float) Math.PI * 2.0F)) * 2.0F + 0.2F), 0.0F, 1.0F);
+		.clamp(1.0F - (Mth.cos(((level.getDayTime() % 24000L) / 24000.0F) * ((float) Math.PI * 2.0F)) * 2.0F + 0.2F),
+			0.0F, 1.0F);
 	double temperature = level.getBiomeManager().getBiome(getBlockPos()).value().getBaseTemperature();
 	double temperatureMultiplier = Mth.lerp((temperature + 1) / 3.0, 1.5, 3) / 3.0;
 	double weatherMultiplier = level.isRaining() || level.isThundering() ? 0.8 : 1.0;
@@ -97,7 +100,7 @@ public class TileSolarPanel extends GenericGeneratorTile {
 
     @Override
     public void onNeighbourChanged(LevelReader reader, BlockPos neighbor, boolean blockStateTrigger) {
-	if (reader instanceof Level level && !level.isClientSide)
+	if (reader instanceof Level level && !level.isClientSide())
 	    hasRedstoneSignal.setValue(level.hasNeighborSignal(getBlockPos()));
     }
 }

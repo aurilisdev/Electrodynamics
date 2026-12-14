@@ -11,7 +11,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.projectile.ThrowableItemProjectile;
+import net.minecraft.world.entity.projectile.throwableitemprojectile.ThrowableItemProjectile;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -52,7 +52,7 @@ public class EntityMetalRod extends EntityCustomProjectile {
     protected void onHitBlock(BlockHitResult hit) {
 	BlockState state = level().getBlockState(hit.getBlockPos());
 	if (!state.isAir()) {
-	    if (!level().isClientSide) {
+	    if (!level().isClientSide()) {
 		// Hardness of obsidian
 		if (state.getDestroySpeed(level(), hit.getBlockPos()) < 50f && !state.is(Blocks.BEDROCK)) {
 		    level().removeBlock(hit.getBlockPos(), false);

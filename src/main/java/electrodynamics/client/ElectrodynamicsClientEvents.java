@@ -3,6 +3,8 @@ package electrodynamics.client;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.mojang.blaze3d.vertex.PoseStack;
+
 import electrodynamics.Electrodynamics;
 import electrodynamics.client.event.guipost.HandlerArmorData;
 import electrodynamics.client.event.guipost.HandlerRailgunTemperature;
@@ -14,8 +16,11 @@ import electrodynamics.client.keys.event.HandlerModeSwitchServoLegs;
 import electrodynamics.client.keys.event.HandlerSwapBattery;
 import electrodynamics.client.keys.event.HandlerToggleNVGoggles;
 import electrodynamics.client.keys.event.HandlerToggleServoLegs;
+import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -23,6 +28,8 @@ import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.InputEvent.Key;
 import net.neoforged.neoforge.client.event.RenderGuiEvent;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
+import org.joml.Matrix4f;
+import org.joml.Quaternionf;
 import voltaic.client.event.AbstractKeyPressHandler;
 import voltaic.client.event.AbstractLevelStageHandler;
 import voltaic.client.event.AbstractPostGuiOverlayHandler;
@@ -77,6 +84,25 @@ public class ElectrodynamicsClientEvents {
     }
 
     private static void renderLevelStage(RenderLevelStageEvent event, AbstractLevelStageHandler... handlers) {
+	// MC 1.21.11 removed the camera, culling frustum, render tick and delta tracker
+	// from RenderLevelStageEvent, and the event pose stack may be null for some
+	// stages. The camera now comes from the game renderer; the culling frustum is
+	// rebuilt with the same view-rotation and projection matrices vanilla uses in
+	// GameRenderer#renderLevel, widened to the options FOV * 1.5 (the maximum fov
+	// modifier clamp, also covering the fixed 90 FO of panoramic mode) so it can
+	// never be narrower than the render frustum and cull on-screen geometry. The
+	// render tick passes the world game time and the delta tracker the frame
+	// tracker; no current handler reads either parameter.
+	PoseStack poseStack = event.getPoseStack();
+	if (poseStack == null)
+		return;
+	Minecraft minecraft = Minecraft.getInstance();
+	Camera camera = minecraft.gameRenderer.getMainCamera();
+	Frustum frustum = new Frustum(new Matrix4f().rotation(camera.rotation().conjugate(new Quaternionf())),
+			minecraft.gameRenderer
+					.getProjectionMatrix(Math.max(minecraft.options.fov().get().floatValue() * 1.5F, 90.0F)));
+	Vec3 cameraPosition = camera.position();
+	frustum.prepare(cameraPosition.x, cameraPosition.y, cameraPosition.z);
 	for (AbstractLevelStageHandler handler : handlers) {
 	    if (handler.shouldRender()) {
 		// TODO(1.21.8-open-question): RenderLevelStageEvent.getProjectionMatrix() was
@@ -89,9 +115,9 @@ public class ElectrodynamicsClientEvents {
 		// world has no quarry
 		// arm or seismic scanner to exercise it). See PORTING_NOTES_1.21.8.md
 		// §Electrodynamics.
-		handler.render(event.getCamera(), event.getFrustum(), event.getLevelRenderer(), event.getPoseStack(),
-			event.getModelViewMatrix(), Minecraft.getInstance(), event.getRenderTick(),
-			event.getPartialTick());
+		handler.render(camera, frustum, event.getLevelRenderer(), poseStack,
+			event.getModelViewMatrix(), minecraft, (int) event.getLevelRenderState().gameTime,
+			minecraft.getDeltaTracker());
 	    }
 	}
     }

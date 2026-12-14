@@ -11,11 +11,11 @@ import electrodynamics.prefab.utilities.ElectroTextUtils;
 import electrodynamics.registers.ElectrodynamicsArmorMaterials;
 import electrodynamics.registers.ElectrodynamicsCreativeTabs;
 import net.minecraft.ChatFormatting;
-import net.minecraft.Util;
+import net.minecraft.util.Util;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -40,7 +40,7 @@ public class ItemCompositeArmor extends ItemVoltaicArmor {
 	map.put(ArmorType.BOOTS, 6);
     });
 
-    public static final ResourceLocation ARMOR_TEXTURE_LOCATION = Electrodynamics
+    public static final Identifier ARMOR_TEXTURE_LOCATION = Electrodynamics
 	    .rl("textures/model/armor/compositearmor.png");
 
     public ItemCompositeArmor(ArmorType slot, String name) {

@@ -8,9 +8,12 @@ import electrodynamics.common.tile.electricitygrid.generators.TileCreativePowerS
 import electrodynamics.registers.ElectrodynamicsItems;
 import electrodynamics.registers.ElectrodynamicsSounds;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.protocol.game.ClientboundSoundPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -59,8 +62,7 @@ public class ServerBarrierMethods {
 		    curMode = 0;
 		}
 		chest.set(VoltaicDataComponentTypes.MODE, curMode);
-		serverPlayer.playNotifySound(ElectrodynamicsSounds.SOUND_JETPACKSWITCHMODE.get(), SoundSource.PLAYERS,
-			1, 1);
+		playNotifySound(serverPlayer, ElectrodynamicsSounds.SOUND_JETPACKSWITCHMODE);
 	    }
 	    break;
 	case SERVOLEGS:
@@ -74,8 +76,7 @@ public class ServerBarrierMethods {
 		    curMode = 0;
 		}
 		legs.set(VoltaicDataComponentTypes.MODE, curMode);
-		serverPlayer.playNotifySound(ElectrodynamicsSounds.SOUND_HYDRAULICBOOTS.get(), SoundSource.PLAYERS, 1,
-			1);
+		playNotifySound(serverPlayer, ElectrodynamicsSounds.SOUND_HYDRAULICBOOTS);
 	    }
 	    break;
 	default:
@@ -133,11 +134,9 @@ public class ServerBarrierMethods {
 		if (((IItemElectric) playerHead.getItem())
 			.getJoulesStored(playerHead) >= ItemNightVisionGoggles.JOULES_PER_TICK) {
 		    if (playerHead.getOrDefault(VoltaicDataComponentTypes.ON, false)) {
-			player.playNotifySound(ElectrodynamicsSounds.SOUND_NIGHTVISIONGOGGLESON.get(),
-				SoundSource.PLAYERS, 1, 1);
+			playNotifySound(player, ElectrodynamicsSounds.SOUND_NIGHTVISIONGOGGLESON);
 		    } else {
-			player.playNotifySound(ElectrodynamicsSounds.SOUND_NIGHTVISIONGOGGLESOFF.get(),
-				SoundSource.PLAYERS, 1, 1);
+			playNotifySound(player, ElectrodynamicsSounds.SOUND_NIGHTVISIONGOGGLESOFF);
 		    }
 		}
 	    }
@@ -148,7 +147,7 @@ public class ServerBarrierMethods {
 		    || ItemUtils.testItems(playerLegs.getItem(), ElectrodynamicsItems.ITEM_COMBATLEGGINGS.get())) {
 		playerLegs.set(VoltaicDataComponentTypes.ON,
 			!playerLegs.getOrDefault(VoltaicDataComponentTypes.ON, false));
-		player.playNotifySound(ElectrodynamicsSounds.SOUND_JETPACKSWITCHMODE.get(), SoundSource.PLAYERS, 1, 1);
+		playNotifySound(player, ElectrodynamicsSounds.SOUND_JETPACKSWITCHMODE);
 	    }
 	    break;
 	default:
@@ -190,5 +189,16 @@ public class ServerBarrierMethods {
 
 	}
 
+    }
+
+    // MC 1.21.9 removed Player#playNotifySound; deliver the positional sound packet
+    // to just this player so only they hear the feedback, as before.
+    private static void playNotifySound(Player player, Holder<SoundEvent> sound) {
+	// The packet handlers look the player up by UUID, which hands back a Player;
+	// on the server that is always a ServerPlayer.
+	if (player instanceof ServerPlayer serverPlayer) {
+	    serverPlayer.connection.send(new ClientboundSoundPacket(sound, SoundSource.PLAYERS, serverPlayer.getX(),
+		    serverPlayer.getY(), serverPlayer.getZ(), 1.0F, 1.0F, serverPlayer.level().random.nextLong()));
+	}
     }
 }

@@ -8,7 +8,6 @@ import javax.annotation.Nullable;
 
 import electrodynamics.prefab.utilities.ElectroTextUtils;
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -29,6 +28,7 @@ import voltaic.common.item.ItemVoltaic;
 import voltaic.prefab.utilities.VoltaicTextUtils;
 import voltaic.registers.VoltaicCapabilities;
 import voltaic.registers.VoltaicGases;
+import net.minecraft.client.Minecraft;
 
 public class ItemPortableCylinder extends ItemVoltaic {
 
@@ -104,7 +104,7 @@ public class ItemPortableCylinder extends ItemVoltaic {
 	    tooltips.accept(ChatFormatter.getChatDisplayShort(gas.getPressure(), DisplayUnits.PRESSURE_ATM)
 		    .withStyle(ChatFormatting.DARK_GRAY));
 	}
-	if (Screen.hasShiftDown()) {
+	if (Minecraft.getInstance().hasShiftDown()) {
 	    tooltips.accept(ElectroTextUtils
 		    .tooltip("maxpressure", ChatFormatter.getChatDisplayShort(MAX_PRESSURE, DisplayUnits.PRESSURE_ATM))
 		    .withStyle(ChatFormatting.GRAY));

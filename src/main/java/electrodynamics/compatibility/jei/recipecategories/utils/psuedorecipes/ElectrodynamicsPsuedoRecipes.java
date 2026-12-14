@@ -12,8 +12,10 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
-import net.neoforged.neoforge.fluids.capability.IFluidHandlerItem;
+import net.neoforged.neoforge.transfer.ResourceHandler;
+import net.neoforged.neoforge.transfer.access.ItemAccess;
+import net.neoforged.neoforge.transfer.fluid.FluidResource;
+import net.neoforged.neoforge.transfer.transaction.Transaction;
 import voltaic.api.gas.Gas;
 import voltaic.api.gas.GasAction;
 import voltaic.api.gas.GasStack;
@@ -50,13 +52,17 @@ public class ElectrodynamicsPsuedoRecipes {
 
 	    ItemStack outputBucket = new ItemStack(gas.getCondensedFluid().getBucket());
 
-	    IFluidHandlerItem outputHandler = outputBucket.getCapability(Capabilities.FluidHandler.ITEM);
+	    // MC 1.21.9+: item fluid handlers resolve through ItemAccess; the committed
+	    // transaction mutates outputBucket in place, so there is no getContainer() to reassign.
+	    ResourceHandler<FluidResource> outputHandler = ItemAccess.forStack(outputBucket)
+		    .getCapability(Capabilities.Fluid.ITEM);
 	    if (outputHandler == null)
 		continue;
 
-	    outputHandler.fill(new FluidStack(gas.getCondensedFluid(), 1000), FluidAction.EXECUTE);
-
-	    outputBucket = outputHandler.getContainer();
+	    try (Transaction transaction = Transaction.openRoot()) {
+		outputHandler.insert(FluidResource.of(gas.getCondensedFluid()), 1000, transaction);
+		transaction.commit();
+	    }
 
 	    CONDENSATION_RECIPES
 		    .add(new PsuedoGas2FluidRecipe(Arrays.asList(new GasStack(gas, 1000, gas.getCondensationTemp(), 1)),
@@ -71,13 +77,15 @@ public class ElectrodynamicsPsuedoRecipes {
 
 	    ItemStack inputBucket = new ItemStack(fluid.value().getBucket());
 
-	    IFluidHandlerItem inputHandler = inputBucket.getCapability(Capabilities.FluidHandler.ITEM);
+	    ResourceHandler<FluidResource> inputHandler = ItemAccess.forStack(inputBucket)
+		    .getCapability(Capabilities.Fluid.ITEM);
 
 	    if (inputHandler != null) {
 
-		inputHandler.fill(new FluidStack(fluid, 1000), FluidAction.EXECUTE);
-
-		inputBucket = inputHandler.getContainer();
+		try (Transaction transaction = Transaction.openRoot()) {
+		    inputHandler.insert(FluidResource.of(fluid), 1000, transaction);
+		    transaction.commit();
+		}
 
 	    }
 

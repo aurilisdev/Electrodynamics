@@ -4,8 +4,6 @@ import electrodynamics.common.inventory.container.tile.ContainerSolarPanel;
 import electrodynamics.prefab.utilities.ElectroTextUtils;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
 import voltaic.api.electricity.formatting.ChatFormatter;
 import voltaic.api.electricity.formatting.DisplayUnits;
 import voltaic.prefab.screen.GenericScreen;
@@ -15,7 +13,6 @@ import voltaic.prefab.screen.component.utils.AbstractScreenComponentInfo;
 import voltaic.prefab.utilities.math.Color;
 import voltaic.prefab.utilities.object.TransferPack;
 
-@OnlyIn(Dist.CLIENT)
 public class ScreenSolarPanel extends GenericScreen<ContainerSolarPanel> {
 
     public ScreenSolarPanel(ContainerSolarPanel container, Inventory playerInventory, Component title) {

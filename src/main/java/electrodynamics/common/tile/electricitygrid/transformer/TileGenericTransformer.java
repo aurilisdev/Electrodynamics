@@ -180,7 +180,7 @@ public abstract class TileGenericTransformer extends GenericTile implements ITic
 
     @Override
     public void onEntityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
-	if (level.isClientSide || lastTransfer.getValue().getJoules() <= 0
+	if (level.isClientSide() || lastTransfer.getValue().getJoules() <= 0
 		|| level.getGameTime() - lastTransferTime.getValue() > 20L)
 	    return;
 	ElectricityUtils.electrecuteEntity(entity, lastTransfer.getValue());

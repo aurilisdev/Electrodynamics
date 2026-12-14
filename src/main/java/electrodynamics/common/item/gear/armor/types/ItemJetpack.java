@@ -16,14 +16,13 @@ import electrodynamics.registers.ElectrodynamicsArmorMaterials;
 import electrodynamics.registers.ElectrodynamicsCreativeTabs;
 import electrodynamics.registers.ElectrodynamicsGases;
 import net.minecraft.ChatFormatting;
-import net.minecraft.Util;
-import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.util.Util;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.util.Unit;
@@ -50,6 +49,7 @@ import voltaic.common.item.gear.ItemVoltaicArmor;
 import voltaic.prefab.utilities.VoltaicTextUtils;
 import voltaic.registers.VoltaicCapabilities;
 import voltaic.registers.VoltaicDataComponentTypes;
+import net.minecraft.client.Minecraft;
 
 public class ItemJetpack extends ItemVoltaicArmor {
 
@@ -70,7 +70,7 @@ public class ItemJetpack extends ItemVoltaicArmor {
     public static final int MAX_PRESSURE = 4;
     public static final int MAX_TEMPERATURE = Gas.ROOM_TEMPERATURE;
 
-    public static final ResourceLocation ARMOR_TEXTURE_LOCATION = Electrodynamics
+    public static final Identifier ARMOR_TEXTURE_LOCATION = Electrodynamics
 	    .rl("textures/model/armor/jetpack.png");
 
     public static final float OFFSET = 0.1F;
@@ -144,7 +144,7 @@ public class ItemJetpack extends ItemVoltaicArmor {
 
 	}
 
-	if (Screen.hasShiftDown()) {
+	if (Minecraft.getInstance().hasShiftDown()) {
 	    tooltips.accept(ElectroTextUtils
 		    .tooltip("maxpressure", ChatFormatter.getChatDisplayShort(MAX_PRESSURE, DisplayUnits.PRESSURE_ATM))
 		    .withStyle(ChatFormatting.GRAY));
@@ -179,7 +179,7 @@ public class ItemJetpack extends ItemVoltaicArmor {
     }
 
     public static void wearingTick(ItemStack stack, Level world, Player player, float particleZ, boolean isCombat) {
-	if (!world.isClientSide) {
+	if (!world.isClientSide()) {
 	    if (!stack.getOrDefault(VoltaicDataComponentTypes.USED, false))
 		return;
 
@@ -307,7 +307,7 @@ public class ItemJetpack extends ItemVoltaicArmor {
      * entity tick count instead of a per-session counter.
      */
     public static void glideTick(ItemStack stack, Level level, Player player) {
-	if (level.isClientSide || !player.isFallFlying())
+	if (level.isClientSide() || !player.isFallFlying())
 	    return;
 
 	if (!staticCanElytraFly(stack, player)) {
@@ -360,7 +360,12 @@ public class ItemJetpack extends ItemVoltaicArmor {
 
 	Vec3 movement = player.getDeltaMovement();
 
-	if (player.hasImpulse && wasEntityHurt(jetpack)) {
+	// TODO(1.21.11-open-question): MC 1.21.11 removed Player#hasImpulse; the new
+	// impulse-context API only tracks explosion knockback. hurtTime > 0 keeps the
+	// "recently struck" half of the old condition (a hit applies both damage and
+	// knockback). Verify in game: take a hit while jetpack-hovering - vertical motion
+	// should still be suppressed as before.
+	if (player.hurtTime > 0 && wasEntityHurt(jetpack)) {
 	    movement = new Vec3(movement.x, getPrevDeltaY(jetpack), movement.z);
 	}
 

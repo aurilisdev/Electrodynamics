@@ -74,7 +74,7 @@ public abstract class GenericTileAdvancedCompressor extends GenericTileCompresso
     @Override
     public void onPlace(Level level, BlockState oldState, boolean isMoving) {
 	super.onPlace(level, oldState, isMoving);
-	if (level.isClientSide)
+	if (level.isClientSide())
 	    return;
 	Direction facing = getFacing();
 
@@ -95,7 +95,7 @@ public abstract class GenericTileAdvancedCompressor extends GenericTileCompresso
 
     @Override
     public void onBlockDestroyed(Level level) {
-	if (level.isClientSide || hasBeenDestroyed)
+	if (level.isClientSide() || hasBeenDestroyed)
 	    return;
 	hasBeenDestroyed = true;
 	Direction facing = getFacing();

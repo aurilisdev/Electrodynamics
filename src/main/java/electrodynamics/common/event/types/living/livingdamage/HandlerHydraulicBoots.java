@@ -9,8 +9,10 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
-import net.neoforged.neoforge.fluids.capability.IFluidHandlerItem;
+import net.neoforged.neoforge.transfer.ResourceHandler;
+import net.neoforged.neoforge.transfer.access.ItemAccess;
+import net.neoforged.neoforge.transfer.fluid.FluidResource;
+import net.neoforged.neoforge.transfer.transaction.Transaction;
 import voltaic.common.event.type.AbstractLivingDamageHandler;
 import voltaic.prefab.utilities.ItemUtils;
 
@@ -29,14 +31,22 @@ public class HandlerHydraulicBoots extends AbstractLivingDamageHandler {
 
 	int fluidRequired = (int) Math.log10(event.getOriginalDamage());
 
-	IFluidHandlerItem handler = playerBoots.getCapability(Capabilities.FluidHandler.ITEM);
+	// MC 1.21.9+: item capabilities resolve through ItemAccess; drains run inside a
+	// committed root transaction (the old FluidAction.EXECUTE path)
+	ResourceHandler<FluidResource> handler = playerBoots.isEmpty() ? null
+		: ItemAccess.forStack(playerBoots).getCapability(Capabilities.Fluid.ITEM);
 
-	if (handler == null || handler.getFluidInTank(0).getAmount() < fluidRequired)
+	if (handler == null || handler.getAmountAsLong(0) < fluidRequired)
 	    return;
 
 	event.setNewDamage(0);
 
-	handler.drain(fluidRequired, FluidAction.EXECUTE);
+	if (fluidRequired > 0) {
+	    try (Transaction transaction = Transaction.openRoot()) {
+		handler.extract(0, handler.getResource(0), fluidRequired, transaction);
+		transaction.commit();
+	    }
+	}
 
 	entity.level().playSound(null, event.getEntity().blockPosition(),
 		ElectrodynamicsSounds.SOUND_HYDRAULICBOOTS.get(), SoundSource.PLAYERS, 1, 1);

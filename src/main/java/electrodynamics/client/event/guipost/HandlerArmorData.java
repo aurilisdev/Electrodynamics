@@ -18,7 +18,9 @@ import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.fluids.capability.IFluidHandlerItem;
+import net.neoforged.neoforge.transfer.ResourceHandler;
+import net.neoforged.neoforge.transfer.access.ItemAccess;
+import net.neoforged.neoforge.transfer.fluid.FluidResource;
 import voltaic.api.electricity.formatting.ChatFormatter;
 import voltaic.api.electricity.formatting.DisplayUnits;
 import voltaic.api.gas.GasStack;
@@ -154,10 +156,12 @@ public class HandlerArmorData extends AbstractPostGuiOverlayHandler {
 	if (!ItemUtils.testItems(boots.getItem(), ElectrodynamicsItems.ITEM_HYDRAULICBOOTS.get(),
 		ElectrodynamicsItems.ITEM_COMBATBOOTS.get()))
 	    return false;
-	IFluidHandlerItem handler = boots.getCapability(Capabilities.FluidHandler.ITEM);
+	// MC 1.21.9+: item capabilities resolve through ItemAccess and return transfer types
+	ResourceHandler<FluidResource> handler = boots.isEmpty() ? null
+		: ItemAccess.forStack(boots).getCapability(Capabilities.Fluid.ITEM);
 	if (handler != null)
 	    graphics.drawString(minecraft.font,
-		    ChatFormatter.formatFluidMilibuckets(handler.getFluidInTank(0).getAmount()), TEXT_X,
+		    ChatFormatter.formatFluidMilibuckets((int) handler.getAmountAsLong(0)), TEXT_X,
 		    heightOffset - 25, Color.WHITE.color());
 	RenderingUtils.renderItemScaled(graphics, boots.getItem(), ICON_X, heightOffset - 30, 1.5F);
 	return true;

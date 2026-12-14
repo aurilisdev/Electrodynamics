@@ -1375,7 +1375,7 @@
   "key.electrodynamics.swapbattery": "Заменить аккумулятор",
   "key.electrodynamics.togglenvgs": "Переключить очки НВ",
   "key.electrodynamics.toggleservoleggings": "Переключить серво-поножи",
-  "keycategory.electrodynamics": "Электродинамика",
+  "key.category.electrodynamics.keybinds": "Электродинамика",
   "subtitles.electrodynamics.batteryswap": "Аккумулятор заменён",
   "subtitles.electrodynamics.ceramicplateadded": "Добавлена керамическая пластина",
   "subtitles.electrodynamics.ceramicplatebreaking": "Керамическая пластина разбивается",

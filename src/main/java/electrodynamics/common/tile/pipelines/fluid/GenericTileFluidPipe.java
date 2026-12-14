@@ -12,20 +12,21 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.material.Fluids;
-import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import voltaic.api.network.cable.type.IFluidPipe;
 import voltaic.prefab.tile.types.GenericRefreshingConnectTile;
+import net.neoforged.neoforge.transfer.fluid.FluidResource;
+import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import net.neoforged.neoforge.transfer.ResourceHandler;
 
 public abstract class GenericTileFluidPipe
 	extends GenericRefreshingConnectTile<IFluidPipe, GenericTileFluidPipe, FluidNetwork> {
 
-    private final IFluidHandler[] handler = new IFluidHandler[6];
+    @SuppressWarnings("unchecked")
+    private final ResourceHandler<FluidResource>[] handler = (ResourceHandler<FluidResource>[]) new ResourceHandler<?>[6];
 
     @Override
     @Nullable
-    public IFluidHandler getFluidHandlerCapability(@Nullable Direction side) {
+    public ResourceHandler<FluidResource> getFluidHandlerCapability(@Nullable Direction side) {
 	if (side == null)
 	    return null;
 	return handler[side.ordinal()];
@@ -34,36 +35,42 @@ public abstract class GenericTileFluidPipe
     protected GenericTileFluidPipe(BlockEntityType<?> tileEntityTypeIn, BlockPos pos, BlockState state) {
 	super(tileEntityTypeIn, pos, state);
 	for (Direction dir : Direction.values()) {
-	    handler[dir.ordinal()] = new IFluidHandler() {
+	    // The pipe stores nothing itself; this side handler routes anything inserted into the network.
+	    handler[dir.ordinal()] = new ResourceHandler<>() {
 
 		@Override
-		public int getTanks() {
+		public int size() {
 		    return 1;
 		}
 
 		@Override
-		public FluidStack getFluidInTank(int tank) {
-		    return new FluidStack(Fluids.WATER, 0);
+		public FluidResource getResource(int index) {
+		    return FluidResource.EMPTY;
 		}
 
 		@Override
-		public int getTankCapacity(int tank) {
+		public long getAmountAsLong(int index) {
 		    return 0;
 		}
 
 		@Override
-		public boolean isFluidValid(int tank, FluidStack stack) {
+		public long getCapacityAsLong(int index, FluidResource resource) {
+		    // Capacity is only a hint for callers; insert() decides what the pipe actually routes.
+		    return 0;
+		}
+
+		@Override
+		public boolean isValid(int index, FluidResource resource) {
 		    return true;
 		}
 
 		@Override
-		public int fill(FluidStack resource, FluidAction action) {
+		public int insert(int index, FluidResource resource, int amount, TransactionContext context) {
 		    Level llevel = level;
-
-		    if (llevel == null || action == FluidAction.SIMULATE || resource.isEmpty())
+		    if (llevel == null || amount <= 0 || resource.isEmpty())
 			return 0;
 		    return getNetwork()
-			    .emit(resource,
+			    .emit(resource.toStack(amount),
 				    Lists.newArrayList(
 					    llevel.getBlockEntity(new BlockPos(worldPosition).relative(dir))),
 				    false)
@@ -71,13 +78,8 @@ public abstract class GenericTileFluidPipe
 		}
 
 		@Override
-		public FluidStack drain(FluidStack resource, FluidAction action) {
-		    return FluidStack.EMPTY;
-		}
-
-		@Override
-		public FluidStack drain(int maxDrain, FluidAction action) {
-		    return FluidStack.EMPTY;
+		public int extract(int index, FluidResource resource, int amount, TransactionContext context) {
+		    return 0;
 		}
 	    };
 	}

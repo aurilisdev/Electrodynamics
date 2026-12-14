@@ -1,0 +1,489 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.2.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :createMinecraftArtifacts UP-TO-DATE
+> Task :compileJava UP-TO-DATE
+> Task :processResources UP-TO-DATE
+> Task :classes UP-TO-DATE
+
+> Task :downloadAssets
+Loaded 141 artifacts from C:\Users\Bruker\Desktop\Modding 1.21\Electrodynamics\build\tmp\downloadAssets\nfrt_artifact_manifest.properties
+Downloading asset index 29
+Using Minecraft asset root: C:\Users\Bruker\.gradle\caches\neoformruntime\assets
+  DL    https://piston-meta.mojang.com/v1/packages/0252c0572cc622b67460c219beb9d4ff5045ac24/29.json
+
+> Task :prepareDataRun
+
+> Task :runData
+[20:33:55] [main/INFO] [ne.ne.fm.st.Entrypoint/]: JVM Uptime at startup: 139ms
+[20:33:55] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Starting FancyModLoader version 10.0.36 (CLIENT in DEV)
+[20:33:55] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Game directory: C:\Users\Bruker\Desktop\Modding 1.21\Electrodynamics\run
+[20:33:55] [main/DEBUG] [ne.ne.fm.lo.FMLPaths/CORE]: Path GAMEDIR is C:\Users\Bruker\Desktop\Modding 1.21\Electrodynamics\run
+[20:33:55] [main/DEBUG] [ne.ne.fm.lo.FMLPaths/CORE]: Path JIJ_CACHEDIR is C:\Users\Bruker\Desktop\Modding 1.21\Electrodynamics\run\.cache\jij
+[20:33:55] [main/DEBUG] [ne.ne.fm.lo.FMLPaths/CORE]: Path MODSDIR is C:\Users\Bruker\Desktop\Modding 1.21\Electrodynamics\run\mods
+[20:33:55] [main/DEBUG] [ne.ne.fm.lo.FMLPaths/CORE]: Path CONFIGDIR is C:\Users\Bruker\Desktop\Modding 1.21\Electrodynamics\run\config
+[20:33:55] [main/DEBUG] [ne.ne.fm.lo.FMLPaths/CORE]: Path FMLCONFIG is C:\Users\Bruker\Desktop\Modding 1.21\Electrodynamics\run\config\fml.toml
+[20:33:55] [ForkJoinPool.commonPool-worker-1/DEBUG] [ne.ne.fm.lo.EarlyServiceDiscovery/]: C:\Users\Bruker\.gradle\caches\modules-2\files-2.1\net.neoforged.fancymodloader\loader\10.0.36\f72ab4d3e755fe736829883d90430a281527aca\loader-10.0.36.jar contains early service net.neoforged.neoforgespi.locating.IDependencyLocator
+[20:33:55] [ForkJoinPool.commonPool-worker-6/DEBUG] [ne.ne.fm.lo.EarlyServiceDiscovery/]: C:\Users\Bruker\.gradle\caches\modules-2\files-2.1\net.neoforged.fancymodloader\earlydisplay\10.0.36\dbd0e11d545443f602addede111c39d9639708f9\earlydisplay-10.0.36.jar contains early service net.neoforged.neoforgespi.earlywindow.ImmediateWindowProvider
+[20:33:55] [ForkJoinPool.commonPool-worker-1/DEBUG] [ne.ne.fm.lo.mo.ModFile/LOADING]: Loading mod file C:\Users\Bruker\.gradle\caches\modules-2\files-2.1\net.neoforged.fancymodloader\loader\10.0.36\f72ab4d3e755fe736829883d90430a281527aca\loader-10.0.36.jar with languages []
+[20:33:55] [ForkJoinPool.commonPool-worker-6/DEBUG] [ne.ne.fm.lo.mo.ModFile/LOADING]: Loading mod file C:\Users\Bruker\.gradle\caches\modules-2\files-2.1\net.neoforged.fancymodloader\earlydisplay\10.0.36\dbd0e11d545443f602addede111c39d9639708f9\earlydisplay-10.0.36.jar with languages []
+[20:33:55] [main/INFO] [ne.ne.fm.lo.EarlyServiceDiscovery/]: Found 2 early service jars (out of 111) in 29ms
+[20:33:55] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Loading FML Early Services:
+[20:33:55] [main/INFO] [ne.ne.fm.lo.FMLLoader/]:  - C:/Users/Bruker/.gradle/caches/modules-2/files-2.1/net.neoforged.fancymodloader/earlydisplay/10.0.36/dbd0e11d545443f602addede111c39d9639708f9/earlydisplay-10.0.36.jar
+[20:33:55] [main/INFO] [ne.ne.fm.lo.FMLLoader/]:  - C:/Users/Bruker/.gradle/caches/modules-2/files-2.1/net.neoforged.fancymodloader/loader/10.0.36/f72ab4d3e755fe736829883d90430a281527aca/loader-10.0.36.jar
+[20:33:55] [main/DEBUG] [ne.ne.fm.ut.ServiceLoaderUtil/CORE]: Found 0 implementations of GraphicsBootstrapper:
+[20:33:55] [main/INFO] [ne.ne.fm.lo.ImmediateWindowHandler/]: Not loading early display in headless mode.
+[20:33:55] [main/DEBUG] [ne.ne.fm.ut.ServiceLoaderUtil/CORE]: Found 4 implementations of IModFileCandidateLocator:
+[20:33:55] [main/DEBUG] [ne.ne.fm.ut.ServiceLoaderUtil/CORE]: 	    1000 - [built-in] net.neoforged.fml.loading.moddiscovery.locators.GameLocator from C:/Users/Bruker/.gradle/caches/modules-2/files-2.1/net.neoforged.fancymodloader/loader/10.0.36/f72ab4d3e755fe736829883d90430a281527aca/loader-10.0.36.jar
+[20:33:55] [main/DEBUG] [ne.ne.fm.ut.ServiceLoaderUtil/CORE]: 	    1000 - [built-in] net.neoforged.fml.loading.moddiscovery.locators.InDevFolderLocator from C:/Users/Bruker/.gradle/caches/modules-2/files-2.1/net.neoforged.fancymodloader/loader/10.0.36/f72ab4d3e755fe736829883d90430a281527aca/loader-10.0.36.jar
+[20:33:55] [main/DEBUG] [ne.ne.fm.ut.ServiceLoaderUtil/CORE]: 	    1000 - [built-in] net.neoforged.fml.loading.moddiscovery.locators.InDevJarLocator from C:/Users/Bruker/.gradle/caches/modules-2/files-2.1/net.neoforged.fancymodloader/loader/10.0.36/f72ab4d3e755fe736829883d90430a281527aca/loader-10.0.36.jar
+[20:33:55] [main/DEBUG] [ne.ne.fm.ut.ServiceLoaderUtil/CORE]: 	       0 - [built-in] net.neoforged.fml.loading.moddiscovery.locators.ModsFolderLocator from C:/Users/Bruker/.gradle/caches/modules-2/files-2.1/net.neoforged.fancymodloader/loader/10.0.36/f72ab4d3e755fe736829883d90430a281527aca/loader-10.0.36.jar
+[20:33:55] [main/DEBUG] [ne.ne.fm.ut.ServiceLoaderUtil/CORE]: Found 2 implementations of IModFileReader:
+[20:33:55] [main/DEBUG] [ne.ne.fm.ut.ServiceLoaderUtil/CORE]: 	       0 - net.neoforged.fml.loading.moddiscovery.readers.JarModsDotTomlModFileReader from C:/Users/Bruker/.gradle/caches/modules-2/files-2.1/net.neoforged.fancymodloader/loader/10.0.36/f72ab4d3e755fe736829883d90430a281527aca/loader-10.0.36.jar
+[20:33:55] [main/DEBUG] [ne.ne.fm.ut.ServiceLoaderUtil/CORE]: 	   -1000 - net.neoforged.fml.loading.moddiscovery.readers.NestedLibraryModReader from C:/Users/Bruker/.gradle/caches/modules-2/files-2.1/net.neoforged.fancymodloader/loader/10.0.36/f72ab4d3e755fe736829883d90430a281527aca/loader-10.0.36.jar
+[20:33:55] [main/DEBUG] [ne.ne.fm.ut.ServiceLoaderUtil/CORE]: Found 1 implementations of IDependencyLocator:
+[20:33:55] [main/DEBUG] [ne.ne.fm.ut.ServiceLoaderUtil/CORE]: 	       0 - net.neoforged.fml.loading.moddiscovery.locators.JarInJarDependencyLocator from C:/Users/Bruker/.gradle/caches/modules-2/files-2.1/net.neoforged.fancymodloader/loader/10.0.36/f72ab4d3e755fe736829883d90430a281527aca/loader-10.0.36.jar
+2026-12-13T19:33:55.744590300Z main WARN Advanced terminal features are not available in this environment
+[20:33:56] [main/DEBUG] [ne.ne.fm.lo.mo.lo.RequiredSystemFiles/]: Found NeoForge MANIFEST.MF in jar(C:/Users/Bruker/Desktop/Modding 1.21/Electrodynamics/build/moddev/artifacts/neoforge-21.11.48.jar)
+[20:33:56] [main/INFO] [ne.ne.fm.lo.mo.lo.GameLocator/]: Detected a joined NeoForge and Minecraft configuration. Applying filtering...
+[20:33:56] [main/DEBUG] [ne.ne.fm.lo.mo.ModFileInfo/LOADING]: Found valid mod file neoforge-21.11.48-client-extra-aka-minecraft-resources.jar with {minecraft} mods - versions {1.21.11}
+[20:33:56] [main/DEBUG] [ne.ne.fm.lo.mo.ModFile/LOADING]: Loading mod file C:\Users\Bruker\Desktop\Modding 1.21\Electrodynamics\build\moddev\artifacts\neoforge-21.11.48-client-extra-aka-minecraft-resources.jar with languages [LanguageSpec[languageName=minecraft, acceptedVersions=1]]
+[20:33:56] [main/DEBUG] [ne.ne.fm.lo.mo.ModFileParser/LOADING]: Considering mod file candidate C:\Users\Bruker\Desktop\Modding 1.21\Electrodynamics\build\moddev\artifacts\neoforge-21.11.48.jar
+[20:33:56] [main/DEBUG] [ne.ne.fm.lo.mo.ModFileInfo/LOADING]: Found valid mod file neoforge-21.11.48.jar with {neoforge} mods - versions {21.11.48}
+[20:33:56] [main/DEBUG] [ne.ne.fm.lo.mo.ModFile/LOADING]: Loading mod file C:\Users\Bruker\Desktop\Modding 1.21\Electrodynamics\build\moddev\artifacts\neoforge-21.11.48.jar with languages [LanguageSpec[languageName=javafml, acceptedVersions=[3,]]]
+[20:33:56] [main/DEBUG] [ne.ne.fm.lo.mo.ModFile/LOADING]: Found mixin config MixinConfig[config=neoforge.mixins.json, requiredMods=[], behaviorVersion=null]
+[20:33:56] [main/INFO] [ne.ne.fm.lo.mo.lo.InDevFolderLocator/CORE]: Got mod coordinates electrodynamics%%C:\Users\Bruker\Desktop\Modding 1.21\Electrodynamics\build\classes\java\main;electrodynamics%%C:\Users\Bruker\Desktop\Modding 1.21\Electrodynamics\build\resources\main from env
+[20:33:56] [main/DEBUG] [ne.ne.fm.lo.mo.ModFileParser/LOADING]: Considering mod file candidate C:\Users\Bruker\Desktop\Modding 1.21\Electrodynamics\build\classes\java\main
+[20:33:56] [main/DEBUG] [ne.ne.fm.lo.mo.ModFileInfo/LOADING]: Found valid mod file main with {electrodynamics} mods - versions {1.1.1}
+[20:33:56] [main/DEBUG] [ne.ne.fm.lo.mo.ModFile/LOADING]: Loading mod file C:\Users\Bruker\Desktop\Modding 1.21\Electrodynamics\build\classes\java\main with languages [LanguageSpec[languageName=javafml, acceptedVersions=[4,)]]
+[20:33:56] [main/DEBUG] [ne.ne.fm.lo.mo.ModFile/LOADING]: Found mixin config MixinConfig[config=electrodynamics.mixins.json, requiredMods=[], behaviorVersion=null]
+[20:33:56] [main/DEBUG] [ne.ne.fm.lo.mo.ModDiscoverer/]: Skipping C:\Users\Bruker\Desktop\Modding 1.21\Electrodynamics\build\moddev\artifacts\neoforge-21.11.48.jar because it was already located earlier
+[20:33:56] [main/DEBUG] [ne.ne.fm.lo.mo.ModFileParser/LOADING]: Considering mod file candidate C:\Users\Bruker\.m2\repository\voltaic\Voltaic\1.21.11-1.2.4\Voltaic-1.21.11-1.2.4.jar
+[20:33:56] [main/DEBUG] [ne.ne.fm.lo.mo.ModFileInfo/LOADING]: Found valid mod file Voltaic-1.21.11-1.2.4.jar with {voltaic} mods - versions {1.2.4}
+[20:33:56] [main/DEBUG] [ne.ne.fm.lo.mo.ModFile/LOADING]: Loading mod file C:\Users\Bruker\.m2\repository\voltaic\Voltaic\1.21.11-1.2.4\Voltaic-1.21.11-1.2.4.jar with languages [LanguageSpec[languageName=javafml, acceptedVersions=[4,)]]
+[20:33:56] [main/DEBUG] [ne.ne.fm.lo.mo.ModFileParser/LOADING]: Considering mod file candidate C:\Users\Bruker\.gradle\caches\modules-2\files-2.1\mezz.jei\jei-1.21.11-neoforge\27.55.0.122\2e36b41bd0518eeea18e5c3ad33090512065eb56\jei-1.21.11-neoforge-27.55.0.122.jar
+[20:33:56] [main/DEBUG] [ne.ne.fm.lo.mo.ModFileInfo/LOADING]: Found valid mod file jei-1.21.11-neoforge-27.55.0.122.jar with {jei} mods - versions {27.55.0.122}
+[20:33:56] [main/DEBUG] [ne.ne.fm.lo.mo.ModFile/LOADING]: Loading mod file C:\Users\Bruker\.gradle\caches\modules-2\files-2.1\mezz.jei\jei-1.21.11-neoforge\27.55.0.122\2e36b41bd0518eeea18e5c3ad33090512065eb56\jei-1.21.11-neoforge-27.55.0.122.jar with languages [LanguageSpec[languageName=javafml, acceptedVersions=[4,)]]
+[20:33:56] [main/DEBUG] [ne.ne.fm.lo.mo.ModFile/LOADING]: Found mixin config MixinConfig[config=jei.neoforge.mixins.json, requiredMods=[], behaviorVersion=null]
+[20:33:56] [main/DEBUG] [ne.ne.fm.lo.mo.ModFileParser/LOADING]: Considering mod file candidate C:\Users\Bruker\.gradle\caches\modules-2\files-2.1\net.mezzdev.config\mezz_config-1.21.11-neoforge\0.7.1\8104c8a068d78598a8df58582597602c682bc3e2\mezz_config-1.21.11-neoforge-0.7.1.jar
+[20:33:56] [main/DEBUG] [ne.ne.fm.lo.mo.ModFileInfo/LOADING]: Found valid mod file mezz_config-1.21.11-neoforge-0.7.1.jar with {mezz_config} mods - versions {0.7.1}
+[20:33:56] [main/DEBUG] [ne.ne.fm.lo.mo.ModFile/LOADING]: Loading mod file C:\Users\Bruker\.gradle\caches\modules-2\files-2.1\net.mezzdev.config\mezz_config-1.21.11-neoforge\0.7.1\8104c8a068d78598a8df58582597602c682bc3e2\mezz_config-1.21.11-neoforge-0.7.1.jar with languages [LanguageSpec[languageName=javafml, acceptedVersions=[4,)]]
+[20:33:56] [main/DEBUG] [ne.ne.fm.lo.mo.ModFile/LOADING]: Loading mod file C:\Users\Bruker\Desktop\Modding 1.21\Electrodynamics\run\.cache\jij\9822e773bd9f42d36ed53ea3d67486207291747a7bfacc29beeb92040721bc9b\mixinextras-neoforge-0.5.3.jar with languages []
+[20:33:56] [main/DEBUG] [ne.ne.fm.lo.mo.ModFile/LOADING]: Loading mod file C:\Users\Bruker\Desktop\Modding 1.21\Electrodynamics\run\.cache\jij\54bb3c61f37ced77ba30dc02ca5b2f71ced259612101a8b1325855cff9d9755c\net.neoforged.neoforge-coremods-21.11.48.jar with languages []
+[20:33:56] [main/INFO] [ne.ne.fm.lo.mo.lo.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[20:33:56] [main/INFO] [ne.ne.fm.lo.mo.ModDiscoverer/]: 
+     Mod List:
+		Name Version (Mod Id)
+
+		Electrodynamics 1.1.1 (electrodynamics)
+		Just Enough Items 27.55.0.122 (jei)
+		MezzConfig 0.7.1 (mezz_config)
+		Minecraft 1.21.11 (minecraft)
+		NeoForge 21.11.48 (neoforge)
+		Voltaic 1.2.4 (voltaic)
+[20:33:56] [main/DEBUG] [ne.ne.fm.lo.ModSorter/]: Configured system mods: [minecraft, neoforge]
+[20:33:56] [main/DEBUG] [ne.ne.fm.lo.ModSorter/]: Found system mod: minecraft
+[20:33:56] [main/DEBUG] [ne.ne.fm.lo.ModSorter/]: Found system mod: neoforge
+[20:33:56] [main/DEBUG] [ne.ne.fm.lo.ModSorter/LOADING]: Found 7 mod requirements (6 mandatory, 1 optional)
+[20:33:56] [main/DEBUG] [ne.ne.fm.lo.ModSorter/LOADING]: Found 0 mod requirements missing (0 mandatory, 0 optional)
+[20:33:56] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/C:/Users/Bruker/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.16.5+mixin.0.8.7/80fc3a9f592673cea87f4cd702f87991c6c9fe4d/sponge-mixin-0.16.5+mixin.0.8.7.jar Service=FML Env=CLIENT
+[20:33:56] [main/DEBUG] [mixin/]: Initialising Mixin Platform Manager
+[20:33:56] [main/DEBUG] [mixin/]: Adding mixin platform agents for container ContainerHandleVirtual(fml:18c85)
+[20:33:56] [main/DEBUG] [mixin/]: Instancing new MixinPlatformAgentDefault for ContainerHandleVirtual(fml:18c85)
+[20:33:56] [main/DEBUG] [mixin/]: MixinPlatformAgentDefault accepted container ContainerHandleVirtual(fml:18c85)
+[20:33:56] [main/DEBUG] [mixin/]: Instancing new MixinPlatformAgentDefault for ContainerHandleVirtual(fml:18c85)
+[20:33:56] [main/DEBUG] [mixin/]: MixinPlatformAgentDefault accepted container ContainerHandleVirtual(fml:18c85)
+[20:33:56] [main/DEBUG] [mixin/]: Processing prepare() for PlatformAgent[MixinPlatformAgentDefault:ContainerHandleVirtual(fml:18c85)]
+[20:33:56] [main/DEBUG] [mixin/]: Processing prepare() for PlatformAgent[MixinPlatformAgentDefault:ContainerHandleVirtual(fml:18c85)]
+[20:33:56] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Loading FML Plugins:
+[20:33:56] [main/INFO] [ne.ne.fm.lo.FMLLoader/]:  - C:/Users/Bruker/Desktop/Modding 1.21/Electrodynamics/build/moddev/artifacts/neoforge-21.11.48.jar > net.neoforged.neoforge-coremods-21.11.48.jar
+[20:33:56] [main/DEBUG] [ne.ne.fm.ut.ServiceLoaderUtil/CORE]: Found 2 implementations of IModLanguageLoader:
+[20:33:56] [main/DEBUG] [ne.ne.fm.ut.ServiceLoaderUtil/CORE]: 	net.neoforged.fml.javafmlmod.FMLJavaModLanguageProvider from C:/Users/Bruker/.gradle/caches/modules-2/files-2.1/net.neoforged.fancymodloader/loader/10.0.36/f72ab4d3e755fe736829883d90430a281527aca/loader-10.0.36.jar
+[20:33:56] [main/DEBUG] [ne.ne.fm.ut.ServiceLoaderUtil/CORE]: 	net.neoforged.fml.mclanguageprovider.MinecraftModLanguageProvider from C:/Users/Bruker/.gradle/caches/modules-2/files-2.1/net.neoforged.fancymodloader/loader/10.0.36/f72ab4d3e755fe736829883d90430a281527aca/loader-10.0.36.jar
+[20:33:56] [main/DEBUG] [ne.ne.fm.lo.LanguageProviderLoader/CORE]: Found language provider javafml, version 10.0
+[20:33:56] [main/DEBUG] [ne.ne.fm.lo.LanguageProviderLoader/CORE]: Found language provider minecraft, version 10.0
+[20:33:56] [main/DEBUG] [ne.ne.fm.lo.FMLLoader/]: Adding Access Transformer META-INF/accesstransformer.cfg in jar(C:/Users/Bruker/.m2/repository/voltaic/Voltaic/1.21.11-1.2.4/Voltaic-1.21.11-1.2.4.jar)
+[20:33:56] [main/DEBUG] [ne.ne.fm.lo.FMLLoader/]: Adding Access Transformer META-INF/accesstransformer.cfg in composite(filtered(jar(C:/Users/Bruker/Desktop/Modding 1.21/Electrodynamics/build/moddev/artifacts/neoforge-21.11.48.jar)))
+[20:33:56] [main/DEBUG] [ne.ne.fm.lo.FMLLoader/]: Adding Access Transformer META-INF/accesstransformergenerated.cfg in composite(filtered(jar(C:/Users/Bruker/Desktop/Modding 1.21/Electrodynamics/build/moddev/artifacts/neoforge-21.11.48.jar)))
+[20:33:56] [main/DEBUG] [ne.ne.fm.lo.FMLLoader/]: Adding Access Transformer META-INF/accesstransformer.cfg in composite(folder(C:/Users/Bruker/Desktop/Modding 1.21/Electrodynamics/build/classes/java/main), folder(C:/Users/Bruker/Desktop/Modding 1.21/Electrodynamics/build/resources/main))
+[20:33:56] [main/DEBUG] [ne.ne.fm.lo.FMLLoader/]: Adding Access Transformer META-INF/accesstransformer.cfg in jar(C:/Users/Bruker/.gradle/caches/modules-2/files-2.1/mezz.jei/jei-1.21.11-neoforge/27.55.0.122/2e36b41bd0518eeea18e5c3ad33090512065eb56/jei-1.21.11-neoforge-27.55.0.122.jar)
+[20:33:56] [main/DEBUG] [ne.ne.fm.ut.ServiceLoaderUtil/CORE]: Found 4 implementations of ClassProcessor:
+[20:33:56] [main/DEBUG] [ne.ne.fm.ut.ServiceLoaderUtil/CORE]: 	[built-in] net.neoforged.fml.common.asm.AccessTransformerService from C:/Users/Bruker/.gradle/caches/modules-2/files-2.1/net.neoforged.fancymodloader/loader/10.0.36/f72ab4d3e755fe736829883d90430a281527aca/loader-10.0.36.jar
+[20:33:56] [main/DEBUG] [ne.ne.fm.ut.ServiceLoaderUtil/CORE]: 	[built-in] net.neoforged.fml.common.asm.enumextension.RuntimeEnumExtender from C:/Users/Bruker/.gradle/caches/modules-2/files-2.1/net.neoforged.fancymodloader/loader/10.0.36/f72ab4d3e755fe736829883d90430a281527aca/loader-10.0.36.jar
+[20:33:56] [main/DEBUG] [ne.ne.fm.ut.ServiceLoaderUtil/CORE]: 	[built-in] net.neoforged.fml.common.asm.SimpleProcessorsGroup from C:/Users/Bruker/.gradle/caches/modules-2/files-2.1/net.neoforged.fancymodloader/loader/10.0.36/f72ab4d3e755fe736829883d90430a281527aca/loader-10.0.36.jar
+[20:33:56] [main/DEBUG] [ne.ne.fm.ut.ServiceLoaderUtil/CORE]: 	[built-in] net.neoforged.fml.loading.mixin.FMLMixinClassProcessor from C:/Users/Bruker/.gradle/caches/modules-2/files-2.1/net.neoforged.fancymodloader/loader/10.0.36/f72ab4d3e755fe736829883d90430a281527aca/loader-10.0.36.jar
+[20:33:56] [main/DEBUG] [ne.ne.fm.ut.ServiceLoaderUtil/CORE]: Found 1 implementations of ClassProcessorProvider:
+[20:33:56] [main/DEBUG] [ne.ne.fm.ut.ServiceLoaderUtil/CORE]: 	net.neoforged.neoforge.coremods.NeoForgeCoreMod from C:/Users/Bruker/Desktop/Modding 1.21/Electrodynamics/build/moddev/artifacts/neoforge-21.11.48.jar > net.neoforged.neoforge-coremods-21.11.48.jar
+[20:33:56] [main/DEBUG] [ne.ne.fm.lo.FMLLoader/]: Masking classpath elements: [C:/Users/Bruker/.gradle/caches/modules-2/files-2.1/net.mezzdev.config/mezz_config-1.21.11-neoforge/0.7.1/8104c8a068d78598a8df58582597602c682bc3e2/mezz_config-1.21.11-neoforge-0.7.1.jar, C:/Users/Bruker/.gradle/caches/modules-2/files-2.1/mezz.jei/jei-1.21.11-neoforge/27.55.0.122/2e36b41bd0518eeea18e5c3ad33090512065eb56/jei-1.21.11-neoforge-27.55.0.122.jar, C:/Users/Bruker/Desktop/Modding 1.21/Electrodynamics/build/resources/main, C:/Users/Bruker/.m2/repository/voltaic/Voltaic/1.21.11-1.2.4/Voltaic-1.21.11-1.2.4.jar, C:/Users/Bruker/Desktop/Modding 1.21/Electrodynamics/build/moddev/artifacts/neoforge-21.11.48.jar, C:/Users/Bruker/Desktop/Modding 1.21/Electrodynamics/build/moddev/artifacts/neoforge-21.11.48-client-extra-aka-minecraft-resources.jar, C:/Users/Bruker/Desktop/Modding 1.21/Electrodynamics/build/classes/java/main]
+[20:33:56] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Building game content classloader:
+ - electrodynamics (composite(folder(C:/Users/Bruker/Desktop/Modding 1.21/Electrodynamics/build/classes/java/main), folder(C:/Users/Bruker/Desktop/Modding 1.21/Electrodynamics/build/resources/main)))
+ - jei (jar(C:/Users/Bruker/.gradle/caches/modules-2/files-2.1/mezz.jei/jei-1.21.11-neoforge/27.55.0.122/2e36b41bd0518eeea18e5c3ad33090512065eb56/jei-1.21.11-neoforge-27.55.0.122.jar))
+ - mezz_config (jar(C:/Users/Bruker/.gradle/caches/modules-2/files-2.1/net.mezzdev.config/mezz_config-1.21.11-neoforge/0.7.1/8104c8a068d78598a8df58582597602c682bc3e2/mezz_config-1.21.11-neoforge-0.7.1.jar))
+ - minecraft (composite(jar(C:/Users/Bruker/Desktop/Modding 1.21/Electrodynamics/build/moddev/artifacts/neoforge-21.11.48-client-extra-aka-minecraft-resources.jar), filtered(jar(C:/Users/Bruker/Desktop/Modding 1.21/Electrodynamics/build/moddev/artifacts/neoforge-21.11.48.jar))))
+ - mixinextras.neoforge (jar(C:/Users/Bruker/Desktop/Modding 1.21/Electrodynamics/build/moddev/artifacts/neoforge-21.11.48.jar > mixinextras-neoforge-0.5.3.jar))
+ - neoforge (composite(filtered(jar(C:/Users/Bruker/Desktop/Modding 1.21/Electrodynamics/build/moddev/artifacts/neoforge-21.11.48.jar))))
+ - net.neoforged.fml.generated (empty(VirtualJar/net.neoforged.fml.generated))
+ - voltaic (jar(C:/Users/Bruker/.m2/repository/voltaic/Voltaic/1.21.11-1.2.4/Voltaic-1.21.11-1.2.4.jar))
+[20:33:56] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Built game content classloader in 25ms
+[20:33:56] [main/DEBUG] [mixin/]: Compatibility level JAVA_17 specified by electrodynamics.mixins.json is lower than the default level supported by the current mixin service (JAVA_21).
+[20:33:56] [main/DEBUG] [mixin/]: Compatibility level JAVA_17 specified by electrodynamics.mixins.json is higher than the maximum level supported by this version of mixin (JAVA_13).
+[20:33:56] [main/DEBUG] [mixin/]: Processing launch tasks for PlatformAgent[MixinPlatformAgentDefault:ContainerHandleVirtual(fml:18c85)]
+[20:33:56] [main/DEBUG] [mixin/]: Processing launch tasks for PlatformAgent[MixinPlatformAgentDefault:ContainerHandleVirtual(fml:18c85)]
+[20:33:56] [main/DEBUG] [mixin/]: Adding agents for Mixin Container composite(filtered(jar(C:/Users/Bruker/Desktop/Modding 1.21/Electrodynamics/build/moddev/artifacts/neoforge-21.11.48.jar))) > jar(C:/Users/Bruker/Desktop/Modding 1.21/Electrodynamics/build/moddev/artifacts/neoforge-21.11.48.jar > net.neoforged.neoforge-coremods-21.11.48.jar)
+[20:33:56] [main/DEBUG] [mixin/]: Adding mixin platform agents for container composite(filtered(jar(C:/Users/Bruker/Desktop/Modding 1.21/Electrodynamics/build/moddev/artifacts/neoforge-21.11.48.jar))) > jar(C:/Users/Bruker/Desktop/Modding 1.21/Electrodynamics/build/moddev/artifacts/neoforge-21.11.48.jar > net.neoforged.neoforge-coremods-21.11.48.jar)
+[20:33:56] [main/DEBUG] [mixin/]: Instancing new MixinPlatformAgentDefault for composite(filtered(jar(C:/Users/Bruker/Desktop/Modding 1.21/Electrodynamics/build/moddev/artifacts/neoforge-21.11.48.jar))) > jar(C:/Users/Bruker/Desktop/Modding 1.21/Electrodynamics/build/moddev/artifacts/neoforge-21.11.48.jar > net.neoforged.neoforge-coremods-21.11.48.jar)
+[20:33:56] [main/DEBUG] [mixin/]: MixinPlatformAgentDefault accepted container composite(filtered(jar(C:/Users/Bruker/Desktop/Modding 1.21/Electrodynamics/build/moddev/artifacts/neoforge-21.11.48.jar))) > jar(C:/Users/Bruker/Desktop/Modding 1.21/Electrodynamics/build/moddev/artifacts/neoforge-21.11.48.jar > net.neoforged.neoforge-coremods-21.11.48.jar)
+[20:33:56] [main/DEBUG] [mixin/]: Instancing new MixinPlatformAgentDefault for composite(filtered(jar(C:/Users/Bruker/Desktop/Modding 1.21/Electrodynamics/build/moddev/artifacts/neoforge-21.11.48.jar))) > jar(C:/Users/Bruker/Desktop/Modding 1.21/Electrodynamics/build/moddev/artifacts/neoforge-21.11.48.jar > net.neoforged.neoforge-coremods-21.11.48.jar)
+[20:33:56] [main/DEBUG] [mixin/]: MixinPlatformAgentDefault accepted container composite(filtered(jar(C:/Users/Bruker/Desktop/Modding 1.21/Electrodynamics/build/moddev/artifacts/neoforge-21.11.48.jar))) > jar(C:/Users/Bruker/Desktop/Modding 1.21/Electrodynamics/build/moddev/artifacts/neoforge-21.11.48.jar > net.neoforged.neoforge-coremods-21.11.48.jar)
+[20:33:56] [main/DEBUG] [mixin/]: Processing prepare() for PlatformAgent[MixinPlatformAgentDefault:composite(filtered(jar(C:/Users/Bruker/Desktop/Modding 1.21/Electrodynamics/build/moddev/artifacts/neoforge-21.11.48.jar))) > jar(C:/Users/Bruker/Desktop/Modding 1.21/Electrodynamics/build/moddev/artifacts/neoforge-21.11.48.jar > net.neoforged.neoforge-coremods-21.11.48.jar)]
+[20:33:56] [main/DEBUG] [mixin/]: Processing prepare() for PlatformAgent[MixinPlatformAgentDefault:composite(filtered(jar(C:/Users/Bruker/Desktop/Modding 1.21/Electrodynamics/build/moddev/artifacts/neoforge-21.11.48.jar))) > jar(C:/Users/Bruker/Desktop/Modding 1.21/Electrodynamics/build/moddev/artifacts/neoforge-21.11.48.jar > net.neoforged.neoforge-coremods-21.11.48.jar)]
+[20:33:56] [main/DEBUG] [mixin/]: Adding agents for Mixin Container composite(filtered(jar(C:/Users/Bruker/Desktop/Modding 1.21/Electrodynamics/build/moddev/artifacts/neoforge-21.11.48.jar))) > jar(C:/Users/Bruker/Desktop/Modding 1.21/Electrodynamics/build/moddev/artifacts/neoforge-21.11.48.jar > mixinextras-neoforge-0.5.3.jar)
+[20:33:56] [main/DEBUG] [mixin/]: Adding mixin platform agents for container composite(filtered(jar(C:/Users/Bruker/Desktop/Modding 1.21/Electrodynamics/build/moddev/artifacts/neoforge-21.11.48.jar))) > jar(C:/Users/Bruker/Desktop/Modding 1.21/Electrodynamics/build/moddev/artifacts/neoforge-21.11.48.jar > mixinextras-neoforge-0.5.3.jar)
+[20:33:56] [main/DEBUG] [mixin/]: Instancing new MixinPlatformAgentDefault for composite(filtered(jar(C:/Users/Bruker/Desktop/Modding 1.21/Electrodynamics/build/moddev/artifacts/neoforge-21.11.48.jar))) > jar(C:/Users/Bruker/Desktop/Modding 1.21/Electrodynamics/build/moddev/artifacts/neoforge-21.11.48.jar > mixinextras-neoforge-0.5.3.jar)
+[20:33:56] [main/DEBUG] [mixin/]: MixinPlatformAgentDefault accepted container composite(filtered(jar(C:/Users/Bruker/Desktop/Modding 1.21/Electrodynamics/build/moddev/artifacts/neoforge-21.11.48.jar))) > jar(C:/Users/Bruker/Desktop/Modding 1.21/Electrodynamics/build/moddev/artifacts/neoforge-21.11.48.jar > mixinextras-neoforge-0.5.3.jar)
+[20:33:56] [main/DEBUG] [mixin/]: Instancing new MixinPlatformAgentDefault for composite(filtered(jar(C:/Users/Bruker/Desktop/Modding 1.21/Electrodynamics/build/moddev/artifacts/neoforge-21.11.48.jar))) > jar(C:/Users/Bruker/Desktop/Modding 1.21/Electrodynamics/build/moddev/artifacts/neoforge-21.11.48.jar > mixinextras-neoforge-0.5.3.jar)
+[20:33:56] [main/DEBUG] [mixin/]: MixinPlatformAgentDefault accepted container composite(filtered(jar(C:/Users/Bruker/Desktop/Modding 1.21/Electrodynamics/build/moddev/artifacts/neoforge-21.11.48.jar))) > jar(C:/Users/Bruker/Desktop/Modding 1.21/Electrodynamics/build/moddev/artifacts/neoforge-21.11.48.jar > mixinextras-neoforge-0.5.3.jar)
+[20:33:56] [main/DEBUG] [mixin/]: Processing prepare() for PlatformAgent[MixinPlatformAgentDefault:composite(filtered(jar(C:/Users/Bruker/Desktop/Modding 1.21/Electrodynamics/build/moddev/artifacts/neoforge-21.11.48.jar))) > jar(C:/Users/Bruker/Desktop/Modding 1.21/Electrodynamics/build/moddev/artifacts/neoforge-21.11.48.jar > mixinextras-neoforge-0.5.3.jar)]
+[20:33:56] [main/DEBUG] [mixin/]: Registering mixin config: mixinextras.init.mixins.json source=composite(filtered(jar(C:/Users/Bruker/Desktop/Modding 1.21/Electrodynamics/build/moddev/artifacts/neoforge-21.11.48.jar))) > jar(C:/Users/Bruker/Desktop/Modding 1.21/Electrodynamics/build/moddev/artifacts/neoforge-21.11.48.jar > mixinextras-neoforge-0.5.3.jar)
+[20:33:56] [main/DEBUG] [mixin/]: Processing prepare() for PlatformAgent[MixinPlatformAgentDefault:composite(filtered(jar(C:/Users/Bruker/Desktop/Modding 1.21/Electrodynamics/build/moddev/artifacts/neoforge-21.11.48.jar))) > jar(C:/Users/Bruker/Desktop/Modding 1.21/Electrodynamics/build/moddev/artifacts/neoforge-21.11.48.jar > mixinextras-neoforge-0.5.3.jar)]
+[20:33:56] [main/DEBUG] [mixin/]: Registering mixin config: mixinextras.init.mixins.json source=composite(filtered(jar(C:/Users/Bruker/Desktop/Modding 1.21/Electrodynamics/build/moddev/artifacts/neoforge-21.11.48.jar))) > jar(C:/Users/Bruker/Desktop/Modding 1.21/Electrodynamics/build/moddev/artifacts/neoforge-21.11.48.jar > mixinextras-neoforge-0.5.3.jar)
+[20:33:56] [main/DEBUG] [mixin/]: inject() running with 3 agents
+[20:33:56] [main/DEBUG] [mixin/]: Processing inject() for PlatformAgent[MixinPlatformAgentDefault:ContainerHandleVirtual(fml:18c85)]
+[20:33:56] [main/DEBUG] [mixin/]: Processing inject() for PlatformAgent[MixinPlatformAgentDefault:ContainerHandleVirtual(fml:18c85)]
+[20:33:56] [main/DEBUG] [mixin/]: Processing inject() for PlatformAgent[MixinPlatformAgentDefault:composite(filtered(jar(C:/Users/Bruker/Desktop/Modding 1.21/Electrodynamics/build/moddev/artifacts/neoforge-21.11.48.jar))) > jar(C:/Users/Bruker/Desktop/Modding 1.21/Electrodynamics/build/moddev/artifacts/neoforge-21.11.48.jar > net.neoforged.neoforge-coremods-21.11.48.jar)]
+[20:33:56] [main/DEBUG] [mixin/]: Processing inject() for PlatformAgent[MixinPlatformAgentDefault:composite(filtered(jar(C:/Users/Bruker/Desktop/Modding 1.21/Electrodynamics/build/moddev/artifacts/neoforge-21.11.48.jar))) > jar(C:/Users/Bruker/Desktop/Modding 1.21/Electrodynamics/build/moddev/artifacts/neoforge-21.11.48.jar > net.neoforged.neoforge-coremods-21.11.48.jar)]
+[20:33:56] [main/DEBUG] [mixin/]: Processing inject() for PlatformAgent[MixinPlatformAgentDefault:composite(filtered(jar(C:/Users/Bruker/Desktop/Modding 1.21/Electrodynamics/build/moddev/artifacts/neoforge-21.11.48.jar))) > jar(C:/Users/Bruker/Desktop/Modding 1.21/Electrodynamics/build/moddev/artifacts/neoforge-21.11.48.jar > mixinextras-neoforge-0.5.3.jar)]
+[20:33:56] [main/DEBUG] [mixin/]: Processing inject() for PlatformAgent[MixinPlatformAgentDefault:composite(filtered(jar(C:/Users/Bruker/Desktop/Modding 1.21/Electrodynamics/build/moddev/artifacts/neoforge-21.11.48.jar))) > jar(C:/Users/Bruker/Desktop/Modding 1.21/Electrodynamics/build/moddev/artifacts/neoforge-21.11.48.jar > mixinextras-neoforge-0.5.3.jar)]
+[20:33:56] [main/DEBUG] [mixin/]: Preparing mixins for MixinEnvironment[DEFAULT]
+[20:33:56] [main/DEBUG] [mixin/]: Selecting config neoforge.mixins.json
+[20:33:56] [main/DEBUG] [mixin/]: Selecting config electrodynamics.mixins.json
+[20:33:56] [main/WARN] [mixin/]: Reference map 'electrodynamics.refmap.json' for electrodynamics.mixins.json could not be read. If this is a development environment you can ignore this message
+[20:33:56] [main/DEBUG] [mixin/]: Selecting config jei.neoforge.mixins.json
+[20:33:56] [main/DEBUG] [mixin/]: Selecting config mixinextras.init.mixins.json
+[20:33:56] [main/DEBUG] [MixinExtras|Service/]: com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.3) is taking over from null
+[20:33:57] [main/DEBUG] [mixin/]: Registering new injector for @Inject with org.spongepowered.asm.mixin.injection.struct.CallbackInjectionInfo
+[20:33:57] [main/DEBUG] [mixin/]: Registering new injector for @ModifyArg with org.spongepowered.asm.mixin.injection.struct.ModifyArgInjectionInfo
+[20:33:57] [main/DEBUG] [mixin/]: Registering new injector for @ModifyArgs with org.spongepowered.asm.mixin.injection.struct.ModifyArgsInjectionInfo
+[20:33:57] [main/DEBUG] [mixin/]: Registering new injector for @Redirect with org.spongepowered.asm.mixin.injection.struct.RedirectInjectionInfo
+[20:33:57] [main/DEBUG] [mixin/]: Registering new injector for @ModifyVariable with org.spongepowered.asm.mixin.injection.struct.ModifyVariableInjectionInfo
+[20:33:57] [main/DEBUG] [mixin/]: Registering new injector for @ModifyConstant with org.spongepowered.asm.mixin.injection.struct.ModifyConstantInjectionInfo
+[20:33:57] [main/DEBUG] [mixin/]: Preparing neoforge.mixins.json (2)
+[20:33:57] [main/DEBUG] [mixin/]: Preparing electrodynamics.mixins.json (1)
+[20:33:57] [main/DEBUG] [mixin/]: Preparing jei.neoforge.mixins.json (1)
+[20:33:57] [main/DEBUG] [mixin/]: Preparing mixinextras.init.mixins.json (0)
+[20:33:57] [main/DEBUG] [io.ne.ut.in.lo.InternalLoggerFactory/]: Using SLF4J as the default logging framework
+[20:33:57] [main/DEBUG] [io.ne.ut.ResourceLeakDetector/]: -Dio.netty.leakDetection.level: simple
+[20:33:57] [main/DEBUG] [io.ne.ut.ResourceLeakDetector/]: -Dio.netty.leakDetection.targetRecords: 4
+[20:33:57] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.3).
+[20:33:57] [main/DEBUG] [mixin/]: Registering new injector for @SugarWrapper with com.llamalad7.mixinextras.sugar.impl.SugarWrapperInjectionInfo
+[20:33:57] [main/DEBUG] [mixin/]: Registering new injector for @FactoryRedirectWrapper with com.llamalad7.mixinextras.wrapper.factory.FactoryRedirectWrapperInjectionInfo
+[20:33:57] [main/DEBUG] [mixin/]: Registering new injector for @ExpressionInjectorWrapper with com.llamalad7.mixinextras.expression.impl.wrapper.ExpressionInjectorWrapperInjectionInfo
+[20:33:57] [main/DEBUG] [mixin/]: Mixing MappedRegistryAccessor from neoforge.mixins.json into net.minecraft.core.MappedRegistry
+[20:33:58] [main/DEBUG] [mixin/]: Mixing BlockEntityTypeAccessor from neoforge.mixins.json into net.minecraft.world.level.block.entity.BlockEntityType
+[20:34:00] [main/DEBUG] [mixin/]: Mixing MixinLakeFeature from electrodynamics.mixins.json into net.minecraft.world.level.levelgen.feature.LakeFeature
+[20:34:00] [main/DEBUG] [mixin/]: electrodynamics.mixins.json:MixinLakeFeature from mod electrodynamics: Class version 65 required is higher than the class version supported by the current version of Mixin (JAVA_17 supports class version 61)
+[20:34:00] [main/DEBUG] [mixin/]: electrodynamics.mixins.json:MixinLakeFeature from mod electrodynamics->@Inject::spawnSulfurInlakes(Lnet/minecraft/world/level/levelgen/feature/FeaturePlaceContext;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/WorldGenLevel;Lnet/minecraft/util/RandomSource;Lnet/minecraft/world/level/levelgen/feature/LakeFeature$Configuration;[ZILnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;III)V doesn't use it's CallbackInfoReturnable
+[20:34:00] [main/DEBUG] [mixin/]: electrodynamics.mixins.json:MixinLakeFeature from mod electrodynamics->@Inject::spawnSulfurInlakes(Lnet/minecraft/world/level/levelgen/feature/FeaturePlaceContext;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/WorldGenLevel;Lnet/minecraft/util/RandomSource;Lnet/minecraft/world/level/levelgen/feature/LakeFeature$Configuration;[ZILnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;III)V has 0 override(s) in child classes
+[20:34:00] [main/DEBUG] [mixin/]: electrodynamics.mixins.json:MixinLakeFeature from mod electrodynamics->@Inject::spawnSulfurInlakes(Lnet/minecraft/world/level/levelgen/feature/FeaturePlaceContext;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/WorldGenLevel;Lnet/minecraft/util/RandomSource;Lnet/minecraft/world/level/levelgen/feature/LakeFeature$Configuration;[ZILnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;III)V won't be passed a CallbackInfoReturnable as a result
+[20:34:01] [main/INFO] [ne.ne.ne.da.lo.DatagenModLoader/]: Initializing Data Gatherer for mods [electrodynamics]
+[20:34:01] [main/DEBUG] [ne.ne.fm.ModWorkManager/LOADING]: Using 10 threads for parallel mod-loading
+[20:34:01] [main/DEBUG] [ne.ne.fm.ja.FMLModContainer/LOADING]: Creating FMLModContainer instance for voltaic with entrypoints [voltaic.Voltaic]
+[20:34:01] [main/DEBUG] [ne.ne.fm.ja.FMLModContainer/LOADING]: Creating FMLModContainer instance for mezz_config with entrypoints [net.mezzdev.config.neoforge.ConfigNeoForge]
+[20:34:01] [main/DEBUG] [ne.ne.fm.ja.FMLModContainer/LOADING]: Creating FMLModContainer instance for neoforge with entrypoints [net.neoforged.neoforge.common.NeoForgeMod, net.neoforged.neoforge.common.OnlyInWarningsHandler, net.neoforged.neoforge.client.ClientNeoForgeMod]
+[20:34:01] [main/DEBUG] [ne.ne.fm.ja.FMLModContainer/LOADING]: Creating FMLModContainer instance for electrodynamics with entrypoints [electrodynamics.Electrodynamics]
+[20:34:01] [main/DEBUG] [ne.ne.fm.ja.FMLModContainer/LOADING]: Creating FMLModContainer instance for jei with entrypoints [mezz.jei.neoforge.JustEnoughItems]
+[20:34:01] [modloading-worker-0/INFO] [ne.ne.ne.co.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 21.11.48, for MC 1.21.11
+[20:34:01] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Attempting to inject @EventBusSubscriber classes into the eventbus for mezz_config
+[20:34:01] [modloading-worker-0/DEBUG] [ne.ne.fm.co.ConfigTracker/CONFIG]: Config file electrodynamics-common.toml for electrodynamics tracking
+[20:34:01] [modloading-worker-0/DEBUG] [mixin/]: Mixing ScreenMixin from jei.neoforge.mixins.json into net.minecraft.client.gui.screens.Screen
+[20:34:01] [modloading-worker-0/DEBUG] [mixin/]: jei.neoforge.mixins.json:ScreenMixin from mod jei->@Inject::drawForeground(Lnet/minecraft/client/gui/GuiGraphics;IIFLorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V doesn't use it's CallbackInfo
+[20:34:01] [modloading-worker-0/DEBUG] [mixin/]: jei.neoforge.mixins.json:ScreenMixin from mod jei->@Inject::drawForeground(Lnet/minecraft/client/gui/GuiGraphics;IIFLorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V has 0 override(s) in child classes
+[20:34:01] [modloading-worker-0/DEBUG] [mixin/]: jei.neoforge.mixins.json:ScreenMixin from mod jei->@Inject::drawForeground(Lnet/minecraft/client/gui/GuiGraphics;IIFLorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V won't be passed a CallbackInfo as a result
+[20:34:01] [modloading-worker-0/DEBUG] [ne.ne.fm.co.ConfigTracker/CONFIG]: Config file neoforge-server.toml for neoforge tracking
+[20:34:01] [modloading-worker-0/DEBUG] [ne.ne.fm.co.ConfigTracker/CONFIG]: Config file neoforge-common.toml for neoforge tracking
+[20:34:01] [modloading-worker-0/DEBUG] [ne.ne.fm.co.ConfigTracker/CONFIG]: Config file voltaic-common.toml for voltaic tracking
+[20:34:01] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Attempting to inject @EventBusSubscriber classes into the eventbus for voltaic
+[20:34:01] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Scanning class voltaic.Voltaic for @SubscribeEvent-annotated methods
+[20:34:01] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Subscribing method public static void voltaic.Voltaic.onCommonSetup(net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent) to the event bus of mod voltaic
+[20:34:01] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Subscribing method public static void voltaic.Voltaic.onClientSetup(net.neoforged.fml.event.lifecycle.FMLClientSetupEvent) to the event bus of mod voltaic
+[20:34:01] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Scanning class voltaic.api.multiblock.assemblybased.Multiblock$MultiblockRegistry for @SubscribeEvent-annotated methods
+[20:34:01] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Subscribing method public static void voltaic.api.multiblock.assemblybased.Multiblock$MultiblockRegistry.registerMultiblocks(net.neoforged.neoforge.registries.DataPackRegistryEvent$NewRegistry) to the event bus of mod voltaic
+[20:34:01] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Scanning class voltaic.api.radiation.RadiationEmitterHandler for @SubscribeEvent-annotated methods
+[20:34:01] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Subscribing method public static void voltaic.api.radiation.RadiationEmitterHandler.chunkUnload(net.neoforged.neoforge.event.level.ChunkEvent$Unload) to the game event bus
+[20:34:01] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Subscribing method public static void voltaic.api.radiation.RadiationEmitterHandler.levelUnload(net.neoforged.neoforge.event.level.LevelEvent$Unload) to the game event bus
+[20:34:01] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Subscribing method public static void voltaic.api.radiation.RadiationEmitterHandler.containerScan(net.neoforged.neoforge.event.tick.LevelTickEvent$Post) to the game event bus
+[20:34:01] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Subscribing method public static void voltaic.api.radiation.RadiationEmitterHandler.chunkLoad(net.neoforged.neoforge.event.level.ChunkEvent$Load) to the game event bus
+[20:34:01] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Subscribing method public static void voltaic.api.radiation.RadiationEmitterHandler.frameLeave(net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent) to the game event bus
+[20:34:01] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Subscribing method public static void voltaic.api.radiation.RadiationEmitterHandler.frameTick(net.neoforged.neoforge.event.tick.EntityTickEvent$Post) to the game event bus
+[20:34:01] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Scanning class voltaic.api.radiation.RadiationSystem for @SubscribeEvent-annotated methods
+[20:34:01] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Subscribing method public static void voltaic.api.radiation.RadiationSystem.entityTick(net.neoforged.neoforge.event.tick.EntityTickEvent$Post) to the game event bus
+[20:34:01] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Subscribing method public static void voltaic.api.radiation.RadiationSystem.tickServer(net.neoforged.neoforge.event.tick.LevelTickEvent$Pre) to the game event bus
+[20:34:01] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Scanning class voltaic.client.VoltaicClientEvents for @SubscribeEvent-annotated methods
+[20:34:01] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Subscribing method public static void voltaic.client.VoltaicClientEvents.wipeRenderHashes(net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent$LoggingOut) to the game event bus
+[20:34:01] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Scanning class voltaic.client.VoltaicClientRegister for @SubscribeEvent-annotated methods
+[20:34:01] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Subscribing method public static void voltaic.client.VoltaicClientRegister.registerParticles(net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent) to the event bus of mod voltaic
+[20:34:01] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Subscribing method public static void voltaic.client.VoltaicClientRegister.registerLoaders(net.neoforged.neoforge.client.event.ModelEvent$RegisterLoaders) to the event bus of mod voltaic
+[20:34:01] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Subscribing method public static void voltaic.client.VoltaicClientRegister.registerMenus(net.neoforged.neoforge.client.event.RegisterMenuScreensEvent) to the event bus of mod voltaic
+[20:34:01] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Subscribing method public static void voltaic.client.VoltaicClientRegister.registerClientReloadListeners(net.neoforged.neoforge.client.event.AddClientReloadListenersEvent) to the event bus of mod voltaic
+[20:34:01] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: The mod voltaic uses the @OnlyIn annotation; the runtime member-stripping behaviour of this annotation is no longer present, which may lead to issues if that behaviour was relied upon
+[20:34:01] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Subscribing method public static void voltaic.client.VoltaicClientRegister.registerRenderTypes(net.neoforged.fml.event.lifecycle.FMLClientSetupEvent) to the event bus of mod voltaic
+[20:34:01] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on method voltaic.Voltaic.onClientSetup(Lnet/neoforged/fml/event/lifecycle/FMLClientSetupEvent;)V
+[20:34:01] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on class voltaic.api.screen.IScreenWrapper
+[20:34:01] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Subscribing method public static void voltaic.client.VoltaicClientRegister.onRegisterStandalone(net.neoforged.neoforge.client.event.ModelEvent$RegisterStandalone) to the event bus of mod voltaic
+[20:34:01] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on class voltaic.api.screen.component.FluidTankSupplier
+[20:34:01] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on class voltaic.client.VoltaicClientRegister
+[20:34:01] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on class voltaic.client.particle.GrindedParticle
+[20:34:01] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on class voltaic.client.screen.ScreenDO2OProcessor
+[20:34:01] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on class voltaic.client.screen.ScreenO2OProcessor
+[20:34:01] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Subscribing method public static void voltaic.client.VoltaicClientRegister.cacheCustomTextureAtlases(net.neoforged.neoforge.client.event.TextureAtlasStitchedEvent) to the event bus of mod voltaic
+[20:34:01] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on class voltaic.client.screen.ScreenO2OProcessorDouble
+[20:34:01] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Subscribing method public static void voltaic.client.VoltaicClientRegister.registerBlockStateModels(net.neoforged.neoforge.client.event.RegisterBlockStateModels) to the event bus of mod voltaic
+[20:34:01] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on class voltaic.client.screen.ScreenO2OProcessorTriple
+[20:34:01] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on method voltaic.common.block.BlockCustomGlass.getShadeBrightness(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;)F
+[20:34:01] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on method voltaic.common.block.BlockCustomGlass.skipRendering(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/core/Direction;)Z
+[20:34:01] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on method voltaic.common.block.BlockMultiSubnode.getShadeBrightness(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;)F
+[20:34:01] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Scanning class voltaic.client.event.RadiationTooltipHandler for @SubscribeEvent-annotated methods
+[20:34:01] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on method voltaic.common.block.BlockMultiSubnode.skipRendering(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/core/Direction;)Z
+[20:34:01] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on class voltaic.prefab.screen.GenericScreen
+[20:34:01] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on class voltaic.prefab.screen.component.editbox.ScreenComponentEditBox
+[20:34:01] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on class voltaic.prefab.screen.component.types.ScreenComponentProgress
+[20:34:01] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on class voltaic.prefab.screen.component.types.ScreenComponentSlot
+[20:34:01] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on class voltaic.prefab.screen.component.types.gauges.AbstractScreenComponentGauge
+[20:34:01] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on class voltaic.prefab.screen.component.types.gauges.ScreenComponentFluidGauge
+[20:34:01] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on class voltaic.prefab.screen.component.types.guitab.ScreenComponentElectricInfo
+[20:34:01] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on class voltaic.prefab.screen.component.types.guitab.ScreenComponentTemperature
+[20:34:01] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on class voltaic.prefab.screen.component.utils.AbstractScreenComponentInfo
+[20:34:01] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: The mod electrodynamics uses the @OnlyIn annotation; the runtime member-stripping behaviour of this annotation is no longer present, which may lead to issues if that behaviour was relied upon
+[20:34:01] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Subscribing method public static void voltaic.client.event.RadiationTooltipHandler.renderTooltip(net.neoforged.neoforge.client.event.RenderTooltipEvent$GatherComponents) to the game event bus
+[20:34:01] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on class electrodynamics.client.ClientRecipeMapCache
+[20:34:01] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on class electrodynamics.client.ElectrodynamicsClientRegister
+[20:34:01] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on class electrodynamics.client.render.entity.RenderMetalRod
+[20:34:01] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on class electrodynamics.client.screen.tile.ScreenBatteryBox
+[20:34:01] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Scanning class voltaic.client.render.cape.CapeRenderer for @SubscribeEvent-annotated methods
+[20:34:01] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on class electrodynamics.client.screen.tile.ScreenChemicalCrystallizer
+[20:34:01] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on class electrodynamics.client.screen.tile.ScreenChemicalMixer
+[20:34:01] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on class electrodynamics.client.screen.tile.ScreenCoalGenerator
+[20:34:01] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on class electrodynamics.client.screen.tile.ScreenCombustionChamber
+[20:34:01] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on class electrodynamics.client.screen.tile.ScreenElectricArcFurnace
+[20:34:01] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on class electrodynamics.client.screen.tile.ScreenElectricArcFurnaceDouble
+[20:34:01] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on class electrodynamics.client.screen.tile.ScreenElectricArcFurnaceTriple
+[20:34:01] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on class electrodynamics.client.screen.tile.ScreenElectricFurnace
+[20:34:01] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on class electrodynamics.client.screen.tile.ScreenElectricFurnaceDouble
+[20:34:01] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on class electrodynamics.client.screen.tile.ScreenElectricFurnaceTriple
+[20:34:01] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on class electrodynamics.client.screen.tile.ScreenEnergizedAlloyer
+[20:34:01] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on class electrodynamics.client.screen.tile.ScreenFermentationPlant
+[20:34:01] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on class electrodynamics.client.screen.tile.ScreenHydroelectricGenerator
+[20:34:01] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on class electrodynamics.client.screen.tile.ScreenLathe
+[20:34:01] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on class electrodynamics.client.screen.tile.ScreenMineralCrusher
+[20:34:01] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on class electrodynamics.client.screen.tile.ScreenMineralCrusherDouble
+[20:34:01] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on class electrodynamics.client.screen.tile.ScreenMineralCrusherTriple
+[20:34:01] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on class electrodynamics.client.screen.tile.ScreenMineralGrinder
+[20:34:01] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on class electrodynamics.client.screen.tile.ScreenMineralGrinderDouble
+[20:34:01] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on class electrodynamics.client.screen.tile.ScreenMineralGrinderTriple
+[20:34:01] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on class electrodynamics.client.screen.tile.ScreenMineralWasher
+[20:34:01] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on class electrodynamics.client.screen.tile.ScreenOxidationFurnace
+[20:34:01] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on class electrodynamics.client.screen.tile.ScreenProcessorDO2O
+[20:34:01] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on class electrodynamics.client.screen.tile.ScreenProcessorO2O
+[20:34:01] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on class electrodynamics.client.screen.tile.ScreenProcessorO2ODouble
+[20:34:01] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on class electrodynamics.client.screen.tile.ScreenProcessorO2OTriple
+[20:34:01] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on class electrodynamics.client.screen.tile.ScreenReinforcedAlloyer
+[20:34:01] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on class electrodynamics.client.screen.tile.ScreenSolarPanel
+[20:34:01] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on class electrodynamics.client.screen.tile.ScreenWindmill
+[20:34:01] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on class electrodynamics.client.screen.tile.ScreenWireMill
+[20:34:01] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on class electrodynamics.client.screen.tile.ScreenWireMillDouble
+[20:34:01] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on class electrodynamics.client.screen.tile.ScreenWireMillTriple
+[20:34:01] [modloading-worker-0/ERROR] [ne.ne.ne.co.OnlyInWarningsHandler/]: @OnlyIn used on method electrodynamics.Electrodynamics.onClientSetup(Lnet/neoforged/fml/event/lifecycle/FMLClientSetupEvent;)V
+[20:34:01] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Subscribing method public static void voltaic.client.render.cape.CapeRenderer.onPlayerRender(net.neoforged.neoforge.client.event.RenderPlayerEvent$Pre) to the game event bus
+[20:34:01] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Subscribing method public static void voltaic.client.render.cape.CapeRenderer.onClientTick(net.neoforged.neoforge.client.event.ClientTickEvent$Post) to the game event bus
+[20:34:01] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Scanning class voltaic.common.event.ServerEventHandler for @SubscribeEvent-annotated methods
+[20:34:01] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Subscribing method public static void voltaic.common.event.ServerEventHandler.addReloadListeners(net.neoforged.neoforge.event.AddServerReloadListenersEvent) to the game event bus
+[20:34:01] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Subscribing method public static void voltaic.common.event.ServerEventHandler.registerCommands(net.neoforged.neoforge.event.RegisterCommandsEvent) to the game event bus
+[20:34:01] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Subscribing method public static void voltaic.common.event.ServerEventHandler.serverStartedHandler(net.neoforged.neoforge.event.server.ServerStartedEvent) to the game event bus
+[20:34:01] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Scanning class voltaic.common.network.NetworkRegistry for @SubscribeEvent-annotated methods
+[20:34:01] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Subscribing method public static void voltaic.common.network.NetworkRegistry.unloadServer(net.neoforged.neoforge.event.server.ServerStoppedEvent) to the game event bus
+[20:34:01] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Subscribing method public static void voltaic.common.network.NetworkRegistry.onServerTick(net.neoforged.neoforge.event.tick.ServerTickEvent$Post) to the game event bus
+[20:34:01] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Scanning class voltaic.common.packet.NetworkHandler for @SubscribeEvent-annotated methods
+[20:34:01] [modloading-worker-0/DEBUG] [ne.ne.fm.co.ConfigTracker/CONFIG]: Config file neoforge-client.toml for neoforge tracking
+[20:34:01] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Subscribing method public static void voltaic.common.packet.NetworkHandler.registerPackets(net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent) to the event bus of mod voltaic
+[20:34:01] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Scanning class voltaic.datagen.DataGenerators for @SubscribeEvent-annotated methods
+[20:34:01] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Attempting to inject @EventBusSubscriber classes into the eventbus for neoforge
+[20:34:01] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Subscribing method public static void voltaic.datagen.DataGenerators.gatherData(net.neoforged.neoforge.data.event.GatherDataEvent$Client) to the event bus of mod voltaic
+[20:34:01] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Scanning class net.neoforged.neoforge.attachment.AttachmentInternals for @SubscribeEvent-annotated methods
+[20:34:01] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Scanning class voltaic.prefab.utilities.Scheduler for @SubscribeEvent-annotated methods
+[20:34:01] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Subscribing method public static void voltaic.prefab.utilities.Scheduler.onTick(net.neoforged.neoforge.event.tick.ServerTickEvent$Post) to the game event bus
+[20:34:01] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Scanning class voltaic.registers.VoltaicCapabilities for @SubscribeEvent-annotated methods
+[20:34:01] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Subscribing method public static void net.neoforged.neoforge.attachment.AttachmentInternals.onPlayerClone(net.neoforged.neoforge.event.entity.player.PlayerEvent$Clone) to the game event bus
+[20:34:01] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Subscribing method public static void net.neoforged.neoforge.attachment.AttachmentInternals.onLivingConvert(net.neoforged.neoforge.event.entity.living.LivingConversionEvent$Post) to the game event bus
+[20:34:01] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Scanning class net.neoforged.neoforge.attachment.AttachmentSync for @SubscribeEvent-annotated methods
+[20:34:01] [modloading-worker-0/DEBUG] [ne.me.co.fi.ConfigSerializer/]: Saving config file: C:\Users\Bruker\Desktop\Modding 1.21\Electrodynamics\run\config\mezz_config\client\default\settings.ini
+[20:34:01] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Subscribing method public static void net.neoforged.neoforge.attachment.AttachmentSync.onChunkSent(net.neoforged.neoforge.event.level.ChunkWatchEvent$Sent) to the game event bus
+[20:34:01] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Subscribing method public static void voltaic.registers.VoltaicCapabilities.registerCapabilities(net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent) to the event bus of mod voltaic
+[20:34:01] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Scanning class net.neoforged.neoforge.client.BlockEntityRenderBoundsDebugRenderer for @SubscribeEvent-annotated methods
+[20:34:01] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Scanning class voltaic.registers.VoltaicItems$VoltaicCreativeRegistry for @SubscribeEvent-annotated methods
+[20:34:01] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Subscribing method public static void voltaic.registers.VoltaicItems$VoltaicCreativeRegistry.registerItems(net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent) to the event bus of mod voltaic
+[20:34:01] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Subscribing method public static void net.neoforged.neoforge.client.BlockEntityRenderBoundsDebugRenderer.onExtractLevelRenderState(net.neoforged.neoforge.client.event.ExtractLevelRenderStateEvent) to the game event bus
+[20:34:01] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Subscribing method public static void net.neoforged.neoforge.client.BlockEntityRenderBoundsDebugRenderer.onRegisterClientCommands(net.neoforged.neoforge.client.event.RegisterClientCommandsEvent) to the game event bus
+[20:34:01] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Subscribing method public static void net.neoforged.neoforge.client.BlockEntityRenderBoundsDebugRenderer.onRenderLevelStage(net.neoforged.neoforge.client.event.RenderLevelStageEvent$AfterEntities) to the game event bus
+[20:34:01] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Scanning class net.neoforged.neoforge.client.NeoForgeRenderPipelines for @SubscribeEvent-annotated methods
+[20:34:01] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Subscribing method static void net.neoforged.neoforge.client.NeoForgeRenderPipelines.registerPipelines(net.neoforged.neoforge.client.event.RegisterRenderPipelinesEvent) to the event bus of mod neoforge
+[20:34:01] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Scanning class net.neoforged.neoforge.client.network.ClientPayloadHandler for @SubscribeEvent-annotated methods
+[20:34:01] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Subscribing method private static void net.neoforged.neoforge.client.network.ClientPayloadHandler.register(net.neoforged.neoforge.client.network.event.RegisterClientPayloadHandlersEvent) to the event bus of mod neoforge
+[20:34:01] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Scanning class net.neoforged.neoforge.common.MonsterRoomHooks for @SubscribeEvent-annotated methods
+[20:34:01] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Subscribing method public static void net.neoforged.neoforge.common.MonsterRoomHooks.onDataMapsUpdated(net.neoforged.neoforge.registries.datamaps.DataMapsUpdatedEvent) to the game event bus
+[20:34:01] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Scanning class net.neoforged.neoforge.model.data.ModelDataManager for @SubscribeEvent-annotated methods
+[20:34:01] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Subscribing method public static void net.neoforged.neoforge.model.data.ModelDataManager.onChunkUnload(net.neoforged.neoforge.event.level.ChunkEvent$Unload) to the game event bus
+[20:34:01] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Scanning class net.neoforged.neoforge.network.ConfigurationInitialization for @SubscribeEvent-annotated methods
+[20:34:01] [modloading-worker-0/DEBUG] [me.je.co.pl.Services/]: Loaded mezz.jei.neoforge.platform.PlatformHelper@7ca83fa for service interface mezz.jei.common.platform.IPlatformHelper
+[20:34:01] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Subscribing method private static void net.neoforged.neoforge.network.ConfigurationInitialization.configureModdedClient(net.neoforged.neoforge.network.event.RegisterConfigurationTasksEvent) to the event bus of mod neoforge
+[20:34:01] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Scanning class net.neoforged.neoforge.network.NetworkInitialization for @SubscribeEvent-annotated methods
+[20:34:01] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Subscribing method private static void net.neoforged.neoforge.network.NetworkInitialization.register(net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent) to the event bus of mod neoforge
+[20:34:01] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Scanning class net.neoforged.neoforge.network.filters.GenericPacketSplitter for @SubscribeEvent-annotated methods
+[20:34:01] [modloading-worker-0/DEBUG] [ne.me.co.fi.ConfigSerializer/]: Saving config file: C:\Users\Bruker\Desktop\Modding 1.21\Electrodynamics\run\config\jei\client\default\jei-debug.ini
+[20:34:01] [modloading-worker-0/DEBUG] [io.ne.ut.in.PlatformDependent0/]: Java version: 21
+[20:34:01] [modloading-worker-0/DEBUG] [io.ne.ut.in.PlatformDependent0/]: -Dio.netty.noUnsafe: false
+[20:34:01] [modloading-worker-0/DEBUG] [ne.me.co.fi.ConfigSerializer/]: Saving config file: C:\Users\Bruker\Desktop\Modding 1.21\Electrodynamics\run\config\jei\client\default\jei-mod-id-format.ini
+[20:34:01] [modloading-worker-0/DEBUG] [io.ne.ut.in.PlatformDependent0/]: sun.misc.Unsafe.theUnsafe: available
+[20:34:01] [modloading-worker-0/DEBUG] [io.ne.ut.in.PlatformDependent0/]: sun.misc.Unsafe base methods: all available
+[20:34:01] [modloading-worker-0/DEBUG] [io.ne.ut.in.PlatformDependent0/]: java.nio.Buffer.address: available
+[20:34:01] [modloading-worker-0/DEBUG] [io.ne.ut.in.PlatformDependent0/]: direct buffer constructor: unavailable: Reflective setAccessible(true) disabled
+[20:34:01] [modloading-worker-0/DEBUG] [io.ne.ut.in.PlatformDependent0/]: java.nio.Bits.unaligned: available, true
+[20:34:01] [modloading-worker-0/DEBUG] [io.ne.ut.in.PlatformDependent0/]: jdk.internal.misc.Unsafe.allocateUninitializedArray(int): unavailable: symbolic reference class is not accessible: class jdk.internal.misc.Unsafe, from class io.netty.util.internal.PlatformDependent0 (unnamed module @6e75aa0d)
+[20:34:01] [modloading-worker-0/DEBUG] [io.ne.ut.in.PlatformDependent0/]: java.nio.DirectByteBuffer.<init>(long, {int,long}): unavailable
+[20:34:01] [modloading-worker-0/DEBUG] [io.ne.ut.in.PlatformDependent/]: sun.misc.Unsafe: available
+[20:34:01] [modloading-worker-0/DEBUG] [io.ne.ut.in.PlatformDependent/]: -Dio.netty.tmpdir: C:\Users\Bruker\AppData\Local\Temp (java.io.tmpdir)
+[20:34:01] [modloading-worker-0/DEBUG] [io.ne.ut.in.PlatformDependent/]: -Dio.netty.bitMode: 64 (sun.arch.data.model)
+[20:34:01] [modloading-worker-0/DEBUG] [io.ne.ut.in.PlatformDependent/]: Platform: Windows
+[20:34:01] [modloading-worker-0/DEBUG] [io.ne.ut.in.PlatformDependent/]: -Dio.netty.maxDirectMemory: -1 bytes
+[20:34:01] [modloading-worker-0/DEBUG] [io.ne.ut.in.CleanerJava9/]: java.nio.ByteBuffer.cleaner(): available
+[20:34:01] [modloading-worker-0/DEBUG] [io.ne.ut.in.PlatformDependent/]: -Dio.netty.noPreferDirect: false
+[20:34:01] [modloading-worker-0/DEBUG] [ne.me.co.fi.ConfigSerializer/]: Saving config file: C:\Users\Bruker\Desktop\Modding 1.21\Electrodynamics\run\config\jei\client\default\jei-colors.ini
+[20:34:01] [modloading-worker-0/DEBUG] [io.ne.ut.in.PlatformDependent/]: -Dio.netty.jfr.enabled: true
+[20:34:01] [modloading-worker-0/DEBUG] [io.ne.bu.AbstractByteBuf/]: -Dio.netty.buffer.checkAccessible: true
+[20:34:01] [modloading-worker-0/DEBUG] [io.ne.bu.AbstractByteBuf/]: -Dio.netty.buffer.checkBounds: true
+[20:34:01] [modloading-worker-0/DEBUG] [io.ne.ut.ResourceLeakDetectorFactory/]: Loaded default ResourceLeakDetector: io.netty.util.ResourceLeakDetector@34b959a
+[20:34:01] [modloading-worker-0/DEBUG] [io.ne.ut.in.InternalThreadLocalMap/]: -Dio.netty.threadLocalMap.stringBuilder.initialSize: 1024
+[20:34:01] [modloading-worker-0/DEBUG] [io.ne.ut.in.InternalThreadLocalMap/]: -Dio.netty.threadLocalMap.stringBuilder.maxSize: 4096
+[20:34:01] [modloading-worker-0/DEBUG] [io.ne.bu.AdaptiveByteBufAllocator/]: -Dio.netty.allocator.useCachedMagazinesForNonEventLoopThreads: false
+[20:34:01] [modloading-worker-0/DEBUG] [ne.me.co.fi.ConfigSerializer/]: Saving config file: C:\Users\Bruker\Desktop\Modding 1.21\Electrodynamics\run\config\jei\client\default\jei-client.ini
+[20:34:01] [modloading-worker-0/DEBUG] [io.ne.ut.Recycler/]: -Dio.netty.recycler.maxCapacityPerThread: 4096
+[20:34:01] [modloading-worker-0/DEBUG] [io.ne.ut.Recycler/]: -Dio.netty.recycler.ratio: 8
+[20:34:01] [modloading-worker-0/DEBUG] [io.ne.ut.Recycler/]: -Dio.netty.recycler.chunkSize: 32
+[20:34:01] [modloading-worker-0/DEBUG] [io.ne.ut.Recycler/]: -Dio.netty.recycler.blocking: false
+[20:34:01] [modloading-worker-0/DEBUG] [io.ne.ut.Recycler/]: -Dio.netty.recycler.batchFastThreadLocalOnly: true
+[20:34:01] [modloading-worker-0/DEBUG] [io.ne.bu.ByteBufUtil/]: -Dio.netty.allocator.type: adaptive
+[20:34:01] [modloading-worker-0/DEBUG] [io.ne.bu.ByteBufUtil/]: -Dio.netty.threadLocalDirectBufferSize: 0
+[20:34:01] [modloading-worker-0/DEBUG] [io.ne.bu.ByteBufUtil/]: -Dio.netty.maxThreadLocalCharBufferSize: 16384
+[20:34:01] [modloading-worker-0/INFO] [me.je.li.lo.PluginCaller/]: Sending ConfigManager...
+[20:34:01] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Subscribing method private static void net.neoforged.neoforge.network.filters.GenericPacketSplitter.register(net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent) to the event bus of mod neoforge
+[20:34:01] [modloading-worker-0/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Sending ConfigManager: jei:minecraft...
+[20:34:01] [modloading-worker-0/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Sending ConfigManager: voltaic:jei...
+[20:34:01] [modloading-worker-0/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Sending ConfigManager: electrodynamics:jei...
+[20:34:01] [modloading-worker-0/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Sending ConfigManager: jei:gui...
+[20:34:01] [modloading-worker-0/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Sending ConfigManager: jei:neoforge_gui...
+[20:34:01] [modloading-worker-0/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Sending ConfigManager: jei:internal...
+[20:34:01] [modloading-worker-0/INFO] [me.je.li.lo.PluginCaller/]: Sending ConfigManager took 1.824 milliseconds
+[20:34:01] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Attempting to inject @EventBusSubscriber classes into the eventbus for jei
+[20:34:02] [MezzConfig File Watcher client/DEBUG] [ne.me.co.mo.ne.me.fi.FileWatcherThread/]: Detected changes in files:
+C:\Users\Bruker\Desktop\Modding 1.21\Electrodynamics\run\config\mezz_config\client\default\settings.ini
+[20:34:02] [MezzConfig File Watcher client/DEBUG] [ne.me.co.mo.ne.me.fi.FileWatcherThread/]: Detected changes in files:
+C:\Users\Bruker\Desktop\Modding 1.21\Electrodynamics\run\config\jei\client\default\jei-mod-id-format.ini
+C:\Users\Bruker\Desktop\Modding 1.21\Electrodynamics\run\config\jei\client\default\jei-debug.ini
+C:\Users\Bruker\Desktop\Modding 1.21\Electrodynamics\run\config\jei\client\default\jei-colors.ini
+C:\Users\Bruker\Desktop\Modding 1.21\Electrodynamics\run\config\jei\client\default\jei-client.ini
+[20:34:03] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Attempting to inject @EventBusSubscriber classes into the eventbus for electrodynamics
+[20:34:03] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Scanning class electrodynamics.client.ClientRecipeMapCache for @SubscribeEvent-annotated methods
+[20:34:03] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Subscribing method public static void electrodynamics.client.ClientRecipeMapCache.onRecipesReceived(net.neoforged.neoforge.client.event.RecipesReceivedEvent) to the game event bus
+[20:34:03] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Subscribing method public static void electrodynamics.client.ClientRecipeMapCache.onLoggingOut(net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent$LoggingOut) to the game event bus
+[20:34:03] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Scanning class electrodynamics.client.ElectrodynamicsClientEvents for @SubscribeEvent-annotated methods
+[20:34:03] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Subscribing method public static void electrodynamics.client.ElectrodynamicsClientEvents.wipeRenderHashes(net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent$LoggingOut) to the game event bus
+[20:34:03] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Subscribing method public static void electrodynamics.client.ElectrodynamicsClientEvents.handlerGuiOverlays(net.neoforged.neoforge.client.event.RenderGuiEvent$Post) to the game event bus
+[20:34:03] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Subscribing method public static void electrodynamics.client.ElectrodynamicsClientEvents.handleKeyPress(net.neoforged.neoforge.client.event.InputEvent$Key) to the game event bus
+[20:34:03] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Subscribing method public static void electrodynamics.client.ElectrodynamicsClientEvents.handleRenderAfterTranslucentBlocks(net.neoforged.neoforge.client.event.RenderLevelStageEvent$AfterTranslucentBlocks) to the game event bus
+[20:34:03] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Subscribing method public static void electrodynamics.client.ElectrodynamicsClientEvents.handleRenderAfterTripwireBlocks(net.neoforged.neoforge.client.event.RenderLevelStageEvent$AfterTripwireBlocks) to the game event bus
+[20:34:03] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Scanning class electrodynamics.client.ElectrodynamicsClientRegister for @SubscribeEvent-annotated methods
+[20:34:03] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Subscribing method public static void electrodynamics.client.ElectrodynamicsClientRegister.registerMenus(net.neoforged.neoforge.client.event.RegisterMenuScreensEvent) to the event bus of mod electrodynamics
+[20:34:03] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Subscribing method public static void electrodynamics.client.ElectrodynamicsClientRegister.cacheCustomTextureAtlases(net.neoforged.neoforge.client.event.TextureAtlasStitchedEvent) to the event bus of mod electrodynamics
+[20:34:03] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Subscribing method public static void electrodynamics.client.ElectrodynamicsClientRegister.onModelEvent(net.neoforged.neoforge.client.event.ModelEvent$RegisterStandalone) to the event bus of mod electrodynamics
+[20:34:03] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Subscribing method public static void electrodynamics.client.ElectrodynamicsClientRegister.registerEntities(net.neoforged.neoforge.client.event.EntityRenderersEvent$RegisterRenderers) to the event bus of mod electrodynamics
+[20:34:03] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Subscribing method public static void electrodynamics.client.ElectrodynamicsClientRegister.registerClientExtensions(net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent) to the event bus of mod electrodynamics
+[20:34:03] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Subscribing method public static void electrodynamics.client.ElectrodynamicsClientRegister.registerItemDecorators(net.neoforged.neoforge.client.event.RegisterItemDecorationsEvent) to the event bus of mod electrodynamics
+[20:34:03] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Scanning class electrodynamics.client.keys.KeyBinds for @SubscribeEvent-annotated methods
+[20:34:03] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Subscribing method public static void electrodynamics.client.keys.KeyBinds.keyEvent(net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent) to the event bus of mod electrodynamics
+[20:34:03] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Scanning class electrodynamics.common.block.connect.BlockLogisticalWire$ColorHandler for @SubscribeEvent-annotated methods
+[20:34:03] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Subscribing method public static void electrodynamics.common.block.connect.BlockLogisticalWire$ColorHandler.registerColoredBlocks(net.neoforged.neoforge.client.event.RegisterColorHandlersEvent$Block) to the event bus of mod electrodynamics
+[20:34:03] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Scanning class electrodynamics.common.block.connect.BlockWire$ColorHandlerInternal for @SubscribeEvent-annotated methods
+[20:34:03] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Subscribing method public static void electrodynamics.common.block.connect.BlockWire$ColorHandlerInternal.registerColoredBlocks(net.neoforged.neoforge.client.event.RegisterColorHandlersEvent$Block) to the event bus of mod electrodynamics
+[20:34:03] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Scanning class electrodynamics.common.event.ServerEventHandler for @SubscribeEvent-annotated methods
+[20:34:03] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Subscribing method public static void electrodynamics.common.event.ServerEventHandler.addReloadListeners(net.neoforged.neoforge.event.AddServerReloadListenersEvent) to the game event bus
+[20:34:03] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Subscribing method public static void electrodynamics.common.event.ServerEventHandler.handleLivingKnockback(net.neoforged.neoforge.event.entity.living.LivingKnockBackEvent) to the game event bus
+[20:34:03] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Subscribing method public static void electrodynamics.common.event.ServerEventHandler.handlerStartTrackingPlayer(net.neoforged.neoforge.event.entity.player.PlayerEvent$StartTracking) to the game event bus
+[20:34:03] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Subscribing method public static void electrodynamics.common.event.ServerEventHandler.handleRightClickBlock(net.neoforged.neoforge.event.entity.player.PlayerInteractEvent$RightClickBlock) to the game event bus
+[20:34:03] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Subscribing method public static void electrodynamics.common.event.ServerEventHandler.handleElectricToolDamage(net.neoforged.neoforge.event.entity.player.AttackEntityEvent) to the game event bus
+[20:34:03] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Subscribing method public static void electrodynamics.common.event.ServerEventHandler.handlerLivingIncomingDamage(net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent) to the game event bus
+[20:34:03] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Subscribing method public static void electrodynamics.common.event.ServerEventHandler.serverStartedHandler(net.neoforged.neoforge.event.server.ServerStartedEvent) to the game event bus
+[20:34:03] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Subscribing method public static void electrodynamics.common.event.ServerEventHandler.handlerLivingHurt(net.neoforged.neoforge.event.entity.living.LivingDamageEvent$Pre) to the game event bus
+[20:34:03] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Subscribing method public static void electrodynamics.common.event.ServerEventHandler.handleArmorEquiped(net.neoforged.neoforge.event.entity.living.LivingEquipmentChangeEvent) to the game event bus
+[20:34:03] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Scanning class electrodynamics.common.packet.NetworkHandler for @SubscribeEvent-annotated methods
+[20:34:03] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Subscribing method public static void electrodynamics.common.packet.NetworkHandler.registerPackets(net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent) to the event bus of mod electrodynamics
+[20:34:03] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Scanning class electrodynamics.datagen.DataGenerators for @SubscribeEvent-annotated methods
+[20:34:03] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Subscribing method public static void electrodynamics.datagen.DataGenerators.gatherData(net.neoforged.neoforge.data.event.GatherDataEvent$Client) to the event bus of mod electrodynamics
+[20:34:03] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Scanning class electrodynamics.Electrodynamics for @SubscribeEvent-annotated methods
+[20:34:03] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Subscribing method public static void electrodynamics.Electrodynamics.onDatapackSync(net.neoforged.neoforge.event.OnDatapackSyncEvent) to the game event bus
+[20:34:03] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Subscribing method public static void electrodynamics.Electrodynamics.registerWires(electrodynamics.common.eventbus.RegisterWiresEvent) to the event bus of mod electrodynamics
+[20:34:03] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Subscribing method public static void electrodynamics.Electrodynamics.onCommonSetup(net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent) to the event bus of mod electrodynamics
+[20:34:03] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Subscribing method public static void electrodynamics.Electrodynamics.onClientSetup(net.neoforged.fml.event.lifecycle.FMLClientSetupEvent) to the event bus of mod electrodynamics
+[20:34:03] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Scanning class electrodynamics.registers.ElectrodynamicsCapabilities for @SubscribeEvent-annotated methods
+[20:34:03] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Subscribing method public static void electrodynamics.registers.ElectrodynamicsCapabilities.register(net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent) to the event bus of mod electrodynamics
+[20:34:03] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Scanning class electrodynamics.registers.ElectrodynamicsItems$ElectroCreativeRegistry for @SubscribeEvent-annotated methods
+[20:34:03] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Subscribing method public static void electrodynamics.registers.ElectrodynamicsItems$ElectroCreativeRegistry.registerItems(net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent) to the event bus of mod electrodynamics
+[20:34:04] [main/INFO] [minecraft/DataGenerator]: Starting provider: Loot Tables
+[20:34:04] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Closing FML Loader 55aae891
+[20:34:04] [main/INFO] [ne.ne.fm.ModLoader/]: Clearing ModLoader
+java.util.concurrent.CompletionException: java.lang.IllegalStateException: Not a string: {"target":"block_entity"}
+	at java.base/java.util.concurrent.CompletableFuture.encodeThrowable(CompletableFuture.java:315)
+	at java.base/java.util.concurrent.CompletableFuture.uniComposeStage(CompletableFuture.java:1194)
+	at java.base/java.util.concurrent.CompletableFuture.thenCompose(CompletableFuture.java:2341)
+	at TRANSFORMER/minecraft@1.21.11/net.minecraft.data.loot.LootTableProvider.run(LootTableProvider.java:58)
+	at TRANSFORMER/minecraft@1.21.11/net.minecraft.data.HashCache.generateUpdate(HashCache.java:96)
+	at TRANSFORMER/minecraft@1.21.11/net.minecraft.data.DataGenerator.lambda$run$0(DataGenerator.java:44)
+	at java.base/java.util.LinkedHashMap.forEach(LinkedHashMap.java:986)
+	at TRANSFORMER/minecraft@1.21.11/net.minecraft.data.DataGenerator.run(DataGenerator.java:37)
+	at TRANSFORMER/neoforge@21.11.48/net.neoforged.neoforge.data.event.GatherDataEvent$DataGeneratorConfig.lambda$runAll$2(GatherDataEvent.java:187)
+	at java.base/java.util.LinkedHashMap$LinkedValues.forEach(LinkedHashMap.java:833)
+	at TRANSFORMER/neoforge@21.11.48/net.neoforged.neoforge.data.event.GatherDataEvent$DataGeneratorConfig.runAll(GatherDataEvent.java:182)
+	at TRANSFORMER/neoforge@21.11.48/net.neoforged.neoforge.data.loading.DatagenModLoader.begin(DatagenModLoader.java:72)
+	at TRANSFORMER/minecraft@1.21.11/net.minecraft.client.data.Main.main(Main.java:55)
+	at net.neoforged.fml.startup.DataClient.main(DataClient.java:16)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at net.neoforged.devlaunch.Main.main(Main.java:57)
+Caused by: java.lang.IllegalStateException: Not a string: {"target":"block_entity"}
+	at TRANSFORMER/voltaic@1.2.4/voltaic.datagen.utils.server.loottable.AbstractLootTableProvider.lambda$blockEntityNbtProvider$1(AbstractLootTableProvider.java:175)
+	at com.mojang.serialization.DataResult$Error.resultOrPartial(DataResult.java:276)
+	at TRANSFORMER/voltaic@1.2.4/voltaic.datagen.utils.server.loottable.AbstractLootTableProvider.blockEntityNbtProvider(AbstractLootTableProvider.java:174)
+	at TRANSFORMER/voltaic@1.2.4/voltaic.datagen.utils.server.loottable.AbstractLootTableProvider.machineTable(AbstractLootTableProvider.java:49)
+	at TRANSFORMER/voltaic@1.2.4/voltaic.datagen.utils.server.loottable.BaseLootTablesProvider.addMachineTable(BaseLootTablesProvider.java:20)
+	at TRANSFORMER/electrodynamics@1.1.1/electrodynamics.datagen.server.ElectrodynamicsLootTablesProvider.generate(ElectrodynamicsLootTablesProvider.java:82)
+	at TRANSFORMER/minecraft@1.21.11/net.minecraft.data.loot.BlockLootSubProvider.generate(BlockLootSubProvider.java:743)
+	at TRANSFORMER/minecraft@1.21.11/net.minecraft.data.loot.LootTableProvider.lambda$run$2(LootTableProvider.java:65)
+	at java.base/java.lang.Iterable.forEach(Iterable.java:75)
+	at TRANSFORMER/minecraft@1.21.11/net.minecraft.data.loot.LootTableProvider.run(LootTableProvider.java:65)
+	at TRANSFORMER/minecraft@1.21.11/net.minecraft.data.loot.LootTableProvider.lambda$run$0(LootTableProvider.java:58)
+	at java.base/java.util.concurrent.CompletableFuture.uniComposeStage(CompletableFuture.java:1187)
+	... 15 more
+
+> Task :runData FAILED
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':runData'.
+> Process 'command 'C:\Program Files\Eclipse Adoptium\jdk-21.0.11.10-hotspot\bin\java.exe'' finished with non-zero exit value 1
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to generate a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 18s
+6 actionable tasks: 3 executed, 3 up-to-date

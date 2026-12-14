@@ -6,7 +6,7 @@ import java.util.List;
 import electrodynamics.common.tile.machines.chemicalreactor.TileChemicalReactorDummy;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Vec3i;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.RenderShape;
@@ -22,7 +22,7 @@ public class BlockChemicalReactorExtra extends GenericMachineBlock {
 
     public final Location loc;
 
-    public BlockChemicalReactorExtra(Location loc, ResourceLocation id) {
+    public BlockChemicalReactorExtra(Location loc, Identifier id) {
 	super(TileChemicalReactorDummy::new, VoxelShapeProvider.DEFAULT, id);
 	this.loc = loc;
     }

@@ -21,7 +21,7 @@ public class HandlerModeSwitchServoLegs extends AbstractKeyPressHandler {
 	if (player == null)
 	    return;
 
-	if (KeyBinds.switchServoLeggingsMode.matches(event.getKey(), event.getScanCode())
+	if (KeyBinds.switchServoLeggingsMode.matches(event.getKeyEvent())
 		&& KeyBinds.switchServoLeggingsMode.isDown()) {
 	    ItemStack legs = player.getItemBySlot(EquipmentSlot.LEGS);
 	    if (ItemUtils.testItems(legs.getItem(), ElectrodynamicsItems.ITEM_SERVOLEGGINGS.get())

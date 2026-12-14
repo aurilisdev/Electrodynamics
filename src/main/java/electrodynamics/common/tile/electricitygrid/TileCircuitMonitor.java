@@ -30,7 +30,7 @@ public class TileCircuitMonitor extends GenericTile {
 		    .onChange((prop, old) -> {
 			Level level = this.level;
 
-			if (level == null || level.isClientSide)
+			if (level == null || level.isClientSide())
 			    return;
 
 			if (old ^ prop.getValue()) {

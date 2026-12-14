@@ -5,7 +5,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import electrodynamics.common.tile.machines.TileMineralWasher;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
-import net.minecraft.client.renderer.texture.TextureAtlas;
+import net.minecraft.data.AtlasIds;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -76,8 +76,8 @@ public class RenderMineralWasher extends AbstractTileRenderer<TileMineralWasher>
 
 	IClientFluidTypeExtensions attributes = IClientFluidTypeExtensions.of(fluid.getFluid());
 
-	TextureAtlasSprite sp = minecraft().getTextureAtlas(TextureAtlas.LOCATION_BLOCKS)
-		.apply(attributes.getStillTexture());
+	TextureAtlasSprite sp = minecraft().getAtlasManager()
+		.getAtlasOrThrow(AtlasIds.BLOCKS).getSprite(attributes.getStillTexture());
 
 	int color = new Color(attributes.getTintColor(fluid)).multiply(Color.fromABGR(sp.getPixelRGBA(1,
 		level.getRandom().nextIntBetweenInclusive(0, 15), level.getRandom().nextIntBetweenInclusive(0, 15))))

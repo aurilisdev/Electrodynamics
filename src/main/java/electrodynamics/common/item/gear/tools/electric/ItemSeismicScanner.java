@@ -33,8 +33,10 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.network.PacketDistributor;
+import net.neoforged.neoforge.transfer.ResourceHandler;
+import net.neoforged.neoforge.transfer.access.ItemAccess;
+import net.neoforged.neoforge.transfer.item.ItemResource;
 import voltaic.api.electricity.formatting.ChatFormatter;
 import voltaic.api.electricity.formatting.DisplayUnits;
 import voltaic.api.item.CapabilityItemStackHandler;
@@ -104,7 +106,7 @@ public class ItemSeismicScanner extends ItemElectric {
 
     @Override
     public InteractionResult use(final Level world, Player player, InteractionHand hand) {
-	if (!world.isClientSide && !player.isShiftKeyDown()) {
+	if (!world.isClientSide() && !player.isShiftKeyDown()) {
 	    player.openMenu(getMenuProvider(world, player, player.getItemInHand(hand), hand));
 	}
 	return super.use(world, player, hand);
@@ -112,8 +114,9 @@ public class ItemSeismicScanner extends ItemElectric {
 
     public MenuProvider getMenuProvider(Level world, Player player, ItemStack stack, InteractionHand hand) {
 	return new SimpleMenuProvider((id, inv, play) -> {
-	    CapabilityItemStackHandler handler = (CapabilityItemStackHandler) stack
-		    .getCapability(Capabilities.ItemHandler.ITEM);
+	    // MC 1.21.9+: item capabilities resolve through ItemAccess, which rejects empty stacks
+	    CapabilityItemStackHandler handler = stack.isEmpty() ? null
+		    : (CapabilityItemStackHandler) ItemAccess.forStack(stack).getCapability(Capabilities.Item.ITEM);
 	    if (handler == null) {
 		handler = new CapabilityItemStackHandler(SLOT_COUNT, stack);
 	    }
@@ -123,7 +126,7 @@ public class ItemSeismicScanner extends ItemElectric {
 
     @Override
     public void inventoryTick(ItemStack stack, ServerLevel world, Entity entity, @Nullable EquipmentSlot slot) {
-	if (!world.isClientSide) {
+	if (!world.isClientSide()) {
 
 	    int time = stack.getOrDefault(VoltaicDataComponentTypes.TIMER, 0);
 
@@ -164,11 +167,14 @@ public class ItemSeismicScanner extends ItemElectric {
 	Block toScanFor = Blocks.AIR;
 
 	if (pattern == Blocks.AIR || patternIntegrity < PATTERN_PER_SCAN) {
-	    IItemHandler handler = stack.getCapability(Capabilities.ItemHandler.ITEM);
-	    ItemStack ore = handler == null ? ItemStack.EMPTY : handler.getStackInSlot(0);
-
-	    if (ore.getItem() instanceof BlockItem blockItem) {
-		toScanFor = blockItem.getBlock();
+	    // MC 1.21.9+: item capabilities resolve through ItemAccess, which rejects empty stacks
+	    ResourceHandler<ItemResource> handler = stack.isEmpty() ? null
+		    : ItemAccess.forStack(stack).getCapability(Capabilities.Item.ITEM);
+	    if (handler != null && handler.size() > 0) {
+		ItemResource oreResource = handler.getResource(0);
+		if (!oreResource.isEmpty() && oreResource.getItem() instanceof BlockItem blockItem) {
+		    toScanFor = blockItem.getBlock();
+		}
 	    }
 
 	} else {

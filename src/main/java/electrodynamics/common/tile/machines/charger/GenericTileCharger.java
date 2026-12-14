@@ -14,7 +14,9 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.energy.IEnergyStorage;
+import net.neoforged.neoforge.transfer.access.ItemAccess;
+import net.neoforged.neoforge.transfer.energy.EnergyHandler;
+import net.neoforged.neoforge.transfer.transaction.Transaction;
 import voltaic.api.item.IItemElectric;
 import voltaic.prefab.tile.GenericTile;
 import voltaic.prefab.tile.components.IComponentType;
@@ -122,35 +124,49 @@ public abstract class GenericTileCharger extends GenericTile {
 
 	    inventory.setChanged();
 
-	} else if (itemInput.getCapability(Capabilities.EnergyStorage.ITEM) instanceof IEnergyStorage storage) {
+	} else {
+	    // MC 1.21.9+: non-Voltaic energy items expose an EnergyHandler via ItemAccess. There is no
+	    // canReceive()/simulate query any more, so headroom is measured with an uncommitted insert
+	    // (the faithful equivalent of receiveEnergy(MAX, true)); it reports 0 for extract-only or
+	    // full handlers, preserving the original early-return and overvoltage guards.
+	    EnergyHandler storage = itemInput.isEmpty() ? null
+		    : ItemAccess.forStack(itemInput).getCapability(Capabilities.Energy.ITEM);
 
-	    if (inventory.inputs() > 1 && drainBatterySlots(inventory, electro) || !storage.canReceive())
-		return;
+	    if (storage != null) {
 
-	    int room = storage.receiveEnergy(Integer.MAX_VALUE, true);
+		if (inventory.inputs() > 1 && drainBatterySlots(inventory, electro))
+		    return;
 
-	    if (electro.getJoulesStored() <= 0 || room <= 0)
-		return;
+		int room;
+		try (Transaction simulate = Transaction.openRoot()) {
+		    room = storage.insert(Integer.MAX_VALUE, simulate);
+		    // left uncommitted: the probe is rolled back on close, charging nothing
+		}
 
-	    double machineVoltage = electro.getVoltage();
+		if (electro.getJoulesStored() <= 0 || room <= 0)
+		    return;
 
-	    if (machineVoltage > VoltaicCapabilities.DEFAULT_VOLTAGE) {
+		double machineVoltage = electro.getVoltage();
 
-		level.setBlockAndUpdate(worldPosition, Blocks.AIR.defaultBlockState());
-		level.explode(null, worldPosition.getX(), worldPosition.getY(), worldPosition.getZ(), 2f,
-			ExplosionInteraction.BLOCK);
-		return;
+		if (machineVoltage > VoltaicCapabilities.DEFAULT_VOLTAGE) {
 
+		    level.setBlockAndUpdate(worldPosition, Blocks.AIR.defaultBlockState());
+		    level.explode(null, worldPosition.getX(), worldPosition.getY(), worldPosition.getZ(), 2f,
+			    ExplosionInteraction.BLOCK);
+		    return;
+
+		}
+
+		int accepted;
+		try (Transaction transaction = Transaction.openRoot()) {
+		    accepted = storage.insert((int) Math.min(electro.getJoulesStored(), room), transaction);
+		    transaction.commit();
+		}
+
+		electro.joules(electro.getJoulesStored() - accepted);
+
+		inventory.setChanged();
 	    }
-
-	    int accepted = (int) Math.min(electro.getJoulesStored(), room);
-
-	    storage.receiveEnergy(accepted, false);
-
-	    electro.joules(electro.getJoulesStored() - accepted);
-
-	    inventory.setChanged();
-
 	}
 
     }

@@ -1234,7 +1234,7 @@
   "key.electrodynamics.swapbattery": "更换电池",
   "key.electrodynamics.togglenvgs": "切换夜视眼镜",
   "key.electrodynamics.toggleservoleggings": "切换伺服护腿",
-  "keycategory.electrodynamics": "电动力学",
+  "key.category.electrodynamics.keybinds": "电动力学",
   "subtitles.electrodynamics.batteryswap": "电池已更换",
   "subtitles.electrodynamics.ceramicplateadded": "添加陶瓷板",
   "subtitles.electrodynamics.ceramicplatebreaking": "陶瓷板破裂",

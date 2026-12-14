@@ -21,7 +21,7 @@ public class HandlerToggleNVGoggles extends AbstractKeyPressHandler {
 	if (player == null)
 	    return;
 
-	if (KeyBinds.toggleNvgs.matches(event.getKey(), event.getScanCode()) && KeyBinds.toggleNvgs.isDown()) {
+	if (KeyBinds.toggleNvgs.matches(event.getKeyEvent()) && KeyBinds.toggleNvgs.isDown()) {
 	    ItemStack playerHead = player.getItemBySlot(EquipmentSlot.HEAD);
 	    if (ItemUtils.testItems(playerHead.getItem(), ElectrodynamicsItems.ITEM_NIGHTVISIONGOGGLES.get())
 		    || ItemUtils.testItems(playerHead.getItem(), ElectrodynamicsItems.ITEM_COMBATHELMET.get())) {

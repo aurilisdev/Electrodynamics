@@ -4,7 +4,7 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.projectile.ThrowableItemProjectile;
+import net.minecraft.world.entity.projectile.throwableitemprojectile.ThrowableItemProjectile;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -53,7 +53,7 @@ public abstract class EntityCustomProjectile extends ThrowableItemProjectile imp
 
     @Override
     public void tick() {
-	if (level().isClientSide) {
+	if (level().isClientSide()) {
 	    setDeltaMovement(clientDeltaX);
 	}
 	super.tick();

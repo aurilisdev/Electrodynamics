@@ -19,7 +19,7 @@ public class HandlerSwapBattery extends AbstractKeyPressHandler {
 	if (player == null)
 	    return;
 
-	if (KeyBinds.swapBattery.matches(event.getKey(), event.getScanCode()) && KeyBinds.swapBattery.isDown()) {
+	if (KeyBinds.swapBattery.matches(event.getKeyEvent()) && KeyBinds.swapBattery.isDown()) {
 	    ItemStack playerHand = player.getItemInHand(InteractionHand.MAIN_HAND);
 	    if (playerHand.getItem() instanceof IItemElectric) {
 		ClientPacketDistributor.sendToServer(new PacketSwapBattery(player.getUUID()));

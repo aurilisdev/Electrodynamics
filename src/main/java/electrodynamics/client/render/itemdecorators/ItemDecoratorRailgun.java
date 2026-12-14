@@ -4,7 +4,7 @@ import electrodynamics.common.item.gear.tools.electric.utils.ItemRailgun;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.RenderPipelines;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.client.IItemDecorator;
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -30,7 +30,7 @@ public class ItemDecoratorRailgun implements IItemDecorator {
 	    blackBoxHeight = 2;
 	}
 
-	ResourceLocation location = ITexture.Textures.WHITE.getLocation();
+	Identifier location = ITexture.Textures.WHITE.getLocation();
 	guiGraphics.blit(RenderPipelines.GUI_TEXTURED, location, x + 2, y + 12, 0, 0, 13, blackBoxHeight, 16, 16,
 		new Color(0, 0, 0, 255).color());
 

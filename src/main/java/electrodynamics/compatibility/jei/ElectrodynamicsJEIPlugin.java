@@ -77,7 +77,7 @@ import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
@@ -96,12 +96,12 @@ import voltaic.registers.VoltaicGases;
 @JeiPlugin
 public class ElectrodynamicsJEIPlugin implements IModPlugin {
 
-    public static final ResourceLocation ID = Electrodynamics.rl("jei");
+    public static final Identifier ID = Electrodynamics.rl("jei");
 
     private static final int FULL_FLUID_SQUARE = 1600;
 
     @Override
-    public ResourceLocation getPluginUid() {
+    public Identifier getPluginUid() {
 	return ID;
     }
 

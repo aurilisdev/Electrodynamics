@@ -8,12 +8,12 @@ import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 public class PacketRenderJetpackParticles implements CustomPacketPayload {
 
-    public static final ResourceLocation PACKET_RENDERJETPACKPARTICLES_PACKETID = NetworkHandler
+    public static final Identifier PACKET_RENDERJETPACKPARTICLES_PACKETID = NetworkHandler
 	    .id("packetrenderjetpackparticles");
     public static final Type<PacketRenderJetpackParticles> TYPE = new Type<>(PACKET_RENDERJETPACKPARTICLES_PACKETID);
     public static final StreamCodec<FriendlyByteBuf, PacketRenderJetpackParticles> CODEC = StreamCodec.composite(

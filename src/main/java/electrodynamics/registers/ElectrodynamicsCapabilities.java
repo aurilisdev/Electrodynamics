@@ -41,7 +41,7 @@ public class ElectrodynamicsCapabilities {
 
 	/* ITEMS */
 	// Electric items
-	event.registerItem(Capabilities.EnergyStorage.ITEM,
+	event.registerItem(Capabilities.Energy.ITEM,
 		(itemStack, context) -> !Voltaic.isForgeEnergyEnabled() ? null
 			: new CapabilityForgeEnergyItem(itemStack, true, true),
 		ElectrodynamicsItems.ITEM_BATTERY.get(), ElectrodynamicsItems.ITEM_LITHIUMBATTERY.get(),
@@ -54,7 +54,7 @@ public class ElectrodynamicsCapabilities {
 
 	// Electric Drill
 
-	event.registerItem(Capabilities.ItemHandler.ITEM,
+	event.registerItem(Capabilities.Item.ITEM,
 		(itemStack, context) -> new CapabilityItemStackHandler(ItemElectricDrill.SLOT_COUNT, itemStack)
 			//
 			.setOnChange(onChangeWrapper -> {
@@ -141,7 +141,7 @@ public class ElectrodynamicsCapabilities {
 
 	// Seismic Scanner
 
-	event.registerItem(Capabilities.ItemHandler.ITEM,
+	event.registerItem(Capabilities.Item.ITEM,
 		(itemStack, context) -> new CapabilityItemStackHandler(ItemSeismicScanner.SLOT_COUNT, itemStack)
 			.setOnChange(wrapper -> {
 			    int range = 1;
@@ -169,7 +169,7 @@ public class ElectrodynamicsCapabilities {
 
 	// Reinforced Cannister
 
-	event.registerItem(Capabilities.FluidHandler.ITEM,
+	event.registerItem(Capabilities.Fluid.ITEM,
 		(itemStack, context) -> new RestrictedFluidHandlerItemStack.SwapEmpty(itemStack, itemStack,
 			ItemCanister.MAX_FLUID_CAPACITY),
 		ElectrodynamicsItems.ITEM_CANISTERREINFORCED.get());
@@ -190,7 +190,7 @@ public class ElectrodynamicsCapabilities {
 
 	// Hydraulic Boots
 
-	event.registerItem(Capabilities.FluidHandler.ITEM,
+	event.registerItem(Capabilities.Fluid.ITEM,
 		(itemStack, context) -> new RestrictedFluidHandlerItemStack(itemStack, ItemHydraulicBoots.MAX_CAPACITY)
 			.setValidator(ItemHydraulicBoots.getPredicate()),
 		ElectrodynamicsItems.ITEM_HYDRAULICBOOTS.get());
@@ -222,18 +222,18 @@ public class ElectrodynamicsCapabilities {
 
 	// Combat Boots
 
-	event.registerItem(Capabilities.FluidHandler.ITEM,
+	event.registerItem(Capabilities.Fluid.ITEM,
 		(itemStack, context) -> new RestrictedFluidHandlerItemStack(itemStack, ItemHydraulicBoots.MAX_CAPACITY)
 			.setValidator(ItemHydraulicBoots.getPredicate()),
 		ElectrodynamicsItems.ITEM_COMBATBOOTS.get());
 
 	// Railguns
 
-	event.registerItem(Capabilities.FluidHandler.ITEM,
+	event.registerItem(Capabilities.Fluid.ITEM,
 		(itemStack, context) -> new RestrictedFluidHandlerItemStack(itemStack, ItemRailgun.CAPACITY)
 			.setValidator(ItemRailgun.getPredicate()),
 		ElectrodynamicsItems.ITEM_KINETICRAILGUN.get());
-	event.registerItem(Capabilities.FluidHandler.ITEM,
+	event.registerItem(Capabilities.Fluid.ITEM,
 		(itemStack, context) -> new RestrictedFluidHandlerItemStack(itemStack, ItemRailgun.CAPACITY)
 			.setValidator(ItemRailgun.getPredicate()),
 		ElectrodynamicsItems.ITEM_PLASMARAILGUN.get());
@@ -243,19 +243,19 @@ public class ElectrodynamicsCapabilities {
 	ElectrodynamicsTiles.BLOCK_ENTITY_TYPES.getEntries().forEach(entry -> {
 	    event.registerBlockEntity(VoltaicCapabilities.CAPABILITY_ELECTRODYNAMIC_BLOCK,
 		    (BlockEntityType<? extends GenericTile>) entry.get(), GenericTile::getElectrodynamicCapability);
-	    event.registerBlockEntity(Capabilities.FluidHandler.BLOCK,
+	    event.registerBlockEntity(Capabilities.Fluid.BLOCK,
 		    (BlockEntityType<? extends GenericTile>) entry.get(), GenericTile::getFluidHandlerCapability);
 	    event.registerBlockEntity(VoltaicCapabilities.CAPABILITY_GASHANDLER_BLOCK,
 		    (BlockEntityType<? extends GenericTile>) entry.get(), GenericTile::getGasHandlerCapability);
-	    event.registerBlockEntity(Capabilities.ItemHandler.BLOCK,
+	    event.registerBlockEntity(Capabilities.Item.BLOCK,
 		    (BlockEntityType<? extends GenericTile>) entry.get(), GenericTile::getItemHandlerCapability);
 	});
 
-	event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, ElectrodynamicsTiles.TILE_BATTERYBOX.get(),
+	event.registerBlockEntity(Capabilities.Energy.BLOCK, ElectrodynamicsTiles.TILE_BATTERYBOX.get(),
 		TileBatteryBox::getFECapability);
-	event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, ElectrodynamicsTiles.TILE_LITHIUMBATTERYBOX.get(),
+	event.registerBlockEntity(Capabilities.Energy.BLOCK, ElectrodynamicsTiles.TILE_LITHIUMBATTERYBOX.get(),
 		TileBatteryBox::getFECapability);
-	event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, ElectrodynamicsTiles.TILE_CARBYNEBATTERYBOX.get(),
+	event.registerBlockEntity(Capabilities.Energy.BLOCK, ElectrodynamicsTiles.TILE_CARBYNEBATTERYBOX.get(),
 		TileBatteryBox::getFECapability);
 
 	// PARKED: Mekanism - no 1.21.4+ build available. Restored with the dependency.

@@ -64,7 +64,7 @@ public class ItemRailgunKinetic extends ItemRailgun {
 	    ammoStack = player.getMainHandItem();
 	}
 
-	if (world.isClientSide)
+	if (world.isClientSide())
 	    return InteractionResult.PASS;
 
 	ItemRailgunKinetic railgun = (ItemRailgunKinetic) gunStack.getItem();

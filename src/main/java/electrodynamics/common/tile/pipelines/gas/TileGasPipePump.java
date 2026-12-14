@@ -33,7 +33,7 @@ public class TileGasPipePump extends GenericTile {
 	    new SingleProperty<>(getPropertyManager(), PropertyTypes.INTEGER, "pumppriority", 0)
 		    .onChange((prop, oldval) -> {
 			Level llevel = level;
-			if (llevel == null || llevel.isClientSide)
+			if (llevel == null || llevel.isClientSide())
 			    return;
 
 			BlockEntity entity = llevel.getBlockEntity(worldPosition.relative(getFacing()));

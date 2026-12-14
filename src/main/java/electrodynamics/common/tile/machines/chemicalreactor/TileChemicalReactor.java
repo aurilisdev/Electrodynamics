@@ -14,9 +14,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler;
-import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
-import net.neoforged.neoforge.items.IItemHandler;
+import voltaic.api.fluid.PropertyFluidTank;
 import voltaic.prefab.properties.types.PropertyTypes;
 import voltaic.prefab.properties.variant.SingleProperty;
 import voltaic.prefab.tile.components.IComponentType;
@@ -30,6 +28,10 @@ import voltaic.prefab.tile.components.type.ComponentTickable;
 import voltaic.prefab.tile.types.GenericGasTile;
 import voltaic.prefab.utilities.BlockEntityUtils;
 import voltaic.registers.VoltaicCapabilities;
+import net.neoforged.neoforge.transfer.fluid.FluidResource;
+import net.neoforged.neoforge.transfer.item.ItemResource;
+import net.neoforged.neoforge.transfer.transaction.Transaction;
+import net.neoforged.neoforge.transfer.ResourceHandler;
 
 public class TileChemicalReactor extends GenericGasTile {
 
@@ -123,33 +125,37 @@ public class TileChemicalReactor extends GenericGasTile {
 		continue;
 	    }
 
-	    IFluidHandler handler = level.getCapability(Capabilities.FluidHandler.BLOCK, faceTile.getBlockPos(),
-		    faceTile.getBlockState(), faceTile, direction.getOpposite());
+	    ResourceHandler<FluidResource> handler = level.getCapability(Capabilities.Fluid.BLOCK,
+		    faceTile.getBlockPos(), faceTile.getBlockState(), faceTile, direction.getOpposite());
 
 	    if (handler == null) {
 		continue;
 	    }
 
-	    for (FluidTank fluidTank : component.getOutputTanks()) {
+	    for (PropertyFluidTank fluidTank : component.getOutputTanks()) {
 
 		FluidStack tankFluid = fluidTank.getFluid();
+		if (tankFluid.isEmpty())
+		    continue;
 
-		int amtAccepted = handler.fill(tankFluid, IFluidHandler.FluidAction.EXECUTE);
-
-		FluidStack taken = new FluidStack(tankFluid.getFluid(), amtAccepted);
-
-		fluidTank.drain(taken, IFluidHandler.FluidAction.EXECUTE);
+		FluidResource resource = FluidResource.of(tankFluid);
+		try (Transaction transaction = Transaction.openRoot()) {
+		    int amtAccepted = handler.insert(resource, tankFluid.getAmount(), transaction);
+		    if (amtAccepted > 0)
+			fluidTank.extract(0, resource, amtAccepted, transaction);
+		    transaction.commit();
+		}
 	    }
 	}
     }
 
     @Override
-    public @Nullable IFluidHandler getFluidHandlerCapability(@Nullable Direction side) {
+    public @Nullable ResourceHandler<FluidResource> getFluidHandlerCapability(@Nullable Direction side) {
 	return null;
     }
 
     @Override
-    public @Nullable IItemHandler getItemHandlerCapability(@Nullable Direction side) {
+    public @Nullable ResourceHandler<ItemResource> getItemHandlerCapability(@Nullable Direction side) {
 	return null;
     }
 

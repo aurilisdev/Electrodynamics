@@ -15,9 +15,8 @@ import electrodynamics.common.settings.ElectrodynamicsConfig;
 import electrodynamics.registers.ElectrodynamicsBlocks;
 import electrodynamics.registers.ElectrodynamicsRecipes;
 import electrodynamics.registers.UnifiedElectrodynamicsRegister;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModContainer;
@@ -41,7 +40,8 @@ public final class Electrodynamics {
 
     public Electrodynamics(IEventBus bus, ModContainer container) {
 	container.registerConfig(ModConfig.Type.COMMON, ElectrodynamicsConfig.INSTANCE.SPEC);
-	if (FMLEnvironment.dist == Dist.CLIENT) {
+	// MC 1.21.9 turned the FMLEnvironment.dist field into a getter.
+	if (FMLEnvironment.getDist() == Dist.CLIENT) {
 	    container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
 	} // MUST GO BEFORE BLOCKS!!!!
 	ElectrodynamicsBlockStates.init();
@@ -72,7 +72,6 @@ public final class Electrodynamics {
     }
 
     @SubscribeEvent
-    @OnlyIn(Dist.CLIENT)
     public static void onClientSetup(FMLClientSetupEvent event) {
 	event.enqueueWork(() -> { ElectrodynamicsClientRegister.setup(); });
     }
@@ -94,8 +93,8 @@ public final class Electrodynamics {
 	}
     }
 
-    public static final ResourceLocation rl(String path) {
-	return ResourceLocation.fromNamespaceAndPath(ID, path);
+    public static final Identifier rl(String path) {
+	return Identifier.fromNamespaceAndPath(ID, path);
     }
 
 }

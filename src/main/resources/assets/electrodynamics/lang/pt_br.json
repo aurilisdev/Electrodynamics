@@ -1234,7 +1234,7 @@
     "key.electrodynamics.swapbattery": "Trocar Bateria",
     "key.electrodynamics.togglenvgs": "Alternar Óculos de Visão Noturna",
     "key.electrodynamics.toggleservoleggings": "Alternar Leggings Servo",
-    "keycategory.electrodynamics": "Electrodynamics",
+    "key.category.electrodynamics.keybinds": "Electrodynamics",
     "subtitles.electrodynamics.batteryswap": "Bateria trocada",
     "subtitles.electrodynamics.ceramicplateadded": "Placa Cerâmica adicionada",
     "subtitles.electrodynamics.ceramicplatebreaking": "Placa Cerâmica se quebra",

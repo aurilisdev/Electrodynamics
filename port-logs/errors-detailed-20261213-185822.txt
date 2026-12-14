@@ -1,0 +1,238 @@
+=== ElectrodynamicsClientEvents.java:92 [Symbol nicht gefunden]
+    handler.render(event.getCamera(), event.getFrustum(), event.getLevelRenderer(), event.getPoseStack(),
+    Symbol: Methode getCamera()
+    Ort: Variable event von Typ RenderLevelStageEvent
+=== ElectrodynamicsClientEvents.java:93 [Symbol nicht gefunden]
+    event.getModelViewMatrix(), Minecraft.getInstance(), event.getRenderTick(),
+    Symbol: Methode getRenderTick()
+    Ort: Variable event von Typ RenderLevelStageEvent
+=== ElectrodynamicsClientEvents.java:94 [Symbol nicht gefunden]
+    event.getPartialTick());
+    Symbol: Methode getPartialTick()
+    Ort: Variable event von Typ RenderLevelStageEvent
+=== HandlerMarkerLines.java:44 [Symbol nicht gefunden]
+    Vec3 camPos = camera.getPosition();
+    Symbol: Methode getPosition()
+    Ort: Variable camera von Typ Camera
+=== HandlerQuarryArm.java:61 [Symbol nicht gefunden]
+    Vec3 camPos = camera.getPosition();
+    Symbol: Methode getPosition()
+    Ort: Variable camera von Typ Camera
+=== HandlerQuarryArm.java:79 [Symbol nicht gefunden]
+    TextureAtlasSprite titaniumTexture = minecraft.getTextureAtlas(TextureAtlas.LOCATION_BLOCKS)
+    Symbol: Methode getTextureAtlas(Identifier)
+    Ort: Variable minecraft von Typ Minecraft
+=== HandlerQuarryArm.java:147 [Symbol nicht gefunden]
+    TextureAtlasSprite headText = minecraft.getTextureAtlas(TextureAtlas.LOCATION_BLOCKS)
+    Symbol: Methode getTextureAtlas(Identifier)
+    Ort: Variable minecraft von Typ Minecraft
+=== HandlerSeismicScanner.java:48 [Symbol nicht gefunden]
+    Vec3 camPos = camera.getPosition();
+    Symbol: Methode getPosition()
+    Ort: Variable camera von Typ Camera
+=== HandlerSeismicScanner.java:56 [Symbol nicht gefunden]
+    ShapeRenderer.renderLineBox(stack, builder, box, 1.0F, 1.0F, 1.0F, 1.0F);
+    Symbol: Methode renderLineBox(PoseStack,VertexConsumer,AABB,float,float,float,float)
+    Ort: Klasse ShapeRenderer
+=== HandlerModeSwitchJetpack.java:24 [Methode matches in Klasse KeyMapping kann nicht auf die angegebenen Typen angewendet werden.]
+    if (KeyBinds.switchJetpackMode.matches(event.getKey(), event.getScanCode())
+    Erforderlich: KeyEvent
+    Ermittelt:    int,int
+    Grund: Liste der tatsächlichen Argumente hat eine andere Länge als die der formalen Argumente
+=== HandlerModeSwitchServoLegs.java:24 [Methode matches in Klasse KeyMapping kann nicht auf die angegebenen Typen angewendet werden.]
+    if (KeyBinds.switchServoLeggingsMode.matches(event.getKey(), event.getScanCode())
+    Erforderlich: KeyEvent
+    Ermittelt:    int,int
+    Grund: Liste der tatsächlichen Argumente hat eine andere Länge als die der formalen Argumente
+=== HandlerSwapBattery.java:22 [Methode matches in Klasse KeyMapping kann nicht auf die angegebenen Typen angewendet werden.]
+    if (KeyBinds.swapBattery.matches(event.getKey(), event.getScanCode()) && KeyBinds.swapBattery.isDown()) {
+    Erforderlich: KeyEvent
+    Ermittelt:    int,int
+    Grund: Liste der tatsächlichen Argumente hat eine andere Länge als die der formalen Argumente
+=== HandlerToggleNVGoggles.java:24 [Methode matches in Klasse KeyMapping kann nicht auf die angegebenen Typen angewendet werden.]
+    if (KeyBinds.toggleNvgs.matches(event.getKey(), event.getScanCode()) && KeyBinds.toggleNvgs.isDown()) {
+    Erforderlich: KeyEvent
+    Ermittelt:    int,int
+    Grund: Liste der tatsächlichen Argumente hat eine andere Länge als die der formalen Argumente
+=== HandlerToggleServoLegs.java:24 [Methode matches in Klasse KeyMapping kann nicht auf die angegebenen Typen angewendet werden.]
+    if (KeyBinds.toggleServoLeggings.matches(event.getKey(), event.getScanCode())
+    Erforderlich: KeyEvent
+    Ermittelt:    int,int
+    Grund: Liste der tatsächlichen Argumente hat eine andere Länge als die der formalen Argumente
+=== KeyBinds.java:37 [Inkompatible Typen: String kann nicht in Category konvertiert werden]
+    return new KeyMapping("key." + Electrodynamics.ID + "." + name, keyCode, KeyBinds.ELECTRODYNAMICS_CATEGORY);
+=== SimpleModelStandalone.java:33 [Symbol nicht gefunden]
+    return SimpleModelWrapper.bake(baker, modelId, BlockModelRotation.X0_Y0);
+    Symbol: Variable X0_Y0
+    Ort: Klasse BlockModelRotation
+=== RenderEnergyBlast.java:42 [Methode überschreibt oder implementiert keine Methode aus einem Supertyp]
+    @Override
+=== RenderMetalRod.java:55 [Methode überschreibt oder implementiert keine Methode aus einem Supertyp]
+    @Override
+=== RenderMetalRod.java:82 [Symbol nicht gefunden]
+    RenderingUtils.renderFilledBoxNoOverlay(matrixStack, bufferIn.getBuffer(RenderTypes.solid()), ROD, color[0],
+    Symbol: Methode solid()
+    Ort: Klasse RenderTypes
+=== TileSolarPanel.java:74 [Symbol nicht gefunden]
+    .clamp(1.0F - (Mth.cos(level.getTimeOfDay(1.0F) * ((float) Math.PI * 2.0F)) * 2.0F + 0.2F), 0.0F, 1.0F);
+    Symbol: Methode getTimeOfDay(float)
+    Ort: Variable level von Typ Level
+=== TileAdvancedSolarPanel.java:48 [Symbol nicht gefunden]
+    double mod = 1.0f - Mth.clamp(1.0F - (Mth.cos(level.getTimeOfDay(1f) * ((float) Math.PI * 2f)) * 2.0f + 0.2f),
+    Symbol: Methode getTimeOfDay(float)
+    Ort: Variable level von Typ Level
+=== TileBatteryBox.java:154 [Symbol nicht gefunden]
+    return requireComponent(IComponentType.Electrodynamic).getJoulesStored();
+    Symbol: Methode getJoulesStored()
+    Ort: Schnittstelle IComponent
+=== TileBatteryBox.java:159 [Symbol nicht gefunden]
+    requireComponent(IComponentType.Electrodynamic).setJoulesStored(snapshot);
+    Symbol: Methode setJoulesStored(Double)
+    Ort: Schnittstelle IComponent
+=== GenericTileCharger.java:125 [Methode für getCapability(ItemCapability<EnergyHandler,ItemAccess>) nicht geeignet]
+    } else if (itemInput.getCapability(Capabilities.Energy.ITEM) instanceof IEnergyStorage storage) {
+    Methode IItemStackExtension.<T#1,C>getCapability(ItemCapability<T#1,C>,C) ist nicht anwendbar
+    (Typvariable(n) T#1,C nicht ableitbar
+    (Liste der tatsächlichen Argumente hat eine andere Länge als die der formalen Argumente))
+=== RenderChemicalReactor.java:135 [Symbol nicht gefunden]
+    TextureAtlasSprite sprite = minecraft().getTextureAtlas(TextureAtlas.LOCATION_BLOCKS)
+    Symbol: Methode getTextureAtlas(Identifier)
+    Ort: Klasse Minecraft
+=== RenderChemicalReactor.java:141 [Symbol nicht gefunden]
+    TextureAtlasSprite sprite = minecraft().getTextureAtlas(TextureAtlas.LOCATION_BLOCKS)
+    Symbol: Methode getTextureAtlas(Identifier)
+    Ort: Klasse Minecraft
+=== RenderChemicalReactor.java:147 [Symbol nicht gefunden]
+    TextureAtlasSprite sprite = minecraft().getTextureAtlas(TextureAtlas.LOCATION_BLOCKS)
+    Symbol: Methode getTextureAtlas(Identifier)
+    Ort: Klasse Minecraft
+=== ElectricNetwork.java:441 [Inkompatible Typen: Inferenzvariable T hat inkompatible Grenzwerte]
+    IEnergyStorage fe = level.getCapability(Capabilities.Energy.BLOCK, tile.getBlockPos(),
+    Gleichheits-Constraints: EnergyHandler
+    Obere Grenzen: IEnergyStorage,Object
+    Dabei sind T,C Typvariablen:
+=== RenderMineralWasher.java:79 [Symbol nicht gefunden]
+    TextureAtlasSprite sp = minecraft().getTextureAtlas(TextureAtlas.LOCATION_BLOCKS)
+    Symbol: Methode getTextureAtlas(Identifier)
+    Ort: Klasse Minecraft
+=== ContainerChargerGeneric.java:36 [Methode für getCapability(ItemCapability<EnergyHandler,ItemAccess>) nicht geeignet]
+    return stack.getCapability(Capabilities.Energy.ITEM) instanceof IEnergyStorage storage
+    Methode IItemStackExtension.<T#1,C>getCapability(ItemCapability<T#1,C>,C) ist nicht anwendbar
+    (Typvariable(n) T#1,C nicht ableitbar
+    (Liste der tatsächlichen Argumente hat eine andere Länge als die der formalen Argumente))
+=== TileCreativeFluidSource.java:63 [Symbol nicht gefunden]
+    simple.setFluid(new FluidStack(resource.getFluidHolder(), simple.getCapacity()));
+    Symbol: Methode getFluidHolder()
+    Ort: Variable resource von Typ FluidResource
+=== BlockRawOre.java:25 [Methode überschreibt oder implementiert keine Methode aus einem Supertyp]
+    @Override
+=== BlockRawOre.java:28 [Methode entityInside in Klasse BlockBehaviour kann nicht auf die angegebenen Typen angewendet werden.]
+    super.entityInside(state, level, pos, entity, applier);
+    Erforderlich: BlockState,Level,BlockPos,Entity,InsideBlockEffectApplier,boolean
+    Ermittelt:    BlockState,Level,BlockPos,Entity,InsideBlockEffectApplier
+    Grund: Liste der tatsächlichen Argumente hat eine andere Länge als die der formalen Argumente
+=== BlockGasPipe.java:72 [Methode überschreibt oder implementiert keine Methode aus einem Supertyp]
+    @Override
+=== BlockWire.java:91 [Methode überschreibt oder implementiert keine Methode aus einem Supertyp]
+    @Override
+=== ItemJetpack.java:363 [Symbol nicht gefunden]
+    if (player.hasImpulse && wasEntityHurt(jetpack)) {
+    Symbol: Variable hasImpulse
+    Ort: Variable player von Typ Player
+=== ItemElectricDrill.java:192 [Methode für getCapability(ItemCapability<ResourceHandler<ItemResource>,ItemAccess>) nicht geeignet]
+    .getCapability(Capabilities.Item.ITEM);
+    Methode IItemStackExtension.<T#1,C>getCapability(ItemCapability<T#1,C>,C) ist nicht anwendbar
+    (Typvariable(n) T#1,C nicht ableitbar
+    (Liste der tatsächlichen Argumente hat eine andere Länge als die der formalen Argumente))
+=== ItemSeismicScanner.java:116 [Methode für getCapability(ItemCapability<ResourceHandler<ItemResource>,ItemAccess>) nicht geeignet]
+    .getCapability(Capabilities.Item.ITEM);
+    Methode IItemStackExtension.<T#1,C>getCapability(ItemCapability<T#1,C>,C) ist nicht anwendbar
+    (Typvariable(n) T#1,C nicht ableitbar
+    (Liste der tatsächlichen Argumente hat eine andere Länge als die der formalen Argumente))
+=== ItemSeismicScanner.java:167 [Methode für getCapability(ItemCapability<ResourceHandler<ItemResource>,ItemAccess>) nicht geeignet]
+    IItemHandler handler = stack.getCapability(Capabilities.Item.ITEM);
+    Methode IItemStackExtension.<T#1,C>getCapability(ItemCapability<T#1,C>,C) ist nicht anwendbar
+    (Typvariable(n) T#1,C nicht ableitbar
+    (Liste der tatsächlichen Argumente hat eine andere Länge als die der formalen Argumente))
+=== PacketSetClientGasCollectorCards.java:44 [Symbol nicht gefunden]
+    buf.writeIdentifier(biome.location());
+    Symbol: Methode location()
+    Ort: Variable biome von Typ ResourceKey<Biome>
+=== ServerBarrierMethods.java:62 [Symbol nicht gefunden]
+    serverPlayer.playNotifySound(ElectrodynamicsSounds.SOUND_JETPACKSWITCHMODE.get(), SoundSource.PLAYERS,
+    Symbol: Methode playNotifySound(SoundEvent,SoundSource,int,int)
+    Ort: Variable serverPlayer von Typ ServerPlayer
+=== ServerBarrierMethods.java:77 [Symbol nicht gefunden]
+    serverPlayer.playNotifySound(ElectrodynamicsSounds.SOUND_HYDRAULICBOOTS.get(), SoundSource.PLAYERS, 1,
+    Symbol: Methode playNotifySound(SoundEvent,SoundSource,int,int)
+    Ort: Variable serverPlayer von Typ ServerPlayer
+=== ServerBarrierMethods.java:136 [Symbol nicht gefunden]
+    player.playNotifySound(ElectrodynamicsSounds.SOUND_NIGHTVISIONGOGGLESON.get(),
+    Symbol: Methode playNotifySound(SoundEvent,SoundSource,int,int)
+    Ort: Variable player von Typ Player
+=== ServerBarrierMethods.java:139 [Symbol nicht gefunden]
+    player.playNotifySound(ElectrodynamicsSounds.SOUND_NIGHTVISIONGOGGLESOFF.get(),
+    Symbol: Methode playNotifySound(SoundEvent,SoundSource,int,int)
+    Ort: Variable player von Typ Player
+=== ServerBarrierMethods.java:151 [Symbol nicht gefunden]
+    player.playNotifySound(ElectrodynamicsSounds.SOUND_JETPACKSWITCHMODE.get(), SoundSource.PLAYERS, 1, 1);
+    Symbol: Methode playNotifySound(SoundEvent,SoundSource,int,int)
+    Ort: Variable player von Typ Player
+=== TileLogisticalManager.java:67 [Inkompatible Typen: Inferenzvariable T hat inkompatible Grenzwerte]
+    IItemHandler invHandler = level.getCapability(Capabilities.Item.BLOCK, inventory.getBlockPos(),
+    Gleichheits-Constraints: ResourceHandler<ItemResource>
+    Obere Grenzen: IItemHandler,Object
+    Dabei sind T,C Typvariablen:
+=== GasCollectorRecipeCategory.java:55 [Symbol nicht gefunden]
+    return validBiome(Component.literal(keyBiome.location().getPath()));
+    Symbol: Methode location()
+    Ort: Variable keyBiome von Typ ResourceKey<Biome>
+=== ElectrodynamicsPsuedoRecipes.java:53 [Methode für getCapability(ItemCapability<ResourceHandler<FluidResource>,ItemAccess>) nicht geeignet]
+    IFluidHandlerItem outputHandler = outputBucket.getCapability(Capabilities.Fluid.ITEM);
+    Methode IItemStackExtension.<T#1,C>getCapability(ItemCapability<T#1,C>,C) ist nicht anwendbar
+    (Typvariable(n) T#1,C nicht ableitbar
+    (Liste der tatsächlichen Argumente hat eine andere Länge als die der formalen Argumente))
+=== ElectrodynamicsPsuedoRecipes.java:57 [Inkompatible Typen: boolean kann nicht in FluidAction konvertiert werden]
+    outputHandler.fill(new FluidStack(gas.getCondensedFluid(), 1000), false);
+=== ElectrodynamicsPsuedoRecipes.java:74 [Methode für getCapability(ItemCapability<ResourceHandler<FluidResource>,ItemAccess>) nicht geeignet]
+    IFluidHandlerItem inputHandler = inputBucket.getCapability(Capabilities.Fluid.ITEM);
+    Methode IItemStackExtension.<T#1,C>getCapability(ItemCapability<T#1,C>,C) ist nicht anwendbar
+    (Typvariable(n) T#1,C nicht ableitbar
+    (Liste der tatsächlichen Argumente hat eine andere Länge als die der formalen Argumente))
+=== ElectrodynamicsPsuedoRecipes.java:78 [Inkompatible Typen: boolean kann nicht in FluidAction konvertiert werden]
+    inputHandler.fill(new FluidStack(fluid, 1000), false);
+=== Electrodynamics.java:44 [Symbol nicht gefunden]
+    if (FMLEnvironment.dist == Dist.CLIENT) {
+    Symbol: Variable dist
+    Ort: Klasse FMLEnvironment
+=== ScreenComponentFluidFilter.java:53 [Symbol nicht gefunden]
+    TextureAtlasSprite sprite = Minecraft.getInstance().getTextureAtlas(TextureAtlas.LOCATION_BLOCKS)
+    Symbol: Methode getTextureAtlas(Identifier)
+    Ort: Klasse Minecraft
+=== ScreenComponentFluidFilter.java:96 [Methode überschreibt oder implementiert keine Methode aus einem Supertyp]
+    @Override
+=== ScreenComponentFluidFilter.java:104 [Methode überschreibt oder implementiert keine Methode aus einem Supertyp]
+    @Override
+=== ScreenComponentFluidFilter.java:127 [Methode für getCapability(ItemCapability<ResourceHandler<FluidResource>,ItemAccess>) nicht geeignet]
+    IFluidHandlerItem handler = holding.getCapability(Capabilities.Fluid.ITEM);
+    Methode IItemStackExtension.<T#1,C>getCapability(ItemCapability<T#1,C>,C) ist nicht anwendbar
+    (Typvariable(n) T#1,C nicht ableitbar
+    (Liste der tatsächlichen Argumente hat eine andere Länge als die der formalen Argumente))
+=== ScreenComponentFluidFilter.java:130 [Methode für drain(int,boolean) nicht geeignet]
+    FluidStack taken = handler.drain(Integer.MAX_VALUE, true);
+    Methode IFluidHandler.drain(FluidStack,FluidAction) ist nicht anwendbar
+    (Keine übereinstimmenden Argumente, int kann nicht in FluidStack konvertiert werden)
+    Methode IFluidHandler.drain(int,FluidAction) ist nicht anwendbar
+=== ScreenComponentGasFilter.java:70 [Methode überschreibt oder implementiert keine Methode aus einem Supertyp]
+    @Override
+=== ScreenComponentGasFilter.java:78 [Methode überschreibt oder implementiert keine Methode aus einem Supertyp]
+    @Override
+=== ElectroTextUtils.java:97 [Symbol nicht gefunden]
+    return dimension(level.location().getPath(), additional);
+    Symbol: Methode location()
+    Ort: Variable level von Typ ResourceKey<Level>
+=== ElectroTextUtils.java:121 [Symbol nicht gefunden]
+    return dimensionExistst(level.location().getPath());
+    Symbol: Methode location()
+    Ort: Variable level von Typ ResourceKey<Level>
+    Hinweis: Einige Eingabedateien verwenden oder überschreiben eine veraltete API.

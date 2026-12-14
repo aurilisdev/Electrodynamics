@@ -29,6 +29,8 @@ import voltaic.prefab.tile.components.CapabilityInputType;
 import voltaic.prefab.tile.components.IComponentType;
 import voltaic.prefab.tile.components.utils.IComponentFluidHandler;
 import voltaic.prefab.utilities.BlockEntityUtils;
+import net.neoforged.neoforge.transfer.fluid.FluidResource;
+import net.neoforged.neoforge.transfer.ResourceHandler;
 
 public class TileGasTransformerSideBlock extends GenericTile implements IAddonTankManager {
 
@@ -54,7 +56,7 @@ public class TileGasTransformerSideBlock extends GenericTile implements IAddonTa
     @Override
     public void onPlace(Level level, BlockState oldState, boolean isMoving) {
 	super.onPlace(level, oldState, isMoving);
-	if (level.isClientSide)
+	if (level.isClientSide())
 	    return;
 
 	updateTankCount(level);
@@ -87,7 +89,7 @@ public class TileGasTransformerSideBlock extends GenericTile implements IAddonTa
 
     @Override
     public void onBlockDestroyed(Level level) {
-	if (level.isClientSide)
+	if (level.isClientSide())
 	    return;
 	if (level.getBlockEntity(ownerPos) instanceof IMultiblockGasTransformer compressor) {
 	    level.destroyBlock(ownerPos, !compressor.hasBeenDestroyed());
@@ -117,7 +119,7 @@ public class TileGasTransformerSideBlock extends GenericTile implements IAddonTa
 
     @Override
     @Nullable
-    public IFluidHandler getFluidHandlerCapability(@Nullable Direction side) {
+    public ResourceHandler<FluidResource> getFluidHandlerCapability(@Nullable Direction side) {
 	Level level = this.level;
 	if (level == null || ownerPos.equals(BlockEntityUtils.OUT_OF_REACH))
 	    return null;

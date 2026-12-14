@@ -1120,7 +1120,7 @@ public class TileQuarry extends GenericTile implements IPlayerStorable {
     @Override
     public void setRemoved() {
 	Level level = this.level;
-	if (level != null && level.isClientSide) {
+	if (level != null && level.isClientSide()) {
 	    HandlerQuarryArm.removeRenderData(getBlockPos());
 	}
 	super.setRemoved();
@@ -1128,7 +1128,7 @@ public class TileQuarry extends GenericTile implements IPlayerStorable {
 
     @Override
     public void onBlockDestroyed(Level level) {
-	if (level.isClientSide)
+	if (level.isClientSide())
 	    return;
 
 	handleFramesDecayNoVarUpdate(level);
@@ -1303,7 +1303,7 @@ public class TileQuarry extends GenericTile implements IPlayerStorable {
     }
 
     public boolean isMotorComplexPowered(Level level) {
-	if (!level.isClientSide) {
+	if (!level.isClientSide()) {
 	    TileMotorComplex pComplex = complex;
 	    return pComplex != null && pComplex.isPowered.getValue();
 	}

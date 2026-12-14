@@ -12,11 +12,11 @@ import electrodynamics.registers.ElectrodynamicsArmorMaterials;
 import electrodynamics.registers.ElectrodynamicsCreativeTabs;
 import electrodynamics.registers.ElectrodynamicsFluids;
 import net.minecraft.ChatFormatting;
-import net.minecraft.Util;
+import net.minecraft.util.Util;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
@@ -26,10 +26,13 @@ import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.equipment.ArmorType;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.capability.IFluidHandlerItem;
+import net.neoforged.neoforge.transfer.ResourceHandler;
+import net.neoforged.neoforge.transfer.access.ItemAccess;
+import net.neoforged.neoforge.transfer.fluid.FluidResource;
 import voltaic.api.electricity.formatting.ChatFormatter;
-import voltaic.api.fluid.RestrictedFluidHandlerItemStack;
+import voltaic.api.fluid.FluidStackComponent;
 import voltaic.common.item.gear.ItemVoltaicArmor;
+import voltaic.registers.VoltaicDataComponentTypes;
 import voltaic.common.tags.VoltaicTags;
 import voltaic.prefab.utilities.VoltaicTextUtils;
 
@@ -43,7 +46,7 @@ public class ItemHydraulicBoots extends ItemVoltaicArmor {
     });
     public static final int MAX_CAPACITY = 2000;
 
-    public static final ResourceLocation TEXTURE_LOCATION = Electrodynamics
+    public static final Identifier TEXTURE_LOCATION = Electrodynamics
 	    .rl("textures/model/armor/hydraulicboots.png");
 
     public ItemHydraulicBoots(String name) {
@@ -59,19 +62,14 @@ public class ItemHydraulicBoots extends ItemVoltaicArmor {
 
 	super.addCreativeModeItems(tab, items);
 
-	if (Capabilities.FluidHandler.ITEM == null)
-	    return;
-
 	ItemStack full = new ItemStack(this);
 
-	IFluidHandlerItem handler = full.getCapability(Capabilities.FluidHandler.ITEM);
-
-	if (handler == null)
-	    return;
-
-	RestrictedFluidHandlerItemStack restricted = (RestrictedFluidHandlerItemStack) handler;
-
-	restricted.setFluid(new FluidStack(ElectrodynamicsFluids.FLUID_HYDRAULIC, MAX_CAPACITY));
+	// MC 1.21.9+: ItemAccess.forStack(...).getCapability(...) hands the fluid handler a copy of the
+	// stack (ItemResource.toStack()), so setFluid never mutated `full`; it then collided with the empty
+	// entry from super under NeoForge 21.11's duplicate creative-tab check. Set the fluid component
+	// directly, exactly as RestrictedFluidHandlerItemStack.setFluid does, mirroring ItemCompositeArmor.
+	full.set(VoltaicDataComponentTypes.FLUID_STACK,
+		new FluidStackComponent(new FluidStack(ElectrodynamicsFluids.FLUID_HYDRAULIC, MAX_CAPACITY)));
 
 	items.add(full);
 
@@ -81,7 +79,7 @@ public class ItemHydraulicBoots extends ItemVoltaicArmor {
     public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display,
 	    Consumer<Component> tooltip, TooltipFlag flagIn) {
 
-	if (Capabilities.FluidHandler.ITEM == null) {
+	if (Capabilities.Fluid.ITEM == null) {
 
 	    super.appendHoverText(stack, context, display, tooltip, flagIn);
 
@@ -89,7 +87,9 @@ public class ItemHydraulicBoots extends ItemVoltaicArmor {
 
 	}
 
-	IFluidHandlerItem handler = stack.getCapability(Capabilities.FluidHandler.ITEM);
+	// ItemAccess.forStack throws on empty stacks; the old stack.getCapability tolerated them
+	ResourceHandler<FluidResource> handler = stack.isEmpty() ? null
+		: ItemAccess.forStack(stack).getCapability(Capabilities.Fluid.ITEM);
 
 	if (handler == null) {
 
@@ -100,7 +100,7 @@ public class ItemHydraulicBoots extends ItemVoltaicArmor {
 	}
 
 	tooltip.accept(
-		VoltaicTextUtils.ratio(ChatFormatter.formatFluidMilibuckets(handler.getFluidInTank(0).getAmount()),
+		VoltaicTextUtils.ratio(ChatFormatter.formatFluidMilibuckets((int) handler.getAmountAsLong(0)),
 			ChatFormatter.formatFluidMilibuckets(MAX_CAPACITY)).withStyle(ChatFormatting.GRAY));
 
 	super.appendHoverText(stack, context, display, tooltip, flagIn);
@@ -119,12 +119,13 @@ public class ItemHydraulicBoots extends ItemVoltaicArmor {
 
     protected static boolean staticIsBarVisible(ItemStack stack) {
 
-	IFluidHandlerItem handler = stack.getCapability(Capabilities.FluidHandler.ITEM);
+	ResourceHandler<FluidResource> handler = stack.isEmpty() ? null
+		: ItemAccess.forStack(stack).getCapability(Capabilities.Fluid.ITEM);
 
 	if (handler == null)
 	    return false;
 
-	return !handler.getFluidInTank(0).isEmpty();
+	return !handler.getResource(0).isEmpty();
     }
 
     @Override
@@ -134,12 +135,16 @@ public class ItemHydraulicBoots extends ItemVoltaicArmor {
 
     protected static int staticGetBarWidth(ItemStack stack) {
 
-	IFluidHandlerItem handler = stack.getCapability(Capabilities.FluidHandler.ITEM);
+	ResourceHandler<FluidResource> handler = stack.isEmpty() ? null
+		: ItemAccess.forStack(stack).getCapability(Capabilities.Fluid.ITEM);
 
 	if (handler == null)
 	    return 13;
 
-	return (int) (13.0 * handler.getFluidInTank(0).getAmount() / handler.getTankCapacity(0));
+	// The tank is a single slot; capacity does not depend on the stored resource
+	long capacity = handler.getCapacityAsLong(0, FluidResource.EMPTY);
+
+	return (int) (13.0 * handler.getAmountAsLong(0) / capacity);
 
     }
 

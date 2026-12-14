@@ -23,7 +23,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -73,7 +73,7 @@ public class BlockWire extends AbstractRefreshingConnectBlock<GenericTileWire> {
 
     public final IWire wire;
 
-    public BlockWire(IWire wire, ResourceLocation id) {
+    public BlockWire(IWire wire, Identifier id) {
 	super(wire.getInsulation().getProperties().sound(wire.getInsulation().getSoundType()).strength(0.15f)
 		.dynamicShape().noOcclusion().randomTicks().setId(ResourceKey.create(Registries.BLOCK, id)),
 		wire.getInsulation().wireRadius());
@@ -90,7 +90,7 @@ public class BlockWire extends AbstractRefreshingConnectBlock<GenericTileWire> {
 
     @Override
     public void entityInside(BlockState state, Level worldIn, BlockPos pos, Entity entityIn,
-	    InsideBlockEffectApplier applier) {
+	    InsideBlockEffectApplier applier, boolean blockOverlap) {
 	if (worldIn.getBlockEntity(pos) instanceof TileWire wire) {
 	    ElectricNetwork network = wire.getNetwork();
 	    if (network.getActiveTransmitted() > 0) {
@@ -171,7 +171,7 @@ public class BlockWire extends AbstractRefreshingConnectBlock<GenericTileWire> {
 
     private static InteractionResult replaceWire(@Nullable BlockWire newWire, BlockState oldState, Level level,
 	    BlockPos pos, Player player, BlockPlaceContext context, Runnable consume, SoundEvent dyeUse) {
-	if (!level.isClientSide && newWire != null) {
+	if (!level.isClientSide() && newWire != null) {
 	    BlockState newState = newWire.getStateForPlacement(context);
 
 	    if (newState == null)

@@ -13,7 +13,9 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.energy.IEnergyStorage;
+import net.neoforged.neoforge.transfer.energy.EnergyHandler;
+import net.neoforged.neoforge.transfer.transaction.SnapshotJournal;
+import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 import voltaic.common.item.ItemUpgrade;
 import voltaic.common.item.subtype.SubtypeItemUpgrade;
 import voltaic.prefab.item.ItemElectric;
@@ -31,13 +33,16 @@ import voltaic.prefab.utilities.CapabilityUtils.FEOutputDispatcher;
 import voltaic.prefab.utilities.object.TransferPack;
 import voltaic.registers.VoltaicCapabilities;
 
-public class TileBatteryBox extends GenericTile implements IEnergyStorage {
+public class TileBatteryBox extends GenericTile {
 
     public static final BlockEntityUtils.MachineDirection OUTPUT = BlockEntityUtils.MachineDirection.BACK;
     public static final BlockEntityUtils.MachineDirection INPUT = BlockEntityUtils.MachineDirection.FRONT;
 
-    private final FEInputDispatcher inputDispatcher = new FEInputDispatcher(this);
-    private final FEOutputDispatcher outputDispatcher = new FEOutputDispatcher(this);
+    // MC 1.21.9+: the tile no longer implements the deprecated IEnergyStorage; the
+    // legacy receive/extract semantics live in a journalled EnergyHandler instead.
+    private final BatteryEnergyHandler batteryEnergy = new BatteryEnergyHandler();
+    private final FEInputDispatcher inputDispatcher = new FEInputDispatcher(batteryEnergy);
+    private final FEOutputDispatcher outputDispatcher = new FEOutputDispatcher(batteryEnergy);
 
     public final SingleProperty<Double> powerOutput;
     public final SingleProperty<Double> maxJoules;
@@ -90,7 +95,7 @@ public class TileBatteryBox extends GenericTile implements IEnergyStorage {
     }
 
     @Nullable
-    public IEnergyStorage getFECapability(@Nullable Direction side) {
+    public EnergyHandler getFECapability(@Nullable Direction side) {
 	Direction facing = getFacing();
 	if (side == facing)
 	    return inputDispatcher;
@@ -99,49 +104,62 @@ public class TileBatteryBox extends GenericTile implements IEnergyStorage {
 	return null;
     }
 
-    @Override
-    public int receiveEnergy(int maxReceive, boolean simulate) {
-	ComponentElectrodynamic electro = requireComponent(IComponentType.Electrodynamic);
-	int receive = (int) Math.min(maxReceive, powerOutput.getValue() * currentCapacityMultiplier.getValue());
-	int accepted = Math.min(receive, (int) (electro.getMaxJoulesStored() - electro.getJoulesStored()));
-	if (!simulate)
-	    electro.joules(electro.getJoulesStored() + accepted);
-	return accepted;
-    }
+    /**
+     * Journaled bridge over the tile's stored joules. Insert and extract apply
+     * immediately, mirroring the legacy IEnergyStorage contract; aborted
+     * transactions roll the stored amount back through the snapshot journal.
+     */
+    private class BatteryEnergyHandler extends SnapshotJournal<Double> implements EnergyHandler {
 
-    @Override
-    public int extractEnergy(int maxExtract, boolean simulate) {
-	ComponentElectrodynamic electro = requireComponent(IComponentType.Electrodynamic);
-	int extract = (int) Math.min(maxExtract, powerOutput.getValue() * currentCapacityMultiplier.getValue());
-	int taken = Math.min(extract, (int) electro.getJoulesStored());
-	if (!simulate) {
+	@Override
+	public long getAmountAsLong() {
+	    ComponentElectrodynamic electro = requireComponent(IComponentType.Electrodynamic);
+	    return (long) Math.min(Integer.MAX_VALUE, electro.getJoulesStored());
+	}
+
+	@Override
+	public long getCapacityAsLong() {
+	    ComponentElectrodynamic electro = requireComponent(IComponentType.Electrodynamic);
+	    return (long) Math.min(Integer.MAX_VALUE, electro.getMaxJoulesStored());
+	}
+
+	@Override
+	public int insert(int amount, TransactionContext transaction) {
+	    ComponentElectrodynamic electro = requireComponent(IComponentType.Electrodynamic);
+	    int receive = (int) Math.min(amount, powerOutput.getValue() * currentCapacityMultiplier.getValue());
+	    int accepted = Math.min(receive, (int) (electro.getMaxJoulesStored() - electro.getJoulesStored()));
+	    if (accepted <= 0)
+		return 0;
+	    updateSnapshots(transaction);
+	    electro.joules(electro.getJoulesStored() + accepted);
+	    return accepted;
+	}
+
+	@Override
+	public int extract(int amount, TransactionContext transaction) {
+	    ComponentElectrodynamic electro = requireComponent(IComponentType.Electrodynamic);
+	    int extract = (int) Math.min(amount, powerOutput.getValue() * currentCapacityMultiplier.getValue());
+	    int taken = Math.min(extract, (int) electro.getJoulesStored());
+	    if (taken <= 0)
+		return 0;
+	    updateSnapshots(transaction);
 	    electro.joules(electro.getJoulesStored() - taken);
 	    if (electro.getVoltage() > VoltaicCapabilities.DEFAULT_VOLTAGE)
 		electro.overVoltage(TransferPack.joulesVoltage(taken, electro.getVoltage()));
+	    return taken;
 	}
-	return taken;
-    }
 
-    @Override
-    public int getEnergyStored() {
-	return (int) Math.min(Integer.MAX_VALUE,
-		this.<ComponentElectrodynamic>requireComponent(IComponentType.Electrodynamic).getJoulesStored());
-    }
+	@Override
+	protected Double createSnapshot() {
+	    ComponentElectrodynamic electro = requireComponent(IComponentType.Electrodynamic);
+	    return electro.getJoulesStored();
+	}
 
-    @Override
-    public int getMaxEnergyStored() {
-	return (int) Math.min(Integer.MAX_VALUE,
-		this.<ComponentElectrodynamic>requireComponent(IComponentType.Electrodynamic).getMaxJoulesStored());
-    }
-
-    @Override
-    public boolean canExtract() {
-	return true;
-    }
-
-    @Override
-    public boolean canReceive() {
-	return true;
+	@Override
+	protected void revertToSnapshot(Double snapshot) {
+	    ComponentElectrodynamic electro = requireComponent(IComponentType.Electrodynamic);
+	    electro.setJoulesStored(snapshot);
+	}
     }
 
     @Override

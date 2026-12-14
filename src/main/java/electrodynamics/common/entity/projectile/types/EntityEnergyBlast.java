@@ -9,7 +9,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.projectile.ThrowableItemProjectile;
+import net.minecraft.world.entity.projectile.throwableitemprojectile.ThrowableItemProjectile;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.Level.ExplosionInteraction;
 import net.minecraft.world.level.block.state.BlockState;
@@ -34,7 +34,7 @@ public class EntityEnergyBlast extends EntityCustomProjectile {
     protected void onHitBlock(BlockHitResult hit) {
 	BlockState state = level().getBlockState(hit.getBlockPos());
 	if (!state.isAir()) {
-	    if (!level().isClientSide) {
+	    if (!level().isClientSide()) {
 		level().explode(null, hit.getBlockPos().getX(), hit.getBlockPos().getY(), hit.getBlockPos().getZ(),
 			4f / (tickCount / 40.0f + 1), true, ExplosionInteraction.BLOCK);
 		level().playSound(null, hit.getBlockPos(), ElectrodynamicsSounds.SOUND_RAILGUNPLASMA_HIT.get(),

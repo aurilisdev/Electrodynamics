@@ -45,8 +45,10 @@ public class TileAdvancedSolarPanel extends TileSolarPanel implements IMultibloc
 	if (level == null)
 	    return TransferPack.EMPTY;
 
-	double mod = 1.0f - Mth.clamp(1.0F - (Mth.cos(level.getTimeOfDay(1f) * ((float) Math.PI * 2f)) * 2.0f + 0.2f),
-		0.0f, 1.0f);
+	// MC 1.21.9 removed Level#getTimeOfDay(float); (dayTime % 24000) / 24000 is the
+	// same normalised day fraction.
+	double mod = 1.0f - Mth.clamp(1.0F
+		- (Mth.cos(((level.getDayTime() % 24000L) / 24000.0F) * ((float) Math.PI * 2f)) * 2.0f + 0.2f), 0.0f, 1.0f);
 	double temp = level.getBiomeManager().getBiome(getBlockPos()).value().getBaseTemperature();
 	double lerped = Mth.lerp((temp + 1) / 3.0, 1.5, 3) / 3.0;
 	return TransferPack.ampsVoltage(

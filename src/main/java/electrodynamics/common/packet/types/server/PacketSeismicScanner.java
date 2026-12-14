@@ -8,12 +8,12 @@ import net.minecraft.core.UUIDUtil;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 public class PacketSeismicScanner implements CustomPacketPayload {
 
-    public static final ResourceLocation PACKET_SEISMICSCANNER_PACKETID = NetworkHandler.id("packetseismicscanner");
+    public static final Identifier PACKET_SEISMICSCANNER_PACKETID = NetworkHandler.id("packetseismicscanner");
     public static final CustomPacketPayload.Type<PacketSeismicScanner> TYPE = new CustomPacketPayload.Type<>(
 	    PACKET_SEISMICSCANNER_PACKETID);
     public static final StreamCodec<ByteBuf, PacketSeismicScanner> CODEC = StreamCodec.composite(UUIDUtil.STREAM_CODEC,

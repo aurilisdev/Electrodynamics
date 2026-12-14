@@ -4,8 +4,6 @@ import electrodynamics.common.inventory.container.tile.ContainerCombustionChambe
 import electrodynamics.common.tile.electricitygrid.generators.TileCombustionChamber;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
 import voltaic.prefab.screen.component.ScreenComponentGeneric;
 import voltaic.prefab.screen.component.types.ScreenComponentProgress;
 import voltaic.prefab.screen.component.types.gauges.ScreenComponentFluidGauge;
@@ -15,7 +13,6 @@ import voltaic.prefab.screen.types.GenericMaterialScreen;
 import voltaic.prefab.tile.components.IComponentType;
 import voltaic.prefab.tile.components.type.ComponentFluidHandlerMulti;
 
-@OnlyIn(Dist.CLIENT)
 public class ScreenCombustionChamber extends GenericMaterialScreen<ContainerCombustionChamber> {
 
     public ScreenCombustionChamber(ContainerCombustionChamber container, Inventory playerInventory, Component title) {

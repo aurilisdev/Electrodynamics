@@ -25,7 +25,7 @@ public class ItemMultimeter extends ItemVoltaic {
     public InteractionResult useOn(UseOnContext context) {
 
 	Player player = context.getPlayer();
-	if (player == null || context.getLevel().isClientSide)
+	if (player == null || context.getLevel().isClientSide())
 	    return super.useOn(context);
 
 	BlockEntity tile = context.getLevel().getBlockEntity(context.getClickedPos());

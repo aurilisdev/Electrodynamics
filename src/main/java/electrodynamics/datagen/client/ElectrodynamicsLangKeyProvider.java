@@ -1037,7 +1037,7 @@ public class ElectrodynamicsLangKeyProvider extends BaseLangKeyProvider {
 	    addGuiLabel("operator", "Operator");
 	    addGuiLabel("value", "Value");
 
-	    add("keycategory.electrodynamics", "Electrodynamics");
+	    add("key.category.electrodynamics.keybinds", "Electrodynamics");
 	    addKeyLabel("jetpackascend", "Ascend with Jetpack");
 	    addKeyLabel("togglenvgs", "Toggle Night Vision Goggles");
 	    addKeyLabel("jetpackmode", "Switch Jetpack Mode");

@@ -22,6 +22,9 @@ import voltaic.prefab.tile.components.IComponentType;
 import voltaic.prefab.tile.components.type.ComponentElectrodynamic;
 import voltaic.prefab.tile.components.type.ComponentFluidHandlerMulti;
 import voltaic.prefab.tile.components.type.ComponentInventory;
+import net.neoforged.neoforge.transfer.fluid.FluidResource;
+import net.neoforged.neoforge.transfer.item.ItemResource;
+import net.neoforged.neoforge.transfer.ResourceHandler;
 
 public class TileChemicalReactorDummy extends GenericTile {
 
@@ -49,7 +52,7 @@ public class TileChemicalReactorDummy extends GenericTile {
 
     @Override
     @Nullable
-    public IFluidHandler getFluidHandlerCapability(@Nullable Direction side) {
+    public ResourceHandler<FluidResource> getFluidHandlerCapability(@Nullable Direction side) {
 	Level level = this.level;
 	if (level == null)
 	    return null;
@@ -64,7 +67,7 @@ public class TileChemicalReactorDummy extends GenericTile {
 
     @Override
     @Nullable
-    public IItemHandler getItemHandlerCapability(@Nullable Direction side) {
+    public ResourceHandler<ItemResource> getItemHandlerCapability(@Nullable Direction side) {
 	Level level = this.level;
 	if (level == null)
 	    return null;

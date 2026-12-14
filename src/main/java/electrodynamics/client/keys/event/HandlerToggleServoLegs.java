@@ -21,7 +21,7 @@ public class HandlerToggleServoLegs extends AbstractKeyPressHandler {
 	if (player == null)
 	    return;
 
-	if (KeyBinds.toggleServoLeggings.matches(event.getKey(), event.getScanCode())
+	if (KeyBinds.toggleServoLeggings.matches(event.getKeyEvent())
 		&& KeyBinds.toggleServoLeggings.isDown()) {
 	    ItemStack legs = player.getItemBySlot(EquipmentSlot.LEGS);
 	    if (ItemUtils.testItems(legs.getItem(), ElectrodynamicsItems.ITEM_SERVOLEGGINGS.get())

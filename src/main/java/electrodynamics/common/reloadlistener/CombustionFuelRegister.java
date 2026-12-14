@@ -21,7 +21,7 @@ import com.google.gson.JsonObject;
 
 import electrodynamics.common.packet.types.client.PacketSetClientCombustionFuel;
 import electrodynamics.prefab.utilities.object.CombustionFuelSource;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.server.packs.resources.ResourceManager;
@@ -54,17 +54,17 @@ public class CombustionFuelRegister extends SimplePreparableReloadListener<HashS
     @Override
     protected HashSet<JsonObject> prepare(ResourceManager manager, ProfilerFiller profiler) {
 	HashSet<JsonObject> fuels = new HashSet<>();
-	List<Entry<ResourceLocation, Resource>> resources = new ArrayList<>(
+	List<Entry<Identifier, Resource>> resources = new ArrayList<>(
 		manager.listResources(FOLDER, CombustionFuelRegister::isJson).entrySet());
 	Collections.reverse(resources);
 
-	for (Entry<ResourceLocation, Resource> entry : resources) {
-	    ResourceLocation loc = entry.getKey();
+	for (Entry<Identifier, Resource> entry : resources) {
+	    Identifier loc = entry.getKey();
 	    final String namespace = loc.getNamespace();
 	    final String filePath = loc.getPath();
 	    final String dataPath = filePath.substring(FOLDER.length() + 1, filePath.length() - JSON_EXTENSION_LENGTH);
 
-	    final ResourceLocation jsonFile = ResourceLocation.fromNamespaceAndPath(namespace, dataPath);
+	    final Identifier jsonFile = Identifier.fromNamespaceAndPath(namespace, dataPath);
 
 	    Resource resource = entry.getValue();
 	    try (final InputStream inputStream = resource.open();
@@ -133,7 +133,7 @@ public class CombustionFuelRegister extends SimplePreparableReloadListener<HashS
 	};
     }
 
-    private static boolean isJson(final ResourceLocation filename) {
+    private static boolean isJson(final Identifier filename) {
 	return filename.toString().contains(FOLDER) && filename.toString().endsWith(JSON_EXTENSION);
     }
 

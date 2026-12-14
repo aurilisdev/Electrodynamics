@@ -21,7 +21,7 @@ import com.google.gson.JsonObject;
 
 import electrodynamics.common.packet.types.client.PacketSetClientThermoGenSources;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.server.packs.resources.ResourceManager;
@@ -58,17 +58,17 @@ public class ThermoelectricGeneratorHeatRegister extends SimplePreparableReloadL
     protected JsonObject prepare(ResourceManager manager, ProfilerFiller profiler) {
 	JsonObject combined = new JsonObject();
 
-	List<Entry<ResourceLocation, Resource>> resources = new ArrayList<>(
+	List<Entry<Identifier, Resource>> resources = new ArrayList<>(
 		manager.listResources(FOLDER, ThermoelectricGeneratorHeatRegister::isJson).entrySet());
 	Collections.reverse(resources);
 
-	for (Entry<ResourceLocation, Resource> entry : resources) {
-	    ResourceLocation loc = entry.getKey();
+	for (Entry<Identifier, Resource> entry : resources) {
+	    Identifier loc = entry.getKey();
 	    final String namespace = loc.getNamespace();
 	    final String filePath = loc.getPath();
 	    final String dataPath = filePath.substring(FOLDER.length() + 1, filePath.length() - JSON_EXTENSION_LENGTH);
 
-	    final ResourceLocation jsonFile = ResourceLocation.fromNamespaceAndPath(namespace, dataPath);
+	    final Identifier jsonFile = Identifier.fromNamespaceAndPath(namespace, dataPath);
 
 	    Resource resource = entry.getValue();
 	    try (final InputStream inputStream = resource.open();
@@ -108,11 +108,11 @@ public class ThermoelectricGeneratorHeatRegister extends SimplePreparableReloadL
 
 		key = key.substring(1);
 
-		tags.put(FluidTags.create(ResourceLocation.parse(key)), value);
+		tags.put(FluidTags.create(Identifier.parse(key)), value);
 
 	    } else {
 
-		BuiltInRegistries.FLUID.get(ResourceLocation.parse(key))
+		BuiltInRegistries.FLUID.get(Identifier.parse(key))
 			.ifPresent(ref -> heatSources.put(ref.value(), value));
 
 	    }
@@ -171,7 +171,7 @@ public class ThermoelectricGeneratorHeatRegister extends SimplePreparableReloadL
 	};
     }
 
-    private static boolean isJson(final ResourceLocation filename) {
+    private static boolean isJson(final Identifier filename) {
 	return filename.getPath().contains(FILE_NAME + JSON_EXTENSION);
     }
 

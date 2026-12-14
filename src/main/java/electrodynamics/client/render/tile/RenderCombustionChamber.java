@@ -6,7 +6,8 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import electrodynamics.common.tile.electricitygrid.generators.TileCombustionChamber;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.core.Direction;
@@ -41,7 +42,7 @@ public class RenderCombustionChamber extends AbstractTileRenderer<TileCombustion
 		box = new AABB(6.0D / 16.0D, 12.0D / 16.0D, 7.0D / 16.0D, 11.0D / 16.0D, 14.0D / 16.0D, 10.0D / 16.0D);
 	    }
 
-	    VertexConsumer builder = bufferIn.getBuffer(RenderType.entityTranslucent(TextureAtlas.LOCATION_BLOCKS));
+	    VertexConsumer builder = bufferIn.getBuffer(RenderTypes.entityTranslucent(TextureAtlas.LOCATION_BLOCKS));
 	    RenderingUtils.renderFluidBox(matrixStackIn, Minecraft.getInstance(), builder, box, fuel, combinedLightIn,
 		    combinedOverlayIn, RenderingUtils.ALL_FACES);
 	}

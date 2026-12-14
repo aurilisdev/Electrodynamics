@@ -1288,7 +1288,7 @@
     "key.electrodynamics.swapbattery": "Échanger la batterie",
     "key.electrodynamics.togglenvgs": "Basculer les lunettes de visions nocturnes",
     "key.electrodynamics.toggleservoleggings": "Basculer les jambières intelligentes",
-    "keycategory.electrodynamics": "Electrodynamics ",
+    "key.category.electrodynamics.keybinds": "Electrodynamics ",
     "subtitles.electrodynamics.batteryswap": "Batterie échangée",
     "subtitles.electrodynamics.ceramicplateadded": "Plaque de céramique ajouté",
     "subtitles.electrodynamics.ceramicplatebreaking": "Les plaques de céramiques sont fragiles",

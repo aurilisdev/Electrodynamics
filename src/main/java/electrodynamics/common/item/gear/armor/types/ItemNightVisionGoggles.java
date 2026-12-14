@@ -11,10 +11,10 @@ import electrodynamics.prefab.utilities.ElectroTextUtils;
 import electrodynamics.registers.ElectrodynamicsArmorMaterials;
 import electrodynamics.registers.ElectrodynamicsItems;
 import net.minecraft.ChatFormatting;
-import net.minecraft.Util;
+import net.minecraft.util.Util;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -52,9 +52,9 @@ public class ItemNightVisionGoggles extends ItemVoltaicArmor implements IItemEle
     public static final int JOULES_PER_TICK = 5;
     public static final int DURATION_SECONDS = 12;
 
-    public static final ResourceLocation ARMOR_TEXTURE_OFF = Electrodynamics
+    public static final Identifier ARMOR_TEXTURE_OFF = Electrodynamics
 	    .rl("textures/model/armor/nightvisiongogglesoff.png");
-    public static final ResourceLocation ARMOR_TEXTURE_ON = Electrodynamics
+    public static final Identifier ARMOR_TEXTURE_ON = Electrodynamics
 	    .rl("textures/model/armor/nightvisiongoggleson.png");
 
     public ItemNightVisionGoggles(ElectricItemProperties properties, Holder<CreativeModeTab> creativeTab) {
@@ -69,7 +69,7 @@ public class ItemNightVisionGoggles extends ItemVoltaicArmor implements IItemEle
     }
 
     protected static void wearingTick(ItemStack stack, Level world, Player player) {
-	if (!world.isClientSide) {
+	if (!world.isClientSide()) {
 	    IItemElectric nvgs = (IItemElectric) stack.getItem();
 	    if (stack.getOrDefault(VoltaicDataComponentTypes.ON, false)
 		    && nvgs.getJoulesStored(stack) >= JOULES_PER_TICK) {

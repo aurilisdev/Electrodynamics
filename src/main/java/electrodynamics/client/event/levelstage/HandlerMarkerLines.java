@@ -13,7 +13,8 @@ import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.phys.AABB;
@@ -40,7 +41,7 @@ public class HandlerMarkerLines extends AbstractLevelStageHandler {
 	MultiBufferSource.BufferSource buffer = minecraft.renderBuffers().bufferSource();
 	RenderType beaconType = RenderingUtils.beaconType();
 	VertexConsumer sheetBuilder = buffer.getBuffer(beaconType);
-	Vec3 camPos = camera.getPosition();
+	Vec3 camPos = camera.position();
 
 	markerLines.forEach((pos, list) -> list.forEach(aabb -> {
 	    stack.pushPose();

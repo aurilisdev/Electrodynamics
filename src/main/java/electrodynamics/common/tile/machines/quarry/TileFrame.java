@@ -37,7 +37,7 @@ public class TileFrame extends GenericTile {
     public void preRemoveSideEffects(BlockPos pos, BlockState state) {
 	super.preRemoveSideEffects(pos, state);
 	Level level = getLevel();
-	if (level != null && !level.isClientSide && level.getBlockState(pos).isAir()
+	if (level != null && !level.isClientSide() && level.getBlockState(pos).isAir()
 		&& !state.getValue(ElectrodynamicsBlockStates.QUARRY_FRAME_DECAY)) {
 	    purposefullyDestroyed(level);
 	}

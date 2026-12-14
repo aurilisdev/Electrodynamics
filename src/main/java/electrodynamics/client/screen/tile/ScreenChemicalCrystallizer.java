@@ -3,8 +3,6 @@ package electrodynamics.client.screen.tile;
 import electrodynamics.common.inventory.container.tile.ContainerChemicalCrystallizer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
 import voltaic.prefab.screen.component.types.ScreenComponentProgress;
 import voltaic.prefab.screen.component.types.gauges.ScreenComponentFluidGauge;
 import voltaic.prefab.screen.component.types.guitab.ScreenComponentElectricInfo;
@@ -15,7 +13,6 @@ import voltaic.prefab.tile.components.IComponentType;
 import voltaic.prefab.tile.components.type.ComponentFluidHandlerMulti;
 import voltaic.prefab.tile.components.type.ComponentProcessor;
 
-@OnlyIn(Dist.CLIENT)
 public class ScreenChemicalCrystallizer extends GenericMaterialScreen<ContainerChemicalCrystallizer> {
 
     public ScreenChemicalCrystallizer(ContainerChemicalCrystallizer container, Inventory playerInventory,

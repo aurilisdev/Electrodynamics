@@ -5,7 +5,7 @@ import javax.annotation.Nullable;
 import electrodynamics.common.tile.machines.chemicalreactor.TileChemicalReactor;
 import electrodynamics.registers.ElectrodynamicsBlocks;
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -16,7 +16,7 @@ import voltaic.common.block.voxelshapes.VoxelShapeProvider;
 import voltaic.prefab.block.GenericMachineBlock;
 
 public class BlockChemicalReactor extends GenericMachineBlock {
-    public BlockChemicalReactor(ResourceLocation id) {
+    public BlockChemicalReactor(Identifier id) {
 	super(TileChemicalReactor::new, VoxelShapeProvider.DEFAULT, id);
     }
 

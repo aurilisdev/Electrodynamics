@@ -26,7 +26,7 @@ public class GenericTileValve extends GenericTile {
     @Override
     public void onNeighbourChanged(LevelReader reader, BlockPos neighbor, boolean blockStateTrigger) {
 	if (reader instanceof Level level) {
-	    if (level.isClientSide)
+	    if (level.isClientSide())
 		return;
 
 	    if (level.hasNeighborSignal(worldPosition)) {
@@ -45,7 +45,7 @@ public class GenericTileValve extends GenericTile {
     @Override
     public void onPlace(Level level, BlockState oldState, boolean isMoving) {
 	super.onPlace(level, oldState, isMoving);
-	if (level.isClientSide)
+	if (level.isClientSide())
 	    return;
 	if (level.hasNeighborSignal(worldPosition)) {
 	    isClosed = true;

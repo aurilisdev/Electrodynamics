@@ -13,7 +13,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.InsideBlockEffectApplier;
 import net.minecraft.world.level.Level;
@@ -33,7 +33,7 @@ public class BlockGasPipe extends AbstractRefreshingConnectBlock<GenericTileGasP
 
     public final IGasPipe pipe;
 
-    public BlockGasPipe(IGasPipe pipe, ResourceLocation id) {
+    public BlockGasPipe(IGasPipe pipe, Identifier id) {
 	super(pipe.getProperties().sound(pipe.getSoundType()).strength(0.15f).dynamicShape().noOcclusion()
 		.setId(ResourceKey.create(Registries.BLOCK, id)), pipe.getRadius());
 
@@ -71,7 +71,7 @@ public class BlockGasPipe extends AbstractRefreshingConnectBlock<GenericTileGasP
 
     @Override
     public void entityInside(BlockState state, Level worldIn, BlockPos pos, Entity entityIn,
-	    InsideBlockEffectApplier applier) {
+	    InsideBlockEffectApplier applier, boolean blockOverlap) {
 	if (worldIn.getBlockEntity(pos) instanceof TileGasPipe pipe) {
 	    GasNetwork network = pipe.getNetwork();
 	    if (worldIn.isClientSide() || network.transmittedThisTick <= 0)

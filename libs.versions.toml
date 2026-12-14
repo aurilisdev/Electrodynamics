@@ -1,20 +1,20 @@
 [versions]
 mod = "1.1.1"
-minecraft = "1.21.8"
-minecraftRange = "[1.21.8,)"
+minecraft = "1.21.11"
+minecraftRange = "[1.21.11]"
 # forge deps
-neoforge = "21.8.57"
-neoforgeRange = "[21.8.0,)"
+neoforge = "21.11.48"
+neoforgeRange = "[21.11.0,)"
 loaderRange = "[4,)"
-jei = "24.2.0.6"
+jei = "27.55.0.122"
 # PARKED: Mekanism - no 1.21.4+ build available. Will be restored when Mekanism ports.
 # mekanism = "1.21.1-10.7.0.55"
 
 [libraries]
 neo-neoforge = { module = "net.neoforged:neoforge", version.ref = "neoforge" }
-jeiApiCommon = { module = "mezz.jei:jei-1.21.8-common-api", version.ref = "jei" }
-jeiApiNeoforge = { module = "mezz.jei:jei-1.21.8-neoforge-api", version.ref = "jei" }
-jei = { module = "mezz.jei:jei-1.21.8-neoforge", version.ref = "jei" }
+jeiApiCommon = { module = "mezz.jei:jei-1.21.11-common-api", version.ref = "jei" }
+jeiApiNeoforge = { module = "mezz.jei:jei-1.21.11-neoforge-api", version.ref = "jei" }
+jei = { module = "mezz.jei:jei-1.21.11-neoforge", version.ref = "jei" }
 # PARKED: Mekanism - no 1.21.4+ build available. Will be restored when Mekanism ports.
 # mekanism = { module = "mekanism:Mekanism", version.ref = "mekanism" }
 

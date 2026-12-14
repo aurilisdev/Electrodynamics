@@ -11,7 +11,10 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.neoforged.neoforge.transfer.ResourceHandler;
+import net.neoforged.neoforge.transfer.fluid.FluidResource;
+import net.neoforged.neoforge.transfer.transaction.Transaction;
+import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 import voltaic.prefab.utilities.BlockEntityUtils;
 import voltaic.prefab.utilities.CapabilityUtils;
 
@@ -25,7 +28,7 @@ public class TileFluidValve extends GenericTileValve {
 
     @Override
     @Nullable
-    public IFluidHandler getFluidHandlerCapability(@Nullable Direction side) {
+    public ResourceHandler<FluidResource> getFluidHandlerCapability(@Nullable Direction side) {
 	if (side == null || isLocked)
 	    return null;
 
@@ -44,8 +47,8 @@ public class TileFluidValve extends GenericTileValve {
 
 	    isLocked = true;
 
-	    IFluidHandler fluid = level.getCapability(Capabilities.FluidHandler.BLOCK, relative.getBlockPos(),
-		    relative.getBlockState(), relative, side);
+	    ResourceHandler<FluidResource> fluid = level.getCapability(Capabilities.Fluid.BLOCK,
+		    relative.getBlockPos(), relative.getBlockState(), relative, side);
 
 	    isLocked = false;
 
@@ -55,82 +58,87 @@ public class TileFluidValve extends GenericTileValve {
 	return null;
     }
 
-    private class CapDispatcher implements IFluidHandler {
+    // MC 1.21.9+: the fluid capability is a ResourceHandler<FluidResource>; the legacy
+    // IFluidHandler surface (getTanks/fill/drain with FluidAction) no longer exists.
+    // The re-entrancy guards are preserved one-for-one: queries answer with an empty
+    // or single-slot sentinel while locked, and mutations pass the caller's transaction
+    // through so simulation stays a non-committed transaction.
+    private class CapDispatcher implements ResourceHandler<FluidResource> {
 
-	private final IFluidHandler parent;
+	private final ResourceHandler<FluidResource> parent;
 
-	private CapDispatcher(IFluidHandler parent) {
+	private CapDispatcher(ResourceHandler<FluidResource> parent) {
 	    this.parent = parent;
 	}
 
 	@Override
-	public int getTanks() {
+	public int size() {
 	    if (isClosed || isLocked)
 		return 1;
 	    isLocked = true;
-	    int tanks = parent.getTanks();
+	    int tanks = parent.size();
 	    isLocked = false;
 	    return tanks;
 	}
 
 	@Override
-	public FluidStack getFluidInTank(int tank) {
+	public FluidResource getResource(int index) {
 	    if (isClosed || isLocked)
-		return FluidStack.EMPTY;
+		return FluidResource.EMPTY;
 	    isLocked = true;
-	    FluidStack stack = parent.getFluidInTank(tank);
+	    FluidResource resource = parent.getResource(index);
 	    isLocked = false;
-	    return stack;
+	    return resource;
 	}
 
 	@Override
-	public int getTankCapacity(int tank) {
+	public long getAmountAsLong(int index) {
 	    if (isClosed || isLocked)
 		return 0;
 	    isLocked = true;
-	    int cap = parent.getTankCapacity(tank);
+	    long amount = parent.getAmountAsLong(index);
+	    isLocked = false;
+	    return amount;
+	}
+
+	@Override
+	public long getCapacityAsLong(int index, FluidResource resource) {
+	    if (isClosed || isLocked)
+		return 0;
+	    isLocked = true;
+	    long cap = parent.getCapacityAsLong(index, resource);
 	    isLocked = false;
 	    return cap;
 	}
 
 	@Override
-	public boolean isFluidValid(int tank, FluidStack stack) {
+	public boolean isValid(int index, FluidResource resource) {
 	    if (isClosed || isLocked)
 		return false;
 	    isLocked = true;
-	    boolean valid = parent.isFluidValid(tank, stack);
+	    boolean valid = parent.isValid(index, resource);
 	    isLocked = false;
 	    return valid;
 	}
 
 	@Override
-	public int fill(FluidStack resource, FluidAction action) {
+	public int insert(int index, FluidResource resource, int amount, TransactionContext transaction) {
 	    if (isClosed || isLocked)
 		return 0;
 	    isLocked = true;
-	    int fill = parent.fill(resource, action);
+	    int inserted = parent.insert(index, resource, amount, transaction);
 	    isLocked = false;
-	    return fill;
+	    return inserted;
 	}
 
 	@Override
-	public FluidStack drain(FluidStack resource, FluidAction action) {
+	public int extract(int index, FluidResource resource, int amount, TransactionContext transaction) {
 	    if (isClosed || isLocked)
-		return FluidStack.EMPTY;
+		return 0;
 	    isLocked = true;
-	    FluidStack drain = parent.drain(resource, action);
+	    int extracted = parent.extract(index, resource, amount, transaction);
 	    isLocked = false;
-	    return drain;
-	}
-
-	@Override
-	public FluidStack drain(int maxDrain, FluidAction action) {
-	    if (isClosed || isLocked)
-		return FluidStack.EMPTY;
-	    isLocked = true;
-	    FluidStack drain = parent.drain(maxDrain, action);
-	    isLocked = false;
-	    return drain;
+	    return extracted;
 	}
 
     }

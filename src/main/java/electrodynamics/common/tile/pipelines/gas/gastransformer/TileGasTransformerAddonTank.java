@@ -37,7 +37,7 @@ public class TileGasTransformerAddonTank extends GenericTile {
 
     @Override
     public void onBlockDestroyed(Level level) {
-	if (level.isClientSide)
+	if (level.isClientSide())
 	    return;
 	BlockPos above = getBlockPos().above();
 	BlockEntity aboveTile = level.getBlockEntity(above);
@@ -57,7 +57,7 @@ public class TileGasTransformerAddonTank extends GenericTile {
     @Override
     public void onPlace(Level level, BlockState oldState, boolean isMoving) {
 	super.onPlace(level, oldState, isMoving);
-	if (level.isClientSide)
+	if (level.isClientSide())
 	    return;
 	BlockPos belowPos = getBlockPos().below();
 	BlockState below = level.getBlockState(belowPos);

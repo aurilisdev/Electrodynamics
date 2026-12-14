@@ -7,12 +7,12 @@ import electrodynamics.prefab.utilities.object.CombustionFuelSource;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 public class PacketSetClientCombustionFuel implements CustomPacketPayload {
 
-    public static final ResourceLocation PACKET_SETCLIENTCOMBUSTIONFUEL_PACKETID = NetworkHandler
+    public static final Identifier PACKET_SETCLIENTCOMBUSTIONFUEL_PACKETID = NetworkHandler
 	    .id("packetsetclientcombusionfuel");
     public static final Type<PacketSetClientCombustionFuel> TYPE = new Type<>(PACKET_SETCLIENTCOMBUSTIONFUEL_PACKETID);
 

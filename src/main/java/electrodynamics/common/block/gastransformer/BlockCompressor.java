@@ -6,7 +6,7 @@ import electrodynamics.common.block.states.ElectrodynamicsBlockStates;
 import electrodynamics.common.tile.pipelines.gas.gastransformer.compressor.GenericTileBasicCompressor;
 import electrodynamics.registers.ElectrodynamicsBlocks;
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -20,7 +20,7 @@ import voltaic.prefab.block.GenericMachineBlock;
 
 public class BlockCompressor extends GenericMachineBlock {
 
-    public BlockCompressor(boolean isDecompressor, ResourceLocation id) {
+    public BlockCompressor(boolean isDecompressor, Identifier id) {
 	super(isDecompressor ? GenericTileBasicCompressor.TileDecompressor::new
 		: GenericTileBasicCompressor.TileCompressor::new, VoxelShapeProvider.DEFAULT, id);
 	registerDefaultState(stateDefinition.any().setValue(VoltaicBlockStates.LIT, false)

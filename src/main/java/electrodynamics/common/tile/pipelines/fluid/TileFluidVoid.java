@@ -8,8 +8,10 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
-import net.neoforged.neoforge.fluids.capability.IFluidHandlerItem;
+import net.neoforged.neoforge.transfer.ResourceHandler;
+import net.neoforged.neoforge.transfer.access.ItemAccess;
+import net.neoforged.neoforge.transfer.fluid.FluidResource;
+import net.neoforged.neoforge.transfer.transaction.Transaction;
 import voltaic.prefab.tile.components.IComponentType;
 import voltaic.prefab.tile.components.type.ComponentContainerProvider;
 import voltaic.prefab.tile.components.type.ComponentFluidHandlerSimple;
@@ -31,7 +33,9 @@ public class TileFluidVoid extends GenericMaterialTile {
 	addComponent(new ComponentFluidHandlerSimple(CAPACITY, this, "")
 		.setInputDirections(BlockEntityUtils.MachineDirection.values()));
 	addComponent(new ComponentInventory(this, ComponentInventory.InventoryBuilder.newInv().bucketInputs(1))
-		.valid((slot, stack, i) -> stack.getCapability(Capabilities.FluidHandler.ITEM) != null));
+		// MC 1.21.9+: item capabilities resolve through ItemAccess, which rejects empty stacks
+		.valid((slot, stack, i) -> !stack.isEmpty()
+			&& ItemAccess.forStack(stack).getCapability(Capabilities.Fluid.ITEM) != null));
 	addComponent(new ComponentContainerProvider(SubtypeMachine.fluidvoid.tag(), this)
 		.createMenu((id, player) -> new ContainerFluidVoid(id, player,
 			requireComponent(IComponentType.Inventory), getCoordsArray())));
@@ -42,22 +46,36 @@ public class TileFluidVoid extends GenericMaterialTile {
 
 	ComponentFluidHandlerSimple simple = requireComponent(IComponentType.FluidHandler);
 
-	simple.drain(simple.getFluidAmount(), FluidAction.EXECUTE);
+	simple.drain(simple.getFluidAmount(), false);
 
 	ItemStack input = inv.getItem(INPUT_SLOT);
 
 	if (input.isEmpty())
 	    return;
 
-	IFluidHandlerItem handler = input.getCapability(Capabilities.FluidHandler.ITEM);
+	ResourceHandler<FluidResource> handler = ItemAccess.forStack(input).getCapability(Capabilities.Fluid.ITEM);
 
 	if (handler == null)
 	    return;
 
-	handler.drain(Integer.MAX_VALUE, FluidAction.EXECUTE);
+	// The void discards whatever the container holds; find it first because extract needs a resource
+	FluidResource contained = FluidResource.EMPTY;
+	for (int j = 0; j < handler.size(); j++) {
+	    FluidResource resource = handler.getResource(j);
+	    if (!resource.isEmpty()) {
+		contained = resource;
+		break;
+	    }
+	}
 
-	inv.setItem(INPUT_SLOT, handler.getContainer());
+	if (!contained.isEmpty()) {
+	    try (Transaction transaction = Transaction.openRoot()) {
+		handler.extract(contained, Integer.MAX_VALUE, transaction);
+		transaction.commit();
+	    }
+	}
 
+	inv.setItem(INPUT_SLOT, input); // the committed item access mutates the stack in place
     }
 
 }

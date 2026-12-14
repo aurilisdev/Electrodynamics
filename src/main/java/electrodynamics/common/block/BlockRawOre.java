@@ -24,9 +24,9 @@ public class BlockRawOre extends Block {
 
     @Override
     protected void entityInside(BlockState state, Level level, BlockPos pos, Entity entity,
-	    InsideBlockEffectApplier applier) {
-	super.entityInside(state, level, pos, entity, applier);
-	if (level.getLevelData().getGameTime() % 10 == 0 && !level.isClientSide
+	    InsideBlockEffectApplier applier, boolean blockOverlap) {
+	super.entityInside(state, level, pos, entity, applier, blockOverlap);
+	if (level.getLevelData().getGameTime() % 10 == 0 && !level.isClientSide()
 		&& entity instanceof LivingEntity living) {
 	    IRadiationRecipient cap = living.getCapability(VoltaicCapabilities.CAPABILITY_RADIATIONRECIPIENT);
 	    if (cap == null)
@@ -70,7 +70,7 @@ public class BlockRawOre extends Block {
     @Override
     protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
 	super.onPlace(state, level, pos, oldState, movedByPiston);
-	if (level.isClientSide)
+	if (level.isClientSide())
 	    return;
 	RadioactiveObject rad = RadioactiveBlockRegister.getValue(state.getBlock());
 

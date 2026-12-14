@@ -16,7 +16,8 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.energy.IEnergyStorage;
+import net.neoforged.neoforge.transfer.energy.EnergyHandler;
+import net.neoforged.neoforge.transfer.transaction.Transaction;
 import voltaic.api.electricity.ICapabilityElectrodynamic;
 import voltaic.common.tags.VoltaicTags;
 import voltaic.prefab.utilities.ItemUtils;
@@ -59,7 +60,7 @@ public class ElectricityUtils {
 	BlockPos pos = tile.getBlockPos();
 	BlockState state = tile.getBlockState();
 	return level.getCapability(VoltaicCapabilities.CAPABILITY_ELECTRODYNAMIC_BLOCK, pos, state, tile, dir) != null
-		|| level.getCapability(Capabilities.EnergyStorage.BLOCK, pos, state, tile, dir) != null;
+		|| level.getCapability(Capabilities.Energy.BLOCK, pos, state, tile, dir) != null;
     }
 
     public static boolean isConductor(BlockEntity acceptor, GenericTileWire requesterWire) {
@@ -83,11 +84,18 @@ public class ElectricityUtils {
 	if (electro != null)
 	    return electro.receivePower(transfer, debug);
 
-	IEnergyStorage fe = level.getCapability(Capabilities.EnergyStorage.BLOCK, pos, state, tile, direction);
+	EnergyHandler fe = level.getCapability(Capabilities.Energy.BLOCK, pos, state, tile, direction);
 	if (fe != null) {
-	    TransferPack returner = TransferPack.joulesVoltage(
-		    fe.receiveEnergy((int) Math.min(Integer.MAX_VALUE, transfer.getJoules()), debug),
-		    transfer.getVoltage());
+	    int maxReceive = (int) Math.min(Integer.MAX_VALUE, transfer.getJoules());
+	    int accepted;
+	    try (Transaction transaction = Transaction.openRoot()) {
+		accepted = fe.insert(maxReceive, transaction);
+		// A closed-but-uncommitted root transaction rolls the insert back; debug requests
+		// only report what would be accepted.
+		if (!debug)
+		    transaction.commit();
+	    }
+	    TransferPack returner = TransferPack.joulesVoltage(accepted, transfer.getVoltage());
 	    if (transfer.getVoltage() > VoltaicCapabilities.DEFAULT_VOLTAGE) {
 		level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
 		level.explode(null, pos.getX(), pos.getY(), pos.getZ(),

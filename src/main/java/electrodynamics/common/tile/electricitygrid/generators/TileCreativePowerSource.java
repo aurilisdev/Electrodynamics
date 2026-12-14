@@ -59,7 +59,7 @@ public class TileCreativePowerSource extends GenericTile {
 
     @Override
     public void onNeighbourChanged(LevelReader reader, BlockPos neighbor, boolean blockStateTrigger) {
-	if (reader instanceof Level level && !level.isClientSide)
+	if (reader instanceof Level level && !level.isClientSide())
 	    hasRedstoneSignal.setValue(level.hasNeighborSignal(getBlockPos()));
     }
 }

@@ -1,0 +1,226 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.2.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :createMinecraftArtifacts UP-TO-DATE
+
+> Task :compileJava FAILED
+C:\Users\Bruker\Desktop\Modding 1.21\Electrodynamics\src\main\java\electrodynamics\common\tile\machines\quarry\TileCoolantResavoir.java:1: Fehler: Unzulässiges Zeichen: "\ufeff"
+﻿package electrodynamics.common.tile.machines.quarry;
+^
+C:\Users\Bruker\Desktop\Modding 1.21\Electrodynamics\src\main\java\electrodynamics\common\tile\machines\quarry\TileCoolantResavoir.java:1: Fehler: class, interface, enum oder record erwartet
+﻿package electrodynamics.common.tile.machines.quarry;
+         ^
+C:\Users\Bruker\Desktop\Modding 1.21\Electrodynamics\src\main\java\electrodynamics\common\tile\machines\quarry\TileCoolantResavoir.java:3: Fehler: class, interface, enum oder record erwartet
+import electrodynamics.common.block.subtype.SubtypeMachine;
+^
+C:\Users\Bruker\Desktop\Modding 1.21\Electrodynamics\src\main\java\electrodynamics\common\tile\machines\quarry\TileCoolantResavoir.java:4: Fehler: class, interface, enum oder record erwartet
+import electrodynamics.common.inventory.container.tile.ContainerCoolantResavoir;
+^
+C:\Users\Bruker\Desktop\Modding 1.21\Electrodynamics\src\main\java\electrodynamics\common\tile\machines\quarry\TileCoolantResavoir.java:5: Fehler: class, interface, enum oder record erwartet
+import electrodynamics.common.settings.ElectrodynamicsConfig;
+^
+C:\Users\Bruker\Desktop\Modding 1.21\Electrodynamics\src\main\java\electrodynamics\common\tile\machines\quarry\TileCoolantResavoir.java:6: Fehler: class, interface, enum oder record erwartet
+import electrodynamics.registers.ElectrodynamicsTiles;
+^
+C:\Users\Bruker\Desktop\Modding 1.21\Electrodynamics\src\main\java\electrodynamics\common\tile\machines\quarry\TileCoolantResavoir.java:7: Fehler: class, interface, enum oder record erwartet
+import net.minecraft.core.BlockPos;
+^
+C:\Users\Bruker\Desktop\Modding 1.21\Electrodynamics\src\main\java\electrodynamics\common\tile\machines\quarry\TileCoolantResavoir.java:8: Fehler: class, interface, enum oder record erwartet
+import net.minecraft.tags.FluidTags;
+^
+C:\Users\Bruker\Desktop\Modding 1.21\Electrodynamics\src\main\java\electrodynamics\common\tile\machines\quarry\TileCoolantResavoir.java:9: Fehler: class, interface, enum oder record erwartet
+import net.minecraft.world.level.Level;
+^
+C:\Users\Bruker\Desktop\Modding 1.21\Electrodynamics\src\main\java\electrodynamics\common\tile\machines\quarry\TileCoolantResavoir.java:10: Fehler: class, interface, enum oder record erwartet
+import net.minecraft.world.level.block.state.BlockState;
+^
+C:\Users\Bruker\Desktop\Modding 1.21\Electrodynamics\src\main\java\electrodynamics\common\tile\machines\quarry\TileCoolantResavoir.java:11: Fehler: class, interface, enum oder record erwartet
+import voltaic.common.network.utils.FluidUtilities;
+^
+C:\Users\Bruker\Desktop\Modding 1.21\Electrodynamics\src\main\java\electrodynamics\common\tile\machines\quarry\TileCoolantResavoir.java:12: Fehler: class, interface, enum oder record erwartet
+import voltaic.prefab.tile.components.IComponentType;
+^
+C:\Users\Bruker\Desktop\Modding 1.21\Electrodynamics\src\main\java\electrodynamics\common\tile\machines\quarry\TileCoolantResavoir.java:13: Fehler: class, interface, enum oder record erwartet
+import voltaic.prefab.tile.components.type.ComponentContainerProvider;
+^
+C:\Users\Bruker\Desktop\Modding 1.21\Electrodynamics\src\main\java\electrodynamics\common\tile\machines\quarry\TileCoolantResavoir.java:14: Fehler: class, interface, enum oder record erwartet
+import voltaic.prefab.tile.components.type.ComponentFluidHandlerSimple;
+^
+C:\Users\Bruker\Desktop\Modding 1.21\Electrodynamics\src\main\java\electrodynamics\common\tile\machines\quarry\TileCoolantResavoir.java:15: Fehler: class, interface, enum oder record erwartet
+import voltaic.prefab.tile.components.type.ComponentInventory;
+^
+C:\Users\Bruker\Desktop\Modding 1.21\Electrodynamics\src\main\java\electrodynamics\common\tile\machines\quarry\TileCoolantResavoir.java:16: Fehler: class, interface, enum oder record erwartet
+import voltaic.prefab.tile.components.type.ComponentTickable;
+^
+C:\Users\Bruker\Desktop\Modding 1.21\Electrodynamics\src\main\java\electrodynamics\common\tile\machines\quarry\TileCoolantResavoir.java:17: Fehler: class, interface, enum oder record erwartet
+import voltaic.prefab.tile.types.GenericMaterialTile;
+^
+C:\Users\Bruker\Desktop\Modding 1.21\Electrodynamics\src\main\java\electrodynamics\common\tile\machines\quarry\TileCoolantResavoir.java:18: Fehler: class, interface, enum oder record erwartet
+import voltaic.prefab.utilities.BlockEntityUtils;
+^
+C:\Users\Bruker\Desktop\Modding 1.21\Electrodynamics\src\main\java\electrodynamics\common\tile\pipelines\fluid\tank\GenericTileFluidTank.java:1: Fehler: Unzulässiges Zeichen: "\ufeff"
+﻿package electrodynamics.common.tile.pipelines.fluid.tank;
+^
+C:\Users\Bruker\Desktop\Modding 1.21\Electrodynamics\src\main\java\electrodynamics\common\tile\pipelines\fluid\tank\GenericTileFluidTank.java:1: Fehler: class, interface, enum oder record erwartet
+﻿package electrodynamics.common.tile.pipelines.fluid.tank;
+         ^
+C:\Users\Bruker\Desktop\Modding 1.21\Electrodynamics\src\main\java\electrodynamics\common\tile\pipelines\fluid\tank\GenericTileFluidTank.java:3: Fehler: class, interface, enum oder record erwartet
+import electrodynamics.common.block.subtype.SubtypeMachine;
+^
+C:\Users\Bruker\Desktop\Modding 1.21\Electrodynamics\src\main\java\electrodynamics\common\tile\pipelines\fluid\tank\GenericTileFluidTank.java:4: Fehler: class, interface, enum oder record erwartet
+import electrodynamics.common.inventory.container.tile.ContainerFluidTankGeneric;
+^
+C:\Users\Bruker\Desktop\Modding 1.21\Electrodynamics\src\main\java\electrodynamics\common\tile\pipelines\fluid\tank\GenericTileFluidTank.java:5: Fehler: class, interface, enum oder record erwartet
+import net.minecraft.core.BlockPos;
+^
+C:\Users\Bruker\Desktop\Modding 1.21\Electrodynamics\src\main\java\electrodynamics\common\tile\pipelines\fluid\tank\GenericTileFluidTank.java:6: Fehler: class, interface, enum oder record erwartet
+import net.minecraft.world.level.Level;
+^
+C:\Users\Bruker\Desktop\Modding 1.21\Electrodynamics\src\main\java\electrodynamics\common\tile\pipelines\fluid\tank\GenericTileFluidTank.java:7: Fehler: class, interface, enum oder record erwartet
+import net.minecraft.world.level.block.entity.BlockEntityType;
+^
+C:\Users\Bruker\Desktop\Modding 1.21\Electrodynamics\src\main\java\electrodynamics\common\tile\pipelines\fluid\tank\GenericTileFluidTank.java:8: Fehler: class, interface, enum oder record erwartet
+import net.minecraft.world.level.block.state.BlockState;
+^
+C:\Users\Bruker\Desktop\Modding 1.21\Electrodynamics\src\main\java\electrodynamics\common\tile\pipelines\fluid\tank\GenericTileFluidTank.java:9: Fehler: class, interface, enum oder record erwartet
+import voltaic.common.network.utils.FluidUtilities;
+^
+C:\Users\Bruker\Desktop\Modding 1.21\Electrodynamics\src\main\java\electrodynamics\common\tile\pipelines\fluid\tank\GenericTileFluidTank.java:10: Fehler: class, interface, enum oder record erwartet
+import voltaic.prefab.tile.components.IComponentType;
+^
+C:\Users\Bruker\Desktop\Modding 1.21\Electrodynamics\src\main\java\electrodynamics\common\tile\pipelines\fluid\tank\GenericTileFluidTank.java:11: Fehler: class, interface, enum oder record erwartet
+import voltaic.prefab.tile.components.type.ComponentContainerProvider;
+^
+C:\Users\Bruker\Desktop\Modding 1.21\Electrodynamics\src\main\java\electrodynamics\common\tile\pipelines\fluid\tank\GenericTileFluidTank.java:12: Fehler: class, interface, enum oder record erwartet
+import voltaic.prefab.tile.components.type.ComponentFluidHandlerSimple;
+^
+C:\Users\Bruker\Desktop\Modding 1.21\Electrodynamics\src\main\java\electrodynamics\common\tile\pipelines\fluid\tank\GenericTileFluidTank.java:13: Fehler: class, interface, enum oder record erwartet
+import voltaic.prefab.tile.components.type.ComponentInventory;
+^
+C:\Users\Bruker\Desktop\Modding 1.21\Electrodynamics\src\main\java\electrodynamics\common\tile\pipelines\fluid\tank\GenericTileFluidTank.java:14: Fehler: class, interface, enum oder record erwartet
+import voltaic.prefab.tile.components.type.ComponentTickable;
+^
+C:\Users\Bruker\Desktop\Modding 1.21\Electrodynamics\src\main\java\electrodynamics\common\tile\pipelines\fluid\tank\GenericTileFluidTank.java:15: Fehler: class, interface, enum oder record erwartet
+import voltaic.prefab.tile.types.GenericMaterialTile;
+^
+C:\Users\Bruker\Desktop\Modding 1.21\Electrodynamics\src\main\java\electrodynamics\common\tile\pipelines\fluid\tank\GenericTileFluidTank.java:16: Fehler: class, interface, enum oder record erwartet
+import voltaic.prefab.utilities.BlockEntityUtils;
+^
+34 Fehler
+
+[Incubating] Problems report is available at: file:///C:/Users/Bruker/Desktop/Modding%201.21/Electrodynamics/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':compileJava'.
+> Compilation failed; see the compiler output below.
+  C:\Users\Bruker\Desktop\Modding 1.21\Electrodynamics\src\main\java\electrodynamics\common\tile\machines\quarry\TileCoolantResavoir.java:1: Fehler: class, interface, enum oder record erwartet
+  ﻿package electrodynamics.common.tile.machines.quarry;
+           ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Electrodynamics\src\main\java\electrodynamics\common\tile\machines\quarry\TileCoolantResavoir.java:3: Fehler: class, interface, enum oder record erwartet
+  import electrodynamics.common.block.subtype.SubtypeMachine;
+  ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Electrodynamics\src\main\java\electrodynamics\common\tile\machines\quarry\TileCoolantResavoir.java:4: Fehler: class, interface, enum oder record erwartet
+  import electrodynamics.common.inventory.container.tile.ContainerCoolantResavoir;
+  ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Electrodynamics\src\main\java\electrodynamics\common\tile\machines\quarry\TileCoolantResavoir.java:5: Fehler: class, interface, enum oder record erwartet
+  import electrodynamics.common.settings.ElectrodynamicsConfig;
+  ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Electrodynamics\src\main\java\electrodynamics\common\tile\machines\quarry\TileCoolantResavoir.java:6: Fehler: class, interface, enum oder record erwartet
+  import electrodynamics.registers.ElectrodynamicsTiles;
+  ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Electrodynamics\src\main\java\electrodynamics\common\tile\machines\quarry\TileCoolantResavoir.java:7: Fehler: class, interface, enum oder record erwartet
+  import net.minecraft.core.BlockPos;
+  ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Electrodynamics\src\main\java\electrodynamics\common\tile\machines\quarry\TileCoolantResavoir.java:8: Fehler: class, interface, enum oder record erwartet
+  import net.minecraft.tags.FluidTags;
+  ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Electrodynamics\src\main\java\electrodynamics\common\tile\machines\quarry\TileCoolantResavoir.java:9: Fehler: class, interface, enum oder record erwartet
+  import net.minecraft.world.level.Level;
+  ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Electrodynamics\src\main\java\electrodynamics\common\tile\machines\quarry\TileCoolantResavoir.java:10: Fehler: class, interface, enum oder record erwartet
+  import net.minecraft.world.level.block.state.BlockState;
+  ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Electrodynamics\src\main\java\electrodynamics\common\tile\machines\quarry\TileCoolantResavoir.java:11: Fehler: class, interface, enum oder record erwartet
+  import voltaic.common.network.utils.FluidUtilities;
+  ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Electrodynamics\src\main\java\electrodynamics\common\tile\machines\quarry\TileCoolantResavoir.java:12: Fehler: class, interface, enum oder record erwartet
+  import voltaic.prefab.tile.components.IComponentType;
+  ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Electrodynamics\src\main\java\electrodynamics\common\tile\machines\quarry\TileCoolantResavoir.java:13: Fehler: class, interface, enum oder record erwartet
+  import voltaic.prefab.tile.components.type.ComponentContainerProvider;
+  ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Electrodynamics\src\main\java\electrodynamics\common\tile\machines\quarry\TileCoolantResavoir.java:14: Fehler: class, interface, enum oder record erwartet
+  import voltaic.prefab.tile.components.type.ComponentFluidHandlerSimple;
+  ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Electrodynamics\src\main\java\electrodynamics\common\tile\machines\quarry\TileCoolantResavoir.java:15: Fehler: class, interface, enum oder record erwartet
+  import voltaic.prefab.tile.components.type.ComponentInventory;
+  ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Electrodynamics\src\main\java\electrodynamics\common\tile\machines\quarry\TileCoolantResavoir.java:16: Fehler: class, interface, enum oder record erwartet
+  import voltaic.prefab.tile.components.type.ComponentTickable;
+  ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Electrodynamics\src\main\java\electrodynamics\common\tile\machines\quarry\TileCoolantResavoir.java:17: Fehler: class, interface, enum oder record erwartet
+  import voltaic.prefab.tile.types.GenericMaterialTile;
+  ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Electrodynamics\src\main\java\electrodynamics\common\tile\machines\quarry\TileCoolantResavoir.java:18: Fehler: class, interface, enum oder record erwartet
+  import voltaic.prefab.utilities.BlockEntityUtils;
+  ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Electrodynamics\src\main\java\electrodynamics\common\tile\pipelines\fluid\tank\GenericTileFluidTank.java:1: Fehler: class, interface, enum oder record erwartet
+  ﻿package electrodynamics.common.tile.pipelines.fluid.tank;
+           ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Electrodynamics\src\main\java\electrodynamics\common\tile\pipelines\fluid\tank\GenericTileFluidTank.java:3: Fehler: class, interface, enum oder record erwartet
+  import electrodynamics.common.block.subtype.SubtypeMachine;
+  ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Electrodynamics\src\main\java\electrodynamics\common\tile\pipelines\fluid\tank\GenericTileFluidTank.java:4: Fehler: class, interface, enum oder record erwartet
+  import electrodynamics.common.inventory.container.tile.ContainerFluidTankGeneric;
+  ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Electrodynamics\src\main\java\electrodynamics\common\tile\pipelines\fluid\tank\GenericTileFluidTank.java:5: Fehler: class, interface, enum oder record erwartet
+  import net.minecraft.core.BlockPos;
+  ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Electrodynamics\src\main\java\electrodynamics\common\tile\pipelines\fluid\tank\GenericTileFluidTank.java:6: Fehler: class, interface, enum oder record erwartet
+  import net.minecraft.world.level.Level;
+  ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Electrodynamics\src\main\java\electrodynamics\common\tile\pipelines\fluid\tank\GenericTileFluidTank.java:7: Fehler: class, interface, enum oder record erwartet
+  import net.minecraft.world.level.block.entity.BlockEntityType;
+  ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Electrodynamics\src\main\java\electrodynamics\common\tile\pipelines\fluid\tank\GenericTileFluidTank.java:8: Fehler: class, interface, enum oder record erwartet
+  import net.minecraft.world.level.block.state.BlockState;
+  ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Electrodynamics\src\main\java\electrodynamics\common\tile\pipelines\fluid\tank\GenericTileFluidTank.java:9: Fehler: class, interface, enum oder record erwartet
+  import voltaic.common.network.utils.FluidUtilities;
+  ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Electrodynamics\src\main\java\electrodynamics\common\tile\pipelines\fluid\tank\GenericTileFluidTank.java:10: Fehler: class, interface, enum oder record erwartet
+  import voltaic.prefab.tile.components.IComponentType;
+  ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Electrodynamics\src\main\java\electrodynamics\common\tile\pipelines\fluid\tank\GenericTileFluidTank.java:11: Fehler: class, interface, enum oder record erwartet
+  import voltaic.prefab.tile.components.type.ComponentContainerProvider;
+  ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Electrodynamics\src\main\java\electrodynamics\common\tile\pipelines\fluid\tank\GenericTileFluidTank.java:12: Fehler: class, interface, enum oder record erwartet
+  import voltaic.prefab.tile.components.type.ComponentFluidHandlerSimple;
+  ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Electrodynamics\src\main\java\electrodynamics\common\tile\pipelines\fluid\tank\GenericTileFluidTank.java:13: Fehler: class, interface, enum oder record erwartet
+  import voltaic.prefab.tile.components.type.ComponentInventory;
+  ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Electrodynamics\src\main\java\electrodynamics\common\tile\pipelines\fluid\tank\GenericTileFluidTank.java:14: Fehler: class, interface, enum oder record erwartet
+  import voltaic.prefab.tile.components.type.ComponentTickable;
+  ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Electrodynamics\src\main\java\electrodynamics\common\tile\pipelines\fluid\tank\GenericTileFluidTank.java:15: Fehler: class, interface, enum oder record erwartet
+  import voltaic.prefab.tile.types.GenericMaterialTile;
+  ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Electrodynamics\src\main\java\electrodynamics\common\tile\pipelines\fluid\tank\GenericTileFluidTank.java:16: Fehler: class, interface, enum oder record erwartet
+  import voltaic.prefab.utilities.BlockEntityUtils;
+  ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Electrodynamics\src\main\java\electrodynamics\common\tile\machines\quarry\TileCoolantResavoir.java:1: Fehler: Unzulässiges Zeichen: "\ufeff"
+  ﻿package electrodynamics.common.tile.machines.quarry;
+  ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Electrodynamics\src\main\java\electrodynamics\common\tile\pipelines\fluid\tank\GenericTileFluidTank.java:1: Fehler: Unzulässiges Zeichen: "\ufeff"
+  ﻿package electrodynamics.common.tile.pipelines.fluid.tank;
+  ^
+  34 Fehler
+
+* Try:
+> Check your code and dependencies to fix the compilation error(s)
+> Run with --scan to generate a Build Scan (powered by Develocity).
+
+BUILD FAILED in 8s
+2 actionable tasks: 1 executed, 1 up-to-date

@@ -40,7 +40,7 @@ public class ItemCeramic extends ItemVoltaic {
 
 	ItemStack handStack = player.getItemInHand(hand);
 
-	if (world.isClientSide || !ItemUtils.testItems(handStack.getItem(),
+	if (world.isClientSide() || !ItemUtils.testItems(handStack.getItem(),
 		ElectrodynamicsItems.ITEMS_CERAMIC.getValue(SubtypeCeramic.plate)))
 	    return InteractionResult.PASS;
 

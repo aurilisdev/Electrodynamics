@@ -541,7 +541,7 @@
   "subtitles.electrodynamics.nightvisiongogglesoff" : "Окуляри нічного бачення деактивовані",
   "subtitles.electrodynamics.jetpackswitchmode" : "Реактивний ранець змінює режим",
   "subtitles.electrodynamics.jetpack" : "Рушій реактивного ранця працює",
-  "keycategory.electrodynamics" : "Electrodynamics",
+  "key.category.electrodynamics.keybinds" : "Electrodynamics",
   "key.electrodynamics.jetpackascend" : "Політ із реактивним ранцем",
   "key.electrodynamics.togglenvgs" : "Перемкнути окуляри нічного бачення",
   "key.electrodynamics.jetpackmode" : "Перемкнути режим реактивного ранця",

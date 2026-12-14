@@ -52,7 +52,7 @@ public class GasCollectorRecipeCategory extends AbstractRecipeCategory<PsuedoGas
 
 	    ResourceKey<Biome> keyBiome = output.biome();
 	    if (keyBiome != null)
-		return validBiome(Component.literal(keyBiome.location().getPath()));
+		return validBiome(Component.literal(keyBiome.identifier().getPath()));
 
 	    TagKey<Biome> keyBiomeTag = output.biomeTag();
 	    if (keyBiomeTag != null)

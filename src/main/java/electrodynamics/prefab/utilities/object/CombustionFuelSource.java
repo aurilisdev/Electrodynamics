@@ -5,7 +5,7 @@ import java.util.List;
 import com.google.gson.JsonObject;
 
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.material.Fluid;
@@ -57,7 +57,7 @@ public class CombustionFuelSource {
     }
 
     public static CombustionFuelSource fromJson(JsonObject json) {
-	TagKey<Fluid> tag = FluidTags.create(ResourceLocation.parse(json.get(FLUID_KEY).getAsString()));
+	TagKey<Fluid> tag = FluidTags.create(Identifier.parse(json.get(FLUID_KEY).getAsString()));
 	return new CombustionFuelSource(tag, json.get(USAGE_AMOUNT).getAsInt(),
 		json.get(POWER_MULTIPLIER).getAsDouble());
     }
@@ -71,13 +71,13 @@ public class CombustionFuelSource {
     }
 
     public void writeToBuffer(FriendlyByteBuf buffer) {
-	buffer.writeResourceLocation(tag.location());
+	buffer.writeIdentifier(tag.location());
 	buffer.writeInt(fuel.getAmount());
 	buffer.writeDouble(powerMultiplier);
     }
 
     public static CombustionFuelSource readFromBuffer(FriendlyByteBuf buffer) {
-	TagKey<Fluid> tag = FluidTags.create(buffer.readResourceLocation());
+	TagKey<Fluid> tag = FluidTags.create(buffer.readIdentifier());
 
 	return new CombustionFuelSource(tag, buffer.readInt(), buffer.readDouble());
     }

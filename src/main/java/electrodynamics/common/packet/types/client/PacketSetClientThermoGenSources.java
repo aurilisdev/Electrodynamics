@@ -6,14 +6,14 @@ import electrodynamics.common.packet.NetworkHandler;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.material.Fluid;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 public class PacketSetClientThermoGenSources implements CustomPacketPayload {
 
-    public static final ResourceLocation PACKET_SETCLIENTTHERMOGENSOURCES_PACKETID = NetworkHandler
+    public static final Identifier PACKET_SETCLIENTTHERMOGENSOURCES_PACKETID = NetworkHandler
 	    .id("packetsetclientthermogensources");
     public static final Type<PacketSetClientThermoGenSources> TYPE = new Type<>(
 	    PACKET_SETCLIENTTHERMOGENSOURCES_PACKETID);

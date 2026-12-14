@@ -11,8 +11,10 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.model.data.ModelData;
+import net.neoforged.neoforge.transfer.ResourceHandler;
+import net.neoforged.neoforge.transfer.item.ItemResource;
+import net.neoforged.neoforge.transfer.transaction.Transaction;
 import voltaic.client.model.block.modelproperties.ModelPropertyConnections;
 import voltaic.common.block.connect.EnumConnectType;
 import voltaic.prefab.properties.types.PropertyTypes;
@@ -64,7 +66,7 @@ public class TileLogisticalManager extends GenericTile implements IConnectTile {
 		continue;
 	    }
 
-	    IItemHandler invHandler = level.getCapability(Capabilities.ItemHandler.BLOCK, inventory.getBlockPos(),
+	    ResourceHandler<ItemResource> invHandler = level.getCapability(Capabilities.Item.BLOCK, inventory.getBlockPos(),
 		    inventory.getBlockState(), inventory, Direction.values()[i].getOpposite());
 	    if (invHandler == null) {
 		continue;
@@ -83,7 +85,7 @@ public class TileLogisticalManager extends GenericTile implements IConnectTile {
     @Override
     public void onNeighbourChanged(LevelReader reader, BlockPos neighbor, boolean blockStateTrigger) {
 	if (reader instanceof Level level) {
-	    if (level.isClientSide)
+	    if (level.isClientSide())
 		return;
 	    refreshConnections(level);
 	}
@@ -92,7 +94,7 @@ public class TileLogisticalManager extends GenericTile implements IConnectTile {
     @Override
     public void onPlace(Level level, BlockState oldState, boolean isMoving) {
 	super.onPlace(level, oldState, isMoving);
-	if (level.isClientSide)
+	if (level.isClientSide())
 	    return;
 	refreshConnections(level);
     }
@@ -109,7 +111,7 @@ public class TileLogisticalManager extends GenericTile implements IConnectTile {
 
 	    if (entity instanceof TileQuarry quarry) {
 		quarries[dir.ordinal()] = quarry;
-	    } else if (level.getCapability(Capabilities.ItemHandler.BLOCK, entity.getBlockPos(), entity.getBlockState(),
+	    } else if (level.getCapability(Capabilities.Item.BLOCK, entity.getBlockPos(), entity.getBlockState(),
 		    entity, dir.getOpposite()) != null) {
 		inventories[dir.ordinal()] = entity;
 	    }
@@ -126,7 +128,7 @@ public class TileLogisticalManager extends GenericTile implements IConnectTile {
 	}
     }
 
-    private static void manipulateItems(ComponentInventory quarryInventory, IItemHandler handler) {
+    private static void manipulateItems(ComponentInventory quarryInventory, ResourceHandler<ItemResource> handler) {
 
 	if (quarryInventory.getItem(TileQuarry.DRILL_HEAD_INDEX).isEmpty()) {
 	    restockDrillHead(quarryInventory, handler);
@@ -136,17 +138,19 @@ public class TileLogisticalManager extends GenericTile implements IConnectTile {
 
     }
 
-    private static void restockDrillHead(ComponentInventory quarryInventory, IItemHandler handler) {
+    private static void restockDrillHead(ComponentInventory quarryInventory, ResourceHandler<ItemResource> handler) {
 
-	ItemStack stack;
+	for (int i = 0; i < handler.size(); i++) {
 
-	for (int i = 0; i < handler.getSlots(); i++) {
+	    ItemResource resource = handler.getResource(i);
 
-	    stack = handler.getStackInSlot(i);
-
-	    if (!stack.isEmpty() && stack.getItem() instanceof ItemDrillHead) {
-		quarryInventory.setItem(TileQuarry.DRILL_HEAD_INDEX, stack.copy());
-		handler.extractItem(i, stack.getMaxStackSize(), false);
+	    if (!resource.isEmpty() && resource.getItem() instanceof ItemDrillHead) {
+		int amount = (int) handler.getAmountAsLong(i);
+		quarryInventory.setItem(TileQuarry.DRILL_HEAD_INDEX, resource.toStack(amount));
+		try (Transaction transaction = Transaction.openRoot()) {
+		    handler.extract(i, resource, amount, transaction);
+		    transaction.commit();
+		}
 		break;
 	    }
 
@@ -154,13 +158,25 @@ public class TileLogisticalManager extends GenericTile implements IConnectTile {
 
     }
 
-    private static void addItemsToInventory(ComponentInventory quarryInventory, IItemHandler handler) {
+    private static void addItemsToInventory(ComponentInventory quarryInventory, ResourceHandler<ItemResource> handler) {
 	for (int i = 0; i < quarryInventory.outputs(); i++) {
 	    int index = i + quarryInventory.getOutputStartIndex();
 	    ItemStack mined = quarryInventory.getItem(index);
 	    if (!mined.isEmpty()) {
-		for (int j = 0; j < handler.getSlots(); j++) {
-		    mined = handler.insertItem(j, mined, false);
+		for (int j = 0; ; j++) {
+		    if (j >= handler.size() || mined.isEmpty()) {
+			break;
+		    }
+		    // MC 1.21.9+: insert reports the amount taken, so the remainder is recomputed here
+		    ItemResource resource = ItemResource.of(mined);
+		    int amount = mined.getCount();
+		    int inserted;
+		    try (Transaction transaction = Transaction.openRoot()) {
+			inserted = handler.insert(j, resource, amount, transaction);
+			transaction.commit();
+		    }
+		    int remainder = amount - inserted;
+		    mined = remainder <= 0 ? ItemStack.EMPTY : resource.toStack(remainder);
 		    quarryInventory.setItem(index, mined);
 		    quarryInventory.setChanged(index);
 		    if (mined.isEmpty()) {
@@ -186,7 +202,7 @@ public class TileLogisticalManager extends GenericTile implements IConnectTile {
 	if (level == null)
 	    return false;
 
-	if (level.getCapability(Capabilities.ItemHandler.BLOCK, entity.getBlockPos(), entity.getBlockState(), entity,
+	if (level.getCapability(Capabilities.Item.BLOCK, entity.getBlockPos(), entity.getBlockState(), entity,
 		dir) != null)
 	    return true;
 

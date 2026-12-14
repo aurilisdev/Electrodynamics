@@ -27,7 +27,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.server.packs.resources.ResourceManager;
@@ -73,17 +73,17 @@ public class GasCollectorChromoCardsRegister extends SimplePreparableReloadListe
     @Override
     protected HashSet<JsonObject> prepare(ResourceManager manager, ProfilerFiller profiler) {
 	HashSet<JsonObject> fuels = new HashSet<>();
-	List<Map.Entry<ResourceLocation, Resource>> resources = new ArrayList<>(
+	List<Map.Entry<Identifier, Resource>> resources = new ArrayList<>(
 		manager.listResources(FOLDER, GasCollectorChromoCardsRegister::isJson).entrySet());
 	Collections.reverse(resources);
 
-	for (Map.Entry<ResourceLocation, Resource> entry : resources) {
-	    ResourceLocation loc = entry.getKey();
+	for (Map.Entry<Identifier, Resource> entry : resources) {
+	    Identifier loc = entry.getKey();
 	    final String namespace = loc.getNamespace();
 	    final String filePath = loc.getPath();
 	    final String dataPath = filePath.substring(FOLDER.length() + 1, filePath.length() - JSON_EXTENSION_LENGTH);
 
-	    final ResourceLocation jsonFile = ResourceLocation.fromNamespaceAndPath(namespace, dataPath);
+	    final Identifier jsonFile = Identifier.fromNamespaceAndPath(namespace, dataPath);
 
 	    Resource resource = entry.getValue();
 	    try (final InputStream inputStream = resource.open();
@@ -110,7 +110,7 @@ public class GasCollectorChromoCardsRegister extends SimplePreparableReloadListe
 
 	    String item = set.get(ITEM_KEY).getAsString();
 	    Gas gas = VoltaicGases.GAS_REGISTRY.get(ResourceKey.create(VoltaicGases.GAS_REGISTRY_KEY,
-		    ResourceLocation.parse(set.get(GAS_KEY).getAsString()))).map(Holder::value).orElse(null);
+		    Identifier.parse(set.get(GAS_KEY).getAsString()))).map(Holder::value).orElse(null);
 	    int amount = set.get(AMOUNT_KEY).getAsInt();
 	    int temperature = set.get(TEMPERATURE_KEY).getAsInt();
 	    int pressure = set.get(PRESSURE_KEY).getAsInt();
@@ -125,11 +125,11 @@ public class GasCollectorChromoCardsRegister extends SimplePreparableReloadListe
 
 		    biomeString = biomeString.substring(1);
 
-		    biomeTag = TagKey.create(Registries.BIOME, ResourceLocation.parse(biomeString));
+		    biomeTag = TagKey.create(Registries.BIOME, Identifier.parse(biomeString));
 
 		} else {
 
-		    biome = ResourceKey.create(Registries.BIOME, ResourceLocation.parse(biomeString));
+		    biome = ResourceKey.create(Registries.BIOME, Identifier.parse(biomeString));
 
 		}
 
@@ -144,11 +144,11 @@ public class GasCollectorChromoCardsRegister extends SimplePreparableReloadListe
 
 		item = item.substring(1);
 
-		tags.put(ItemTags.create(ResourceLocation.parse(item)), result);
+		tags.put(ItemTags.create(Identifier.parse(item)), result);
 
 	    } else {
 
-		BuiltInRegistries.ITEM.get(ResourceLocation.parse(item))
+		BuiltInRegistries.ITEM.get(Identifier.parse(item))
 			.ifPresent(ref -> results.put(ref.value(), result));
 
 	    }
@@ -201,7 +201,7 @@ public class GasCollectorChromoCardsRegister extends SimplePreparableReloadListe
 	};
     }
 
-    private static boolean isJson(final ResourceLocation filename) {
+    private static boolean isJson(final Identifier filename) {
 	return filename.toString().contains(FOLDER) && filename.toString().endsWith(JSON_EXTENSION);
     }
 

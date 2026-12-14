@@ -9,20 +9,22 @@ import electrodynamics.common.tile.pipelines.fluid.TileFluidPipeFilter;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.renderer.RenderPipelines;
-import net.minecraft.client.renderer.texture.TextureAtlas;
+import net.minecraft.data.AtlasIds;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
 import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
-import net.neoforged.neoforge.fluids.capability.IFluidHandlerItem;
+import net.neoforged.neoforge.transfer.ResourceHandler;
+import net.neoforged.neoforge.transfer.access.ItemAccess;
+import net.neoforged.neoforge.transfer.fluid.FluidResource;
 import voltaic.prefab.inventory.container.types.GenericContainerBlockEntity;
 import voltaic.prefab.properties.variant.SingleProperty;
 import voltaic.prefab.screen.GenericScreen;
@@ -48,10 +50,11 @@ public class ScreenComponentFluidFilter extends ScreenComponentGeneric {
 	    return;
 	FluidStack fluid = (FluidStack) filter.filteredFluids[index].getValue();
 	if (!fluid.isEmpty()) {
-	    ResourceLocation fluidTexture = IClientFluidTypeExtensions.of(fluid.getFluid()).getStillTexture();
+	    Identifier fluidTexture = IClientFluidTypeExtensions.of(fluid.getFluid()).getStillTexture();
 	    if (fluidTexture != null) {
-		TextureAtlasSprite sprite = Minecraft.getInstance().getTextureAtlas(TextureAtlas.LOCATION_BLOCKS)
-			.apply(fluidTexture);
+		// MC 1.21.9 removed Minecraft#getTextureAtlas; the atlas manager replaces it.
+		TextureAtlasSprite sprite = Minecraft.getInstance().getAtlasManager()
+			.getAtlasOrThrow(AtlasIds.BLOCKS).getSprite(fluidTexture);
 		int scale = AbstractScreenComponentGauge.GaugeTextures.BACKGROUND_DEFAULT.textureHeight() - 2;
 		// MC 1.21.8 removed RenderSystem.setShaderColor and GuiGraphics has no global
 		// tint state,
@@ -94,18 +97,18 @@ public class ScreenComponentFluidFilter extends ScreenComponentGeneric {
     }
 
     @Override
-    public boolean mouseClicked(double mouseX, double mouseY, int button) {
-	if (!isActiveAndVisible() || !isValidClick(button) || !isInClickRegion(mouseX, mouseY))
+    public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
+	if (!isActiveAndVisible() || !isValidClick(event.button()) || !isInClickRegion(event.x(), event.y()))
 	    return false;
-	onMouseClick(mouseX, mouseY);
+	onMouseClick(event.x(), event.y());
 	return true;
     }
 
     @Override
-    public boolean mouseReleased(double mouseX, double mouseY, int button) {
-	if (!isValidClick(button))
+    public boolean mouseReleased(MouseButtonEvent event) {
+	if (!isValidClick(event.button()))
 	    return false;
-	onMouseRelease(mouseX, mouseY);
+	onMouseRelease(event.x(), event.y());
 	return true;
     }
 
@@ -118,16 +121,27 @@ public class ScreenComponentFluidFilter extends ScreenComponentGeneric {
 	SingleProperty<FluidStack> property = filter.filteredFluids[index];
 	ItemStack holding = screen.getMenu().getCarried();
 	if (holding.isEmpty()) {
-	    if (!Screen.hasShiftDown())
+	    if (!Minecraft.getInstance().hasShiftDown())
 		return;
 	    property.setValue(FluidStack.EMPTY);
 	    Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.BUCKET_EMPTY, 1.0F));
 	    return;
 	}
-	IFluidHandlerItem handler = holding.getCapability(Capabilities.FluidHandler.ITEM);
-	if (handler == null)
+	ResourceHandler<FluidResource> handler = ItemAccess.forStack(holding)
+		.getCapability(Capabilities.Fluid.ITEM);
+	if (handler == null || handler.size() == 0)
 	    return;
-	FluidStack taken = handler.drain(Integer.MAX_VALUE, FluidAction.SIMULATE);
+	// MC 1.21.9+: drain(MAX, simulate) only queried what the item held; reading the
+	// handler directly is the non-mutating equivalent and needs no transaction.
+	FluidStack taken = FluidStack.EMPTY;
+	for (int i = 0; i < handler.size() && taken.isEmpty(); i++) {
+	    long amount = handler.getAmountAsLong(i);
+	    if (amount <= 0)
+		continue;
+	    FluidResource resource = handler.getResource(i);
+	    if (!resource.isEmpty())
+		taken = resource.toStack((int) amount);
+	}
 	if (taken.isEmpty())
 	    return;
 	property.setValue(taken);

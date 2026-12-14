@@ -15,8 +15,10 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler;
-import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
+import net.neoforged.neoforge.transfer.ResourceHandler;
+import net.neoforged.neoforge.transfer.fluid.FluidResource;
+import net.neoforged.neoforge.transfer.transaction.Transaction;
+import voltaic.api.fluid.PropertyFluidTank;
 import voltaic.Voltaic;
 import voltaic.api.gas.GasAction;
 import voltaic.api.gas.GasStack;
@@ -125,7 +127,7 @@ public class TileAdvancedThermoelectricManipulator extends GenericTileThermoelec
     @Override
     public void onPlace(Level level, BlockState oldState, boolean isMoving) {
 	super.onPlace(level, oldState, isMoving);
-	if (level.isClientSide)
+	if (level.isClientSide())
 	    return;
 	Direction facing = getFacing();
 
@@ -146,7 +148,7 @@ public class TileAdvancedThermoelectricManipulator extends GenericTileThermoelec
 
     @Override
     public void onBlockDestroyed(Level level) {
-	if (level.isClientSide || hasBeenDestroyed)
+	if (level.isClientSide() || hasBeenDestroyed)
 	    return;
 	hasBeenDestroyed = true;
 	Direction facing = getFacing();
@@ -190,17 +192,22 @@ public class TileAdvancedThermoelectricManipulator extends GenericTileThermoelec
 	faceTile = level.getBlockEntity(face);
 	if (faceTile != null) {
 
-	    IFluidHandler handler = level.getCapability(Capabilities.FluidHandler.BLOCK, faceTile.getBlockPos(),
-		    faceTile.getBlockState(), faceTile, Direction.UP);
+	    ResourceHandler<FluidResource> handler = level.getCapability(Capabilities.Fluid.BLOCK,
+		    faceTile.getBlockPos(), faceTile.getBlockState(), faceTile, Direction.UP);
 
 	    if (handler != null) {
 
-		FluidTank fluidTank = fluidHandler.getOutputTanks()[0];
+		PropertyFluidTank fluidTank = fluidHandler.getOutputTanks()[0];
 		FluidStack tankFluid = fluidTank.getFluid();
-		int amtAccepted = handler.fill(tankFluid, IFluidHandler.FluidAction.EXECUTE);
-		FluidStack taken = new FluidStack(tankFluid.getFluid(), amtAccepted);
-		fluidTank.drain(taken, IFluidHandler.FluidAction.EXECUTE);
-
+		if (!tankFluid.isEmpty()) {
+		    FluidResource resource = FluidResource.of(tankFluid);
+		    try (Transaction transaction = Transaction.openRoot()) {
+			int amtAccepted = handler.insert(resource, tankFluid.getAmount(), transaction);
+			if (amtAccepted > 0)
+			    fluidTank.extract(0, resource, amtAccepted, transaction);
+			transaction.commit();
+		    }
+		}
 	    }
 
 	}

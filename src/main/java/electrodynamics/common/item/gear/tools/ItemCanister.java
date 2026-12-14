@@ -33,11 +33,15 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.HitResult.Type;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
-import net.neoforged.neoforge.fluids.capability.IFluidHandlerItem;
+import net.neoforged.neoforge.transfer.ResourceHandler;
+import net.neoforged.neoforge.transfer.access.ItemAccess;
+import net.neoforged.neoforge.transfer.fluid.FluidResource;
+import net.neoforged.neoforge.transfer.transaction.Transaction;
 import voltaic.api.electricity.formatting.ChatFormatter;
+import voltaic.api.fluid.FluidStackComponent;
 import voltaic.api.fluid.RestrictedFluidHandlerItemStack;
 import voltaic.api.inventory.InventoryTickConsumer;
+import voltaic.registers.VoltaicDataComponentTypes;
 import voltaic.common.item.ItemVoltaic;
 import voltaic.prefab.utilities.VoltaicTextUtils;
 
@@ -56,7 +60,7 @@ public class ItemCanister extends ItemVoltaic {
 
 	items.add(new ItemStack(this));
 
-	if (Capabilities.FluidHandler.ITEM == null)
+	if (Capabilities.Fluid.ITEM == null)
 	    return;
 
 	BuiltInRegistries.FLUID.stream().forEach(fluid -> {
@@ -64,14 +68,12 @@ public class ItemCanister extends ItemVoltaic {
 		return;
 	    ItemStack temp = new ItemStack(this);
 
-	    IFluidHandlerItem cap = temp.getCapability(Capabilities.FluidHandler.ITEM);
-
-	    if (cap == null)
-		return;
-
-	    RestrictedFluidHandlerItemStack restricted = (RestrictedFluidHandlerItemStack) cap;
-
-	    restricted.setFluid(new FluidStack(fluid, MAX_FLUID_CAPACITY));
+	    // MC 1.21.9+: ItemAccess.forStack(...).getCapability(...) hands the handler a copy of the stack
+	    // (ItemResource.toStack()), so setFluid never mutated `temp`; every fluid variant collapsed to an
+	    // identical empty canister and tripped NeoForge 21.11's duplicate creative-tab check. Set the
+	    // fluid component directly, exactly as RestrictedFluidHandlerItemStack.setFluid does.
+	    temp.set(VoltaicDataComponentTypes.FLUID_STACK,
+		    new FluidStackComponent(new FluidStack(fluid, MAX_FLUID_CAPACITY)));
 
 	    items.add(temp);
 	});
@@ -87,13 +89,15 @@ public class ItemCanister extends ItemVoltaic {
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display,
 	    Consumer<Component> tooltip, TooltipFlag flagIn) {
-	if (Capabilities.FluidHandler.ITEM == null) {
+	if (Capabilities.Fluid.ITEM == null) {
 
 	    super.appendHoverText(stack, context, display, tooltip, flagIn);
 
 	    return;
 	}
-	IFluidHandlerItem handler = stack.getCapability(Capabilities.FluidHandler.ITEM);
+	// ItemAccess.forStack throws on empty stacks; the old stack.getCapability tolerated them
+	ResourceHandler<FluidResource> handler = stack.isEmpty() ? null
+		: ItemAccess.forStack(stack).getCapability(Capabilities.Fluid.ITEM);
 
 	if (handler == null) {
 	    super.appendHoverText(stack, context, display, tooltip, flagIn);
@@ -108,7 +112,7 @@ public class ItemCanister extends ItemVoltaic {
 	}
 	tooltip.accept(
 		VoltaicTextUtils
-			.ratio(ChatFormatter.formatFluidMilibuckets(restricted.getFluidInTank(0).getAmount()),
+			.ratio(ChatFormatter.formatFluidMilibuckets((int) restricted.getAmountAsLong(0)),
 				ChatFormatter.formatFluidMilibuckets(MAX_FLUID_CAPACITY))
 			.withStyle(ChatFormatting.DARK_GRAY));
 
@@ -118,23 +122,28 @@ public class ItemCanister extends ItemVoltaic {
     @Override
     public int getBarWidth(ItemStack stack) {
 
-	IFluidHandlerItem handler = stack.getCapability(Capabilities.FluidHandler.ITEM);
+	ResourceHandler<FluidResource> handler = stack.isEmpty() ? null
+		: ItemAccess.forStack(stack).getCapability(Capabilities.Fluid.ITEM);
 
 	if (handler == null)
 	    return 13;
 
-	return (int) (13.0 * handler.getFluidInTank(0).getAmount() / handler.getTankCapacity(0));
+	// The canister is a single-slot tank; capacity does not depend on the stored resource
+	long capacity = handler.getCapacityAsLong(0, FluidResource.EMPTY);
+
+	return (int) (13.0 * handler.getAmountAsLong(0) / capacity);
     }
 
     @Override
     public boolean isBarVisible(ItemStack stack) {
 
-	IFluidHandlerItem handler = stack.getCapability(Capabilities.FluidHandler.ITEM);
+	ResourceHandler<FluidResource> handler = stack.isEmpty() ? null
+		: ItemAccess.forStack(stack).getCapability(Capabilities.Fluid.ITEM);
 
 	if (handler == null)
 	    return false;
 
-	return !handler.getFluidInTank(0).isEmpty();
+	return !handler.getResource(0).isEmpty();
 
     }
 
@@ -150,7 +159,7 @@ public class ItemCanister extends ItemVoltaic {
 
 	HitResult trace = getPlayerPOVHitResult(world, player, net.minecraft.world.level.ClipContext.Fluid.ANY);
 
-	if (world.isClientSide || trace.getType() == Type.MISS || trace.getType() == Type.ENTITY)
+	if (world.isClientSide() || trace.getType() == Type.MISS || trace.getType() == Type.ENTITY)
 	    return;
 
 	BlockHitResult blockTrace = (BlockHitResult) trace;
@@ -162,19 +171,22 @@ public class ItemCanister extends ItemVoltaic {
 	if (!state.getFluidState().isSource() || state.getFluidState().isEmpty())
 	    return;
 
-	FluidStack sourceFluid = new FluidStack(state.getFluidState().getType(), 1000);
-
-	IFluidHandlerItem handler = stack.getCapability(Capabilities.FluidHandler.ITEM);
+	ResourceHandler<FluidResource> handler = ItemAccess.forStack(stack).getCapability(Capabilities.Fluid.ITEM);
 
 	if (handler == null)
 	    return;
 
-	int accepted = handler.fill(sourceFluid, FluidAction.SIMULATE);
+	// MC 1.21.9+: simulate-then-execute collapses into one root transaction that is only
+	// committed when the full source amount was accepted; an uncommitted close rolls back.
+	int accepted;
+	try (Transaction transaction = Transaction.openRoot()) {
+	    accepted = handler.insert(FluidResource.of(state.getFluidState().getType()), 1000, transaction);
+	    if (accepted >= 1000)
+		transaction.commit();
+	}
 
 	if (accepted < 1000)
 	    return;
-
-	handler.fill(sourceFluid, FluidAction.EXECUTE);
 
 	world.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
 

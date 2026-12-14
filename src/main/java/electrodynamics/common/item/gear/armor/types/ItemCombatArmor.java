@@ -14,11 +14,10 @@ import electrodynamics.registers.ElectrodynamicsFluids;
 import electrodynamics.registers.ElectrodynamicsGases;
 import electrodynamics.registers.ElectrodynamicsItems;
 import net.minecraft.ChatFormatting;
-import net.minecraft.Util;
-import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.util.Util;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.SlotAccess;
@@ -35,10 +34,12 @@ import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.capability.IFluidHandlerItem;
+import net.neoforged.neoforge.transfer.ResourceHandler;
+import net.neoforged.neoforge.transfer.access.ItemAccess;
+import net.neoforged.neoforge.transfer.fluid.FluidResource;
 import voltaic.api.electricity.formatting.ChatFormatter;
 import voltaic.api.electricity.formatting.DisplayUnits;
-import voltaic.api.fluid.RestrictedFluidHandlerItemStack;
+import voltaic.api.fluid.FluidStackComponent;
 import voltaic.api.gas.Gas;
 import voltaic.api.gas.GasAction;
 import voltaic.api.gas.GasStack;
@@ -50,6 +51,7 @@ import voltaic.prefab.item.ElectricItemProperties;
 import voltaic.prefab.utilities.VoltaicTextUtils;
 import voltaic.registers.VoltaicCapabilities;
 import voltaic.registers.VoltaicDataComponentTypes;
+import net.minecraft.client.Minecraft;
 
 public class ItemCombatArmor extends ItemVoltaicArmor implements IItemElectric {
 
@@ -68,7 +70,7 @@ public class ItemCombatArmor extends ItemVoltaicArmor implements IItemElectric {
 	map.put(ArmorType.BOOTS, 6);
     });
 
-    public static final ResourceLocation ARMOR_TEXTURE_LOCATION = Electrodynamics
+    public static final Identifier ARMOR_TEXTURE_LOCATION = Electrodynamics
 	    .rl("textures/model/armor/combatarmor.png");
 
     private final ElectricItemProperties properties;
@@ -133,18 +135,14 @@ public class ItemCombatArmor extends ItemVoltaicArmor implements IItemElectric {
 	case FEET:
 	    items.add(new ItemStack(this));
 
-	    if (Capabilities.FluidHandler.ITEM == null)
-		return;
-
 	    full = new ItemStack(this);
 
-	    IFluidHandlerItem handlerFluid = full.getCapability(Capabilities.FluidHandler.ITEM);
-
-	    if (handlerFluid == null)
-		return;
-
-	    ((RestrictedFluidHandlerItemStack) handlerFluid)
-		    .setFluid(new FluidStack(ElectrodynamicsFluids.FLUID_HYDRAULIC, ItemHydraulicBoots.MAX_CAPACITY));
+	    // MC 1.21.9+: ItemAccess.forStack(...).getCapability(...) hands the handler a copy of the stack
+	    // (ItemResource.toStack()), so setFluid never mutated `full`; it then collided with the empty entry
+	    // added above under NeoForge 21.11's duplicate creative-tab check. Set the fluid component
+	    // directly, exactly as RestrictedFluidHandlerItemStack.setFluid does (mirrors ItemHydraulicBoots).
+	    full.set(VoltaicDataComponentTypes.FLUID_STACK, new FluidStackComponent(new FluidStack(
+		        ElectrodynamicsFluids.FLUID_HYDRAULIC, ItemHydraulicBoots.MAX_CAPACITY)));
 
 	    items.add(full);
 
@@ -187,7 +185,7 @@ public class ItemCombatArmor extends ItemVoltaicArmor implements IItemElectric {
 			    .ratio(ChatFormatter.formatFluidMilibuckets(gas.getAmount()),
 				    ChatFormatter.formatFluidMilibuckets(HELMET_CAPACITY))
 			    .withStyle(ChatFormatting.GRAY));
-	    if (Screen.hasShiftDown()) {
+	    if (Minecraft.getInstance().hasShiftDown()) {
 		tooltips.accept(ElectroTextUtils
 			.tooltip("maxpressure",
 				ChatFormatter.getChatDisplayShort(HELMET_MAX_PRESSURE, DisplayUnits.PRESSURE_ATM))
@@ -220,7 +218,7 @@ public class ItemCombatArmor extends ItemVoltaicArmor implements IItemElectric {
 			    .ratio(ChatFormatter.formatFluidMilibuckets(gas.getAmount()),
 				    ChatFormatter.formatFluidMilibuckets(HELMET_CAPACITY))
 			    .withStyle(ChatFormatting.GRAY));
-	    if (Screen.hasShiftDown()) {
+	    if (Minecraft.getInstance().hasShiftDown()) {
 		tooltips.accept(ElectroTextUtils
 			.tooltip("maxpressure",
 				ChatFormatter.getChatDisplayShort(LEGGINGS_MAX_PRESSURE, DisplayUnits.PRESSURE_ATM))
@@ -232,15 +230,16 @@ public class ItemCombatArmor extends ItemVoltaicArmor implements IItemElectric {
 	    }
 	    break;
 	case FEET:
-	    if (Capabilities.FluidHandler.ITEM == null)
+	    if (Capabilities.Fluid.ITEM == null)
 		return;
-	    IFluidHandlerItem handler = stack.getCapability(Capabilities.FluidHandler.ITEM);
+	    ResourceHandler<FluidResource> handler = stack.isEmpty() ? null
+		    : ItemAccess.forStack(stack).getCapability(Capabilities.Fluid.ITEM);
 
 	    if (handler == null)
 		return;
 
 	    tooltips.accept(VoltaicTextUtils
-		    .ratio(ChatFormatter.formatFluidMilibuckets(handler.getFluidInTank(0).getAmount()),
+		    .ratio(ChatFormatter.formatFluidMilibuckets((int) handler.getAmountAsLong(0)),
 			    ChatFormatter.formatFluidMilibuckets(ItemHydraulicBoots.MAX_CAPACITY))
 		    .withStyle(ChatFormatting.GRAY));
 	    break;

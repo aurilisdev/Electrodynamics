@@ -10,7 +10,7 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -20,7 +20,7 @@ import voltaic.api.gas.GasStack;
 
 public class PacketSetClientGasCollectorCards implements CustomPacketPayload {
 
-    public static final ResourceLocation PACKET_SETCLIENTGASCOLLECTORCARDS_PACKETID = NetworkHandler
+    public static final Identifier PACKET_SETCLIENTGASCOLLECTORCARDS_PACKETID = NetworkHandler
 	    .id("packetsetclientgascollectorcards");
     public static final Type<PacketSetClientGasCollectorCards> TYPE = new Type<>(
 	    PACKET_SETCLIENTGASCOLLECTORCARDS_PACKETID);
@@ -41,11 +41,11 @@ public class PacketSetClientGasCollectorCards implements CustomPacketPayload {
 		if (biome != null) {
 		    buf.writeBoolean(true);
 		    buf.writeBoolean(true);
-		    buf.writeResourceLocation(biome.location());
+		    buf.writeIdentifier(biome.identifier());
 		} else if (biomeTag != null) {
 		    buf.writeBoolean(true);
 		    buf.writeBoolean(false);
-		    buf.writeResourceLocation(biomeTag.location());
+		    buf.writeIdentifier(biomeTag.location());
 		} else {
 		    buf.writeBoolean(false);
 		}
@@ -63,9 +63,9 @@ public class PacketSetClientGasCollectorCards implements CustomPacketPayload {
 		TagKey<Biome> biomeTag = null;
 		if (buf.readBoolean()) {
 		    if (buf.readBoolean()) {
-			biome = ResourceKey.create(Registries.BIOME, buf.readResourceLocation());
+			biome = ResourceKey.create(Registries.BIOME, buf.readIdentifier());
 		    } else {
-			biomeTag = TagKey.create(Registries.BIOME, buf.readResourceLocation());
+			biomeTag = TagKey.create(Registries.BIOME, buf.readIdentifier());
 		    }
 		}
 		results.put(item, new GasCollectorChromoCardsRegister.AtmosphericResult(stack, biome, biomeTag));

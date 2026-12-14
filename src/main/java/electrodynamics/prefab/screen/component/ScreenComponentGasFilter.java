@@ -10,6 +10,7 @@ import electrodynamics.registers.ElectrodynamicsSounds;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.util.FormattedCharSequence;
@@ -68,18 +69,18 @@ public class ScreenComponentGasFilter extends ScreenComponentGeneric {
     }
 
     @Override
-    public boolean mouseClicked(double mouseX, double mouseY, int button) {
-	if (!isActiveAndVisible() || !isValidClick(button) || !isInClickRegion(mouseX, mouseY))
+    public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
+	if (!isActiveAndVisible() || !isValidClick(event.button()) || !isInClickRegion(event.x(), event.y()))
 	    return false;
-	onMouseClick(mouseX, mouseY);
+	onMouseClick(event.x(), event.y());
 	return true;
     }
 
     @Override
-    public boolean mouseReleased(double mouseX, double mouseY, int button) {
-	if (!isValidClick(button))
+    public boolean mouseReleased(MouseButtonEvent event) {
+	if (!isValidClick(event.button()))
 	    return false;
-	onMouseRelease(mouseX, mouseY);
+	onMouseRelease(event.x(), event.y());
 	return true;
     }
 
@@ -93,7 +94,7 @@ public class ScreenComponentGasFilter extends ScreenComponentGeneric {
 	SingleProperty<GasStack> property = filter.filteredGases[index];
 	ItemStack holding = screen.getMenu().getCarried();
 	if (holding.isEmpty()) {
-	    if (!Screen.hasShiftDown())
+	    if (!Minecraft.getInstance().hasShiftDown())
 		return;
 	    property.setValue(GasStack.EMPTY);
 	    playPressureReleaseSound();

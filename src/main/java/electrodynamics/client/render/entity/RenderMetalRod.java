@@ -4,22 +4,23 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 
 import electrodynamics.common.entity.projectile.types.EntityMetalRod;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider.Context;
 import net.minecraft.client.renderer.entity.state.EntityRenderState;
+import net.minecraft.client.renderer.state.CameraRenderState;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.AABB;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
 import voltaic.client.VoltaicClientRegister;
 import voltaic.prefab.utilities.RenderingUtils;
 
-@OnlyIn(Dist.CLIENT)
 public class RenderMetalRod extends EntityRenderer<EntityMetalRod, RenderMetalRod.RenderMetalRodState> {
 
     public static final float[] STEEL_COLOR = { 134.0F / 255.0F, 134.0F / 255.0F, 134.0F / 255.0F };
@@ -52,8 +53,11 @@ public class RenderMetalRod extends EntityRenderer<EntityMetalRod, RenderMetalRo
     }
 
     @Override
-    public void render(RenderMetalRodState state, PoseStack matrixStack, MultiBufferSource bufferIn,
-	    int packedLightIn) {
+    public void submit(RenderMetalRodState state, PoseStack matrixStack, SubmitNodeCollector collector,
+	    CameraRenderState camera) {
+	// MC 1.21.11 replaced render(...) with submit(...); the super call keeps the
+	// vanilla leash and name-tag handling that used to happen around the old hook.
+	super.submit(state, matrixStack, collector, camera);
 
 	matrixStack.pushPose();
 
@@ -78,18 +82,23 @@ public class RenderMetalRod extends EntityRenderer<EntityMetalRod, RenderMetalRo
 
 	float[] color = getColor(state.number);
 
-	RenderingUtils.renderFilledBoxNoOverlay(matrixStack, bufferIn.getBuffer(RenderType.solid()), ROD, color[0],
-		color[1], color[2], 1.0F, sprite.getU0(), sprite.getV0(), sprite.getU1(), sprite.getV1(), packedLightIn,
+	// RenderTypes.solid() was removed; entitySolid on the blocks atlas keeps the
+	// white sprite's UVs valid, and the packed light now comes from the render state.
+	RenderType rodType = RenderTypes.entitySolid(TextureAtlas.LOCATION_BLOCKS);
+	MultiBufferSource.BufferSource buffers = Minecraft.getInstance().renderBuffers().bufferSource();
+	RenderingUtils.renderFilledBoxNoOverlay(matrixStack, buffers.getBuffer(rodType), ROD, color[0], color[1],
+		color[2], 1.0F, sprite.getU0(), sprite.getV0(), sprite.getU1(), sprite.getV1(), state.lightCoords,
 		RenderingUtils.ALL_FACES);
+	buffers.endBatch(rodType);
 	// RenderingUtils.renderFilledBoxNoOverlay(matrixStack,
-	// bufferIn.getBuffer(RenderType.lightning()), new AABB(0, 0, 0, 1, 1, 1),
+	// bufferIn.getBuffer(RenderTypes.lightning()), new AABB(0, 0, 0, 1, 1, 1),
 	// color[0], color[1], color[2], 1.0F, sprite.getU0(), sprite.getV0(),
 	// sprite.getU1(), sprite.getV1(), packedLightIn);
 
 	matrixStack.popPose();
     }
 
-    public ResourceLocation getTextureLocation(EntityMetalRod entity) {
+    public Identifier getTextureLocation(EntityMetalRod entity) {
 	return TextureAtlas.LOCATION_BLOCKS;
     }
 

@@ -12,10 +12,10 @@ import electrodynamics.prefab.utilities.ElectroTextUtils;
 import electrodynamics.registers.ElectrodynamicsArmorMaterials;
 import electrodynamics.registers.ElectrodynamicsItems;
 import net.minecraft.ChatFormatting;
-import net.minecraft.Util;
+import net.minecraft.util.Util;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -54,7 +54,7 @@ public class ItemServoLeggings extends ItemVoltaicArmor implements IItemElectric
 
     public static final float DEFAULT_VANILLA_STEPUP = 0.6F;
 
-    public static final ResourceLocation ARMOR_TEXTURE = Electrodynamics.rl("textures/model/armor/servoleggings.png");
+    public static final Identifier ARMOR_TEXTURE = Electrodynamics.rl("textures/model/armor/servoleggings.png");
 
     final ElectricItemProperties properties;
 
@@ -152,7 +152,7 @@ public class ItemServoLeggings extends ItemVoltaicArmor implements IItemElectric
     }
 
     protected static void wearingTick(ItemStack stack, Level world, Player player) {
-	if (world.isClientSide)
+	if (world.isClientSide())
 	    return;
 
 	IItemElectric electricItem = (IItemElectric) stack.getItem();

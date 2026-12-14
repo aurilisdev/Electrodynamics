@@ -11,6 +11,7 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.transfer.access.ItemAccess;
 import voltaic.api.electricity.formatting.ChatFormatter;
 import voltaic.api.electricity.formatting.DisplayUnits;
 import voltaic.api.item.IItemTemperate;
@@ -64,9 +65,10 @@ public class HandlerRailgunTemperature extends AbstractPostGuiOverlayHandler {
 	if (maximumTemperature != null)
 	    graphics.drawString(minecraft.font, maximumTemperature, X, Y0 + LINE, 0xFF000000);
 	int lineIndex = 2;
-	var fluidHandler = item.getCapability(Capabilities.FluidHandler.ITEM);
+	// MC 1.21.9+: item capabilities resolve through ItemAccess, which rejects empty stacks
+	var fluidHandler = item.isEmpty() ? null : ItemAccess.forStack(item).getCapability(Capabilities.Fluid.ITEM);
 	if (fluidHandler != null) {
-	    Component fluid = FLUID.get(fluidHandler.getFluidInTank(0).getAmount());
+	    Component fluid = FLUID.get((int) fluidHandler.getAmountAsLong(0));
 	    if (fluid != null)
 		graphics.drawString(minecraft.font, fluid, X, Y0 + LINE * lineIndex, 0xFF000000);
 	    lineIndex++;

@@ -2,10 +2,11 @@ package electrodynamics.client.model;
 
 import javax.annotation.Nonnull;
 
+import net.minecraft.client.renderer.block.model.BlockModelPart;
 import net.minecraft.client.renderer.block.model.SimpleModelWrapper;
 import net.minecraft.client.resources.model.BlockModelRotation;
 import net.minecraft.client.resources.model.ModelBaker;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.neoforged.neoforge.client.model.standalone.StandaloneModelKey;
 import net.neoforged.neoforge.client.model.standalone.UnbakedStandaloneModel;
 
@@ -26,11 +27,20 @@ import net.neoforged.neoforge.client.model.standalone.UnbakedStandaloneModel;
  * carries the same id, so identity matching between registration and lookup is
  * preserved.
  */
-public record SimpleModelStandalone(ResourceLocation modelId) implements UnbakedStandaloneModel<SimpleModelWrapper> {
+public record SimpleModelStandalone(Identifier modelId) implements UnbakedStandaloneModel<SimpleModelWrapper> {
 
     @Override
     public SimpleModelWrapper bake(@Nonnull ModelBaker baker) {
-	return SimpleModelWrapper.bake(baker, modelId, BlockModelRotation.X0_Y0);
+	// MC 1.21.9+ widens SimpleModelWrapper.bake to return BlockModelPart, with a
+	// missing-model fallback for unsupported atlases. These standalone models are
+	// plain block-texture files that always bake to the wrapper; keeping the
+	// instanceof preserves the existing StandaloneModelKey<SimpleModelWrapper>
+	// typing, and anything unexpected fails loudly here instead of as a cast error
+	// at render time.
+	BlockModelPart part = SimpleModelWrapper.bake(baker, modelId, BlockModelRotation.IDENTITY);
+	if (part instanceof SimpleModelWrapper wrapper)
+		return wrapper;
+	throw new IllegalStateException("Standalone model " + modelId + " baked to " + part.getClass().getName());
     }
 
     @Override

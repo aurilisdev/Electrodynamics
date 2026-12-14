@@ -113,8 +113,8 @@ configurations {
 }
 
 dependencies {
-    // Volt is the shared framework; resolve it against the 1.21.8 build published to mavenLocal.
-    implementation "voltaic:Voltaic:1.21.8-1.2.4"
+    // Volt is the shared framework; resolve it against the 1.21.11 build published to mavenLocal.
+    implementation "voltaic:Voltaic:1.21.11-1.2.4"
     // NeoForge is supplied by the ModDevGradle `neoForge { version }` block, not an explicit dep.
     compileOnly libs.bundles.jeiApi
     // PARKED: Mekanism - no 1.21.4+ build available. Will be restored when Mekanism ports.
@@ -159,9 +159,10 @@ tasks.withType(ProcessResources).configureEach {
     }
 }
 
-artifacts {
-    archives sourcesJar
-    archives deobfJar
+// Gradle 9 deprecated the archives configuration for artifact declaration; wire the
+// extra jars as direct dependencies of assemble instead (same build-graph effect).
+tasks.named('assemble') {
+    dependsOn sourcesJar, deobfJar
 }
 
 publishing {
@@ -172,7 +173,7 @@ publishing {
     }
     repositories {
         maven {
-            url "file://${project.projectDir}/repo"
+            url = "file://${project.projectDir}/repo"
         }
     }
 }

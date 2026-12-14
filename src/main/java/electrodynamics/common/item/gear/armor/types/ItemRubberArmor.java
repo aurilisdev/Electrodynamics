@@ -4,9 +4,9 @@ import java.util.EnumMap;
 
 import electrodynamics.Electrodynamics;
 import electrodynamics.registers.ElectrodynamicsArmorMaterials;
-import net.minecraft.Util;
+import net.minecraft.util.Util;
 import net.minecraft.core.Holder;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.equipment.ArmorType;
 import voltaic.common.item.gear.ItemVoltaicArmor;
@@ -20,7 +20,7 @@ public class ItemRubberArmor extends ItemVoltaicArmor {
 	map.put(ArmorType.BOOTS, 2);
     });
 
-    public static final ResourceLocation ARMOR_TEXTURE_LOCATION = Electrodynamics
+    public static final Identifier ARMOR_TEXTURE_LOCATION = Electrodynamics
 	    .rl("textures/model/armor/rubberarmor.png");
 
     public ItemRubberArmor(ArmorType type, Properties properties, Holder<CreativeModeTab> creativeTab) {

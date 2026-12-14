@@ -6,7 +6,7 @@ import com.mojang.datafixers.util.Pair;
 
 import electrodynamics.Electrodynamics;
 import electrodynamics.registers.ElectrodynamicsRecipes;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
@@ -30,7 +30,7 @@ import voltaic.prefab.tile.components.type.ComponentProcessor;
 public class ChemicalReactorRecipe extends AbstractMaterialRecipe {
 
     public static final String RECIPE_GROUP = "chemical_reactor_recipe";
-    public static final ResourceLocation RECIPE_ID = Electrodynamics.rl(RECIPE_GROUP);
+    public static final Identifier RECIPE_ID = Electrodynamics.rl(RECIPE_GROUP);
 
     private final List<CountableIngredient> itemIngredients;
     private final List<FluidIngredient> fluidIngredients;

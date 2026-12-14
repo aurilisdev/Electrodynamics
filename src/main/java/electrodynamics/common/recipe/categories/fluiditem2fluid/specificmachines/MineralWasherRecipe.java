@@ -4,7 +4,7 @@ import java.util.List;
 
 import electrodynamics.Electrodynamics;
 import electrodynamics.registers.ElectrodynamicsRecipes;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
@@ -20,7 +20,7 @@ import voltaic.common.recipe.recipeutils.ProbableItem;
 public class MineralWasherRecipe extends FluidItem2FluidRecipe {
 
     public static final String RECIPE_GROUP = "mineral_washer_recipe";
-    public static final ResourceLocation RECIPE_ID = Electrodynamics.rl(RECIPE_GROUP);
+    public static final Identifier RECIPE_ID = Electrodynamics.rl(RECIPE_GROUP);
 
     public MineralWasherRecipe(String group, List<CountableIngredient> inputItems, List<FluidIngredient> inputFluids,
 	    FluidStack outputFluid, double experience, int ticks, double usagePerTick,

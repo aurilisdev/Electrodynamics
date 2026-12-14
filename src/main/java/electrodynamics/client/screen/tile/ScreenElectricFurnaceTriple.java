@@ -3,8 +3,6 @@ package electrodynamics.client.screen.tile;
 import electrodynamics.common.inventory.container.tile.ContainerElectricFurnaceTriple;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
 import voltaic.prefab.screen.GenericScreen;
 import voltaic.prefab.screen.component.types.ScreenComponentProgress;
 import voltaic.prefab.screen.component.types.guitab.ScreenComponentElectricInfo;
@@ -13,7 +11,6 @@ import voltaic.prefab.screen.component.utils.AbstractScreenComponentInfo;
 import voltaic.prefab.tile.components.IComponentType;
 import voltaic.prefab.tile.components.type.ComponentProcessor;
 
-@OnlyIn(Dist.CLIENT)
 public class ScreenElectricFurnaceTriple extends GenericScreen<ContainerElectricFurnaceTriple> {
 
     public ScreenElectricFurnaceTriple(ContainerElectricFurnaceTriple container, Inventory playerInventory,

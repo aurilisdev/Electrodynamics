@@ -5,7 +5,8 @@ import com.mojang.datafixers.util.Pair;
 
 import electrodynamics.common.tile.machines.TileElectrolosisChamber;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.core.BlockPos;
@@ -157,7 +158,7 @@ public class RenderElectrolosisChamber extends AbstractTileRenderer<TileElectrol
 	poseStack.pushPose();
 	Direction facing = tile.getFacing();
 	for (Pair<AABB, boolean[]> pair : getFluidAABBs(facing)) {
-	    // TODO(1.21.8-open-question): RenderType.TRANSLUCENT (terrain pipeline +
+	    // TODO(1.21.8-open-question): RenderTypes.TRANSLUCENT (terrain pipeline +
 	    // mipmapped block sheet +
 	    // TRANSLUCENT_TARGET) is gone in 1.21.8 and Sheets has no translucent *block*
 	    // sheet any more.
@@ -169,7 +170,7 @@ public class RenderElectrolosisChamber extends AbstractTileRenderer<TileElectrol
 	    // unverified.
 	    // See PORTING_NOTES_1.21.8.md.
 	    RenderingUtils.renderFluidBox(poseStack, minecraft(),
-		    bufferSource.getBuffer(RenderType.entityTranslucent(TextureAtlas.LOCATION_BLOCKS)), pair.getFirst(),
+		    bufferSource.getBuffer(RenderTypes.entityTranslucent(TextureAtlas.LOCATION_BLOCKS)), pair.getFirst(),
 		    new FluidStack(Fluids.WATER, 100), packedLight, packedOverlay, pair.getSecond());
 	}
 	if (!tile.isActive.getValue() || level.getRandom().nextDouble() > 0.5) {

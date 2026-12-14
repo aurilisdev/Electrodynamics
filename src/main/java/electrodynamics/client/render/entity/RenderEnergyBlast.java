@@ -4,11 +4,14 @@ import com.mojang.blaze3d.vertex.PoseStack;
 
 import electrodynamics.Electrodynamics;
 import electrodynamics.common.entity.projectile.types.EntityEnergyBlast;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider.Context;
 import net.minecraft.client.renderer.entity.state.EntityRenderState;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.client.renderer.state.CameraRenderState;
+import net.minecraft.resources.Identifier;
 import voltaic.Voltaic;
 import voltaic.prefab.utilities.RenderingUtils;
 
@@ -40,7 +43,11 @@ public class RenderEnergyBlast extends EntityRenderer<EntityEnergyBlast, RenderE
     }
 
     @Override
-    public void render(RenderEnergyBlastState state, PoseStack matrixStack, MultiBufferSource buffer, int packedLight) {
+    public void submit(RenderEnergyBlastState state, PoseStack matrixStack, SubmitNodeCollector collector,
+	    CameraRenderState camera) {
+	// MC 1.21.11 replaced render(...) with submit(...); the super call keeps the
+	// vanilla leash and name-tag handling that used to happen around the old hook.
+	super.submit(state, matrixStack, collector, camera);
 
 	if (state.tickCount < 1)
 	    return;
@@ -57,7 +64,7 @@ public class RenderEnergyBlast extends EntityRenderer<EntityEnergyBlast, RenderE
 	 * matrixStack.mulPose(MathUtils.rotVectorQuaternionDeg(180.0F, MathUtils.YP));
 	 * //matrixStack.mulPose(Vector3f.YP.rotationDegrees(180.0F));
 	 * matrixStack.scale(2.0F, 2.0F, 2.0F); VertexConsumer vertexconsumer =
-	 * buffer.getBuffer(RenderType.beaconBeam(new ResourceLocation(References.ID,
+	 * buffer.getBuffer(RenderTypes.beaconBeam(new Identifier(References.ID,
 	 * "textures/custom/plasmaorb.png"), true)); PoseStack.Pose posestack$pose =
 	 * matrixStack.last(); Matrix4f matrix4f = posestack$pose.pose(); Matrix3f
 	 * matrix3f = posestack$pose.normal(); vertex(vertexconsumer, matrix4f,
@@ -82,6 +89,8 @@ public class RenderEnergyBlast extends EntityRenderer<EntityEnergyBlast, RenderE
 	float blue = (245 - b) / 256.0F;
 	float alpha = 0.1F;
 
+	MultiBufferSource.BufferSource buffers = Minecraft.getInstance().renderBuffers().bufferSource();
+
 	int distance = state.distance;
 
 	long gameTime = state.gameTime;
@@ -89,20 +98,20 @@ public class RenderEnergyBlast extends EntityRenderer<EntityEnergyBlast, RenderE
 	float scale = (float) Math.abs(Math.sin((gameTime + state.partialTick) / 40.0)) * 0.001f + 0.001f;
 	matrixStack.scale(scale, scale, scale);
 
-	RenderingUtils.renderStar(matrixStack, buffer, gameTime + state.partialTick, 250 / distance, red, green, blue,
+	RenderingUtils.renderStar(matrixStack, buffers, gameTime + state.partialTick, 250 / distance, red, green, blue,
 		alpha, false);
-	RenderingUtils.renderStar(matrixStack, buffer, gameTime + 20f + state.partialTick, 250 / distance, red, green,
+	RenderingUtils.renderStar(matrixStack, buffers, gameTime + 20f + state.partialTick, 250 / distance, red, green,
 		blue, alpha, false);
-	RenderingUtils.renderStar(matrixStack, buffer, gameTime + 40f + state.partialTick, 250 / distance, red, green,
+	RenderingUtils.renderStar(matrixStack, buffers, gameTime + 40f + state.partialTick, 250 / distance, red, green,
 		blue, alpha, false);
 
-	RenderingUtils.renderStar(matrixStack, buffer, gameTime + 60f + state.partialTick, 250 / distance, red, green,
+	RenderingUtils.renderStar(matrixStack, buffers, gameTime + 60f + state.partialTick, 250 / distance, red, green,
 		blue, alpha, false);
 
 	matrixStack.popPose();
     }
 
-    public ResourceLocation getTextureLocation(EntityEnergyBlast entity) {
+    public Identifier getTextureLocation(EntityEnergyBlast entity) {
 	return Electrodynamics.rl("custom/plasmaorb");
     }
 

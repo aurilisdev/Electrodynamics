@@ -21,7 +21,7 @@ import electrodynamics.datagen.DataGenerators;
 import electrodynamics.registers.ElectrodynamicsBlocks;
 import net.minecraft.core.Direction;
 import net.minecraft.data.PackOutput;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemDisplayContext;
 import voltaic.Voltaic;
 import voltaic.common.block.states.VoltaicBlockStates;
@@ -546,8 +546,8 @@ public class ElectrodynamicsBlockStateProvider extends BaseBlockstateProvider {
      * {@code cubeColumn}, so the result is {@code models/block/<name>} with parent
      * {@code minecraft:block/cube} - byte-identical to the 1.21.1 output.
      */
-    private ModelFile cube(String name, ResourceLocation down, ResourceLocation up, ResourceLocation north,
-	    ResourceLocation south, ResourceLocation east, ResourceLocation west) {
+    private ModelFile cube(String name, Identifier down, Identifier up, Identifier north,
+	    Identifier south, Identifier east, Identifier west) {
 	return models.withExistingParent(name, models.mcLoc("block/cube"))
 		//
 		.texture("down", down)

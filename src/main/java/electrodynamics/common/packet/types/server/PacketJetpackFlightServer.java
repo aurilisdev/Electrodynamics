@@ -8,12 +8,12 @@ import net.minecraft.core.UUIDUtil;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 public class PacketJetpackFlightServer implements CustomPacketPayload {
 
-    public static final ResourceLocation PACKET_JETPACKFLIGHTSERVER_PACKETID = NetworkHandler
+    public static final Identifier PACKET_JETPACKFLIGHTSERVER_PACKETID = NetworkHandler
 	    .id("packetjetpackflightserver");
     public static final Type<PacketJetpackFlightServer> TYPE = new Type<>(PACKET_JETPACKFLIGHTSERVER_PACKETID);
     public static final StreamCodec<ByteBuf, PacketJetpackFlightServer> CODEC = StreamCodec.composite(

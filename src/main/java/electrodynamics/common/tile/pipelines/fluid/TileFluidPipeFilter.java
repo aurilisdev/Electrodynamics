@@ -15,7 +15,9 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluid;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.neoforged.neoforge.transfer.ResourceHandler;
+import net.neoforged.neoforge.transfer.fluid.FluidResource;
+import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 import voltaic.prefab.properties.types.PropertyTypes;
 import voltaic.prefab.properties.variant.SingleProperty;
 import voltaic.prefab.tile.GenericTile;
@@ -57,7 +59,7 @@ public class TileFluidPipeFilter extends GenericTile {
 
     @Override
     @Nullable
-    public IFluidHandler getFluidHandlerCapability(@Nullable Direction side) {
+    public ResourceHandler<FluidResource> getFluidHandlerCapability(@Nullable Direction side) {
 	if (side == null || isLocked)
 	    return null;
 
@@ -77,7 +79,7 @@ public class TileFluidPipeFilter extends GenericTile {
 
 	    isLocked = true;
 
-	    IFluidHandler fluid = level.getCapability(Capabilities.FluidHandler.BLOCK, output.getBlockPos(),
+	    ResourceHandler<FluidResource> fluid = level.getCapability(Capabilities.Fluid.BLOCK, output.getBlockPos(),
 		    output.getBlockState(), output, side);
 
 	    isLocked = false;
@@ -98,50 +100,64 @@ public class TileFluidPipeFilter extends GenericTile {
 	return fluids;
     }
 
-    private class FilteredFluidCap implements IFluidHandler {
+    // MC 1.21.9+: adapted from the legacy IFluidHandler wrapper to ResourceHandler<FluidResource>.
+    // The whitelist/blacklist semantics and the re-entrancy lock are preserved; note the
+    // original fill() validity check ignored the tank index, so the transfer API's index is
+    // likewise not consulted here.
+    private class FilteredFluidCap implements ResourceHandler<FluidResource> {
 
-	private final IFluidHandler outputCap;
+	private final ResourceHandler<FluidResource> outputCap;
 	private final List<Fluid> validFluids;
 	private final boolean whitelist;
 
-	private FilteredFluidCap(IFluidHandler outputCap, List<Fluid> validFluids, boolean whitelist) {
+	private FilteredFluidCap(ResourceHandler<FluidResource> outputCap, List<Fluid> validFluids, boolean whitelist) {
 	    this.outputCap = outputCap;
 	    this.validFluids = validFluids;
 	    this.whitelist = whitelist;
 	}
 
 	@Override
-	public int getTanks() {
+	public int size() {
 	    if (isLocked)
 		return 0;
 	    isLocked = true;
-	    int count = outputCap.getTanks();
+	    int count = outputCap.size();
 	    isLocked = false;
 	    return count;
 	}
 
 	@Override
-	public FluidStack getFluidInTank(int tank) {
+	public FluidResource getResource(int index) {
 	    if (isLocked)
-		return FluidStack.EMPTY;
+		return FluidResource.EMPTY;
 	    isLocked = true;
-	    FluidStack stack = outputCap.getFluidInTank(tank);
+	    FluidResource resource = outputCap.getResource(index);
 	    isLocked = false;
-	    return stack;
+	    return resource;
 	}
 
 	@Override
-	public int getTankCapacity(int tank) {
+	public long getAmountAsLong(int index) {
 	    if (isLocked)
 		return 0;
 	    isLocked = true;
-	    int cap = outputCap.getTankCapacity(tank);
+	    long amount = outputCap.getAmountAsLong(index);
+	    isLocked = false;
+	    return amount;
+	}
+
+	@Override
+	public long getCapacityAsLong(int index, FluidResource resource) {
+	    if (isLocked)
+		return 0;
+	    isLocked = true;
+	    long cap = outputCap.getCapacityAsLong(index, resource);
 	    isLocked = false;
 	    return cap;
 	}
 
 	@Override
-	public boolean isFluidValid(int tank, FluidStack stack) {
+	public boolean isValid(int index, FluidResource resource) {
 
 	    if (isLocked)
 		return false;
@@ -151,9 +167,9 @@ public class TileFluidPipeFilter extends GenericTile {
 		if (validFluids.isEmpty())
 		    return false;
 
-		if (validFluids.contains(stack.getFluid())) {
+		if (validFluids.contains(resource.getFluid())) {
 		    isLocked = true;
-		    boolean valid = outputCap.isFluidValid(tank, stack);
+		    boolean valid = outputCap.isValid(index, resource);
 		    isLocked = false;
 		    return valid;
 		}
@@ -162,9 +178,9 @@ public class TileFluidPipeFilter extends GenericTile {
 
 	    }
 
-	    if (validFluids.isEmpty() || !validFluids.contains(stack.getFluid())) {
+	    if (validFluids.isEmpty() || !validFluids.contains(resource.getFluid())) {
 		isLocked = true;
-		boolean valid = outputCap.isFluidValid(tank, stack);
+		boolean valid = outputCap.isValid(index, resource);
 		isLocked = false;
 		return valid;
 	    }
@@ -173,35 +189,27 @@ public class TileFluidPipeFilter extends GenericTile {
 	}
 
 	@Override
-	public int fill(FluidStack stack, FluidAction action) {
+	public int insert(int index, FluidResource resource, int amount, TransactionContext transaction) {
 
 	    if (isLocked)
 		return 0;
 
-	    if (isFluidValid(getTanks(), stack)) {
+	    if (isValid(index, resource)) {
 		isLocked = true;
-		int fill = outputCap.fill(stack, action);
+		int inserted = outputCap.insert(index, resource, amount, transaction);
 		isLocked = false;
-		return fill;
+		return inserted;
 	    }
 
 	    return 0;
 	}
 
 	@Override
-	public FluidStack drain(FluidStack resource, FluidAction action) {
+	public int extract(int index, FluidResource resource, int amount, TransactionContext transaction) {
 	    isLocked = true;
-	    FluidStack drain = outputCap.drain(resource, action);
+	    int extracted = outputCap.extract(index, resource, amount, transaction);
 	    isLocked = false;
-	    return drain;
-	}
-
-	@Override
-	public FluidStack drain(int maxDrain, FluidAction action) {
-	    isLocked = true;
-	    FluidStack drain = outputCap.drain(maxDrain, action);
-	    isLocked = false;
-	    return drain;
+	    return extracted;
 	}
 
     }

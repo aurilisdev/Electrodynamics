@@ -35,6 +35,7 @@ import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.transfer.access.ItemAccess;
 import voltaic.api.creativetab.CreativeTabSupplier;
 import voltaic.api.electricity.formatting.ChatFormatter;
 import voltaic.api.electricity.formatting.DisplayUnits;
@@ -177,7 +178,7 @@ public class ItemElectricDrill extends Item implements IItemElectric, CreativeTa
     @Override
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
 
-	if (!level.isClientSide) {
+	if (!level.isClientSide()) {
 
 	    player.openMenu(getMenuProvider(level, player, player.getItemInHand(hand), hand));
 
@@ -188,8 +189,9 @@ public class ItemElectricDrill extends Item implements IItemElectric, CreativeTa
 
     public MenuProvider getMenuProvider(Level world, Player player, ItemStack stack, InteractionHand hand) {
 	return new SimpleMenuProvider((id, inv, play) -> {
-	    CapabilityItemStackHandler handler = (CapabilityItemStackHandler) stack
-		    .getCapability(Capabilities.ItemHandler.ITEM);
+	    // MC 1.21.9+: item capabilities resolve through ItemAccess, which rejects empty stacks
+	    CapabilityItemStackHandler handler = stack.isEmpty() ? null
+		    : (CapabilityItemStackHandler) ItemAccess.forStack(stack).getCapability(Capabilities.Item.ITEM);
 	    if (handler == null) {
 		handler = new CapabilityItemStackHandler(SLOT_COUNT, stack);
 	    }

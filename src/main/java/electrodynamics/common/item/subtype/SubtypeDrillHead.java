@@ -3,7 +3,7 @@ package electrodynamics.common.item.subtype;
 import java.util.Locale;
 
 import electrodynamics.Electrodynamics;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import voltaic.api.ISubtype;
 import voltaic.prefab.utilities.math.Color;
 
@@ -16,7 +16,7 @@ public enum SubtypeDrillHead implements ISubtype {
 
     public final int durability;
     public final boolean isUnbreakable;
-    public final ResourceLocation blockTextureLoc;
+    public final Identifier blockTextureLoc;
     public final Color color;
     public final double speedBoost;
 

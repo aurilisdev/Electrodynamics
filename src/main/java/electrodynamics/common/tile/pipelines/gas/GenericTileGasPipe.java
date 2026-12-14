@@ -119,7 +119,7 @@ public abstract class GenericTileGasPipe
     @Override
     public void destroyViolently() {
 	Level level = this.level;
-	if (level == null || level.isClientSide)
+	if (level == null || level.isClientSide())
 	    return;
 
 	level.playSound(null, getBlockPos(), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.BLOCKS, 1.0F, 1.0F);

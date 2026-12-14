@@ -47,7 +47,7 @@ public class TileSeismicMarker extends GenericTile {
     public void setRemoved() {
 	super.setRemoved();
 	Level level = this.level;
-	if (level != null && level.isClientSide) {
+	if (level != null && level.isClientSide()) {
 	    HandlerMarkerLines.removeLines(getBlockPos());
 	}
     }

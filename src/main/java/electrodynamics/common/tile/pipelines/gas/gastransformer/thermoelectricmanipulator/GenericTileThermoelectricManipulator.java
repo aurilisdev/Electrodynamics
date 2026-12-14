@@ -17,7 +17,7 @@ import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
-import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
+import voltaic.api.fluid.PropertyFluidTank;
 import voltaic.api.gas.Gas;
 import voltaic.api.gas.GasAction;
 import voltaic.api.gas.GasStack;
@@ -124,7 +124,7 @@ public abstract class GenericTileThermoelectricManipulator extends GenericTileGa
 	    // gas is condensed
 	    ComponentFluidHandlerMulti fluidHandler = requireComponent(IComponentType.FluidHandler);
 
-	    FluidTank outputTank = fluidHandler.getOutputTanks()[0];
+	    PropertyFluidTank outputTank = fluidHandler.getOutputTanks()[0];
 
 	    if (outputTank.getFluidAmount() >= outputTank.getCapacity()
 		    || inputTank.getGas().getGas().noCondensedFluid())
@@ -175,7 +175,7 @@ public abstract class GenericTileThermoelectricManipulator extends GenericTileGa
 
 	ComponentFluidHandlerMulti fluidHandler = requireComponent(IComponentType.FluidHandler);
 
-	FluidTank inputTank = fluidHandler.getInputTanks()[0];
+	PropertyFluidTank inputTank = fluidHandler.getInputTanks()[0];
 
 	if (inputTank.isEmpty())
 	    return new ManipulatorStatusCheckWrapper(false, ElectrodynamicsBlockStates.ManipulatorHeatingStatus.OFF,
@@ -216,7 +216,7 @@ public abstract class GenericTileThermoelectricManipulator extends GenericTileGa
 	// fluid to gas
 	if (isFluid && changeState) {
 
-	    FluidTank inputTank = fluidHandler.getInputTanks()[0];
+	    PropertyFluidTank inputTank = fluidHandler.getInputTanks()[0];
 	    GasTank outputTank = gasHandler.getOutputTanks()[0];
 
 	    Gas pEvaporatedGas = evaporatedGas;
@@ -243,13 +243,13 @@ public abstract class GenericTileThermoelectricManipulator extends GenericTileGa
 
 	    evaporatedPotential.heat(-deltaT);
 
-	    inputTank.drain(evaporatedPotential.getAmount(), IFluidHandler.FluidAction.EXECUTE);
+	    inputTank.drain(evaporatedPotential.getAmount(), false);
 
 	    // gas to fluid
 	} else if (changeState) {
 
 	    GasTank inputTank = gasHandler.getInputTanks()[0];
-	    FluidTank outputTank = fluidHandler.getOutputTanks()[0];
+	    PropertyFluidTank outputTank = fluidHandler.getOutputTanks()[0];
 
 	    int targetTemp = targetTemperature.getValue() < inputTank.getGas().getGas().getCondensationTemp()
 		    ? inputTank.getGas().getGas().getCondensationTemp()
@@ -273,7 +273,7 @@ public abstract class GenericTileThermoelectricManipulator extends GenericTileGa
 
 	    FluidStack condensedFluid = new FluidStack(condensedPotential.getGas().getCondensedFluid(), fluidAmount);
 
-	    int taken = outputTank.fill(condensedFluid, IFluidHandler.FluidAction.EXECUTE);
+	    int taken = outputTank.fill(condensedFluid, false);
 
 	    if (taken == 0)
 		return;
@@ -331,7 +331,7 @@ public abstract class GenericTileThermoelectricManipulator extends GenericTileGa
     public BiConsumer<GasTank, GenericTile> getCondensedHandler() {
 	return (tank, tile) -> {
 
-	    FluidTank outputTank = tile.<ComponentFluidHandlerMulti>requireComponent(IComponentType.FluidHandler)
+	    PropertyFluidTank outputTank = tile.<ComponentFluidHandlerMulti>requireComponent(IComponentType.FluidHandler)
 		    .getOutputTanks()[0];
 
 	    GasStack tankGas = tank.getGas().copy();
@@ -350,7 +350,7 @@ public abstract class GenericTileThermoelectricManipulator extends GenericTileGa
 
 	    FluidStack fluidStack = new FluidStack(fluid, tankGas.getAmount());
 
-	    outputTank.fill(fluidStack, IFluidHandler.FluidAction.EXECUTE);
+	    outputTank.fill(fluidStack, false);
 
 	};
     }

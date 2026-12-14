@@ -8,12 +8,12 @@ import net.minecraft.core.UUIDUtil;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 public class PacketToggleOnServer implements CustomPacketPayload {
 
-    public static final ResourceLocation PACKET_TOGGLEONSERVER_PACKETID = NetworkHandler.id("packettoggleonserver");
+    public static final Identifier PACKET_TOGGLEONSERVER_PACKETID = NetworkHandler.id("packettoggleonserver");
 
     public static final CustomPacketPayload.Type<PacketToggleOnServer> TYPE = new CustomPacketPayload.Type<>(
 	    PACKET_TOGGLEONSERVER_PACKETID);

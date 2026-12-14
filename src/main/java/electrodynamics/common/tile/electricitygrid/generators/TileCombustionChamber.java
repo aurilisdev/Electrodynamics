@@ -17,8 +17,8 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
-import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
+import net.neoforged.neoforge.transfer.access.ItemAccess;
+import voltaic.api.fluid.PropertyFluidTank;
 import voltaic.api.electricity.generator.IElectricGenerator;
 import voltaic.common.network.utils.FluidUtilities;
 import voltaic.prefab.properties.types.PropertyTypes;
@@ -58,7 +58,9 @@ public class TileCombustionChamber extends GenericMaterialTile implements IElect
 	addComponent(new ComponentElectrodynamic(this, true, false)
 		.setOutputDirections(BlockEntityUtils.MachineDirection.RIGHT));
 	addComponent(new ComponentInventory(this, ComponentInventory.InventoryBuilder.newInv().bucketInputs(1))
-		.valid((slot, stack, inventory) -> stack.getCapability(Capabilities.FluidHandler.ITEM) != null));
+		// MC 1.21.9+: item capabilities resolve through ItemAccess, which rejects empty stacks
+		.valid((slot, stack, inventory) -> !stack.isEmpty()
+			&& ItemAccess.forStack(stack).getCapability(Capabilities.Fluid.ITEM) != null));
 	addComponent(new ComponentFluidHandlerMulti(this).setInputTanks(1, TANK_CAPACITY)
 		.setInputDirections(BlockEntityUtils.MachineDirection.LEFT)
 		.setInputFluidTags(CombustionFuelRegister.INSTANCE.getFluidTags()));
@@ -74,13 +76,13 @@ public class TileCombustionChamber extends GenericMaterialTile implements IElect
 	}
 	ComponentFluidHandlerMulti handler = requireComponent(IComponentType.FluidHandler);
 	FluidUtilities.drainItem(this, handler.getInputTanks());
-	FluidTank tank = handler.getInputTanks()[0];
+	PropertyFluidTank tank = handler.getInputTanks()[0];
 	if (burnTime.getValue() <= 0) {
 	    running.setValue(false);
 	    if (tank.getFluidAmount() > 0) {
 		CombustionFuelSource source = CombustionFuelRegister.INSTANCE.getFuelFromFluid(tank.getFluid());
 		if (!source.isEmpty()) {
-		    tank.drain(new FluidStack(tank.getFluid().getFluid(), source.getFuelUsage()), FluidAction.EXECUTE);
+		    tank.drain(new FluidStack(tank.getFluid().getFluid(), source.getFuelUsage()), false);
 		    fuelMultiplier = source.getPowerMultiplier();
 		    running.setValue(true);
 		    burnTime.setValue(TICKS_PER_MILLIBUCKET);
@@ -146,7 +148,7 @@ public class TileCombustionChamber extends GenericMaterialTile implements IElect
 
     @Override
     public void onNeighbourChanged(LevelReader reader, BlockPos neighbor, boolean blockStateTrigger) {
-	if (reader instanceof Level level && !level.isClientSide)
+	if (reader instanceof Level level && !level.isClientSide())
 	    hasRedstoneSignal.setValue(level.hasNeighborSignal(getBlockPos()));
     }
 }

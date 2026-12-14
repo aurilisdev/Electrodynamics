@@ -9,7 +9,7 @@ import com.mojang.serialization.MapCodec;
 import electrodynamics.common.tile.machines.quarry.TileSeismicMarker;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.LevelReader;
@@ -48,7 +48,7 @@ public class BlockSeismicMarker extends GenericMachineBlock {
 	    //
 	    ).reduce(Shapes::or).get());
 
-    public BlockSeismicMarker(ResourceLocation id) {
+    public BlockSeismicMarker(Identifier id) {
 	super(TileSeismicMarker::new, AABB, id);
     }
 

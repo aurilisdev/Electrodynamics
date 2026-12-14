@@ -3,8 +3,6 @@ package electrodynamics.client.screen.tile;
 import electrodynamics.common.inventory.container.tile.ContainerProcessorDO2O;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
 import voltaic.prefab.inventory.container.types.GenericContainerBlockEntity;
 import voltaic.prefab.screen.GenericScreen;
 import voltaic.prefab.screen.component.types.ScreenComponentProgress;
@@ -15,7 +13,6 @@ import voltaic.prefab.tile.GenericTile;
 import voltaic.prefab.tile.components.IComponentType;
 import voltaic.prefab.tile.components.type.ComponentProcessor;
 
-@OnlyIn(Dist.CLIENT)
 public abstract class ScreenProcessorDO2O<C extends ContainerProcessorDO2O> extends GenericScreen<C> {
 
     protected ScreenProcessorDO2O(C container, Inventory playerInventory, Component title) {

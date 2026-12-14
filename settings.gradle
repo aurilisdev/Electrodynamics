@@ -16,10 +16,10 @@ pluginManagement {
             url = "https://modmaven.dev"
         }
         maven {
-            url "https://plugins.gradle.org/m2/"
+            url = "https://plugins.gradle.org/m2/"
         }
         maven {
-            url "https://cursemaven.com"
+            url = "https://cursemaven.com"
         }
     }
 

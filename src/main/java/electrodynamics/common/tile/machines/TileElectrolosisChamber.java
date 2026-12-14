@@ -17,7 +17,7 @@ import electrodynamics.registers.ElectrodynamicsTiles;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -29,9 +29,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler;
-import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
-import net.neoforged.neoforge.items.IItemHandler;
+import voltaic.api.fluid.PropertyFluidTank;
 import voltaic.api.IWrenchItem;
 import voltaic.api.electricity.ICapabilityElectrodynamic;
 import voltaic.api.multiblock.assemblybased.Multiblock;
@@ -51,10 +49,14 @@ import voltaic.prefab.tile.components.type.ComponentTickable;
 import voltaic.prefab.tile.components.utils.IComponentFluidHandler;
 import voltaic.prefab.utilities.BlockEntityUtils;
 import voltaic.registers.VoltaicCapabilities;
+import net.neoforged.neoforge.transfer.fluid.FluidResource;
+import net.neoforged.neoforge.transfer.item.ItemResource;
+import net.neoforged.neoforge.transfer.transaction.Transaction;
+import net.neoforged.neoforge.transfer.ResourceHandler;
 
 public class TileElectrolosisChamber extends TileMultiblockController {
 
-    public static final ResourceLocation ID = Electrodynamics.rl("electrolosischamber");
+    public static final Identifier ID = Electrodynamics.rl("electrolosischamber");
     public static final ResourceKey<Multiblock> RESOURCE_KEY = Multiblock.makeKey(ID);
 
     public static final int MAX_INPUT_TANK_CAPACITY = 5000;
@@ -117,7 +119,7 @@ public class TileElectrolosisChamber extends TileMultiblockController {
 	    resetProcessing();
 	    return;
 	}
-	FluidTank outputTank = fluidHandler.getOutputTanks()[0];
+	PropertyFluidTank outputTank = fluidHandler.getOutputTanks()[0];
 	if (electro.getJoulesStored() <= 0
 		|| !outputTank.isEmpty() && !outputTank.getFluid().is(recipe.getFluidRecipeOutput().getFluid())) {
 	    resetProcessing();
@@ -138,7 +140,7 @@ public class TileElectrolosisChamber extends TileMultiblockController {
 	    isActive.setValue(false);
 	    return;
 	}
-	FluidTank inputTank = fluidHandler.getInputTanks()[0];
+	PropertyFluidTank inputTank = fluidHandler.getInputTanks()[0];
 	int amountToProcess = Math.min(room, processAmount.getValue());
 	amountToProcess = Math.min(amountToProcess, inputTank.getFluidAmount());
 	if (amountToProcess <= 0) {
@@ -152,9 +154,9 @@ public class TileElectrolosisChamber extends TileMultiblockController {
 	    return;
 	}
 	operatingTicks.setValue(0.0);
-	inputTank.drain(amountToProcess, IFluidHandler.FluidAction.EXECUTE);
+	inputTank.drain(amountToProcess, false);
 	outputTank.fill(new FluidStack(recipe.getFluidRecipeOutput().getFluidHolder(), amountToProcess),
-		IFluidHandler.FluidAction.EXECUTE);
+		false);
     }
 
     private void resetProcessing() {
@@ -164,7 +166,7 @@ public class TileElectrolosisChamber extends TileMultiblockController {
 	neededTicks.setValue(0.0);
     }
 
-    private static boolean testRecipe(ElectrolosisChamberRecipe recipe, FluidTank[] inputTanks) {
+    private static boolean testRecipe(ElectrolosisChamberRecipe recipe, PropertyFluidTank[] inputTanks) {
 	Pair<List<Integer>, Boolean> pair = VoltaicRecipe.areFluidsValid(recipe.getFluidIngredients(), inputTanks);
 	if (pair.getSecond()) {
 	    recipe.setFluidArrangement(pair.getFirst());
@@ -195,31 +197,34 @@ public class TileElectrolosisChamber extends TileMultiblockController {
 	    if (faceTile == null)
 		continue;
 
-	    IFluidHandler handler = level.getCapability(Capabilities.FluidHandler.BLOCK, targetPos,
+	    ResourceHandler<FluidResource> handler = level.getCapability(Capabilities.Fluid.BLOCK, targetPos,
 		    faceTile.getBlockState(), faceTile, direction.getOpposite());
 	    if (handler == null)
 		continue;
 
-	    for (FluidTank tank : component.getOutputTanks()) {
+	    for (PropertyFluidTank tank : component.getOutputTanks()) {
 		FluidStack fluid = tank.getFluid();
 		if (fluid.isEmpty())
 		    continue;
 
-		int acceptedAmount = handler.fill(fluid.copy(), IFluidHandler.FluidAction.EXECUTE);
-		if (acceptedAmount > 0) {
-		    tank.drain(acceptedAmount, IFluidHandler.FluidAction.EXECUTE);
+		FluidResource resource = FluidResource.of(fluid);
+		try (Transaction transaction = Transaction.openRoot()) {
+		    int acceptedAmount = handler.insert(resource, fluid.getAmount(), transaction);
+		    if (acceptedAmount > 0)
+			tank.extract(0, resource, acceptedAmount, transaction);
+		    transaction.commit();
 		}
 	    }
 	}
     }
 
     @Override
-    public @Nullable IFluidHandler getFluidHandlerCapability(@Nullable Direction side) {
+    public @Nullable ResourceHandler<FluidResource> getFluidHandlerCapability(@Nullable Direction side) {
 	return null;
     }
 
     @Override
-    public @Nullable IFluidHandler getSlaveFluidHandlerCapability(TileMultiblockSlave slave, @Nullable Direction side) {
+    public @Nullable ResourceHandler<FluidResource> getSlaveFluidHandlerCapability(TileMultiblockSlave slave, @Nullable Direction side) {
 	if (slave.index.getValue() != 35 && slave.index.getValue() != 39)
 	    return null;
 	return this.<IComponentFluidHandler>requireComponent(IComponentType.FluidHandler).getCapability(side,
@@ -241,14 +246,14 @@ public class TileElectrolosisChamber extends TileMultiblockController {
     }
 
     @Override
-    public @Nullable IItemHandler getItemHandlerCapability(@Nullable Direction side) {
+    public @Nullable ResourceHandler<ItemResource> getItemHandlerCapability(@Nullable Direction side) {
 	return null;
     }
 
     @Override
     public InteractionResult useWithItem(Level level, ItemStack used, Player player, InteractionHand hand,
 	    BlockHitResult hit) {
-	if (level.isClientSide)
+	if (level.isClientSide())
 	    return super.useWithItem(level, used, player, hand, hit);
 
 	if (hit.getBlockPos().equals(getBlockPos()) && used.getItem() instanceof IWrenchItem) {
@@ -272,7 +277,7 @@ public class TileElectrolosisChamber extends TileMultiblockController {
     }
 
     @Override
-    public ResourceLocation getMultiblockId() {
+    public Identifier getMultiblockId() {
 	return ID;
     }
 

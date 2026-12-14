@@ -11,7 +11,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import voltaic.prefab.properties.types.PropertyTypes;
 import voltaic.prefab.properties.variant.SingleProperty;
 import voltaic.prefab.tile.GenericTile;
@@ -22,6 +21,8 @@ import voltaic.prefab.tile.components.type.ComponentTickable;
 import voltaic.prefab.utilities.BlockEntityUtils;
 import voltaic.prefab.utilities.CapabilityUtils;
 import voltaic.registers.VoltaicCapabilities;
+import net.neoforged.neoforge.transfer.fluid.FluidResource;
+import net.neoforged.neoforge.transfer.ResourceHandler;
 
 public class TileFluidPipePump extends GenericTile {
 
@@ -34,7 +35,7 @@ public class TileFluidPipePump extends GenericTile {
 	    new SingleProperty<>(getPropertyManager(), PropertyTypes.INTEGER, "pumppriority", 0)
 		    .onChange((prop, oldval) -> {
 			Level level = this.level;
-			if (level == null || level.isClientSide)
+			if (level == null || level.isClientSide())
 			    return;
 
 			BlockEntity entity = level.getBlockEntity(worldPosition.relative(getFacing()));
@@ -67,7 +68,7 @@ public class TileFluidPipePump extends GenericTile {
 
     @Override
     @Nullable
-    public IFluidHandler getFluidHandlerCapability(@Nullable Direction side) {
+    public ResourceHandler<FluidResource> getFluidHandlerCapability(@Nullable Direction side) {
 	if (side == null || isLocked)
 	    return null;
 
@@ -88,7 +89,7 @@ public class TileFluidPipePump extends GenericTile {
 
 	    isLocked = true;
 
-	    IFluidHandler fluid = level.getCapability(Capabilities.FluidHandler.BLOCK, output.getBlockPos(),
+	    ResourceHandler<FluidResource> fluid = level.getCapability(Capabilities.Fluid.BLOCK, output.getBlockPos(),
 		    output.getBlockState(), output, side);
 
 	    isLocked = false;

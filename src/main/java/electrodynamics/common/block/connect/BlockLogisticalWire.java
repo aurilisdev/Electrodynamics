@@ -9,7 +9,7 @@ import com.mojang.serialization.MapCodec;
 import electrodynamics.Electrodynamics;
 import electrodynamics.common.tile.electricitygrid.TileLogisticalWire;
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
@@ -31,7 +31,7 @@ public class BlockLogisticalWire extends BlockWire {
 
     public static final HashSet<Block> WIRES = new HashSet<>();
 
-    public BlockLogisticalWire(IWire wire, ResourceLocation id) {
+    public BlockLogisticalWire(IWire wire, Identifier id) {
 	super(wire, id);
 	WIRES.add(this);
 	stateDefinition.any().setValue(VoltaicBlockStates.LIT, false);

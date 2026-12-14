@@ -16,7 +16,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
@@ -51,7 +51,7 @@ public class BlockFrame extends BaseEntityBlock {
 
     private final int type;
 
-    public BlockFrame(int type, ResourceLocation id) {
+    public BlockFrame(int type, Identifier id) {
 	super(Properties.ofFullCopy(Blocks.IRON_BLOCK).strength(3.5F).sound(SoundType.METAL).noOcclusion()
 		.requiresCorrectToolForDrops().setId(ResourceKey.create(Registries.BLOCK, id)));
 	registerDefaultState(stateDefinition.any()

@@ -15,7 +15,7 @@ import electrodynamics.common.packet.types.server.PacketModeSwitchServer;
 import electrodynamics.common.packet.types.server.PacketPowerSetting;
 import electrodynamics.common.packet.types.server.PacketSeismicScanner;
 import electrodynamics.common.packet.types.server.PacketToggleOnServer;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
@@ -64,7 +64,7 @@ public class NetworkHandler {
 	return playerInformation.getOrDefault(username, "No Information");
     }
 
-    public static ResourceLocation id(String name) {
+    public static Identifier id(String name) {
 	return Electrodynamics.rl(name);
     }
 

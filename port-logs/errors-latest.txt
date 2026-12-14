@@ -1,0 +1,3 @@
+=== build attempt 20261213-223620  exit=0 ===
+
+UNIQUE_JAVA_ERROR_SITES=0  WARNING_LINES=0  EXIT=0
