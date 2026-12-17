@@ -6,7 +6,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 
-import javax.annotation.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import electrodynamics.common.block.connect.BlockWire;
 import electrodynamics.registers.ElectrodynamicsItems;

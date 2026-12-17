@@ -1,6 +1,6 @@
 package electrodynamics.common.tile.machines.quarry;
 
-import javax.annotation.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import electrodynamics.common.block.states.ElectrodynamicsBlockStates;
 import electrodynamics.prefab.utilities.ElectroNbtUtils;

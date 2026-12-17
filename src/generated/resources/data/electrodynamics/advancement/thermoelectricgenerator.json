@@ -17,7 +17,6 @@
       "translate": "advancement.electrodynamics.thermoelectricgenerator.desc"
     },
     "icon": {
-      "count": 1,
       "id": "electrodynamics:thermoelectricgenerator"
     },
     "title": {

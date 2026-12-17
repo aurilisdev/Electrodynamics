@@ -1,5 +1,5 @@
-@NothingNullByDefault
+@NullMarked
 
 package electrodynamics.common.tile.pipelines.fluid.tank;
 
-import voltaic.api.annotation.NothingNullByDefault;
+import org.jspecify.annotations.NullMarked;

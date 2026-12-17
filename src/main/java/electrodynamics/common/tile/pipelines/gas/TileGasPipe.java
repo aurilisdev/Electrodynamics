@@ -1,6 +1,6 @@
 package electrodynamics.common.tile.pipelines.gas;
 
-import javax.annotation.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import electrodynamics.common.block.connect.BlockGasPipe;
 import electrodynamics.registers.ElectrodynamicsTiles;

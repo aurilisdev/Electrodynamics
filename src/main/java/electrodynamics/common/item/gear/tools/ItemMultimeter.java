@@ -67,7 +67,7 @@ public class ItemMultimeter extends ItemVoltaic {
 	    }
 	    display.append(ChatFormatter.getChatDisplayShort(minimumVoltage, DisplayUnits.VOLTAGE));
 
-	    player.displayClientMessage(display, true);
+	    player.sendSystemMessage(display);
 	}
 	return super.useOn(context);
     }

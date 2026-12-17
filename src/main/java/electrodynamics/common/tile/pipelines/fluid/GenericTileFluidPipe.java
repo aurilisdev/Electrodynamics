@@ -2,9 +2,10 @@ package electrodynamics.common.tile.pipelines.fluid;
 
 import java.util.Set;
 
-import javax.annotation.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import com.google.common.collect.Lists;
+import com.google.common.collect.ObjectArrays;
 
 import electrodynamics.common.network.type.FluidNetwork;
 import net.minecraft.core.BlockPos;
@@ -12,17 +13,16 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-import voltaic.api.network.cable.type.IFluidPipe;
-import voltaic.prefab.tile.types.GenericRefreshingConnectTile;
+import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.fluid.FluidResource;
 import net.neoforged.neoforge.transfer.transaction.TransactionContext;
-import net.neoforged.neoforge.transfer.ResourceHandler;
+import voltaic.api.network.cable.type.IFluidPipe;
+import voltaic.prefab.tile.types.GenericRefreshingConnectTile;
 
 public abstract class GenericTileFluidPipe
 	extends GenericRefreshingConnectTile<IFluidPipe, GenericTileFluidPipe, FluidNetwork> {
 
-    @SuppressWarnings("unchecked")
-    private final ResourceHandler<FluidResource>[] handler = (ResourceHandler<FluidResource>[]) new ResourceHandler<?>[6];
+    private final ResourceHandler<FluidResource>[] handler = ObjectArrays.newArray(ResourceHandler.asClass(), 6);
 
     @Override
     @Nullable

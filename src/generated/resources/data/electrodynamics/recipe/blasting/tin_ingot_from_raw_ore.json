@@ -6,7 +6,6 @@
   "group": "electrodynamics",
   "ingredient": "#c:raw_materials/tin",
   "result": {
-    "count": 1,
     "id": "electrodynamics:ingottin"
   }
 }

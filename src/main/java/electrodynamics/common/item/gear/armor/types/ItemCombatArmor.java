@@ -5,7 +5,7 @@ import java.util.List;
 import java.util.function.Consumer;
 import java.util.function.Predicate;
 
-import javax.annotation.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import electrodynamics.Electrodynamics;
 import electrodynamics.prefab.utilities.ElectroTextUtils;
@@ -14,10 +14,11 @@ import electrodynamics.registers.ElectrodynamicsFluids;
 import electrodynamics.registers.ElectrodynamicsGases;
 import electrodynamics.registers.ElectrodynamicsItems;
 import net.minecraft.ChatFormatting;
-import net.minecraft.util.Util;
+import net.minecraft.client.Minecraft;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
+import net.minecraft.util.Util;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.SlotAccess;
@@ -51,7 +52,6 @@ import voltaic.prefab.item.ElectricItemProperties;
 import voltaic.prefab.utilities.VoltaicTextUtils;
 import voltaic.registers.VoltaicCapabilities;
 import voltaic.registers.VoltaicDataComponentTypes;
-import net.minecraft.client.Minecraft;
 
 public class ItemCombatArmor extends ItemVoltaicArmor implements IItemElectric {
 
@@ -230,8 +230,6 @@ public class ItemCombatArmor extends ItemVoltaicArmor implements IItemElectric {
 	    }
 	    break;
 	case FEET:
-	    if (Capabilities.Fluid.ITEM == null)
-		return;
 	    ResourceHandler<FluidResource> handler = stack.isEmpty() ? null
 		    : ItemAccess.forStack(stack).getCapability(Capabilities.Fluid.ITEM);
 

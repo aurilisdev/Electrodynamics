@@ -66,7 +66,9 @@ public class ScreenGasCollector extends GenericMaterialScreen<ContainerGasCollec
 		2 + AbstractScreenComponentInfo.SIZE));
 	addComponent(new ScreenComponentElectricInfo(-AbstractScreenComponentInfo.SIZE + 1, 2)
 		.wattage(ElectrodynamicsConfig.INSTANCE.GAS_COLLECTOR_USAGE_PER_TICK.get() * 20));
-	addComponent(new ScreenComponentCondensedFluid(
-		() -> container.getSafeHost().map(tile -> tile.condensedFluidFromGas).orElse(null), 122, 20));
+	addComponent(new ScreenComponentCondensedFluid(() -> {
+	    var host = container.getSafeHost().orElse(null);
+	    return host == null ? null : host.condensedFluidFromGas;
+	}, 122, 20));
     }
 }

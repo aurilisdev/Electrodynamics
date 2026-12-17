@@ -18,8 +18,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.transfer.access.ItemAccess;
-import voltaic.api.fluid.PropertyFluidTank;
 import voltaic.api.electricity.generator.IElectricGenerator;
+import voltaic.api.fluid.PropertyFluidTank;
 import voltaic.common.network.utils.FluidUtilities;
 import voltaic.prefab.properties.types.PropertyTypes;
 import voltaic.prefab.properties.variant.SingleProperty;
@@ -104,9 +104,9 @@ public class TileCombustionChamber extends GenericMaterialTile implements IElect
     protected void tickClient(Level level, ComponentTickable tickable) {
 	if (!running.getValue())
 	    return;
-	if (level.random.nextDouble() < 0.15)
-	    level.addParticle(ParticleTypes.SMOKE, worldPosition.getX() + level.random.nextDouble(),
-		    worldPosition.getY() + level.random.nextDouble(), worldPosition.getZ() + level.random.nextDouble(),
+	if (level.getRandom().nextDouble() < 0.15)
+	    level.addParticle(ParticleTypes.SMOKE, worldPosition.getX() + level.getRandom().nextDouble(),
+		    worldPosition.getY() + level.getRandom().nextDouble(), worldPosition.getZ() + level.getRandom().nextDouble(),
 		    0.0D, 0.0D, 0.0D);
 	if (!isSoundPlaying) {
 	    isSoundPlaying = true;

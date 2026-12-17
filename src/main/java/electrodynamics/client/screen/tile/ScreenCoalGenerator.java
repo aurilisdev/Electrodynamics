@@ -38,20 +38,20 @@ public class ScreenCoalGenerator extends GenericScreen<ContainerCoalGenerator> {
 		    ElectrodynamicsConfig.INSTANCE.COALGENERATOR_AMPERAGE.get()
 			    * Math.min((coal.heat.getValue() - 27.0) / (3000.0 - 27.0), 1),
 		    VoltaicCapabilities.DEFAULT_VOLTAGE);
-	    graphics.drawString(font,
+	    graphics.text(font,
 		    ElectroTextUtils.gui("coalgenerator.timeleft",
 			    ChatFormatter.getChatDisplayShort(coal.burnTime.getValue() / 20.0,
 				    DisplayUnits.TIME_SECONDS)),
 		    inventoryLabelX + 60, inventoryLabelY - 53, 0xFF404040, false);
-	    graphics.drawString(font,
+	    graphics.text(font,
 		    ElectroTextUtils.gui("machine.current",
 			    ChatFormatter.getChatDisplayShort(output.getAmps(), DisplayUnits.AMPERE)),
 		    inventoryLabelX + 60, inventoryLabelY - 40, 0xFF404040, false);
-	    graphics.drawString(font,
+	    graphics.text(font,
 		    ElectroTextUtils.gui("machine.output",
 			    ChatFormatter.getChatDisplayShort(output.getWatts(), DisplayUnits.WATT)),
 		    inventoryLabelX + 60, inventoryLabelY - 27, 0xFF404040, false);
-	    graphics.drawString(font,
+	    graphics.text(font,
 		    ElectroTextUtils.gui("machine.voltage",
 			    ChatFormatter.getChatDisplayShort(output.getVoltage(), DisplayUnits.VOLTAGE)),
 		    inventoryLabelX + 60, inventoryLabelY - 14, 0xFF404040, false);

@@ -72,12 +72,12 @@ public class TileMineralCrusher extends GenericTile implements ITickableSound {
 	    return;
 
 	Direction direction = getFacing();
-	if (level.random.nextDouble() < 0.15) {
-	    double d4 = level.random.nextDouble();
+	if (level.getRandom().nextDouble() < 0.15) {
+	    double d4 = level.getRandom().nextDouble();
 	    double d5 = direction.getAxis() == Direction.Axis.X
 		    ? direction.getStepX() * (direction.getStepX() == -1 ? 0 : 1)
 		    : d4;
-	    double d6 = level.random.nextDouble();
+	    double d6 = level.getRandom().nextDouble();
 	    double d7 = direction.getAxis() == Direction.Axis.Z
 		    ? direction.getStepZ() * (direction.getStepZ() == -1 ? 0 : 1)
 		    : d4;
@@ -87,8 +87,8 @@ public class TileMineralCrusher extends GenericTile implements ITickableSound {
 	double progress = Math.sin(0.05 * Math.PI * (clientRunningTicks % 20));
 	if (progress < 0.3) {
 	    for (int i = 0; i < 5; i++) {
-		double d4 = level.random.nextDouble() * 4.0 / 16.0 + 0.5 - 2.0 / 16.0;
-		double d6 = level.random.nextDouble() * 4.0 / 16.0 + 0.5 - 2.0 / 16.0;
+		double d4 = level.getRandom().nextDouble() * 4.0 / 16.0 + 0.5 - 2.0 / 16.0;
+		double d6 = level.getRandom().nextDouble() * 4.0 / 16.0 + 0.5 - 2.0 / 16.0;
 		level.addParticle(ParticleTypes.SMOKE, worldPosition.getX() + d4 + direction.getStepX() * 0.2,
 			worldPosition.getY() + 0.4, worldPosition.getZ() + d6 + direction.getStepZ() * 0.2, 0.0D, 0.0D,
 			0.0D);
@@ -103,8 +103,8 @@ public class TileMineralCrusher extends GenericTile implements ITickableSound {
 
 		    Block block = it.getBlock();
 		    for (int i = 0; i < 5; i++) {
-			double d4 = level.random.nextDouble() * 4.0 / 16.0 + 0.5 - 2.0 / 16.0;
-			double d6 = level.random.nextDouble() * 4.0 / 16.0 + 0.5 - 2.0 / 16.0;
+			double d4 = level.getRandom().nextDouble() * 4.0 / 16.0 + 0.5 - 2.0 / 16.0;
+			double d6 = level.getRandom().nextDouble() * 4.0 / 16.0 + 0.5 - 2.0 / 16.0;
 			ParticleAPI.addGrindedParticle(level, worldPosition.getX() + d4 + direction.getStepX() * 0.2,
 				worldPosition.getY() + 0.4, worldPosition.getZ() + d6 + direction.getStepZ() * 0.2,
 				0.0D, 0.0D, 0.0D, block.defaultBlockState(), worldPosition);

@@ -2,7 +2,7 @@ package electrodynamics.common.tile.machines.furnace;
 
 import java.util.List;
 
-import javax.annotation.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import electrodynamics.common.block.subtype.SubtypeMachine;
 import electrodynamics.common.inventory.container.tile.ContainerElectricFurnace;
@@ -39,7 +39,7 @@ import voltaic.registers.VoltaicDataComponentTypes;
 
 public class TileElectricFurnace extends GenericTile implements ITickableSound {
 
-    protected @Nullable SmeltingRecipe[] cachedRecipe = {};
+    protected SmeltingRecipe @Nullable [] cachedRecipe = {};
 
     private @Nullable List<RecipeHolder<SmeltingRecipe>> cachedRecipes = null;
 
@@ -135,8 +135,7 @@ public class TileElectricFurnace extends GenericTile implements ITickableSound {
 	    return false;
 
 	ItemStack output = inv.getOutputContents().get(procNumber);
-	ItemStack result = pCachedRecipe[procNumber].assemble(new SingleRecipeInput(ItemStack.EMPTY),
-		level.registryAccess());
+	ItemStack result = pCachedRecipe[procNumber].assemble(new SingleRecipeInput(ItemStack.EMPTY));
 	return (output.isEmpty() || output.getItem() == result.getItem())
 		&& output.getCount() + result.getCount() <= output.getMaxStackSize();
 
@@ -150,8 +149,7 @@ public class TileElectricFurnace extends GenericTile implements ITickableSound {
 	if (pCachedRecipe == null)
 	    return;
 
-	ItemStack result = pCachedRecipe[procNumber].assemble(new SingleRecipeInput(ItemStack.EMPTY),
-		level.registryAccess());
+	ItemStack result = pCachedRecipe[procNumber].assemble(new SingleRecipeInput(ItemStack.EMPTY));
 	int index = inv.getOutputSlots().get(procNumber);
 	if (!output.isEmpty()) {
 	    output.setCount(output.getCount() + result.getCount());
@@ -182,7 +180,7 @@ public class TileElectricFurnace extends GenericTile implements ITickableSound {
 	    threshhold = 0.30;
 	}
 
-	double random = level.random.nextDouble();
+	double random = level.getRandom().nextDouble();
 
 	if (random < threshhold) {
 
@@ -212,7 +210,7 @@ public class TileElectricFurnace extends GenericTile implements ITickableSound {
 		break;
 	    case 2:
 
-		int randInt = level.random.nextIntBetweenInclusive(0, 2);
+		int randInt = level.getRandom().nextIntBetweenInclusive(0, 2);
 
 		axisShift = Voltaic.RANDOM.nextDouble(0.64) + 0.18;
 		yShift = Voltaic.RANDOM.nextDouble(0.38) + 0.37;
@@ -254,7 +252,7 @@ public class TileElectricFurnace extends GenericTile implements ITickableSound {
 		break;
 	    case 3:
 
-		randInt = level.random.nextIntBetweenInclusive(0, 2);
+		randInt = level.getRandom().nextIntBetweenInclusive(0, 2);
 
 		axisShift = Voltaic.RANDOM.nextDouble(0.64) + 0.18;
 		yShift = Voltaic.RANDOM.nextDouble(0.38) + 0.37;

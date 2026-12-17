@@ -6,7 +6,6 @@
   "group": "electrodynamics",
   "ingredient": "#c:dusts/vanadium",
   "result": {
-    "count": 1,
     "id": "electrodynamics:ingotvanadium"
   }
 }

@@ -6,7 +6,6 @@
   "group": "electrodynamics",
   "ingredient": "#c:dusts/titanium",
   "result": {
-    "count": 1,
     "id": "electrodynamics:ingottitanium"
   }
 }

@@ -17,7 +17,6 @@
       "translate": "advancement.electrodynamics.ceramicinsulation.desc"
     },
     "icon": {
-      "count": 1,
       "id": "electrodynamics:insulationceramic"
     },
     "title": {

@@ -2,7 +2,7 @@ package electrodynamics.common.tile.machines;
 
 import java.util.List;
 
-import javax.annotation.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import com.mojang.datafixers.util.Pair;
 
@@ -16,8 +16,8 @@ import electrodynamics.registers.ElectrodynamicsRecipes;
 import electrodynamics.registers.ElectrodynamicsTiles;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -29,9 +29,13 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidStack;
-import voltaic.api.fluid.PropertyFluidTank;
+import net.neoforged.neoforge.transfer.ResourceHandler;
+import net.neoforged.neoforge.transfer.fluid.FluidResource;
+import net.neoforged.neoforge.transfer.item.ItemResource;
+import net.neoforged.neoforge.transfer.transaction.Transaction;
 import voltaic.api.IWrenchItem;
 import voltaic.api.electricity.ICapabilityElectrodynamic;
+import voltaic.api.fluid.PropertyFluidTank;
 import voltaic.api.multiblock.assemblybased.Multiblock;
 import voltaic.api.multiblock.assemblybased.TileMultiblockController;
 import voltaic.api.multiblock.assemblybased.TileMultiblockSlave;
@@ -49,10 +53,6 @@ import voltaic.prefab.tile.components.type.ComponentTickable;
 import voltaic.prefab.tile.components.utils.IComponentFluidHandler;
 import voltaic.prefab.utilities.BlockEntityUtils;
 import voltaic.registers.VoltaicCapabilities;
-import net.neoforged.neoforge.transfer.fluid.FluidResource;
-import net.neoforged.neoforge.transfer.item.ItemResource;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
-import net.neoforged.neoforge.transfer.ResourceHandler;
 
 public class TileElectrolosisChamber extends TileMultiblockController {
 
@@ -155,7 +155,7 @@ public class TileElectrolosisChamber extends TileMultiblockController {
 	}
 	operatingTicks.setValue(0.0);
 	inputTank.drain(amountToProcess, false);
-	outputTank.fill(new FluidStack(recipe.getFluidRecipeOutput().getFluidHolder(), amountToProcess),
+	outputTank.fill(new FluidStack(recipe.getFluidRecipeOutput().typeHolder(), amountToProcess),
 		false);
     }
 

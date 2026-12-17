@@ -56,45 +56,33 @@ public class ElectrodynamicsFeatures {
 
     public static void registerConfigured(BootstrapContext<ConfiguredFeature<?, ?>> context) {
 
-	FeatureUtils.register(context, ORE_ALUMINUM_CONFIGURED, Feature.ORE,
-		dualOre(SubtypeOre.aluminum, SubtypeOreDeepslate.aluminum));
-	FeatureUtils.register(context, ORE_CHROMIUM_CONFIGURED, Feature.ORE,
-		dualOre(SubtypeOre.chromium, SubtypeOreDeepslate.chromium));
-	FeatureUtils.register(context, ORE_FLUORITE_CONFIGURED, Feature.ORE,
-		dualOre(SubtypeOre.fluorite, SubtypeOreDeepslate.fluorite));
-	FeatureUtils.register(context, ORE_LEAD_CONFIGURED, Feature.ORE,
-		dualOre(SubtypeOre.lead, SubtypeOreDeepslate.lead));
-	FeatureUtils.register(context, ORE_LITHIUM_CONFIGURED, Feature.ORE,
-		dualOre(SubtypeOre.lithium, SubtypeOreDeepslate.lithium));
-	FeatureUtils.register(context, ORE_MOLYBDENUM_CONFIGURED, Feature.ORE,
-		dualOre(SubtypeOre.molybdenum, SubtypeOreDeepslate.molybdenum));
-	FeatureUtils.register(context, ORE_MONAZITE_CONFIGURED, Feature.ORE,
-		dualOre(SubtypeOre.monazite, SubtypeOreDeepslate.monazite));
-	FeatureUtils.register(context, ORE_NITER_CONFIGURED, Feature.ORE,
-		dualOre(SubtypeOre.niter, SubtypeOreDeepslate.niter));
-	FeatureUtils.register(context, ORE_SALT_CONFIGURED, Feature.ORE,
-		dualOre(SubtypeOre.salt, SubtypeOreDeepslate.salt));
-	FeatureUtils.register(context, ORE_SILVER_CONFIGURED, Feature.ORE,
-		dualOre(SubtypeOre.silver, SubtypeOreDeepslate.silver));
-	FeatureUtils.register(context, ORE_SULFUR_CONFIGURED, Feature.ORE,
-		dualOre(SubtypeOre.sulfur, SubtypeOreDeepslate.sulfur));
-	FeatureUtils.register(context, ORE_SYLVITE_CONFIGURED, Feature.ORE,
-		dualOre(SubtypeOre.sylvite, SubtypeOreDeepslate.sylvite));
-	FeatureUtils.register(context, ORE_TIN_CONFIGURED, Feature.ORE,
-		dualOre(SubtypeOre.tin, SubtypeOreDeepslate.tin));
-	FeatureUtils.register(context, ORE_TITANIUM_CONFIGURED, Feature.ORE,
-		dualOre(SubtypeOre.titanium, SubtypeOreDeepslate.titanium));
-	FeatureUtils.register(context, ORE_THORIUM_CONFIGURED, Feature.ORE,
-		dualOre(SubtypeOre.thorium, SubtypeOreDeepslate.thorium));
-	FeatureUtils.register(context, ORE_URANIUM_CONFIGURED, Feature.ORE,
-		dualOre(SubtypeOre.uranium, SubtypeOreDeepslate.uranium));
-	FeatureUtils.register(context, ORE_VANADIUM_CONFIGURED, Feature.ORE,
-		dualOre(SubtypeOre.vanadium, SubtypeOreDeepslate.vanadium));
+	registerOre(context, ORE_ALUMINUM_CONFIGURED, SubtypeOre.aluminum, SubtypeOreDeepslate.aluminum);
+	registerOre(context, ORE_CHROMIUM_CONFIGURED, SubtypeOre.chromium, SubtypeOreDeepslate.chromium);
+	registerOre(context, ORE_FLUORITE_CONFIGURED, SubtypeOre.fluorite, SubtypeOreDeepslate.fluorite);
+	registerOre(context, ORE_LEAD_CONFIGURED, SubtypeOre.lead, SubtypeOreDeepslate.lead);
+	registerOre(context, ORE_LITHIUM_CONFIGURED, SubtypeOre.lithium, SubtypeOreDeepslate.lithium);
+	registerOre(context, ORE_MOLYBDENUM_CONFIGURED, SubtypeOre.molybdenum, SubtypeOreDeepslate.molybdenum);
+	registerOre(context, ORE_MONAZITE_CONFIGURED, SubtypeOre.monazite, SubtypeOreDeepslate.monazite);
+	registerOre(context, ORE_NITER_CONFIGURED, SubtypeOre.niter, SubtypeOreDeepslate.niter);
+	registerOre(context, ORE_SALT_CONFIGURED, SubtypeOre.salt, SubtypeOreDeepslate.salt);
+	registerOre(context, ORE_SILVER_CONFIGURED, SubtypeOre.silver, SubtypeOreDeepslate.silver);
+	registerOre(context, ORE_SULFUR_CONFIGURED, SubtypeOre.sulfur, SubtypeOreDeepslate.sulfur);
+	registerOre(context, ORE_SYLVITE_CONFIGURED, SubtypeOre.sylvite, SubtypeOreDeepslate.sylvite);
+	registerOre(context, ORE_TIN_CONFIGURED, SubtypeOre.tin, SubtypeOreDeepslate.tin);
+	registerOre(context, ORE_TITANIUM_CONFIGURED, SubtypeOre.titanium, SubtypeOreDeepslate.titanium);
+	registerOre(context, ORE_THORIUM_CONFIGURED, SubtypeOre.thorium, SubtypeOreDeepslate.thorium);
+	registerOre(context, ORE_URANIUM_CONFIGURED, SubtypeOre.uranium, SubtypeOreDeepslate.uranium);
+	registerOre(context, ORE_VANADIUM_CONFIGURED, SubtypeOre.vanadium, SubtypeOreDeepslate.vanadium);
 
     }
 
     private static ResourceKey<ConfiguredFeature<?, ?>> configured(String name) {
 	return ResourceKey.create(Registries.CONFIGURED_FEATURE, Electrodynamics.rl(name));
+    }
+
+    private static void registerOre(BootstrapContext<ConfiguredFeature<?, ?>> context,
+	    ResourceKey<ConfiguredFeature<?, ?>> key, SubtypeOre ore, SubtypeOreDeepslate deepOre) {
+	FeatureUtils.<OreConfiguration, Feature<OreConfiguration>>register(context, key, Feature.ORE, dualOre(ore, deepOre));
     }
 
     private static OreConfiguration dualOre(SubtypeOre ore, SubtypeOreDeepslate deepOre) {

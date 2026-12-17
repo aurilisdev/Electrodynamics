@@ -112,7 +112,7 @@ public class ChemicalReactorBuilder extends BaseRecipeBuilder<ChemicalReactorRec
 		experience, processTime, usagePerTick, itemBiproducts, fluidBiproducts, gasBiproducts);
     }
 
-    @Override
+    // MC 26.1: BaseRecipeBuilder no longer declares getResult(); kept as a helper.
     public Item getResult() {
 	return itemOutput.getItem();
     }

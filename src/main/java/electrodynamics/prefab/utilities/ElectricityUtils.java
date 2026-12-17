@@ -1,6 +1,6 @@
 package electrodynamics.prefab.utilities;
 
-import javax.annotation.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import electrodynamics.common.tile.electricitygrid.GenericTileWire;
 import net.minecraft.core.BlockPos;
@@ -30,7 +30,7 @@ public class ElectricityUtils {
     public static void electrecuteEntity(Entity entity, TransferPack transfer) {
 	if (transfer.getVoltage() <= 960.0 && entity instanceof LivingEntity living) {
 	    Ingredient insulatingItems = BuiltInRegistries.ITEM.get(VoltaicTags.Items.INSULATES_PLAYER_FEET)
-		    .map(set -> Ingredient.of(set)).orElse(null);
+		    .<Ingredient>map(Ingredient::of).orElse(null);
 	    if (insulatingItems == null)
 		return;
 	    for (ItemStack armor : ElectroEntityUtils.armorStacks(living)) {

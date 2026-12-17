@@ -1,6 +1,6 @@
 package electrodynamics.common.tile.electricitygrid;
 
-import javax.annotation.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import electrodynamics.common.block.connect.BlockWire;
 import electrodynamics.registers.ElectrodynamicsTiles;
@@ -18,7 +18,7 @@ public class TileWire extends GenericTileWire {
 	    new SingleProperty<>(getPropertyManager(), PropertyTypes.DOUBLE, "transmit", 0.0));
 
     private @Nullable IWire wire = null;
-    private @Nullable IWire.IWireColor color = null;
+    private IWire.@Nullable IWireColor color = null;
 
     public TileWire(BlockPos pos, BlockState state) {
 	super(ElectrodynamicsTiles.TILE_WIRE.get(), pos, state);

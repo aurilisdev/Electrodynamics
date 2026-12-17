@@ -5,18 +5,18 @@ import java.util.List;
 import java.util.function.Consumer;
 import java.util.function.Predicate;
 
-import javax.annotation.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import electrodynamics.Electrodynamics;
 import electrodynamics.registers.ElectrodynamicsArmorMaterials;
 import electrodynamics.registers.ElectrodynamicsCreativeTabs;
 import electrodynamics.registers.ElectrodynamicsFluids;
 import net.minecraft.ChatFormatting;
-import net.minecraft.util.Util;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.util.Util;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
@@ -32,9 +32,9 @@ import net.neoforged.neoforge.transfer.fluid.FluidResource;
 import voltaic.api.electricity.formatting.ChatFormatter;
 import voltaic.api.fluid.FluidStackComponent;
 import voltaic.common.item.gear.ItemVoltaicArmor;
-import voltaic.registers.VoltaicDataComponentTypes;
 import voltaic.common.tags.VoltaicTags;
 import voltaic.prefab.utilities.VoltaicTextUtils;
+import voltaic.registers.VoltaicDataComponentTypes;
 
 public class ItemHydraulicBoots extends ItemVoltaicArmor {
 
@@ -78,14 +78,6 @@ public class ItemHydraulicBoots extends ItemVoltaicArmor {
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display,
 	    Consumer<Component> tooltip, TooltipFlag flagIn) {
-
-	if (Capabilities.Fluid.ITEM == null) {
-
-	    super.appendHoverText(stack, context, display, tooltip, flagIn);
-
-	    return;
-
-	}
 
 	// ItemAccess.forStack throws on empty stacks; the old stack.getCapability tolerated them
 	ResourceHandler<FluidResource> handler = stack.isEmpty() ? null

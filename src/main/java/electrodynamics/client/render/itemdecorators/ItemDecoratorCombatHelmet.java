@@ -2,7 +2,7 @@ package electrodynamics.client.render.itemdecorators;
 
 import electrodynamics.common.item.gear.armor.types.ItemCombatArmor;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
@@ -14,7 +14,7 @@ import voltaic.registers.VoltaicDataComponentTypes;
 
 public class ItemDecoratorCombatHelmet implements IItemDecorator {
     @Override
-    public boolean render(GuiGraphics guiGraphics, Font font, ItemStack stack, int x, int y) {
+    public boolean render(GuiGraphicsExtractor guiGraphics, Font font, ItemStack stack, int x, int y) {
 
 	GasStack gas = stack.getOrDefault(VoltaicDataComponentTypes.GAS_STACK.get(), GasStack.EMPTY);
 

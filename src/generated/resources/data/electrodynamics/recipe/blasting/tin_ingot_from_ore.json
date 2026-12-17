@@ -6,7 +6,6 @@
   "group": "electrodynamics",
   "ingredient": "#c:ores/tin",
   "result": {
-    "count": 1,
     "id": "electrodynamics:ingottin"
   }
 }

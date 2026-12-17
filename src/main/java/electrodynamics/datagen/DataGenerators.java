@@ -45,6 +45,7 @@ import net.neoforged.neoforge.data.event.GatherDataEvent;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import voltaic.api.network.cable.type.IWire;
 import voltaic.datagen.utils.client.BaseLangKeyProvider;
+import voltaic.datagen.utils.server.DataGenComponents;
 
 @EventBusSubscriber(modid = Electrodynamics.ID, value = Dist.CLIENT)
 public class DataGenerators {
@@ -99,7 +100,12 @@ public class DataGenerators {
 
 	PackOutput output = generator.getPackOutput();
 
-	CompletableFuture<HolderLookup.Provider> lookupProvider = event.getLookupProvider();
+	// MC 26.1: bind default data components before any provider runs, so the
+	// new ItemStack(...) constructions in the recipe providers do not hit
+	// "Components not bound yet" (Holder.Reference#components() is null until
+	// bound; pure datagen never loads server resources).
+	CompletableFuture<HolderLookup.Provider> lookupProvider = DataGenComponents.bindDefaultComponents(
+		event.getLookupProvider());
 
 	// --- server data (now generated from the same clientData run) ---
 

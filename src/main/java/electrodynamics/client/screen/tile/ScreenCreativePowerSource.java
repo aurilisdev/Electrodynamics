@@ -2,7 +2,6 @@ package electrodynamics.client.screen.tile;
 
 import electrodynamics.common.inventory.container.tile.ContainerCreativePowerSource;
 import electrodynamics.prefab.utilities.ElectroTextUtils;
-import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import voltaic.api.electricity.formatting.DisplayUnits;
@@ -72,8 +71,8 @@ public class ScreenCreativePowerSource extends GenericScreen<ContainerCreativePo
     }
 
     @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
-	super.render(graphics, mouseX, mouseY, partialTicks);
+    protected void containerTick() {
+	super.containerTick();
 	if (needsUpdate) {
 	    needsUpdate = false;
 	    menu.getSafeHost().ifPresent(source -> {

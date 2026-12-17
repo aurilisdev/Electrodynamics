@@ -16,8 +16,7 @@ public class ScreenAdvancedDowngradeTransformer extends GenericScreen<ContainerA
 
     public ScreenAdvancedDowngradeTransformer(ContainerAdvancedDowngradeTransformer container, Inventory inv,
 	    Component title) {
-	super(container, inv, title);
-	imageHeight += 30;
+	super(container, inv, title, 176, 196);
 	inventoryLabelY += 30;
 	addComponent(new ScreenComponentGeneric(ITexture.Textures.TRANSFORMER_SYMBOL, 20, 43));
 	addComponent(new ScreenComponentMultiLabel(0, 0, graphics -> {
@@ -25,7 +24,7 @@ public class ScreenAdvancedDowngradeTransformer extends GenericScreen<ContainerA
 	    int xStart = 20;
 	    Component top = ElectroTextUtils.gui("coilratio");
 	    int offset = (int) ((width - font.width(top)) / 2.0F);
-	    graphics.drawString(font, top, xStart + offset, 28, Color.TEXT_GRAY.color(), false);
+	    graphics.text(font, top, xStart + offset, 28, Color.TEXT_GRAY.color(), false);
 	    menu.getSafeHost().ifPresent(xfmr -> {
 		double coilRatio = xfmr.coilRatio.getValue();
 		if (coilRatio <= 0)
@@ -33,7 +32,7 @@ public class ScreenAdvancedDowngradeTransformer extends GenericScreen<ContainerA
 		int wholeRatio = (int) (coilRatio < 1 ? 1.0 / coilRatio : coilRatio);
 		Component bottom = Component.literal(wholeRatio + " : 1").withStyle(ChatFormatting.BOLD);
 		int bottomOffset = (int) ((width - font.width(bottom)) / 2.0F);
-		graphics.drawString(font, bottom, xStart + bottomOffset, 81, Color.TEXT_GRAY.color(), false);
+		graphics.text(font, bottom, xStart + bottomOffset, 81, Color.TEXT_GRAY.color(), false);
 	    });
 	}));
 	int[] ratios = { 2, 4, 8, 16, 32, 64, 128, 256 };

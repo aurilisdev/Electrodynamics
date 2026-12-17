@@ -15,7 +15,7 @@ public class ScreenElectricFurnaceTriple extends GenericScreen<ContainerElectric
 
     public ScreenElectricFurnaceTriple(ContainerElectricFurnaceTriple container, Inventory playerInventory,
 	    Component title) {
-	super(container, playerInventory, title);
+	super(container, playerInventory, title, 176, 186);
 	for (int i = 0; i < 3; i++) {
 	    int processorIndex = i;
 	    addComponent(new ScreenComponentProgress(ScreenComponentProgress.ProgressBars.PROGRESS_ARROW_RIGHT,
@@ -32,7 +32,6 @@ public class ScreenElectricFurnaceTriple extends GenericScreen<ContainerElectric
 			    .filter(processor -> processor.isActive(processorIndex)).map(processor -> 1.0).orElse(0.0),
 		    39, 26 + i * 20));
 	}
-	imageHeight += 20;
 	inventoryLabelY += 20;
 	addComponent(new ScreenComponentElectricInfo(-AbstractScreenComponentInfo.SIZE + 1, 2));
 	new WrapperInventoryIO(this, -AbstractScreenComponentInfo.SIZE + 1, AbstractScreenComponentInfo.SIZE + 2, 75,

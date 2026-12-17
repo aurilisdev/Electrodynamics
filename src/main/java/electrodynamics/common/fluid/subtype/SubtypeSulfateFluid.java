@@ -2,7 +2,7 @@ package electrodynamics.common.fluid.subtype;
 
 import java.util.function.Supplier;
 
-import javax.annotation.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import electrodynamics.registers.ElectrodynamicsFluids;
 import net.minecraft.tags.ItemTags;

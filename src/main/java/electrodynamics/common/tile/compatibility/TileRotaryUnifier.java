@@ -1,6 +1,6 @@
 package electrodynamics.common.tile.compatibility;
 
-import javax.annotation.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import electrodynamics.common.inventory.container.tile.ContainerRotaryUnifier;
 import electrodynamics.common.settings.ElectrodynamicsConfig;

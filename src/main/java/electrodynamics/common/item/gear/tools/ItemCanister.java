@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
 
-import javax.annotation.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -41,9 +41,9 @@ import voltaic.api.electricity.formatting.ChatFormatter;
 import voltaic.api.fluid.FluidStackComponent;
 import voltaic.api.fluid.RestrictedFluidHandlerItemStack;
 import voltaic.api.inventory.InventoryTickConsumer;
-import voltaic.registers.VoltaicDataComponentTypes;
 import voltaic.common.item.ItemVoltaic;
 import voltaic.prefab.utilities.VoltaicTextUtils;
+import voltaic.registers.VoltaicDataComponentTypes;
 
 public class ItemCanister extends ItemVoltaic {
 
@@ -59,9 +59,6 @@ public class ItemCanister extends ItemVoltaic {
     public void addCreativeModeItems(CreativeModeTab group, List<ItemStack> items) {
 
 	items.add(new ItemStack(this));
-
-	if (Capabilities.Fluid.ITEM == null)
-	    return;
 
 	BuiltInRegistries.FLUID.stream().forEach(fluid -> {
 	    if (fluid.isSame(Fluids.EMPTY))
@@ -89,12 +86,6 @@ public class ItemCanister extends ItemVoltaic {
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display,
 	    Consumer<Component> tooltip, TooltipFlag flagIn) {
-	if (Capabilities.Fluid.ITEM == null) {
-
-	    super.appendHoverText(stack, context, display, tooltip, flagIn);
-
-	    return;
-	}
 	// ItemAccess.forStack throws on empty stacks; the old stack.getCapability tolerated them
 	ResourceHandler<FluidResource> handler = stack.isEmpty() ? null
 		: ItemAccess.forStack(stack).getCapability(Capabilities.Fluid.ITEM);

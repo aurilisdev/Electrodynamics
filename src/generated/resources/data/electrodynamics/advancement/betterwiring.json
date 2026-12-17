@@ -17,7 +17,6 @@
       "translate": "advancement.electrodynamics.betterwiring.desc"
     },
     "icon": {
-      "count": 1,
       "id": "electrodynamics:wiresilver"
     },
     "title": {

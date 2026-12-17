@@ -17,7 +17,6 @@
       "translate": "advancement.electrodynamics.batterybox.desc"
     },
     "icon": {
-      "count": 1,
       "id": "electrodynamics:batterybox"
     },
     "title": {

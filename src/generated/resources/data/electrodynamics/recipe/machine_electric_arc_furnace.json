@@ -6,7 +6,6 @@
     "minecraft:blast_furnace"
   ],
   "result": {
-    "count": 1,
     "id": "electrodynamics:electricarcfurnace"
   }
 }

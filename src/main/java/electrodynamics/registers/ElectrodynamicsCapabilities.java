@@ -241,14 +241,18 @@ public class ElectrodynamicsCapabilities {
 	/* TILES */
 
 	ElectrodynamicsTiles.BLOCK_ENTITY_TYPES.getEntries().forEach(entry -> {
+	    BlockEntityType<? extends GenericTile> type = (BlockEntityType<? extends GenericTile>) entry.get();
+	    if (type == null) {
+		throw new IllegalStateException("Missing block entity type: " + entry.getId());
+	    }
 	    event.registerBlockEntity(VoltaicCapabilities.CAPABILITY_ELECTRODYNAMIC_BLOCK,
-		    (BlockEntityType<? extends GenericTile>) entry.get(), GenericTile::getElectrodynamicCapability);
+		    type, GenericTile::getElectrodynamicCapability);
 	    event.registerBlockEntity(Capabilities.Fluid.BLOCK,
-		    (BlockEntityType<? extends GenericTile>) entry.get(), GenericTile::getFluidHandlerCapability);
+		    type, GenericTile::getFluidHandlerCapability);
 	    event.registerBlockEntity(VoltaicCapabilities.CAPABILITY_GASHANDLER_BLOCK,
-		    (BlockEntityType<? extends GenericTile>) entry.get(), GenericTile::getGasHandlerCapability);
+		    type, GenericTile::getGasHandlerCapability);
 	    event.registerBlockEntity(Capabilities.Item.BLOCK,
-		    (BlockEntityType<? extends GenericTile>) entry.get(), GenericTile::getItemHandlerCapability);
+		    type, GenericTile::getItemHandlerCapability);
 	});
 
 	event.registerBlockEntity(Capabilities.Energy.BLOCK, ElectrodynamicsTiles.TILE_BATTERYBOX.get(),

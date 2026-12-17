@@ -76,7 +76,7 @@ public class ElectricArcFurnaceRecipeCategory extends AbstractRecipeCategory<Bla
 	if (level == null)
 	    return List.of();
 
-	return List.of(recipe.assemble(new SingleRecipeInput(ItemStack.EMPTY), level.registryAccess()));
+	return List.of(recipe.assemble(new SingleRecipeInput(ItemStack.EMPTY)));
 
     }
 

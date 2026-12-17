@@ -17,7 +17,6 @@
       "translate": "advancement.electrodynamics.root.desc"
     },
     "icon": {
-      "count": 1,
       "id": "electrodynamics:downgradetransformer"
     },
     "title": {

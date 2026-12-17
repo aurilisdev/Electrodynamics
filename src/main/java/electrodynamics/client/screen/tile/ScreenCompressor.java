@@ -31,7 +31,9 @@ public class ScreenCompressor extends GenericMaterialScreen<ContainerCompressor>
 	addComponent(new ScreenComponentGasPressure(-AbstractScreenComponentInfo.SIZE + 1,
 		2 + AbstractScreenComponentInfo.SIZE));
 	addComponent(new ScreenComponentElectricInfo(-AbstractScreenComponentInfo.SIZE + 1, 2));
-	addComponent(new ScreenComponentCondensedFluid(
-		() -> container.getSafeHost().map(tile -> tile.condensedFluidFromGas).orElse(null), 110, 20));
+	addComponent(new ScreenComponentCondensedFluid(() -> {
+	    var host = container.getSafeHost().orElse(null);
+	    return host == null ? null : host.condensedFluidFromGas;
+	}, 110, 20));
     }
 }

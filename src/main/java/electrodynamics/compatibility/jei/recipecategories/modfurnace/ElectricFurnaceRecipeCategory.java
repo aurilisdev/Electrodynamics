@@ -76,7 +76,7 @@ public class ElectricFurnaceRecipeCategory extends AbstractRecipeCategory<Smelti
 	if (level == null)
 	    return List.of();
 
-	return List.of(recipe.assemble(new SingleRecipeInput(ItemStack.EMPTY), level.registryAccess()));
+	return List.of(recipe.assemble(new SingleRecipeInput(ItemStack.EMPTY)));
 
     }
 

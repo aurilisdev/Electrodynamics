@@ -6,7 +6,6 @@
   "group": "electrodynamics",
   "ingredient": "#c:ores/silver",
   "result": {
-    "count": 1,
     "id": "electrodynamics:ingotsilver"
   }
 }

@@ -25,7 +25,9 @@ public class ScreenGasTankGeneric extends GenericMaterialScreen<ContainerGasTank
 	addComponent(new ScreenComponentGasTemperature(-AbstractScreenComponentInfo.SIZE + 1,
 		2 + AbstractScreenComponentInfo.SIZE));
 	addComponent(new ScreenComponentGasPressure(-AbstractScreenComponentInfo.SIZE + 1, 2));
-	addComponent(new ScreenComponentCondensedFluid(
-		() -> container.getSafeHost().map(tile -> tile.condensedFluidFromGas).orElse(null), 105, 36));
+	addComponent(new ScreenComponentCondensedFluid(() -> {
+	    var host = container.getSafeHost().orElse(null);
+	    return host == null ? null : host.condensedFluidFromGas;
+	}, 105, 36));
     }
 }

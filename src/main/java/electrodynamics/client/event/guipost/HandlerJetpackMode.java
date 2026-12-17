@@ -1,12 +1,12 @@
 package electrodynamics.client.event.guipost;
 
-import javax.annotation.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import electrodynamics.common.item.gear.armor.types.ItemJetpack;
 import electrodynamics.registers.ElectrodynamicsItems;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -42,7 +42,7 @@ public class HandlerJetpackMode extends AbstractPostGuiOverlayHandler {
 	    pressure -> ChatFormatter.getChatDisplayShort(pressure, DisplayUnits.PRESSURE_ATM));
 
     @Override
-    public void renderToScreen(GuiGraphics graphics, DeltaTracker tracker, Minecraft minecraft) {
+    public void renderToScreen(GuiGraphicsExtractor graphics, DeltaTracker tracker, Minecraft minecraft) {
 	LocalPlayer player = minecraft.player;
 	if (player == null || minecraft.level == null)
 	    return;
@@ -71,10 +71,10 @@ public class HandlerJetpackMode extends AbstractPostGuiOverlayHandler {
 	drawString(graphics, minecraft, pressure, height - 20, -1);
     }
 
-    private static void drawString(GuiGraphics graphics, Minecraft minecraft, @Nullable Component text, int y,
+    private static void drawString(GuiGraphicsExtractor graphics, Minecraft minecraft, @Nullable Component text, int y,
 	    int colour) {
 	if (text != null)
-	    graphics.drawString(minecraft.font, text, X, y, colour);
+	    graphics.text(minecraft.font, text, X, y, colour);
     }
 
     private static long packInts(int high, int low) {

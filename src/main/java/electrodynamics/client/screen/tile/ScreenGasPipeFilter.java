@@ -11,8 +11,7 @@ import voltaic.prefab.screen.component.button.ScreenComponentButton;
 public class ScreenGasPipeFilter extends GenericScreen<ContainerGasPipeFilter> {
 
     public ScreenGasPipeFilter(ContainerGasPipeFilter screenContainer, Inventory inv, Component titleIn) {
-	super(screenContainer, inv, titleIn);
-	imageHeight += 20;
+	super(screenContainer, inv, titleIn, 176, 186);
 	inventoryLabelY += 20;
 	int[] filterPositions = { 30, 64, 99, 132 };
 	for (int i = 0; i < filterPositions.length; i++)

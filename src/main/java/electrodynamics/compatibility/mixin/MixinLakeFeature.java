@@ -3,7 +3,6 @@ package electrodynamics.compatibility.mixin;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.Slice;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import org.spongepowered.asm.mixin.injection.callback.LocalCapture;
 
@@ -20,14 +19,19 @@ import net.minecraft.world.level.levelgen.feature.LakeFeature.Configuration;
 @Mixin(LakeFeature.class)
 public class MixinLakeFeature {
 
-    @SuppressWarnings("static-method")
-    @Inject(method = "place(Lnet/minecraft/world/level/levelgen/feature/FeaturePlaceContext;)Z", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/WorldGenLevel;setBlock(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;I)Z", ordinal = 0), slice = @Slice(from = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/state/BlockState;is(Lnet/minecraft/tags/TagKey;)Z", shift = At.Shift.BEFORE, ordinal = 0), to = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/levelgen/feature/LakeFeature;markAboveForPostProcessing(Lnet/minecraft/world/level/WorldGenLevel;Lnet/minecraft/core/BlockPos;)V", ordinal = 1)), locals = LocalCapture.CAPTURE_FAILHARD)
-    private void spawnSulfurInlakes(FeaturePlaceContext<Configuration> context, CallbackInfoReturnable<Boolean> cir,
-	    BlockPos blockpos, WorldGenLevel worldgenlevel, RandomSource random, LakeFeature.Configuration config,
-	    boolean[] aboolean, int i, BlockState blockstate1, BlockState blockstate2, int j2, int j3, int l3) {
-	BlockPos blockpos2 = blockpos.offset(j2, l3, j3);
-	if (context.config().fluid().getState(random, blockpos2).getFluidState().is(FluidTags.LAVA)) {
-	    OreGeneration.generateSulfurAround(random, blockpos2, worldgenlevel);
+    // MC 26.1: LakeFeature#place was rewritten, so the previous local-capture list no
+    // longer matches. The capture list below was read from the actual LocalVariableTable
+    // of the mojmap client jar at the first WorldGenLevel#setBlock call site (bytecode
+    // offset 808): slots origin/level/random/config/grid/spots/fluid/xx/zz/yy/placePos/
+    // placeAir. The old code checked the world fluid at an offset cell; the lake fill
+    // state captured here is equivalent for lava lakes and keeps the sulfur-around-lakes
+    // behaviour (in-game verification pending).
+    @Inject(method = "place(Lnet/minecraft/world/level/levelgen/feature/FeaturePlaceContext;)Z", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/WorldGenLevel;setBlock(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;I)Z", ordinal = 0), locals = LocalCapture.CAPTURE_FAILHARD)
+    private static void spawnSulfurInlakes(FeaturePlaceContext<Configuration> context, CallbackInfoReturnable<Boolean> cir,
+	    BlockPos origin, WorldGenLevel level, RandomSource random, Configuration config, boolean[] grid, int spots,
+	    BlockState fluid, int xx, int zz, int yy, BlockPos placePos, boolean placeAir) {
+	if (fluid.getFluidState().is(FluidTags.LAVA)) {
+	    OreGeneration.generateSulfurAround(random, placePos, level);
 	}
     }
 }

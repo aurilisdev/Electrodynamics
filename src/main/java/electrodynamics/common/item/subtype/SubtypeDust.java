@@ -2,7 +2,7 @@ package electrodynamics.common.item.subtype;
 
 import java.util.function.Supplier;
 
-import javax.annotation.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import electrodynamics.common.block.subtype.SubtypeGlass;
 import electrodynamics.registers.ElectrodynamicsItems;

@@ -6,7 +6,6 @@
   "group": "electrodynamics",
   "ingredient": "#c:dusts/superconductive",
   "result": {
-    "count": 1,
     "id": "electrodynamics:ingotsuperconductive"
   }
 }

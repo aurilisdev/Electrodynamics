@@ -50,7 +50,7 @@ public class TileCreativeFluidSource extends GenericTile {
 	ItemStack input = inv.getItem(0);
 	ItemStack output = inv.getItem(1);
 
-	simple.setFluid(new FluidStack(simple.getFluid().getFluidHolder(), simple.getCapacity()));
+	simple.setFluid(new FluidStack(simple.getFluid().typeHolder(), simple.getCapacity()));
 
 	if (!input.isEmpty()) {
 	    // MC 1.21.9+: read the bucket's contents through ItemAccess instead of a simulated drain
@@ -60,7 +60,9 @@ public class TileCreativeFluidSource extends GenericTile {
 	    if (handler != null && handler.size() > 0) {
 		FluidResource resource = handler.getResource(0);
 		if (!resource.isEmpty())
-		    simple.setFluid(new FluidStack(resource.getHolder(), simple.getCapacity()));
+		    // MC 26.1: FluidResource#getHolder is gone; toStack carries the fluid
+		    // and components over in one step.
+		    simple.setFluid(resource.toStack(simple.getCapacity()));
 	    }
 	}
 

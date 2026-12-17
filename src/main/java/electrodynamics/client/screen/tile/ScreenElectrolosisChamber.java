@@ -50,7 +50,7 @@ public class ScreenElectrolosisChamber extends GenericMaterialScreen<ContainerEl
 	    int y = (int) Math.ceil(52.0F / scale);
 	    graphics.pose().pushMatrix();
 	    graphics.pose().scale(scale, scale);
-	    graphics.drawString(getFontRenderer(), text, x, y, Color.TEXT_GRAY.color(), false);
+	    graphics.text(getFontRenderer(), text, x, y, Color.TEXT_GRAY.color(), false);
 	    graphics.pose().popMatrix();
 	})));
 	addComponent(new ScreenComponentFluidGauge(() -> container

@@ -5,11 +5,11 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import electrodynamics.common.tile.machines.TileMineralWasher;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
-import net.minecraft.data.AtlasIds;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.DustParticleOptions;
+import net.minecraft.data.AtlasIds;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemDisplayContext;
@@ -17,8 +17,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
 import net.neoforged.neoforge.fluids.FluidStack;
+import voltaic.client.misc.FluidClientInfo;
 import voltaic.client.render.AbstractTileRenderer;
 import voltaic.prefab.tile.components.IComponentType;
 import voltaic.prefab.tile.components.type.ComponentFluidHandlerMulti;
@@ -74,17 +74,17 @@ public class RenderMineralWasher extends AbstractTileRenderer<TileMineralWasher>
 
 	matrix.pushPose();
 
-	IClientFluidTypeExtensions attributes = IClientFluidTypeExtensions.of(fluid.getFluid());
+	// MC 26.1 moved fluid still-texture/tint lookups out of IClientFluidTypeExtensions;
+	// FluidClientInfo resolves them through the registered FluidModel instead.
+	TextureAtlasSprite sp = minecraft().getAtlasManager().getAtlasOrThrow(AtlasIds.BLOCKS)
+		.getSprite(FluidClientInfo.getStillTexture(fluid.getFluid()));
 
-	TextureAtlasSprite sp = minecraft().getAtlasManager()
-		.getAtlasOrThrow(AtlasIds.BLOCKS).getSprite(attributes.getStillTexture());
-
-	int color = new Color(attributes.getTintColor(fluid)).multiply(Color.fromABGR(sp.getPixelRGBA(1,
+	int color = new Color(FluidClientInfo.getTintColor(fluid)).multiply(Color.fromABGR(sp.getPixelRGBA(1,
 		level.getRandom().nextIntBetweenInclusive(0, 15), level.getRandom().nextIntBetweenInclusive(0, 15))))
 		.color();
 
 	BlockPos pos = tile.getBlockPos();
-	RandomSource rand = level.random;
+	RandomSource rand = level.getRandom();
 
 	for (int i = 0; i < 2; i++) {
 	    double x = 0.5 + rand.nextDouble() * 0.4 - 0.2;

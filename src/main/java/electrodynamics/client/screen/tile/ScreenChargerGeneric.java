@@ -40,7 +40,7 @@ public class ScreenChargerGeneric extends GenericScreen<ContainerChargerGeneric>
 	    if (!chargingItem.isEmpty() && chargingItem.getItem() instanceof IItemElectric electricItem)
 		chargingPercentage = electricItem.getJoulesStored(chargingItem)
 			/ electricItem.getMaximumCapacity(chargingItem) * 100;
-	    graphics.drawString(font,
+	    graphics.text(font,
 		    ElectroTextUtils
 			    .gui("genericcharger.chargeperc",
 				    ChatFormatter.getChatDisplayShort(chargingPercentage, DisplayUnits.PERCENTAGE))
@@ -48,7 +48,7 @@ public class ScreenChargerGeneric extends GenericScreen<ContainerChargerGeneric>
 		    inventoryLabelX, 33, Color.BLACK.color(), false);
 	    ChatFormatting colour = chargeCapable < 33 ? ChatFormatting.RED
 		    : chargeCapable < 66 ? ChatFormatting.YELLOW : ChatFormatting.GREEN;
-	    graphics.drawString(font, getChargeCapableFormatted(chargeCapable, colour), inventoryLabelX, 43,
+	    graphics.text(font, getChargeCapableFormatted(chargeCapable, colour), inventoryLabelX, 43,
 		    Color.BLACK.color(), false);
 	}));
 	new WrapperInventoryIO(this, -AbstractScreenComponentInfo.SIZE + 1, AbstractScreenComponentInfo.SIZE + 2, 75,

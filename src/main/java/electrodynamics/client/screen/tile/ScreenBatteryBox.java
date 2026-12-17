@@ -30,19 +30,19 @@ public class ScreenBatteryBox extends GenericScreen<ContainerBatteryBox> {
 		    .<ComponentElectrodynamic>requireComponent(IComponentType.Electrodynamic);
 	    double multiplier = box.currentCapacityMultiplier.getValue();
 	    double watts = box.powerOutput.getValue() * 20.0 * multiplier;
-	    graphics.drawString(font,
+	    graphics.text(font,
 		    ElectroTextUtils.gui("machine.current",
 			    ChatFormatter.getChatDisplayShort(watts / electro.getVoltage(), DisplayUnits.AMPERE)),
 		    inventoryLabelX, inventoryLabelY - 55, 0xFF404040, false);
-	    graphics.drawString(font,
+	    graphics.text(font,
 		    ElectroTextUtils.gui("machine.transfer",
 			    ChatFormatter.getChatDisplayShort(watts, DisplayUnits.WATT)),
 		    inventoryLabelX, inventoryLabelY - 42, 0xFF404040, false);
-	    graphics.drawString(font,
+	    graphics.text(font,
 		    ElectroTextUtils.gui("machine.voltage",
 			    ChatFormatter.getChatDisplayShort(electro.getVoltage(), DisplayUnits.VOLTAGE)),
 		    inventoryLabelX, inventoryLabelY - 29, 0xFF404040, false);
-	    graphics.drawString(font,
+	    graphics.text(font,
 		    ElectroTextUtils.gui("machine.stored",
 			    VoltaicTextUtils.ratio(
 				    ChatFormatter.getChatDisplayShort(electro.getJoulesStored(), DisplayUnits.JOULES),

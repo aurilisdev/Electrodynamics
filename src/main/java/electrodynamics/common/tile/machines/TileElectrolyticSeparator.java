@@ -72,10 +72,10 @@ public class TileElectrolyticSeparator extends GenericGasTile implements ITickab
     protected void tickClient(Level level, ComponentTickable tickable) {
 	if (!shouldPlaySound())
 	    return;
-	if (level.random.nextDouble() < 0.15) {
-	    level.addParticle(ParticleTypes.SMOKE, worldPosition.getX() + level.random.nextDouble(),
-		    worldPosition.getY() + level.random.nextDouble() * 0.4 + 0.5,
-		    worldPosition.getZ() + level.random.nextDouble(), 0.0D, 0.0D, 0.0D);
+	if (level.getRandom().nextDouble() < 0.15) {
+	    level.addParticle(ParticleTypes.SMOKE, worldPosition.getX() + level.getRandom().nextDouble(),
+		    worldPosition.getY() + level.getRandom().nextDouble() * 0.4 + 0.5,
+		    worldPosition.getZ() + level.getRandom().nextDouble(), 0.0D, 0.0D, 0.0D);
 	}
 
 	if (!isSoundPlaying) {

@@ -1,8 +1,9 @@
 package electrodynamics.common.block.connect;
 
 import java.util.HashSet;
+import java.util.List;
 
-import javax.annotation.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import com.mojang.serialization.MapCodec;
 
@@ -19,11 +20,12 @@ import electrodynamics.common.tile.electricitygrid.TileWire;
 import electrodynamics.common.tile.electricitygrid.transformer.TileGenericTransformer;
 import electrodynamics.prefab.utilities.ElectricityUtils;
 import electrodynamics.registers.ElectrodynamicsItems;
+import net.minecraft.client.color.block.BlockTintSource;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -64,7 +66,6 @@ import voltaic.common.block.connect.AbstractRefreshingConnectBlock;
 import voltaic.common.block.connect.EnumConnectType;
 import voltaic.common.block.states.VoltaicBlockStates;
 import voltaic.prefab.utilities.Scheduler;
-import voltaic.prefab.utilities.math.Color;
 import voltaic.prefab.utilities.object.TransferPack;
 
 public class BlockWire extends AbstractRefreshingConnectBlock<GenericTileWire> {
@@ -418,13 +419,14 @@ public class BlockWire extends AbstractRefreshingConnectBlock<GenericTileWire> {
     @EventBusSubscriber(value = Dist.CLIENT, modid = Electrodynamics.ID)
     private static class ColorHandlerInternal {
 
+	// MC 26.1: block color handlers are per-block layer lists of BlockTintSource now;
+	// the old tintIndex dispatch collapses into a single layer for wires (layers
+	// beyond the list render untinted, as before).
 	@SubscribeEvent
-	public static void registerColoredBlocks(RegisterColorHandlersEvent.Block event) {
-	    WIRES.forEach(block -> event.register((state, level, pos, tintIndex) -> {
-		if (tintIndex == 0)
-		    return ((BlockWire) block).wire.getWireColor().getColor().color();
-		return Color.WHITE.color();
-	    }, block));
+	public static void registerColoredBlocks(RegisterColorHandlersEvent.BlockTintSources event) {
+	    WIRES.forEach(block -> event.register(
+		    List.<BlockTintSource>of(state -> ((BlockWire) block).wire.getWireColor().getColor().color()),
+		    block));
 	}
     }
 

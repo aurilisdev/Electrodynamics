@@ -54,9 +54,9 @@ public class TileMineralWasher extends GenericMaterialTile {
     protected void tickClient(Level level, ComponentTickable tickable) {
 	if (this.<ComponentProcessor>requireComponent(IComponentType.Processor).isActive(0)
 		&& level.getRandom().nextDouble() < 0.15) {
-	    level.addParticle(ParticleTypes.SMOKE, worldPosition.getX() + level.random.nextDouble(),
-		    worldPosition.getY() + level.random.nextDouble() * 0.4 + 0.5,
-		    worldPosition.getZ() + level.random.nextDouble(), 0.0D, 0.0D, 0.0D);
+	    level.addParticle(ParticleTypes.SMOKE, worldPosition.getX() + level.getRandom().nextDouble(),
+		    worldPosition.getY() + level.getRandom().nextDouble() * 0.4 + 0.5,
+		    worldPosition.getZ() + level.getRandom().nextDouble(), 0.0D, 0.0D, 0.0D);
 	}
     }
 

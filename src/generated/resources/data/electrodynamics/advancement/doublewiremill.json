@@ -17,7 +17,6 @@
       "translate": "advancement.electrodynamics.doublewiremill.desc"
     },
     "icon": {
-      "count": 1,
       "id": "electrodynamics:wiremilldouble"
     },
     "title": {

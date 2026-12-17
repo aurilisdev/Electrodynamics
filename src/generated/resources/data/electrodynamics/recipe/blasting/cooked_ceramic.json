@@ -6,7 +6,6 @@
   "group": "electrodynamics",
   "ingredient": "electrodynamics:ceramicwet",
   "result": {
-    "count": 1,
     "id": "electrodynamics:ceramiccooked"
   }
 }

@@ -4,7 +4,7 @@ import java.util.List;
 
 import electrodynamics.common.inventory.container.tile.ContainerSeismicRelay;
 import electrodynamics.prefab.utilities.ElectroTextUtils;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
@@ -29,13 +29,13 @@ public class ScreenSeismicRelay extends GenericScreen<ContainerSeismicRelay> {
 	}));
     }
 
-    private void renderNotFound(GuiGraphics graphics, int offset, int index) {
-	graphics.drawString(font, ElectroTextUtils.gui("seismicrelay.posnotfound", index), 80, 30 + offset,
+    private void renderNotFound(GuiGraphicsExtractor graphics, int offset, int index) {
+	graphics.text(font, ElectroTextUtils.gui("seismicrelay.posnotfound", index), 80, 30 + offset,
 		Color.TEXT_GRAY.color(), false);
     }
 
-    private void renderCoordinate(GuiGraphics graphics, BlockPos pos, int offset, int index) {
-	graphics.drawString(font, ElectroTextUtils.gui("seismicrelay.posfound", index, pos.toShortString()), 80,
+    private void renderCoordinate(GuiGraphicsExtractor graphics, BlockPos pos, int offset, int index) {
+	graphics.text(font, ElectroTextUtils.gui("seismicrelay.posfound", index, pos.toShortString()), 80,
 		30 + offset, Color.TEXT_GRAY.color(), false);
     }
 

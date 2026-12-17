@@ -3,28 +3,27 @@ package electrodynamics.prefab.screen.component;
 import java.util.ArrayList;
 import java.util.List;
 
-import javax.annotation.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import electrodynamics.common.tile.pipelines.fluid.TileFluidPipeFilter;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.renderer.RenderPipelines;
-import net.minecraft.data.AtlasIds;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+import net.minecraft.data.AtlasIds;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.access.ItemAccess;
 import net.neoforged.neoforge.transfer.fluid.FluidResource;
+import voltaic.client.misc.FluidClientInfo;
 import voltaic.prefab.inventory.container.types.GenericContainerBlockEntity;
 import voltaic.prefab.properties.variant.SingleProperty;
 import voltaic.prefab.screen.GenericScreen;
@@ -42,7 +41,7 @@ public class ScreenComponentFluidFilter extends ScreenComponentGeneric {
     }
 
     @Override
-    public void renderBackground(GuiGraphics graphics, int xAxis, int yAxis, int guiWidth, int guiHeight) {
+    public void renderBackground(GuiGraphicsExtractor graphics, int xAxis, int yAxis, int guiWidth, int guiHeight) {
 	super.renderBackground(graphics, xAxis, yAxis, guiWidth, guiHeight);
 	GenericScreen<?> screen = (GenericScreen<?>) requireScreen();
 	TileFluidPipeFilter filter = getFilter(screen);
@@ -50,27 +49,27 @@ public class ScreenComponentFluidFilter extends ScreenComponentGeneric {
 	    return;
 	FluidStack fluid = (FluidStack) filter.filteredFluids[index].getValue();
 	if (!fluid.isEmpty()) {
-	    Identifier fluidTexture = IClientFluidTypeExtensions.of(fluid.getFluid()).getStillTexture();
-	    if (fluidTexture != null) {
-		// MC 1.21.9 removed Minecraft#getTextureAtlas; the atlas manager replaces it.
-		TextureAtlasSprite sprite = Minecraft.getInstance().getAtlasManager()
-			.getAtlasOrThrow(AtlasIds.BLOCKS).getSprite(fluidTexture);
-		int scale = AbstractScreenComponentGauge.GaugeTextures.BACKGROUND_DEFAULT.textureHeight() - 2;
-		// MC 1.21.8 removed RenderSystem.setShaderColor and GuiGraphics has no global
-		// tint state,
-		// so the fluid tint goes through the colour-taking blitSprite overload per
-		// blit.
-		int tint = new Color(IClientFluidTypeExtensions.of(fluid.getFluid()).getTintColor(fluid)).color();
-		for (int i = 0; i < 16; i += 16) {
-		    for (int j = 0; j < scale; j += 16) {
-			int drawWidth = Math.min(texture.textureWidth() - 2 - i, 16);
-			int drawHeight = Math.min(scale - j, 16);
-			int drawX = guiWidth + xLocation + 1;
-			int drawY = guiHeight + yLocation - 1 + texture.textureHeight()
-				- Math.min(scale - j, texture.textureHeight());
-			graphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, drawX, drawY, drawWidth, drawHeight,
-				tint);
-		    }
+	    // MC 26.1 moved fluid still-texture/tint lookups out of IClientFluidTypeExtensions;
+	    // FluidClientInfo resolves them through the registered FluidModel instead.
+	    Identifier fluidTexture = FluidClientInfo.getStillTexture(fluid.getFluid());
+	    // MC 1.21.9 removed Minecraft#getTextureAtlas; the atlas manager replaces it.
+	    TextureAtlasSprite sprite = Minecraft.getInstance().getAtlasManager()
+		    .getAtlasOrThrow(AtlasIds.BLOCKS).getSprite(fluidTexture);
+	    int scale = AbstractScreenComponentGauge.GaugeTextures.BACKGROUND_DEFAULT.textureHeight() - 2;
+	    // MC 1.21.8 removed RenderSystem.setShaderColor and GuiGraphicsExtractor has no global
+	    // tint state,
+	    // so the fluid tint goes through the colour-taking blitSprite overload per
+	    // blit.
+	    int tint = new Color(FluidClientInfo.getTintColor(fluid)).color();
+	    for (int i = 0; i < 16; i += 16) {
+		for (int j = 0; j < scale; j += 16) {
+		    int drawWidth = Math.min(texture.textureWidth() - 2 - i, 16);
+		    int drawHeight = Math.min(scale - j, 16);
+		    int drawX = guiWidth + xLocation + 1;
+		    int drawY = guiHeight + yLocation - 1 + texture.textureHeight()
+			    - Math.min(scale - j, texture.textureHeight());
+		    graphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, drawX, drawY, drawWidth, drawHeight,
+			    tint);
 		}
 	    }
 	}
@@ -81,7 +80,7 @@ public class ScreenComponentFluidFilter extends ScreenComponentGeneric {
     }
 
     @Override
-    public void renderForeground(GuiGraphics graphics, int xAxis, int yAxis, int guiWidth, int guiHeight) {
+    public void renderForeground(GuiGraphicsExtractor graphics, int xAxis, int yAxis, int guiWidth, int guiHeight) {
 	if (!isPointInRegion(xLocation, yLocation, xAxis, yAxis, texture.textureWidth(), texture.textureHeight()))
 	    return;
 	GenericScreen<?> screen = (GenericScreen<?>) requireScreen();
@@ -151,7 +150,6 @@ public class ScreenComponentFluidFilter extends ScreenComponentGeneric {
     private static @Nullable TileFluidPipeFilter getFilter(GenericScreen<?> screen) {
 	if (!(screen.getMenu() instanceof GenericContainerBlockEntity<?> container))
 	    return null;
-	return container.getSafeHost().filter(TileFluidPipeFilter.class::isInstance)
-		.map(TileFluidPipeFilter.class::cast).orElse(null);
+	return container.getSafeHost().orElse(null) instanceof TileFluidPipeFilter filter ? filter : null;
     }
 }

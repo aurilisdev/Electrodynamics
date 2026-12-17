@@ -1,6 +1,6 @@
 package electrodynamics.common.tile.pipelines.gas;
 
-import javax.annotation.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import electrodynamics.common.inventory.container.tile.ContainerGasPipePump;
 import electrodynamics.common.settings.ElectrodynamicsConfig;

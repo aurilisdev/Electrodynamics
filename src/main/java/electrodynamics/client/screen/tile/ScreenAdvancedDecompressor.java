@@ -19,9 +19,8 @@ import voltaic.prefab.tile.components.type.ComponentGasHandlerMulti;
 public class ScreenAdvancedDecompressor extends GenericMaterialScreen<ContainerAdvancedDecompressor> {
 
     public ScreenAdvancedDecompressor(ContainerAdvancedDecompressor container, Inventory inv, Component titleIn) {
-	super(container, inv, titleIn);
+	super(container, inv, titleIn, 176, 213);
 	inventoryLabelY += 47;
-	imageHeight += 47;
 	addComponent(new ScreenComponentGeneric(ScreenComponentProgress.ProgressTextures.DECOMPRESS_ARROW_OFF, 65, 40)
 		.onTooltip((graphics, component, xAxis, yAxis) -> graphics.setTooltipForNextFrame(getFontRenderer(),
 			Component.literal("1.0 / " + container.getSafeHost()
@@ -40,9 +39,10 @@ public class ScreenAdvancedDecompressor extends GenericMaterialScreen<ContainerA
 	addComponent(new ScreenComponentGasPressure(-AbstractScreenComponentInfo.SIZE + 1,
 		2 + AbstractScreenComponentInfo.SIZE));
 	addComponent(new ScreenComponentElectricInfo(-AbstractScreenComponentInfo.SIZE + 1, 2));
-	addComponent(new ScreenComponentCondensedFluid(
-		() -> container.getSafeHost().map(decompressor -> decompressor.condensedFluidFromGas).orElse(null), 110,
-		20));
+	addComponent(new ScreenComponentCondensedFluid(() -> {
+	    var host = container.getSafeHost().orElse(null);
+	    return host == null ? null : host.condensedFluidFromGas;
+	}, 110, 20));
 	int[] divisors = { 2, 4, 8, 16, 32, 64, 128, 256 };
 	for (int i = 0; i < divisors.length; i++) {
 	    int divisor = divisors[i];

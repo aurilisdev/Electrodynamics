@@ -18,8 +18,8 @@ import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.fluid.FluidResource;
 import net.neoforged.neoforge.transfer.transaction.Transaction;
-import voltaic.api.fluid.PropertyFluidTank;
 import voltaic.Voltaic;
+import voltaic.api.fluid.PropertyFluidTank;
 import voltaic.api.gas.GasAction;
 import voltaic.api.gas.GasStack;
 import voltaic.api.gas.GasTank;
@@ -49,7 +49,7 @@ public class TileAdvancedThermoelectricManipulator extends GenericTileThermoelec
 		.getValue(ElectrodynamicsBlockStates.MANIPULATOR_HEATING_STATUS);
 	if (status == ElectrodynamicsBlockStates.ManipulatorHeatingStatus.OFF)
 	    return;
-	if (level.random.nextDouble() < 0.5) {
+	if (level.getRandom().nextDouble() < 0.5) {
 
 	    Direction direction = getFacing();
 

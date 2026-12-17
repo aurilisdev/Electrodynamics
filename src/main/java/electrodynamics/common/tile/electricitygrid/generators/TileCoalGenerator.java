@@ -93,11 +93,11 @@ public class TileCoalGenerator extends GenericGeneratorTile {
 	if (!getBlockState().getValue(VoltaicBlockStates.LIT))
 	    return;
 	Direction direction = getFacing();
-	if (level.random.nextInt(10) == 0)
+	if (level.getRandom().nextInt(10) == 0)
 	    level.playLocalSound(worldPosition.getX() + 0.5D, worldPosition.getY() + 0.5D, worldPosition.getZ() + 0.5D,
-		    SoundEvents.CAMPFIRE_CRACKLE, SoundSource.BLOCKS, 0.5F + level.random.nextFloat(),
-		    level.random.nextFloat() * 0.7F + 0.6F, false);
-	if (level.random.nextInt(10) == 0)
+		    SoundEvents.CAMPFIRE_CRACKLE, SoundSource.BLOCKS, 0.5F + level.getRandom().nextFloat(),
+		    level.getRandom().nextFloat() * 0.7F + 0.6F, false);
+	if (level.getRandom().nextInt(10) == 0)
 	    level.addParticle(ParticleTypes.LAVA, worldPosition.getX() + 0.5D, worldPosition.getY() + 0.5D,
 		    worldPosition.getZ() + 0.5D, direction.getStepX(), 0.0, direction.getStepZ());
     }

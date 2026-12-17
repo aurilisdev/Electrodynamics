@@ -65,11 +65,11 @@ public class TileOxidationFurnace extends GenericTile implements ITickableSound 
     protected void tickClient(Level level, ComponentTickable tickable) {
 	if (!shouldPlaySound())
 	    return;
-	if (level.random.nextDouble() < 0.5) {
+	if (level.getRandom().nextDouble() < 0.5) {
 
 	    Direction direction = getFacing();
 
-	    int next = level.random.nextIntBetweenInclusive(0, 2);
+	    int next = level.getRandom().nextIntBetweenInclusive(0, 2);
 
 	    double yShift = Voltaic.RANDOM.nextDouble(0.2) + 0.5;
 	    double axisShift = Voltaic.RANDOM.nextDouble(0.7) + 0.18;
@@ -82,11 +82,11 @@ public class TileOxidationFurnace extends GenericTile implements ITickableSound 
 		yShift = 0.6;
 	    }
 
-	    // double d4 = level.random.nextDouble();
+	    // double d4 = level.getRandom().nextDouble();
 	    double xShift = direction.getAxis() == Direction.Axis.X
 		    ? direction.getStepX() * (direction.getStepX() == -1 ? 0 : 1)
 		    : axisShift;
-	    // double d6 = level.random.nextDouble();
+	    // double d6 = level.getRandom().nextDouble();
 	    double zShift = direction.getAxis() == Direction.Axis.Z
 		    ? direction.getStepZ() * (direction.getStepZ() == -1 ? 0 : 1)
 		    : axisShift;

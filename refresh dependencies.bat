@@ -1,7 +1,5 @@
-set JAVA_PATH=C:\Program Files\Java\jdk-17.0.1\bin
-set Path=C:\Program Files\Java\jdk-17.0.1\bin;%Path%
-java -version
-2>output.txt (call refresh_cmds.bat)
+@echo off
+rem Refreshes the Gradle dependency cache and rebuilds to verify resolution.
+set "JAVA_HOME=C:\Program Files\Eclipse Adoptium\jdk-25.0.3.9-hotspot"
+gradlew --refresh-dependencies build
 pause
-
-

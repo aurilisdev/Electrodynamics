@@ -59,7 +59,9 @@ public class ScreenElectrolyticSeparator extends GenericMaterialScreen<Container
 	addComponent(new ScreenComponentGasPressure(-AbstractScreenComponentInfo.SIZE + 1,
 		2 + AbstractScreenComponentInfo.SIZE));
 	addComponent(new ScreenComponentElectricInfo(-AbstractScreenComponentInfo.SIZE + 1, 2));
-	addComponent(new ScreenComponentCondensedFluid(
-		() -> container.getSafeHost().map(tile -> tile.condensedFluidFromGas).orElse(null), 122, 20));
+	addComponent(new ScreenComponentCondensedFluid(() -> {
+	    var host = container.getSafeHost().orElse(null);
+	    return host == null ? null : host.condensedFluidFromGas;
+	}, 122, 20));
     }
 }

@@ -8,7 +8,7 @@ import electrodynamics.common.item.gear.tools.electric.ItemSeismicScanner;
 import electrodynamics.common.packet.types.server.PacketSeismicScanner;
 import electrodynamics.prefab.utilities.ElectroTextUtils;
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.FormattedCharSequence;
@@ -43,10 +43,9 @@ public class ScreenSeismicScanner extends GenericScreen<ContainerSeismicScanner>
     private final ScreenComponentButton<?> button;
 
     public ScreenSeismicScanner(ContainerSeismicScanner container, Inventory inv, Component titleIn) {
-	super(container, inv, titleIn);
+	super(container, inv, titleIn, 176, 226);
 
 	inventoryLabelY += 60;
-	imageHeight += 60;
 
 	addComponent(button = (ScreenComponentButton<?>) new ScreenComponentButton<>(
 		ScreenComponentGuiTab.GuiInfoTabTextures.REGULAR, -AbstractScreenComponentInfo.SIZE + 1,
@@ -108,18 +107,18 @@ public class ScreenSeismicScanner extends GenericScreen<ContainerSeismicScanner>
 	    Location blockLoc = ownerItem.getOrDefault(VoltaicDataComponentTypes.LOCATION_2, new Location(0, 0, 0));
 
 	    if (blockLoc.equals(playerLoc)) {
-		graphics.drawString(font, ElectroTextUtils.gui("seismicscanner.xcoordna"), 30, 90,
+		graphics.text(font, ElectroTextUtils.gui("seismicscanner.xcoordna"), 30, 90,
 			Color.TEXT_GRAY.color(), false);
-		graphics.drawString(font, ElectroTextUtils.gui("seismicscanner.ycoordna"), 30, 100,
+		graphics.text(font, ElectroTextUtils.gui("seismicscanner.ycoordna"), 30, 100,
 			Color.TEXT_GRAY.color(), false);
-		graphics.drawString(font, ElectroTextUtils.gui("seismicscanner.zcoordna"), 30, 110,
+		graphics.text(font, ElectroTextUtils.gui("seismicscanner.zcoordna"), 30, 110,
 			Color.TEXT_GRAY.color(), false);
 	    } else {
-		graphics.drawString(font, ElectroTextUtils.gui("seismicscanner.xcoord", blockLoc.intX()), 30, 90,
+		graphics.text(font, ElectroTextUtils.gui("seismicscanner.xcoord", blockLoc.intX()), 30, 90,
 			Color.TEXT_GRAY.color(), false);
-		graphics.drawString(font, ElectroTextUtils.gui("seismicscanner.ycoord", blockLoc.intY()), 30, 100,
+		graphics.text(font, ElectroTextUtils.gui("seismicscanner.ycoord", blockLoc.intY()), 30, 100,
 			Color.TEXT_GRAY.color(), false);
-		graphics.drawString(font, ElectroTextUtils.gui("seismicscanner.zcoord", blockLoc.intZ()), 30, 110,
+		graphics.text(font, ElectroTextUtils.gui("seismicscanner.zcoord", blockLoc.intZ()), 30, 110,
 			Color.TEXT_GRAY.color(), false);
 	    }
 	})));
@@ -184,8 +183,8 @@ public class ScreenSeismicScanner extends GenericScreen<ContainerSeismicScanner>
     }
 
     @Override
-    public void renderBackground(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-	super.renderBackground(graphics, mouseX, mouseY, partialTick);
+    protected void renderScreenBackground(GuiGraphicsExtractor graphics) {
+	super.renderScreenBackground(graphics);
 	if (!button.isPressed)
 	    return;
 	int x = (int) getGuiWidth() + 21;

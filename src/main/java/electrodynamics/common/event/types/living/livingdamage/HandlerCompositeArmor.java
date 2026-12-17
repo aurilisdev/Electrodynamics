@@ -8,6 +8,7 @@ import electrodynamics.registers.ElectrodynamicsItems;
 import electrodynamics.registers.ElectrodynamicsSounds;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.damagesource.DamageTypes;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import voltaic.common.event.type.AbstractLivingDamageHandler;
@@ -17,14 +18,17 @@ public class HandlerCompositeArmor extends AbstractLivingDamageHandler {
 
     private static final float LETHAL_DAMAGE_AMOUNT = 18.0f;
 
-    private static final ItemStack[] COMPOSITE_ARMOR = { new ItemStack(ElectrodynamicsItems.ITEM_COMPOSITEHELMET.get()),
-	    new ItemStack(ElectrodynamicsItems.ITEM_COMPOSITECHESTPLATE.get()),
-	    new ItemStack(ElectrodynamicsItems.ITEM_COMPOSITELEGGINGS.get()),
-	    new ItemStack(ElectrodynamicsItems.ITEM_COMPOSITEBOOTS.get()) };
-    private static final ItemStack[] COMBAT_ARMOR = { new ItemStack(ElectrodynamicsItems.ITEM_COMBATHELMET.get()),
-	    new ItemStack(ElectrodynamicsItems.ITEM_COMBATCHESTPLATE.get()),
-	    new ItemStack(ElectrodynamicsItems.ITEM_COMBATLEGGINGS.get()),
-	    new ItemStack(ElectrodynamicsItems.ITEM_COMBATBOOTS.get()) };
+    // MC 26.1: the ItemStack(Item) constructor reads holder-bound default data
+    // components, which are not bound until the first server resource reload -
+    // after FMLCommonSetupEvent. These constants only ever feed getItem()
+    // identity comparisons, so hold the Items instead of building stacks at
+    // class-init time.
+    private static final Item[] COMPOSITE_ARMOR = { ElectrodynamicsItems.ITEM_COMPOSITEHELMET.get(),
+	    ElectrodynamicsItems.ITEM_COMPOSITECHESTPLATE.get(), ElectrodynamicsItems.ITEM_COMPOSITELEGGINGS.get(),
+	    ElectrodynamicsItems.ITEM_COMPOSITEBOOTS.get() };
+    private static final Item[] COMBAT_ARMOR = { ElectrodynamicsItems.ITEM_COMBATHELMET.get(),
+	    ElectrodynamicsItems.ITEM_COMBATCHESTPLATE.get(), ElectrodynamicsItems.ITEM_COMBATLEGGINGS.get(),
+	    ElectrodynamicsItems.ITEM_COMBATBOOTS.get() };
 
     @Override
     public void handle(LivingDamageEvent.Pre event) {
@@ -47,10 +51,10 @@ public class HandlerCompositeArmor extends AbstractLivingDamageHandler {
 
     }
 
-    private static boolean compareArmor(List<ItemStack> set1, ItemStack[] set2) {
+    private static boolean compareArmor(List<ItemStack> set1, Item[] set2) {
 	if (set1.size() >= 3)
-	    return set1.get(0).getItem() == set2[3].getItem() && set1.get(1).getItem() == set2[2].getItem()
-		    && set1.get(2).getItem() == set2[1].getItem() && set1.get(3).getItem() == set2[0].getItem();
+	    return set1.get(0).getItem() == set2[3] && set1.get(1).getItem() == set2[2]
+		    && set1.get(2).getItem() == set2[1] && set1.get(3).getItem() == set2[0];
 	return false;
     }
 

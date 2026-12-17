@@ -6,7 +6,6 @@
   "group": "electrodynamics",
   "ingredient": "#c:dusts/lithium",
   "result": {
-    "count": 1,
     "id": "electrodynamics:ingotlithium"
   }
 }

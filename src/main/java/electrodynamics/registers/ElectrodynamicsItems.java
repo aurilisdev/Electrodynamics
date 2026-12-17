@@ -434,9 +434,8 @@ public class ElectrodynamicsItems {
 
 	    ITEMS.getEntries().forEach(reg -> {
 
-		CreativeTabSupplier supplier = (CreativeTabSupplier) reg.get();
-
-		if (supplier.hasCreativeTab() && supplier.isAllowedInCreativeTab(event.getTab())) {
+		if (reg.get() instanceof CreativeTabSupplier supplier && supplier.hasCreativeTab()
+			&& supplier.isAllowedInCreativeTab(event.getTab())) {
 		    List<ItemStack> toAdd = new ArrayList<>();
 		    supplier.addCreativeModeItems(event.getTab(), toAdd);
 		    event.acceptAll(toAdd);
