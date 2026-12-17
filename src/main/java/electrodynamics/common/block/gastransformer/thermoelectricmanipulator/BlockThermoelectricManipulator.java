@@ -1,6 +1,6 @@
 package electrodynamics.common.block.gastransformer.thermoelectricmanipulator;
 
-import javax.annotation.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import electrodynamics.common.block.states.ElectrodynamicsBlockStates;
 import electrodynamics.common.tile.pipelines.gas.gastransformer.thermoelectricmanipulator.TileBasicThermoelectricManipulator;

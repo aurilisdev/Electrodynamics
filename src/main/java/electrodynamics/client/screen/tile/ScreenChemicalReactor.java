@@ -19,8 +19,7 @@ import voltaic.prefab.tile.components.type.ComponentProcessor;
 public class ScreenChemicalReactor extends GenericMaterialScreen<ContainerChemicalReactor> {
 
     public ScreenChemicalReactor(ContainerChemicalReactor container, Inventory inv, Component titleIn) {
-	super(container, inv, titleIn);
-	imageHeight += 35;
+	super(container, inv, titleIn, 176, 201);
 	inventoryLabelY += 35;
 	addComponent(new ScreenComponentProgress(ScreenComponentProgress.ProgressBars.PROGRESS_ARROW_RIGHT,
 		() -> container.getSafeHost()

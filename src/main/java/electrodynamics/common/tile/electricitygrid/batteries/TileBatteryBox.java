@@ -1,6 +1,6 @@
 package electrodynamics.common.tile.electricitygrid.batteries;
 
-import javax.annotation.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import electrodynamics.common.block.subtype.SubtypeMachine;
 import electrodynamics.common.inventory.container.tile.ContainerBatteryBox;

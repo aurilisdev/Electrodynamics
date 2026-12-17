@@ -6,7 +6,6 @@
   "group": "electrodynamics",
   "ingredient": "#c:dusts/gold",
   "result": {
-    "count": 1,
     "id": "minecraft:gold_ingot"
   }
 }

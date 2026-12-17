@@ -3,7 +3,7 @@ package electrodynamics.common.tile.electricitygrid;
 import java.util.ArrayList;
 import java.util.Set;
 
-import javax.annotation.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import electrodynamics.common.network.type.ElectricNetwork;
 import net.minecraft.core.BlockPos;

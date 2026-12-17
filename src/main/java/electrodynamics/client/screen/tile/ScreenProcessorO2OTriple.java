@@ -17,14 +17,13 @@ import voltaic.prefab.tile.components.type.ComponentProcessor;
 public abstract class ScreenProcessorO2OTriple<C extends ContainerProcessorO2OTriple> extends GenericScreen<C> {
 
     protected ScreenProcessorO2OTriple(C container, Inventory playerInventory, Component title) {
-	super(container, playerInventory, title);
+	super(container, playerInventory, title, 176, 186);
 	addComponent(new ScreenComponentProgress(ScreenComponentProgress.ProgressBars.PROGRESS_ARROW_RIGHT,
 		() -> getProgress(container, 0), 84 - ContainerProcessorO2O.START_X_OFFSET, 24));
 	addComponent(new ScreenComponentProgress(ScreenComponentProgress.ProgressBars.PROGRESS_ARROW_RIGHT,
 		() -> getProgress(container, 1), 84 - ContainerProcessorO2O.START_X_OFFSET, 44));
 	addComponent(new ScreenComponentProgress(ScreenComponentProgress.ProgressBars.PROGRESS_ARROW_RIGHT,
 		() -> getProgress(container, 2), 84 - ContainerProcessorO2O.START_X_OFFSET, 66));
-	imageHeight += 20;
 	inventoryLabelY += 20;
 	addComponent(new ScreenComponentElectricInfo(-AbstractScreenComponentInfo.SIZE + 1, 2));
 	new WrapperInventoryIO(this, -AbstractScreenComponentInfo.SIZE + 1, AbstractScreenComponentInfo.SIZE + 2, 75,

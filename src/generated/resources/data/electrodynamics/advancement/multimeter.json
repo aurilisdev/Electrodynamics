@@ -17,7 +17,6 @@
       "translate": "advancement.electrodynamics.multimeter.desc"
     },
     "icon": {
-      "count": 1,
       "id": "electrodynamics:multimeter"
     },
     "title": {

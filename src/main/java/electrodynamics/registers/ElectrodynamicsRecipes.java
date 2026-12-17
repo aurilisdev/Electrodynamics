@@ -84,54 +84,54 @@ public class ElectrodynamicsRecipes {
     // Item2Item
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<WireMillRecipe>> WIRE_MILL_SERIALIZER = RECIPE_SERIALIZER
 	    .register(WireMillRecipe.RECIPE_GROUP,
-		    () -> new Item2ItemRecipeSerializer<WireMillRecipe>(WireMillRecipe::new));
+		    () -> new Item2ItemRecipeSerializer<WireMillRecipe>(WireMillRecipe::new).toSerializer());
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<MineralGrinderRecipe>> MINERAL_GRINDER_SERIALIZER = RECIPE_SERIALIZER
 	    .register(MineralGrinderRecipe.RECIPE_GROUP,
-		    () -> new Item2ItemRecipeSerializer<MineralGrinderRecipe>(MineralGrinderRecipe::new));
+		    () -> new Item2ItemRecipeSerializer<MineralGrinderRecipe>(MineralGrinderRecipe::new).toSerializer());
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<MineralCrusherRecipe>> MINERAL_CRUSHER_SERIALIZER = RECIPE_SERIALIZER
 	    .register(MineralCrusherRecipe.RECIPE_GROUP,
-		    () -> new Item2ItemRecipeSerializer<MineralCrusherRecipe>(MineralCrusherRecipe::new));
+		    () -> new Item2ItemRecipeSerializer<MineralCrusherRecipe>(MineralCrusherRecipe::new).toSerializer());
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<LatheRecipe>> LATHE_SERIALIZER = RECIPE_SERIALIZER
-	    .register(LatheRecipe.RECIPE_GROUP, () -> new Item2ItemRecipeSerializer<LatheRecipe>(LatheRecipe::new));
+	    .register(LatheRecipe.RECIPE_GROUP, () -> new Item2ItemRecipeSerializer<LatheRecipe>(LatheRecipe::new).toSerializer());
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<OxidationFurnaceRecipe>> OXIDATION_FURNACE_SERIALIZER = RECIPE_SERIALIZER
 	    .register(OxidationFurnaceRecipe.RECIPE_GROUP,
-		    () -> new Item2ItemRecipeSerializer<OxidationFurnaceRecipe>(OxidationFurnaceRecipe::new));
+		    () -> new Item2ItemRecipeSerializer<OxidationFurnaceRecipe>(OxidationFurnaceRecipe::new).toSerializer());
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<EnergizedAlloyerRecipe>> ENERGIZED_ALLOYER_SERIALIZER = RECIPE_SERIALIZER
 	    .register(EnergizedAlloyerRecipe.RECIPE_GROUP,
-		    () -> new Item2ItemRecipeSerializer<EnergizedAlloyerRecipe>(EnergizedAlloyerRecipe::new));
+		    () -> new Item2ItemRecipeSerializer<EnergizedAlloyerRecipe>(EnergizedAlloyerRecipe::new).toSerializer());
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<ReinforcedAlloyerRecipe>> REINFORCED_ALLOYER_SERIALIZER = RECIPE_SERIALIZER
 	    .register(ReinforcedAlloyerRecipe.RECIPE_GROUP,
-		    () -> new Item2ItemRecipeSerializer<ReinforcedAlloyerRecipe>(ReinforcedAlloyerRecipe::new));
+		    () -> new Item2ItemRecipeSerializer<ReinforcedAlloyerRecipe>(ReinforcedAlloyerRecipe::new).toSerializer());
 
     // FluidItem2Fluid
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<ChemicalMixerRecipe>> CHEMICAL_MIXER_SERIALIZER = RECIPE_SERIALIZER
 	    .register(ChemicalMixerRecipe.RECIPE_GROUP,
-		    () -> new FluidItem2FluidRecipeSerializer<ChemicalMixerRecipe>(ChemicalMixerRecipe::new));
+		    () -> new FluidItem2FluidRecipeSerializer<ChemicalMixerRecipe>(ChemicalMixerRecipe::new).toSerializer());
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<FermentationPlantRecipe>> FERMENTATION_PLANT_SERIALIZER = RECIPE_SERIALIZER
 	    .register(FermentationPlantRecipe.RECIPE_GROUP,
-		    () -> new FluidItem2FluidRecipeSerializer<FermentationPlantRecipe>(FermentationPlantRecipe::new));
+		    () -> new FluidItem2FluidRecipeSerializer<FermentationPlantRecipe>(FermentationPlantRecipe::new).toSerializer());
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<MineralWasherRecipe>> MINERAL_WASHER_SERIALIZER = RECIPE_SERIALIZER
 	    .register(MineralWasherRecipe.RECIPE_GROUP,
-		    () -> new FluidItem2FluidRecipeSerializer<MineralWasherRecipe>(MineralWasherRecipe::new));
+		    () -> new FluidItem2FluidRecipeSerializer<MineralWasherRecipe>(MineralWasherRecipe::new).toSerializer());
 
     // Fluid2Item
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<ChemicalCrystalizerRecipe>> CHEMICAL_CRYSTALIZER_SERIALIZER = RECIPE_SERIALIZER
 	    .register(ChemicalCrystalizerRecipe.RECIPE_GROUP,
-		    () -> new Fluid2ItemRecipeSerializer<ChemicalCrystalizerRecipe>(ChemicalCrystalizerRecipe::new));
+		    () -> new Fluid2ItemRecipeSerializer<ChemicalCrystalizerRecipe>(ChemicalCrystalizerRecipe::new).toSerializer());
 
     // Fluid2Gas
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<ElectrolyticSeparatorRecipe>> ELECTROLYTIC_SEPARATOR_SERIALIZER = RECIPE_SERIALIZER
 	    .register(ElectrolyticSeparatorRecipe.RECIPE_GROUP,
-		    () -> new Fluid2GasRecipeSerializer<ElectrolyticSeparatorRecipe>(ElectrolyticSeparatorRecipe::new));
+		    () -> new Fluid2GasRecipeSerializer<ElectrolyticSeparatorRecipe>(ElectrolyticSeparatorRecipe::new).toSerializer());
 
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<ChemicalReactorRecipe>> CHEMICAL_REACTOR_SERIALIZER = RECIPE_SERIALIZER
-	    .register(ChemicalReactorRecipe.RECIPE_GROUP, ChemicalReactorRecipeSerializer::new);
+	    .register(ChemicalReactorRecipe.RECIPE_GROUP, () -> new ChemicalReactorRecipeSerializer().toSerializer());
 
     // Fluid2Fluid
 
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<ElectrolosisChamberRecipe>> ELECTROLOSIS_CHAMBER_SERIALIZER = RECIPE_SERIALIZER
 	    .register(ElectrolosisChamberRecipe.RECIPE_GROUP,
-		    () -> new Fluid2FluidRecipeSerializer<ElectrolosisChamberRecipe>(ElectrolosisChamberRecipe::new));
+		    () -> new Fluid2FluidRecipeSerializer<ElectrolosisChamberRecipe>(ElectrolosisChamberRecipe::new).toSerializer());
 
     /* Functional Methods */
 

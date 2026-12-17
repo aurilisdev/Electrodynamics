@@ -2,7 +2,7 @@ package electrodynamics.common.tile.machines.arcfurnace;
 
 import java.util.List;
 
-import javax.annotation.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import electrodynamics.common.block.subtype.SubtypeMachine;
 import electrodynamics.common.inventory.container.tile.ContainerElectricArcFurnace;
@@ -40,7 +40,7 @@ import voltaic.registers.VoltaicDataComponentTypes;
 
 public class TileElectricArcFurnace extends GenericTile implements ITickableSound {
 
-    protected @Nullable BlastingRecipe[] cachedRecipe = null;
+    protected BlastingRecipe @Nullable [] cachedRecipe = null;
 
     private @Nullable List<RecipeHolder<BlastingRecipe>> cachedRecipes = null;
 
@@ -136,8 +136,7 @@ public class TileElectricArcFurnace extends GenericTile implements ITickableSoun
 	    return false;
 
 	ItemStack output = inv.getOutputContents().get(procNumber);
-	ItemStack result = pCachedRecipe[procNumber].assemble(new SingleRecipeInput(ItemStack.EMPTY),
-		level.registryAccess());
+	ItemStack result = pCachedRecipe[procNumber].assemble(new SingleRecipeInput(ItemStack.EMPTY));
 	return (output.isEmpty() || output.getItem() == result.getItem())
 		&& output.getCount() + result.getCount() <= output.getMaxStackSize();
 
@@ -151,8 +150,7 @@ public class TileElectricArcFurnace extends GenericTile implements ITickableSoun
 	if (pCachedRecipe == null)
 	    return;
 
-	ItemStack result = pCachedRecipe[procNumber].assemble(new SingleRecipeInput(ItemStack.EMPTY),
-		level.registryAccess());
+	ItemStack result = pCachedRecipe[procNumber].assemble(new SingleRecipeInput(ItemStack.EMPTY));
 	int index = inv.getOutputSlots().get(procNumber);
 	if (!output.isEmpty()) {
 	    output.setCount(output.getCount() + result.getCount());
@@ -183,7 +181,7 @@ public class TileElectricArcFurnace extends GenericTile implements ITickableSoun
 	    threshhold = 0.9;
 	}
 
-	if (level.random.nextDouble() < threshhold) {
+	if (level.getRandom().nextDouble() < threshhold) {
 
 	    Direction direction = getFacing();
 

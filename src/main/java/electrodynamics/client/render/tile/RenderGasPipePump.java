@@ -5,8 +5,8 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 
 import electrodynamics.common.tile.pipelines.gas.TileGasPipePump;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.Sheets;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider.Context;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;
@@ -69,7 +69,7 @@ public class RenderGasPipePump extends AbstractTileRenderer<TileGasPipePump> {
 	float v0 = whiteTexture.getV0();
 	float v1 = whiteTexture.getV1();
 
-	VertexConsumer builder = bufferSource.getBuffer(Sheets.solidBlockSheet());
+	VertexConsumer builder = bufferSource.getBuffer(RenderTypes.solidMovingBlock());
 
 	RenderingUtils.renderFilledBox(poseStack, builder, box1, 67.0F / 256.0F, 67.0F / 256.0F, 67.0F / 256.0F, 1, u0,
 		v0, u1, v1, packedLight, packedOverlay, RenderingUtils.ALL_FACES);

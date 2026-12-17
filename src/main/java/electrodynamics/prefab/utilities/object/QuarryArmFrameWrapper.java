@@ -1,6 +1,6 @@
 package electrodynamics.prefab.utilities.object;
 
-import javax.annotation.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import voltaic.prefab.utilities.object.Location;
 

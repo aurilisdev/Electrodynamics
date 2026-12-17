@@ -1,5 +1,5 @@
-@NothingNullByDefault
+@NullMarked
 
 package electrodynamics.common.item;
 
-import voltaic.api.annotation.NothingNullByDefault;
+import org.jspecify.annotations.NullMarked;

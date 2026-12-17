@@ -3,7 +3,6 @@ package electrodynamics.client.screen.tile;
 import electrodynamics.common.inventory.container.tile.ContainerThermoelectricManipulator;
 import electrodynamics.common.settings.ElectrodynamicsConfig;
 import electrodynamics.prefab.utilities.ElectroTextUtils;
-import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import voltaic.api.electricity.formatting.DisplayUnits;
@@ -33,8 +32,7 @@ public class ScreenThermoelectricManipulator extends GenericScreen<ContainerTher
 
     public ScreenThermoelectricManipulator(ContainerThermoelectricManipulator container, Inventory inv,
 	    Component titleIn) {
-	super(container, inv, titleIn);
-	imageHeight += 30;
+	super(container, inv, titleIn, 176, 196);
 	inventoryLabelY += 30;
 	addComponent(new ScreenComponentFluidGauge(() -> container
 		.getSafeHost().map(tile -> tile
@@ -86,8 +84,8 @@ public class ScreenThermoelectricManipulator extends GenericScreen<ContainerTher
     }
 
     @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
-	super.render(graphics, mouseX, mouseY, partialTicks);
+    protected void containerTick() {
+	super.containerTick();
 	if (needsUpdate) {
 	    needsUpdate = false;
 	    menu.getSafeHost().ifPresent(

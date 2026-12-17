@@ -7,13 +7,15 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.valueproviders.ConstantInt;
 import net.minecraft.util.valueproviders.IntProvider;
+import net.minecraft.util.valueproviders.IntProviders;
 import net.minecraft.world.level.levelgen.placement.PlacementModifierType;
 import net.minecraft.world.level.levelgen.placement.RepeatingPlacement;
 
 public class ConfigScaledCount extends RepeatingPlacement {
     // Keep the JSON field name "count" so your generated JSON stays tiny and
-    // familiar
-    public static final MapCodec<ConfigScaledCount> CODEC = IntProvider.codec(0, 256).fieldOf("count")
+    // familiar. MC 26.1 moved the bounded int-provider factory from IntProvider to
+    // IntProviders; the returned Codec feeds fieldOf exactly like the old one.
+    public static final MapCodec<ConfigScaledCount> CODEC = IntProviders.codec(0, 256).fieldOf("count")
 	    .xmap(ConfigScaledCount::new, m -> m.base);
 
     private final IntProvider base;

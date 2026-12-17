@@ -1,6 +1,6 @@
 package electrodynamics.common.block.chemicalreactor;
 
-import javax.annotation.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import electrodynamics.common.tile.machines.chemicalreactor.TileChemicalReactor;
 import electrodynamics.registers.ElectrodynamicsBlocks;

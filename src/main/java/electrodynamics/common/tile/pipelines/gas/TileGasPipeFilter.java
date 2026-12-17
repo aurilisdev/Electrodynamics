@@ -3,7 +3,7 @@ package electrodynamics.common.tile.pipelines.gas;
 import java.util.ArrayList;
 import java.util.List;
 
-import javax.annotation.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import electrodynamics.common.inventory.container.tile.ContainerGasPipeFilter;
 import electrodynamics.registers.ElectrodynamicsTiles;

@@ -3,6 +3,9 @@ package electrodynamics.client;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.joml.Matrix4f;
+import org.joml.Quaternionf;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 
 import electrodynamics.Electrodynamics;
@@ -28,8 +31,6 @@ import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.InputEvent.Key;
 import net.neoforged.neoforge.client.event.RenderGuiEvent;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
-import org.joml.Matrix4f;
-import org.joml.Quaternionf;
 import voltaic.client.event.AbstractKeyPressHandler;
 import voltaic.client.event.AbstractLevelStageHandler;
 import voltaic.client.event.AbstractPostGuiOverlayHandler;
@@ -64,22 +65,20 @@ public class ElectrodynamicsClientEvents {
     }
 
     // 1.21.8: RenderLevelStageEvent became abstract and lost getStage(); each
-    // render stage is now its
-    // own event subclass (AfterTranslucentBlocks, AfterTripwireBlocks, ...). Stage
-    // gating therefore moved
+    // render stage is now its own event subclass. Stage gating therefore moved
     // from shouldRender(Stage) into per-subclass subscription: each handler is
-    // invoked only at the stage
-    // it previously targeted. HandlerQuarryArm rendered at
-    // AFTER_TRANSLUCENT_BLOCKS; HandlerMarkerLines
-    // and HandlerSeismicScanner both rendered at AFTER_TRIPWIRE_BLOCKS. See
-    // PORTING_NOTES_1.21.8.md.
+    // invoked only at the stage it previously targeted. HandlerQuarryArm rendered at
+    // AFTER_TRANSLUCENT_BLOCKS; HandlerMarkerLines and HandlerSeismicScanner both
+    // rendered at AFTER_TRIPWIRE_BLOCKS. See PORTING_NOTES_1.21.8.md.
+    // MC 26.1: the tripwire stage was dropped; AfterTranslucentParticles is the next
+    // stage after translucent blocks, keeping the original handler order.
     @SubscribeEvent
     public static void handleRenderAfterTranslucentBlocks(RenderLevelStageEvent.AfterTranslucentBlocks event) {
 	renderLevelStage(event, HandlerQuarryArm.INSTANCE);
     }
 
     @SubscribeEvent
-    public static void handleRenderAfterTripwireBlocks(RenderLevelStageEvent.AfterTripwireBlocks event) {
+    public static void handleRenderAfterTripwireBlocks(RenderLevelStageEvent.AfterTranslucentParticles event) {
 	renderLevelStage(event, HandlerMarkerLines.INSTANCE, HandlerSeismicScanner.INSTANCE);
     }
 
@@ -87,37 +86,30 @@ public class ElectrodynamicsClientEvents {
 	// MC 1.21.11 removed the camera, culling frustum, render tick and delta tracker
 	// from RenderLevelStageEvent, and the event pose stack may be null for some
 	// stages. The camera now comes from the game renderer; the culling frustum is
-	// rebuilt with the same view-rotation and projection matrices vanilla uses in
-	// GameRenderer#renderLevel, widened to the options FOV * 1.5 (the maximum fov
-	// modifier clamp, also covering the fixed 90 FO of panoramic mode) so it can
-	// never be narrower than the render frustum and cull on-screen geometry. The
-	// render tick passes the world game time and the delta tracker the frame
-	// tracker; no current handler reads either parameter.
+	// rebuilt with the same view-rotation matrix vanilla uses in
+	// GameRenderer#renderLevel. MC 26.1: GameRenderer#getProjectionMatrix is gone,
+	// but the render state carries the frame's actual projection matrix, which is
+	// exactly what the frustum needs (no options-FOV widening required). The render
+	// tick passes the world game time and the delta tracker the frame tracker; no
+	// current handler reads either parameter.
 	PoseStack poseStack = event.getPoseStack();
 	if (poseStack == null)
 		return;
 	Minecraft minecraft = Minecraft.getInstance();
 	Camera camera = minecraft.gameRenderer.getMainCamera();
 	Frustum frustum = new Frustum(new Matrix4f().rotation(camera.rotation().conjugate(new Quaternionf())),
-			minecraft.gameRenderer
-					.getProjectionMatrix(Math.max(minecraft.options.fov().get().floatValue() * 1.5F, 90.0F)));
+			new Matrix4f(event.getLevelRenderState().cameraRenderState.projectionMatrix));
 	Vec3 cameraPosition = camera.position();
 	frustum.prepare(cameraPosition.x, cameraPosition.y, cameraPosition.z);
 	for (AbstractLevelStageHandler handler : handlers) {
 	    if (handler.shouldRender()) {
-		// TODO(1.21.8-open-question): RenderLevelStageEvent.getProjectionMatrix() was
-		// removed in
-		// 1.21.8; only getModelViewMatrix() remains on the event. These level-stage
-		// handlers draw
-		// through the event PoseStack and do not consume this matrix directly, so the
-		// substitution is
-		// expected to preserve behaviour, but visual parity is unverified (a fresh
-		// world has no quarry
-		// arm or seismic scanner to exercise it). See PORTING_NOTES_1.21.8.md
-		// §Electrodynamics.
+		// Handlers draw through the event PoseStack; visual parity of the level-stage
+		// overlays remains unverified in-game (see PORTING_NOTES_26.1.md handover).
+		// MC 26.1: getModelViewMatrix() returns the immutable Matrix4fc; the handler
+		// contract takes a mutable Matrix4f, so copy the snapshot.
 		handler.render(camera, frustum, event.getLevelRenderer(), poseStack,
-			event.getModelViewMatrix(), minecraft, (int) event.getLevelRenderState().gameTime,
-			minecraft.getDeltaTracker());
+			new Matrix4f(event.getModelViewMatrix()), minecraft,
+			(int) event.getLevelRenderState().gameTime, minecraft.getDeltaTracker());
 	    }
 	}
     }

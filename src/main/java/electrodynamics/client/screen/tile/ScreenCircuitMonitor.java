@@ -1,11 +1,10 @@
 package electrodynamics.client.screen.tile;
 
-import javax.annotation.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import electrodynamics.common.inventory.container.tile.ContainerCircuitMonitor;
 import electrodynamics.prefab.utilities.ElectroTextUtils;
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.entity.player.Inventory;
@@ -25,8 +24,7 @@ public class ScreenCircuitMonitor extends GenericScreen<ContainerCircuitMonitor>
     private boolean needsUpdate = true;
 
     public ScreenCircuitMonitor(ContainerCircuitMonitor container, Inventory inv, Component title) {
-	super(container, inv, title);
-	imageHeight += 40;
+	super(container, inv, title, 176, 206);
 	addComponent(new ScreenComponentMultiLabel(0, 0, graphics -> menu.getSafeHost().ifPresent(monitor -> {
 	    DisplayUnit units = getUnit(monitor.networkProperty.getValue());
 	    Component combined = getPropertyLabel(monitor.networkProperty.getValue()).append(" ")
@@ -34,9 +32,9 @@ public class ScreenCircuitMonitor extends GenericScreen<ContainerCircuitMonitor>
 		    .append(ChatFormatter.getChatDisplayShort(monitor.value.getValue(), units))
 		    .withStyle(ChatFormatting.BOLD);
 	    int offset = (int) ((150 - font.width(combined)) / 2.0);
-	    graphics.drawString(font, combined, 13 + offset, 22, 0xFF000000, false);
+	    graphics.text(font, combined, 13 + offset, 22, 0xFF000000, false);
 	    Component symbol = units.getSymbol();
-	    graphics.drawString(font, symbol, 163 - font.width(symbol), 175, Color.TEXT_GRAY.color(), false);
+	    graphics.text(font, symbol, 163 - font.width(symbol), 175, Color.TEXT_GRAY.color(), false);
 	})));
 	addComponent(new ScreenComponentSimpleLabel(13, 38, 10, Color.TEXT_GRAY, ElectroTextUtils.gui("property")));
 	addComponent(new ScreenComponentSimpleLabel(13, 118, 10, Color.TEXT_GRAY, ElectroTextUtils.gui("operator")));
@@ -61,8 +59,8 @@ public class ScreenCircuitMonitor extends GenericScreen<ContainerCircuitMonitor>
     }
 
     @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
-	super.render(graphics, mouseX, mouseY, partialTicks);
+    protected void containerTick() {
+	super.containerTick();
 	if (needsUpdate) {
 	    needsUpdate = false;
 	    menu.getSafeHost().ifPresent(monitor -> value.setValue(String.valueOf(monitor.value.getValue())));

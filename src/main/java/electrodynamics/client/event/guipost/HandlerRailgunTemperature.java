@@ -5,7 +5,7 @@ import electrodynamics.prefab.utilities.ElectroTextUtils;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
@@ -41,7 +41,7 @@ public class HandlerRailgunTemperature extends AbstractPostGuiOverlayHandler {
 	    unused -> ElectroTextUtils.tooltip("railgunoverheat").withStyle(ChatFormatting.RED, ChatFormatting.BOLD));
 
     @Override
-    public void renderToScreen(GuiGraphics graphics, DeltaTracker tracker, Minecraft minecraft) {
+    public void renderToScreen(GuiGraphicsExtractor graphics, DeltaTracker tracker, Minecraft minecraft) {
 	Player player = minecraft.player;
 	if (player == null || minecraft.level == null)
 	    return;
@@ -55,28 +55,28 @@ public class HandlerRailgunTemperature extends AbstractPostGuiOverlayHandler {
 	    renderHeatToolTip(graphics, minecraft, off, railgun);
     }
 
-    private static void renderHeatToolTip(GuiGraphics graphics, Minecraft minecraft, ItemStack item,
+    private static void renderHeatToolTip(GuiGraphicsExtractor graphics, Minecraft minecraft, ItemStack item,
 	    ItemRailgun railgun) {
 	double temperature = IItemTemperate.getTemperature(item);
 	Component currentTemperature = CURR_TEMP.get(temperature);
 	if (currentTemperature != null)
-	    graphics.drawString(minecraft.font, currentTemperature, X, Y0, 0xFF000000);
+	    graphics.text(minecraft.font, currentTemperature, X, Y0, 0xFF000000);
 	Component maximumTemperature = MAX_TEMP.get(railgun.getMaxTemp());
 	if (maximumTemperature != null)
-	    graphics.drawString(minecraft.font, maximumTemperature, X, Y0 + LINE, 0xFF000000);
+	    graphics.text(minecraft.font, maximumTemperature, X, Y0 + LINE, 0xFF000000);
 	int lineIndex = 2;
 	// MC 1.21.9+: item capabilities resolve through ItemAccess, which rejects empty stacks
 	var fluidHandler = item.isEmpty() ? null : ItemAccess.forStack(item).getCapability(Capabilities.Fluid.ITEM);
 	if (fluidHandler != null) {
 	    Component fluid = FLUID.get((int) fluidHandler.getAmountAsLong(0));
 	    if (fluid != null)
-		graphics.drawString(minecraft.font, fluid, X, Y0 + LINE * lineIndex, 0xFF000000);
+		graphics.text(minecraft.font, fluid, X, Y0 + LINE * lineIndex, 0xFF000000);
 	    lineIndex++;
 	}
 	if (temperature >= railgun.getOverheatTemp()) {
 	    Component warning = OVERHEAT.get(Boolean.TRUE);
 	    if (warning != null)
-		graphics.drawString(minecraft.font, warning, X, Y0 + LINE * lineIndex, 0xFF000000);
+		graphics.text(minecraft.font, warning, X, Y0 + LINE * lineIndex, 0xFF000000);
 	}
     }
 }

@@ -3,7 +3,7 @@ package electrodynamics.common.item.gear.tools.electric;
 import java.util.List;
 import java.util.function.Consumer;
 
-import javax.annotation.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import electrodynamics.common.item.gear.tools.electric.utils.ElectricItemTier;
 import electrodynamics.prefab.utilities.ElectroTextUtils;
@@ -21,6 +21,7 @@ import net.minecraft.world.inventory.ClickAction;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemInstance;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.TooltipDisplay;
@@ -166,8 +167,11 @@ public class ItemElectricChainsaw extends Item implements IItemElectric, Creativ
     }
 
     @Override
-    public boolean canPerformAction(ItemStack stack, ItemAbility ability) {
-	return getJoulesStored(stack) >= properties.extract.getJoules()
+    public boolean canPerformAction(ItemInstance stack, ItemAbility ability) {
+	// MC 26.1: IItemExtension#canPerformAction now receives an ItemInstance; the
+	// energy check reads components off the concrete stack, which in practice is
+	// always the case (ItemStack implements ItemInstance).
+	return stack instanceof ItemStack itemStack && getJoulesStored(itemStack) >= properties.extract.getJoules()
 		&& (ItemAbilities.DEFAULT_AXE_ACTIONS.contains(ability)
 			|| ItemAbilities.DEFAULT_SHEARS_ACTIONS.contains(ability));
     }

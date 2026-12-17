@@ -4,9 +4,9 @@ import java.util.EnumMap;
 
 import electrodynamics.Electrodynamics;
 import electrodynamics.registers.ElectrodynamicsArmorMaterials;
-import net.minecraft.util.Util;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.Identifier;
+import net.minecraft.util.Util;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.equipment.ArmorType;
 import voltaic.common.item.gear.ItemVoltaicArmor;

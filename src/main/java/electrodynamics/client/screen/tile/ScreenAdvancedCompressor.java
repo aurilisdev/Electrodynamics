@@ -19,9 +19,8 @@ import voltaic.prefab.tile.components.type.ComponentGasHandlerMulti;
 public class ScreenAdvancedCompressor extends GenericMaterialScreen<ContainerAdvancedCompressor> {
 
     public ScreenAdvancedCompressor(ContainerAdvancedCompressor container, Inventory inv, Component titleIn) {
-	super(container, inv, titleIn);
+	super(container, inv, titleIn, 176, 213);
 	inventoryLabelY += 47;
-	imageHeight += 47;
 	addComponent(new ScreenComponentGeneric(ScreenComponentProgress.ProgressTextures.COMPRESS_ARROW_OFF, 65, 40)
 		.onTooltip((graphics, component, xAxis, yAxis) -> graphics.setTooltipForNextFrame(getFontRenderer(),
 			Component.literal("x" + container.getSafeHost()

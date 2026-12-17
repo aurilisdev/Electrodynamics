@@ -17,7 +17,6 @@
       "translate": "advancement.electrodynamics.electricfurnace.desc"
     },
     "icon": {
-      "count": 1,
       "id": "electrodynamics:electricfurnace"
     },
     "title": {

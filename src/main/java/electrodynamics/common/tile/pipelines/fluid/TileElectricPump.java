@@ -64,14 +64,14 @@ public class TileElectricPump extends GenericTile implements ITickableSound {
     protected void tickClient(Level level, ComponentTickable tickable) {
 	if (!shouldPlaySound())
 	    return;
-	if (level.random.nextDouble() < 0.15) {
-	    level.addParticle(ParticleTypes.SMOKE, worldPosition.getX() + level.random.nextDouble(),
-		    worldPosition.getY() + level.random.nextDouble() * 0.2 + 0.8,
-		    worldPosition.getZ() + level.random.nextDouble(), 0.0D, 0.0D, 0.0D);
+	if (level.getRandom().nextDouble() < 0.15) {
+	    level.addParticle(ParticleTypes.SMOKE, worldPosition.getX() + level.getRandom().nextDouble(),
+		    worldPosition.getY() + level.getRandom().nextDouble() * 0.2 + 0.8,
+		    worldPosition.getZ() + level.getRandom().nextDouble(), 0.0D, 0.0D, 0.0D);
 	}
-	level.addParticle(ParticleTypes.BUBBLE, worldPosition.getX() + level.random.nextDouble(),
-		worldPosition.getY() - level.random.nextDouble() * 0.2 - .1,
-		worldPosition.getZ() + level.random.nextDouble(), 0.0D, 0.0D, 0.0D);
+	level.addParticle(ParticleTypes.BUBBLE, worldPosition.getX() + level.getRandom().nextDouble(),
+		worldPosition.getY() - level.getRandom().nextDouble() * 0.2 - .1,
+		worldPosition.getZ() + level.getRandom().nextDouble(), 0.0D, 0.0D, 0.0D);
 
 	if (!isSoundPlaying) {
 	    isSoundPlaying = true;

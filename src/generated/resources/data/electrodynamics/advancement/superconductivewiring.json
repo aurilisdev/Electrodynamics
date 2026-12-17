@@ -17,7 +17,6 @@
       "translate": "advancement.electrodynamics.superconductivewiring.desc"
     },
     "icon": {
-      "count": 1,
       "id": "electrodynamics:wiresuperconductive"
     },
     "title": {

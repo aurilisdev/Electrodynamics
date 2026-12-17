@@ -66,14 +66,14 @@ public class TileReinforcedAlloyer extends GenericTile implements ITickableSound
     protected void tickClient(Level level, ComponentTickable tickable) {
 	if (!shouldPlaySound())
 	    return;
-	if (level.random.nextDouble() < 0.2) {
+	if (level.getRandom().nextDouble() < 0.2) {
 	    Direction direction = getFacing();
 
 	    double axisShift = Voltaic.RANDOM.nextDouble(0.63) + 0.185;
 
-	    float scale = 0.1F * (level.random.nextFloat() * 0.5F + 0.5F) * 2.0F
-		    * (level.random.nextFloat() * 2.0F + 0.2F);
-	    int lifetime = (int) (4.0F / (level.random.nextFloat() * 0.9F + 0.1F));
+	    float scale = 0.1F * (level.getRandom().nextFloat() * 0.5F + 0.5F) * 2.0F
+		    * (level.getRandom().nextFloat() * 2.0F + 0.2F);
+	    int lifetime = (int) (4.0F / (level.getRandom().nextFloat() * 0.9F + 0.1F));
 
 	    double xShift = direction.getAxis() == Direction.Axis.X
 		    ? direction.getStepX() * (direction.getStepX() == -0.5 ? 0 : 0.5)
@@ -96,7 +96,7 @@ public class TileReinforcedAlloyer extends GenericTile implements ITickableSound
 		    worldPosition.getX() + xShift, worldPosition.getY() + yShift, worldPosition.getZ() + zShift, xVel,
 		    yVel, zVel);
 
-	    int randInt = level.random.nextIntBetweenInclusive(0, 2);
+	    int randInt = level.getRandom().nextIntBetweenInclusive(0, 2);
 
 	    axisShift = Voltaic.RANDOM.nextDouble(0.64) + 0.18;
 	    yShift = Voltaic.RANDOM.nextDouble(0.38) + 0.37;

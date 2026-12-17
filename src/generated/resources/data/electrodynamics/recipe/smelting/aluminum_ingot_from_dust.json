@@ -6,7 +6,6 @@
   "group": "electrodynamics",
   "ingredient": "#c:dusts/aluminum",
   "result": {
-    "count": 1,
     "id": "electrodynamics:ingotaluminum"
   }
 }

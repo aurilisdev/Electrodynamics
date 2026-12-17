@@ -71,18 +71,18 @@ public class TileMineralGrinder extends GenericTile implements ITickableSound {
 	if (!this.<ComponentProcessor>requireComponent(IComponentType.Processor).isAnyActive())
 	    return;
 
-	if (level.random.nextDouble() < 0.15) {
-	    level.addParticle(ParticleTypes.SMOKE, worldPosition.getX() + level.random.nextDouble(),
-		    worldPosition.getY() + level.random.nextDouble() * 0.2 + 0.8,
-		    worldPosition.getZ() + level.random.nextDouble(), 0.0D, 0.0D, 0.0D);
+	if (level.getRandom().nextDouble() < 0.15) {
+	    level.addParticle(ParticleTypes.SMOKE, worldPosition.getX() + level.getRandom().nextDouble(),
+		    worldPosition.getY() + level.getRandom().nextDouble() * 0.2 + 0.8,
+		    worldPosition.getZ() + level.getRandom().nextDouble(), 0.0D, 0.0D, 0.0D);
 	}
 	for (int i = 0; i < procCount; i++) {
 	    ComponentInventory inv = requireComponent(IComponentType.Inventory);
 	    ItemStack stack = inv.getInputsForProcessor(i).get(0);
 	    if (stack.getItem() instanceof BlockItem it) {
 		Block block = it.getBlock();
-		double d4 = level.random.nextDouble() * 12.0 / 16.0 + 0.5 - 6.0 / 16.0;
-		double d6 = level.random.nextDouble() * 12.0 / 16.0 + 0.5 - 6.0 / 16.0;
+		double d4 = level.getRandom().nextDouble() * 12.0 / 16.0 + 0.5 - 6.0 / 16.0;
+		double d6 = level.getRandom().nextDouble() * 12.0 / 16.0 + 0.5 - 6.0 / 16.0;
 		ParticleAPI.addGrindedParticle(level, worldPosition.getX() + d4, worldPosition.getY() + 0.8,
 			worldPosition.getZ() + d6, 0.0D, 5D, 0.0D, block.defaultBlockState(), worldPosition);
 	    }

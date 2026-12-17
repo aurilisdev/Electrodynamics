@@ -114,13 +114,13 @@ public class TileHydroelectricGenerator extends GenericGeneratorTile implements 
     protected void tickClient(Level level, ComponentTickable tickable) {
 	if (!shouldPlaySound())
 	    return;
-	if (level.random.nextDouble() < 0.3) {
+	if (level.getRandom().nextDouble() < 0.3) {
 	    Direction direction = getFacing();
-	    double horizontalOffset = level.random.nextDouble();
+	    double horizontalOffset = level.getRandom().nextDouble();
 	    double particleX = direction.getAxis() == Direction.Axis.X
 		    ? direction.getStepX() * (direction.getStepX() == -1 ? 0.2D : 1.2D)
 		    : horizontalOffset;
-	    double particleY = level.random.nextDouble();
+	    double particleY = level.getRandom().nextDouble();
 	    double particleZ = direction.getAxis() == Direction.Axis.Z
 		    ? direction.getStepZ() * (direction.getStepZ() == -1 ? 0.2D : 1.2D)
 		    : horizontalOffset;

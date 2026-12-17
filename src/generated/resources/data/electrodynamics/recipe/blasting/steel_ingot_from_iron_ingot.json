@@ -6,7 +6,6 @@
   "group": "electrodynamics",
   "ingredient": "#c:ingots/iron",
   "result": {
-    "count": 1,
     "id": "electrodynamics:ingotsteel"
   }
 }

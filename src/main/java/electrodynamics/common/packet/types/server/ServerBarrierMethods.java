@@ -198,7 +198,7 @@ public class ServerBarrierMethods {
 	// on the server that is always a ServerPlayer.
 	if (player instanceof ServerPlayer serverPlayer) {
 	    serverPlayer.connection.send(new ClientboundSoundPacket(sound, SoundSource.PLAYERS, serverPlayer.getX(),
-		    serverPlayer.getY(), serverPlayer.getZ(), 1.0F, 1.0F, serverPlayer.level().random.nextLong()));
+		    serverPlayer.getY(), serverPlayer.getZ(), 1.0F, 1.0F, serverPlayer.level().getRandom().nextLong()));
 	}
     }
 }

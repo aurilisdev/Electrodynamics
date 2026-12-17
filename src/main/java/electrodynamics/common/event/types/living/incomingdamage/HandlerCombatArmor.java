@@ -6,6 +6,7 @@ import java.util.List;
 import electrodynamics.prefab.utilities.ElectroEntityUtils;
 import electrodynamics.registers.ElectrodynamicsItems;
 import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import voltaic.api.gas.GasStack;
@@ -14,10 +15,14 @@ import voltaic.registers.VoltaicDataComponentTypes;
 
 public class HandlerCombatArmor extends AbstractIncomingDamageHandler {
 
-    private static final ItemStack[] COMBAT_ARMOR = { new ItemStack(ElectrodynamicsItems.ITEM_COMBATHELMET.get()),
-	    new ItemStack(ElectrodynamicsItems.ITEM_COMBATCHESTPLATE.get()),
-	    new ItemStack(ElectrodynamicsItems.ITEM_COMBATLEGGINGS.get()),
-	    new ItemStack(ElectrodynamicsItems.ITEM_COMBATBOOTS.get()) };
+    // MC 26.1: the ItemStack(Item) constructor reads holder-bound default data
+    // components, which are not bound until the first server resource reload -
+    // after FMLCommonSetupEvent. These constants only ever feed getItem()
+    // identity comparisons, so hold the Items instead of building stacks at
+    // class-init time.
+    private static final Item[] COMBAT_ARMOR = { ElectrodynamicsItems.ITEM_COMBATHELMET.get(),
+	    ElectrodynamicsItems.ITEM_COMBATCHESTPLATE.get(), ElectrodynamicsItems.ITEM_COMBATLEGGINGS.get(),
+	    ElectrodynamicsItems.ITEM_COMBATBOOTS.get() };
 
     @Override
     public void handle(LivingIncomingDamageEvent event) {
@@ -44,10 +49,10 @@ public class HandlerCombatArmor extends AbstractIncomingDamageHandler {
 
     }
 
-    private static boolean compareArmor(List<ItemStack> set1, ItemStack[] set2) {
+    private static boolean compareArmor(List<ItemStack> set1, Item[] set2) {
 	if (set1.size() >= 3)
-	    return set1.get(0).getItem() == set2[3].getItem() && set1.get(1).getItem() == set2[2].getItem()
-		    && set1.get(2).getItem() == set2[1].getItem() && set1.get(3).getItem() == set2[0].getItem();
+	    return set1.get(0).getItem() == set2[3] && set1.get(1).getItem() == set2[2]
+		    && set1.get(2).getItem() == set2[1] && set1.get(3).getItem() == set2[0];
 	return false;
     }
 }

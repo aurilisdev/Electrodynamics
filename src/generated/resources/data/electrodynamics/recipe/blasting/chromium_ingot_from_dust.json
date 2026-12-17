@@ -6,7 +6,6 @@
   "group": "electrodynamics",
   "ingredient": "#c:dusts/chromium",
   "result": {
-    "count": 1,
     "id": "electrodynamics:ingotchromium"
   }
 }

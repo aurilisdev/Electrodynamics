@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
 
-import javax.annotation.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -41,9 +41,9 @@ import voltaic.api.electricity.formatting.ChatFormatter;
 import voltaic.api.fluid.FluidStackComponent;
 import voltaic.api.fluid.RestrictedFluidHandlerItemStack;
 import voltaic.api.inventory.InventoryTickConsumer;
-import voltaic.registers.VoltaicDataComponentTypes;
 import voltaic.common.item.ItemVoltaic;
 import voltaic.prefab.utilities.VoltaicTextUtils;
+import voltaic.registers.VoltaicDataComponentTypes;
 
 public class ItemCanister extends ItemVoltaic {
 

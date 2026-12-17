@@ -12,7 +12,7 @@ import electrodynamics.common.tile.machines.quarry.TileQuarry;
 import electrodynamics.common.tile.machines.quarry.TileSeismicRelay;
 import electrodynamics.prefab.utilities.ElectroTextUtils;
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.util.FormattedCharSequence;
@@ -35,8 +35,7 @@ import voltaic.prefab.utilities.math.Color;
 public class ScreenQuarry extends GenericScreen<ContainerQuarry> {
 
     public ScreenQuarry(ContainerQuarry container, Inventory inv, Component titleIn) {
-	super(container, inv, titleIn);
-	imageHeight += 58;
+	super(container, inv, titleIn, 176, 224);
 	inventoryLabelY += 58;
 	addComponent(new ScreenComponentGuiTab(ScreenComponentGuiTab.GuiInfoTabTextures.REGULAR,
 		ScreenComponentSlot.IconType.MINING_LOCATION, this::getMiningLocationInformation,
@@ -187,15 +186,15 @@ public class ScreenQuarry extends GenericScreen<ContainerQuarry> {
     }
 
     @Override
-    protected void renderLabels(GuiGraphics graphics, int x, int y) {
-	super.renderLabels(graphics, x, y);
+    protected void extractLabels(GuiGraphicsExtractor graphics, int x, int y) {
+	super.extractLabels(graphics, x, y);
 	Optional<TileQuarry> host = menu.getSafeHost();
 	if (host.isEmpty())
 	    return;
 	TileQuarry quarry = host.get();
 	String voidKey = quarry.hasItemVoid.getValue() ? "quarry.voiditems" : "quarry.needvoidcard";
-	graphics.drawString(font, ElectroTextUtils.gui(voidKey), 85, 14, Color.TEXT_GRAY.color(), false);
-	graphics.drawString(font, ElectroTextUtils.gui("quarry.status"), 5, 32, Color.TEXT_GRAY.color(), false);
+	graphics.text(font, ElectroTextUtils.gui(voidKey), 85, 14, Color.TEXT_GRAY.color(), false);
+	graphics.text(font, ElectroTextUtils.gui("quarry.status"), 5, 32, Color.TEXT_GRAY.color(), false);
 	String statusKey;
 	if (!quarry.isAreaCleared.getValue())
 	    statusKey = "quarry.clearingarea";
@@ -207,9 +206,9 @@ public class ScreenQuarry extends GenericScreen<ContainerQuarry> {
 	    statusKey = "quarry.finished";
 	else
 	    statusKey = "quarry.notmining";
-	graphics.drawString(font, ElectroTextUtils.gui(statusKey), 10, 42, Color.TEXT_GRAY.color(), false);
-	graphics.drawString(font, ElectroTextUtils.gui("quarry.errors"), 5, 65, Color.TEXT_GRAY.color(), false);
-	graphics.drawString(font, ElectroTextUtils.gui(getErrorKey(quarry)), 10, 75, Color.TEXT_GRAY.color(), false);
+	graphics.text(font, ElectroTextUtils.gui(statusKey), 10, 42, Color.TEXT_GRAY.color(), false);
+	graphics.text(font, ElectroTextUtils.gui("quarry.errors"), 5, 65, Color.TEXT_GRAY.color(), false);
+	graphics.text(font, ElectroTextUtils.gui(getErrorKey(quarry)), 10, 75, Color.TEXT_GRAY.color(), false);
     }
 
     private static String getErrorKey(TileQuarry quarry) {

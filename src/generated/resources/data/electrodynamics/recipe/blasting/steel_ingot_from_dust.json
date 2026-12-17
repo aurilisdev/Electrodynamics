@@ -6,7 +6,6 @@
   "group": "electrodynamics",
   "ingredient": "#c:dusts/steel",
   "result": {
-    "count": 1,
     "id": "electrodynamics:ingotsteel"
   }
 }

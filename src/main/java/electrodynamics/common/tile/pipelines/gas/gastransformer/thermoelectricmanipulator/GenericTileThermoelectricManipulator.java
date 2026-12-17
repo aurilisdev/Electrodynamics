@@ -2,7 +2,7 @@ package electrodynamics.common.tile.pipelines.gas.gastransformer.thermoelectricm
 
 import java.util.function.BiConsumer;
 
-import javax.annotation.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import electrodynamics.common.block.states.ElectrodynamicsBlockStates;
 import electrodynamics.common.inventory.container.tile.ContainerThermoelectricManipulator;
@@ -16,7 +16,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import voltaic.api.fluid.PropertyFluidTank;
 import voltaic.api.gas.Gas;
 import voltaic.api.gas.GasAction;

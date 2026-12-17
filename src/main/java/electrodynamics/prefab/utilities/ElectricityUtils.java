@@ -1,6 +1,6 @@
 package electrodynamics.prefab.utilities;
 
-import javax.annotation.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import electrodynamics.common.tile.electricitygrid.GenericTileWire;
 import net.minecraft.core.BlockPos;

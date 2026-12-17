@@ -63,6 +63,7 @@ import electrodynamics.prefab.utilities.object.CombustionFuelSource;
 import electrodynamics.registers.ElectrodynamicsBlocks;
 import electrodynamics.registers.ElectrodynamicsFluids;
 import electrodynamics.registers.ElectrodynamicsGases;
+import electrodynamics.registers.ElectrodynamicsItems;
 import electrodynamics.registers.ElectrodynamicsRecipes;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
@@ -75,6 +76,7 @@ import mezz.jei.api.registration.IGuiHandlerRegistration;
 import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
+import mezz.jei.api.registration.ISubtypeRegistration;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.resources.Identifier;
@@ -90,6 +92,8 @@ import voltaic.api.electricity.formatting.ChatFormatter;
 import voltaic.api.electricity.formatting.DisplayUnits;
 import voltaic.api.gas.Gas;
 import voltaic.api.gas.GasStack;
+import voltaic.api.item.IItemElectric;
+import voltaic.compatibility.jei.VoltaicJEIPlugin;
 import voltaic.compatibility.jei.utils.ingredients.VoltaicJeiTypes;
 import voltaic.registers.VoltaicGases;
 
@@ -103,6 +107,20 @@ public class ElectrodynamicsJEIPlugin implements IModPlugin {
     @Override
     public Identifier getPluginUid() {
 	return ID;
+    }
+
+    @Override
+    public void registerItemSubtypes(ISubtypeRegistration registration) {
+	for (var entry : ElectrodynamicsItems.ITEMS.getEntries()) {
+	    if (entry.get() instanceof IItemElectric) {
+		VoltaicJEIPlugin.registerItemVariants(registration, entry.get());
+	    }
+	}
+	VoltaicJEIPlugin.registerItemVariants(registration, ElectrodynamicsItems.ITEM_CANISTERREINFORCED.get());
+	VoltaicJEIPlugin.registerItemVariants(registration, ElectrodynamicsItems.ITEM_PORTABLECYLINDER.get());
+	VoltaicJEIPlugin.registerItemVariants(registration, ElectrodynamicsItems.ITEM_COMPOSITECHESTPLATE.get());
+	VoltaicJEIPlugin.registerItemVariants(registration, ElectrodynamicsItems.ITEM_HYDRAULICBOOTS.get());
+	VoltaicJEIPlugin.registerItemVariants(registration, ElectrodynamicsItems.ITEM_JETPACK.get());
     }
 
     @Override
@@ -368,7 +386,7 @@ public class ElectrodynamicsJEIPlugin implements IModPlugin {
 	// Fluids
 	for (CombustionFuelSource fuel : CombustionFuelRegister.INSTANCE.getFuels()) {
 	    for (FluidStack fluid : fuel.getFuels()) {
-		registration.addIngredientInfo(new FluidStack(fluid.getFluidHolder(), FULL_FLUID_SQUARE),
+		registration.addIngredientInfo(new FluidStack(fluid.typeHolder(), FULL_FLUID_SQUARE),
 			NeoForgeTypes.FLUID_STACK,
 			ElectroTextUtils.jeiFluidTranslated("combustionchamberfuel",
 				ChatFormatter.getChatDisplayShort(fuel.getPowerMultiplier()

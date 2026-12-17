@@ -17,7 +17,6 @@
       "translate": "advancement.electrodynamics.basicwiring.desc"
     },
     "icon": {
-      "count": 1,
       "id": "electrodynamics:wirecopper"
     },
     "title": {

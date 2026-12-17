@@ -5,9 +5,9 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import electrodynamics.client.ElectrodynamicsClientRegister;
 import electrodynamics.common.tile.electricitygrid.generators.TileAdvancedSolarPanel;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.block.model.SimpleModelWrapper;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
+import net.minecraft.client.resources.model.SimpleModelWrapper;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -38,7 +38,8 @@ public class RenderAdvancedSolarPanel extends AbstractTileRenderer<TileAdvancedS
 	matrixStackIn.mulPose(MathUtils.rotVectorQuaternionDeg(90, MathUtils.YP));
 	// matrixStackIn.mulPose(new Quaternion(new Vector3f(0, 1, 0), 90, true));
 
-	long time = level.getLevelData().getDayTime();
+	// MC 26.1 removed Level#getDayTime(); the mod-24000 gameTime is the same day time.
+	long time = level.getLevelData().getGameTime() % 24000L;
 
 	if (time < 13000 || time > 23000) {
 	    solarPanel.currentRotation.setValue(solarPanel.currentRotation.getValue()

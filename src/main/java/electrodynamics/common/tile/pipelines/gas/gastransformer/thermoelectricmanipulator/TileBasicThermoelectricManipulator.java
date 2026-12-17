@@ -77,7 +77,7 @@ public class TileBasicThermoelectricManipulator extends GenericTileThermoelectri
 		.getValue(ElectrodynamicsBlockStates.MANIPULATOR_HEATING_STATUS);
 	if (status == ElectrodynamicsBlockStates.ManipulatorHeatingStatus.OFF)
 	    return;
-	if (level.random.nextDouble() < 0.5) {
+	if (level.getRandom().nextDouble() < 0.5) {
 
 	    // TODO particles
 

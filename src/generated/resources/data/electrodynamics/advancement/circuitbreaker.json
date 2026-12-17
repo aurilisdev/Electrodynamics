@@ -17,7 +17,6 @@
       "translate": "advancement.electrodynamics.circuitbreaker.desc"
     },
     "icon": {
-      "count": 1,
       "id": "electrodynamics:circuitbreaker"
     },
     "title": {

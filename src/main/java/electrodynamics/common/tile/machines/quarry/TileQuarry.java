@@ -9,7 +9,7 @@ import java.util.Map.Entry;
 import java.util.UUID;
 import java.util.stream.Stream;
 
-import javax.annotation.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import electrodynamics.client.event.levelstage.HandlerQuarryArm;
 import electrodynamics.common.block.BlockFrame;

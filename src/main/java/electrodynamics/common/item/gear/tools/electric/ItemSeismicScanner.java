@@ -2,7 +2,7 @@ package electrodynamics.common.item.gear.tools.electric;
 
 import java.util.function.Consumer;
 
-import javax.annotation.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import electrodynamics.common.inventory.container.item.ContainerSeismicScanner;
 import electrodynamics.common.packet.types.client.PacketAddClientRenderInfo;

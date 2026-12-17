@@ -57,13 +57,13 @@ public class TileChemicalCrystallizer extends GenericMaterialTile implements ITi
 	if (!shouldPlaySound())
 	    return;
 
-	if (level.random.nextDouble() < 0.15) {
+	if (level.getRandom().nextDouble() < 0.15) {
 	    Direction direction = getFacing();
-	    double d4 = level.random.nextDouble();
+	    double d4 = level.getRandom().nextDouble();
 	    double d5 = direction.getAxis() == Direction.Axis.X
 		    ? direction.getStepX() * (direction.getStepX() == -1 ? 0 : 1)
 		    : d4;
-	    double d6 = level.random.nextDouble();
+	    double d6 = level.getRandom().nextDouble();
 	    double d7 = direction.getAxis() == Direction.Axis.Z
 		    ? direction.getStepZ() * (direction.getStepZ() == -1 ? 0 : 1)
 		    : d4;
