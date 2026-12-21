@@ -5,6 +5,7 @@ import org.jspecify.annotations.NonNull;
 import net.minecraft.client.renderer.block.dispatch.BlockModelRotation;
 import net.minecraft.client.renderer.block.dispatch.BlockStateModelPart;
 import net.minecraft.client.resources.model.ModelBaker;
+import net.minecraft.client.resources.model.ModelDebugName;
 import net.minecraft.client.resources.model.SimpleModelWrapper;
 import net.minecraft.resources.Identifier;
 import net.neoforged.neoforge.client.model.standalone.StandaloneModelKey;
@@ -29,8 +30,10 @@ import net.neoforged.neoforge.client.model.standalone.UnbakedStandaloneModel;
  */
 public record SimpleModelStandalone(Identifier modelId) implements UnbakedStandaloneModel<SimpleModelWrapper> {
 
+    // MC 26.2: UnbakedStandaloneModel#bake takes the debug name of the model being
+    // baked alongside the baker; these models are addressed by their own modelId.
     @Override
-    public SimpleModelWrapper bake(@NonNull ModelBaker baker) {
+    public SimpleModelWrapper bake(@NonNull ModelBaker baker, @NonNull ModelDebugName name) {
 	// MC 1.21.9+ widens SimpleModelWrapper.bake to return BlockStateModelPart, with a
 	// missing-model fallback for unsupported atlases. These standalone models are
 	// plain block-texture files that always bake to the wrapper; keeping the

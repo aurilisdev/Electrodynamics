@@ -5,7 +5,7 @@ import java.util.List;
 import java.util.function.Consumer;
 
 import electrodynamics.Electrodynamics;
-import net.minecraft.client.resources.language.I18n;
+import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceKey;
@@ -122,7 +122,7 @@ public class ElectroTextUtils {
     }
 
     public static boolean translationExists(String base, String key) {
-	return I18n.exists(base + "." + Electrodynamics.ID + "." + key);
+	return Language.getInstance().has(base + "." + Electrodynamics.ID + "." + key);
     }
 
 }

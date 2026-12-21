@@ -4,7 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 
 import electrodynamics.common.tile.pipelines.fluid.TileFluidPipePump;
-import net.minecraft.client.renderer.MultiBufferSource;
+import voltaic.client.render.GeometryBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider.Context;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
@@ -23,7 +23,7 @@ public class RenderFluidPipePump extends AbstractTileRenderer<TileFluidPipePump>
     }
 
     @Override
-    public void render(TileFluidPipePump tile, float partialTick, PoseStack poseStack, MultiBufferSource bufferSource,
+    public void render(TileFluidPipePump tile, float partialTick, PoseStack poseStack, GeometryBufferSource bufferSource,
 	    int packedLight, int packedOverlay, Vec3 cameraPos) {
 
 	poseStack.pushPose();

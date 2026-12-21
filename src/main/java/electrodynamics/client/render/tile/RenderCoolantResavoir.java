@@ -5,7 +5,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 
 import electrodynamics.common.tile.machines.quarry.TileCoolantResavoir;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.MultiBufferSource;
+import voltaic.client.render.GeometryBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.texture.TextureAtlas;
@@ -31,7 +31,7 @@ public class RenderCoolantResavoir extends AbstractTileRenderer<TileCoolantResav
     }
 
     @Override
-    public void render(TileCoolantResavoir entity, float tick, PoseStack stack, MultiBufferSource source, int light,
+    public void render(TileCoolantResavoir entity, float tick, PoseStack stack, GeometryBufferSource source, int light,
 	    int overlay, Vec3 cameraPos) {
 	ComponentFluidHandlerSimple tank = entity.requireComponent(IComponentType.FluidHandler);
 	if (!tank.isEmpty() && tank.getFluidAmount() > 0) {

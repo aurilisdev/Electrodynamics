@@ -5,7 +5,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 
 import electrodynamics.common.tile.pipelines.fluid.tank.GenericTileFluidTank;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.MultiBufferSource;
+import voltaic.client.render.GeometryBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.texture.TextureAtlas;
@@ -32,7 +32,7 @@ public class RenderTankGeneric extends AbstractTileRenderer<GenericTileFluidTank
     }
 
     @Override
-    public void render(GenericTileFluidTank entity, float ticks, PoseStack stack, MultiBufferSource source, int light,
+    public void render(GenericTileFluidTank entity, float ticks, PoseStack stack, GeometryBufferSource source, int light,
 	    int overlay, Vec3 cameraPos) {
 	ComponentFluidHandlerSimple tank = entity.requireComponent(IComponentType.FluidHandler);
 	if (!tank.isEmpty() && tank.getFluidAmount() > 0) {

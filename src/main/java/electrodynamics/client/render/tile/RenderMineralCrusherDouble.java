@@ -4,7 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 
 import electrodynamics.client.ElectrodynamicsClientRegister;
 import electrodynamics.common.tile.machines.mineralcrusher.TileMineralCrusherDouble;
-import net.minecraft.client.renderer.MultiBufferSource;
+import voltaic.client.render.GeometryBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
 import net.minecraft.client.resources.model.SimpleModelWrapper;
@@ -28,7 +28,7 @@ public class RenderMineralCrusherDouble extends AbstractTileRenderer<TileMineral
 
     @Override
     public void render(TileMineralCrusherDouble tile, float partialTicks, PoseStack matrixStackIn,
-	    MultiBufferSource bufferIn, int combinedLightIn, int combinedOverlayIn, Vec3 cameraPos) {
+	    GeometryBufferSource bufferIn, int combinedLightIn, int combinedOverlayIn, Vec3 cameraPos) {
 
 	matrixStackIn.pushPose();
 

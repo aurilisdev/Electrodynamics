@@ -6,7 +6,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import electrodynamics.common.tile.machines.quarry.TileQuarry;
 import electrodynamics.common.tile.machines.quarry.TileSeismicRelay;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.MultiBufferSource;
+import voltaic.client.render.GeometryBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.Direction;
@@ -30,7 +30,7 @@ public class RenderSeismicRelay extends AbstractTileRenderer<TileSeismicRelay> {
     }
 
     @Override
-    public void render(TileSeismicRelay tile, float tick, PoseStack stack, MultiBufferSource source, int light,
+    public void render(TileSeismicRelay tile, float tick, PoseStack stack, GeometryBufferSource source, int light,
 	    int overlay, Vec3 cameraPos) {
 	Level level = level();
 	if (level == null)

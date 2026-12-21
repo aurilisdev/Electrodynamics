@@ -3,27 +3,34 @@ package electrodynamics.datagen.server.tags.types;
 import java.util.concurrent.CompletableFuture;
 
 import electrodynamics.Electrodynamics;
+import electrodynamics.datagen.server.tags.ValueTagAppender;
 import electrodynamics.registers.ElectrodynamicsGases;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.data.PackOutput;
-import net.minecraft.data.tags.IntrinsicHolderTagsProvider;
+import net.minecraft.data.tags.TagsProvider;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.tags.TagKey;
 import voltaic.api.gas.Gas;
 import voltaic.common.tags.VoltaicTags;
 import voltaic.registers.VoltaicGases;
 
-public class ElectrodynamicsGasTagsProvider extends IntrinsicHolderTagsProvider<Gas> {
+public class ElectrodynamicsGasTagsProvider extends TagsProvider<Gas> {
 
     public ElectrodynamicsGasTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider,
 	    String modId) {
 
-	super(output, VoltaicGases.GAS_REGISTRY_KEY, lookupProvider, gas -> VoltaicGases.GAS_REGISTRY
-		.getResourceKey(gas).orElseThrow(() -> new IllegalStateException("Gas is not registered: " + gas)),
-		modId);
+	super(output, VoltaicGases.GAS_REGISTRY_KEY, lookupProvider, modId);
     }
 
     public ElectrodynamicsGasTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
 	this(output, lookupProvider, Electrodynamics.ID);
+    }
+
+    @Override
+    protected ValueTagAppender<Gas> tag(TagKey<Gas> tag) {
+	return new ValueTagAppender<>(super.tag(tag), gas -> VoltaicGases.GAS_REGISTRY.getResourceKey(gas)
+		.orElseThrow(() -> new IllegalStateException("Gas is not registered: " + gas)));
     }
 
     @Override

@@ -5,7 +5,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 
 import electrodynamics.common.tile.machines.TileElectrolyticSeparator;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.MultiBufferSource;
+import voltaic.client.render.GeometryBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.texture.TextureAtlas;
@@ -32,7 +32,7 @@ public class RenderElectrolyticSeparator extends AbstractTileRenderer<TileElectr
     }
 
     @Override
-    public void render(TileElectrolyticSeparator entity, float ticks, PoseStack stack, MultiBufferSource source,
+    public void render(TileElectrolyticSeparator entity, float ticks, PoseStack stack, GeometryBufferSource source,
 	    int light, int overlay, Vec3 cameraPos) {
 	PropertyFluidTank tank = entity.<ComponentFluidHandlerMulti>requireComponent(IComponentType.FluidHandler)
 		.getInputTanks()[0];

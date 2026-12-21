@@ -3,9 +3,8 @@ package electrodynamics.client.render.entity;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 import electrodynamics.Electrodynamics;
+import electrodynamics.client.render.RecordedBuffers;
 import electrodynamics.common.entity.projectile.types.EntityEnergyBlast;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider.Context;
@@ -89,7 +88,9 @@ public class RenderEnergyBlast extends EntityRenderer<EntityEnergyBlast, RenderE
 	float blue = (245 - b) / 256.0F;
 	float alpha = 0.1F;
 
-	MultiBufferSource.BufferSource buffers = Minecraft.getInstance().renderBuffers().bufferSource();
+	// MC 26.2: Minecraft#renderBuffers and BufferSource are removed; the stars are recorded
+	// and replayed through the collector's custom geometry submit instead.
+	RecordedBuffers buffers = new RecordedBuffers();
 
 	int distance = state.distance;
 
@@ -107,6 +108,8 @@ public class RenderEnergyBlast extends EntityRenderer<EntityEnergyBlast, RenderE
 
 	RenderingUtils.renderStar(matrixStack, buffers, gameTime + 60f + state.partialTick, 250 / distance, red, green,
 		blue, alpha, false);
+
+	buffers.submit(collector, matrixStack);
 
 	matrixStack.popPose();
     }

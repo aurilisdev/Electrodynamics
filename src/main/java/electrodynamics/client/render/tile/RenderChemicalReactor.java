@@ -4,7 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 
 import electrodynamics.client.ElectrodynamicsClientRegister;
 import electrodynamics.common.tile.machines.chemicalreactor.TileChemicalReactor;
-import net.minecraft.client.renderer.MultiBufferSource;
+import voltaic.client.render.GeometryBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
@@ -37,7 +37,7 @@ public class RenderChemicalReactor extends AbstractTileRenderer<TileChemicalReac
     }
 
     @Override
-    public void render(TileChemicalReactor tile, float partialTick, PoseStack poseStack, MultiBufferSource bufferSource,
+    public void render(TileChemicalReactor tile, float partialTick, PoseStack poseStack, GeometryBufferSource bufferSource,
 	    int packedLight, int packedOverlay, Vec3 cameraPos) {
 	Level level = tile.getLevel();
 	if (level == null)

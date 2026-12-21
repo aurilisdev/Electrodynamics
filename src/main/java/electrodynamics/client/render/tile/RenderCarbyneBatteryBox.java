@@ -4,7 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 
 import electrodynamics.client.ElectrodynamicsClientRegister;
 import electrodynamics.common.tile.electricitygrid.batteries.TileCarbyneBatteryBox;
-import net.minecraft.client.renderer.MultiBufferSource;
+import voltaic.client.render.GeometryBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
 import net.minecraft.client.resources.model.SimpleModelWrapper;
@@ -23,7 +23,7 @@ public class RenderCarbyneBatteryBox extends AbstractTileRenderer<TileCarbyneBat
 
     @Override
     public void render(TileCarbyneBatteryBox tileEntityIn, float partialTicks, PoseStack matrixStackIn,
-	    MultiBufferSource bufferIn, int combinedLightIn, int combinedOverlayIn, Vec3 cameraPos) {
+	    GeometryBufferSource bufferIn, int combinedLightIn, int combinedOverlayIn, Vec3 cameraPos) {
 	SimpleModelWrapper ibakedmodel;
 	ComponentElectrodynamic el = tileEntityIn.requireComponent(IComponentType.Electrodynamic);
 	int stored = (int) (el.getJoulesStored() / el.getMaxJoulesStored() * 6);

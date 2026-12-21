@@ -5,11 +5,17 @@ import java.util.concurrent.CompletableFuture;
 import electrodynamics.Electrodynamics;
 import electrodynamics.common.fluid.subtype.SubtypePureMineralFluid;
 import electrodynamics.common.fluid.subtype.SubtypeSulfateFluid;
+import electrodynamics.datagen.server.tags.ValueTagAppender;
 import electrodynamics.registers.ElectrodynamicsFluids;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.HolderLookup.Provider;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.FluidTagsProvider;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.level.material.Fluid;
 import voltaic.common.tags.VoltaicTags;
 
 public class ElectrodynamicsFluidTagsProvider extends FluidTagsProvider {
@@ -17,6 +23,12 @@ public class ElectrodynamicsFluidTagsProvider extends FluidTagsProvider {
     public ElectrodynamicsFluidTagsProvider(PackOutput output,
 	    CompletableFuture<HolderLookup.Provider> lookupProvider) {
 	super(output, lookupProvider, Electrodynamics.ID);
+    }
+
+    @Override
+    protected ValueTagAppender<Fluid> tag(TagKey<Fluid> tag) {
+	return new ValueTagAppender<>(super.tag(tag),
+		value -> ResourceKey.create(Registries.FLUID, BuiltInRegistries.FLUID.getKey(value)));
     }
 
     @Override

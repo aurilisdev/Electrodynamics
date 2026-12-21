@@ -5,7 +5,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 
 import electrodynamics.common.tile.electricitygrid.generators.TileCombustionChamber;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.MultiBufferSource;
+import voltaic.client.render.GeometryBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.texture.TextureAtlas;
@@ -26,7 +26,7 @@ public class RenderCombustionChamber extends AbstractTileRenderer<TileCombustion
 
     @Override
     public void render(TileCombustionChamber tileEntityIn, float partialTicks, PoseStack matrixStackIn,
-	    MultiBufferSource bufferIn, int combinedLightIn, int combinedOverlayIn, Vec3 cameraPos) {
+	    GeometryBufferSource bufferIn, int combinedLightIn, int combinedOverlayIn, Vec3 cameraPos) {
 	matrixStackIn.pushPose();
 	FluidStack fuel = tileEntityIn.<ComponentFluidHandlerMulti>requireComponent(IComponentType.FluidHandler)
 		.getFluidInTank(0, true);

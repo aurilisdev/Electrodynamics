@@ -3,7 +3,7 @@ package electrodynamics.client.render.tile;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 import electrodynamics.common.tile.machines.TileMineralWasher;
-import net.minecraft.client.renderer.MultiBufferSource;
+import voltaic.client.render.GeometryBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.BlockPos;
@@ -33,7 +33,7 @@ public class RenderMineralWasher extends AbstractTileRenderer<TileMineralWasher>
     }
 
     @Override
-    public void render(TileMineralWasher tile, float partialTicks, PoseStack matrix, MultiBufferSource bufferIn,
+    public void render(TileMineralWasher tile, float partialTicks, PoseStack matrix, GeometryBufferSource bufferIn,
 	    int combinedLightIn, int combinedOverlayIn, Vec3 cameraPos) {
 	Level level = level();
 	if (level == null)

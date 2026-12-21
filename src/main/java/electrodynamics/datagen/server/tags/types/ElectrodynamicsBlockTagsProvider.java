@@ -11,11 +11,16 @@ import electrodynamics.common.block.subtype.SubtypeOre;
 import electrodynamics.common.block.subtype.SubtypeOreDeepslate;
 import electrodynamics.common.block.subtype.SubtypeRawOreBlock;
 import electrodynamics.common.block.subtype.SubtypeResourceBlock;
+import electrodynamics.datagen.server.tags.ValueTagAppender;
 import electrodynamics.registers.ElectrodynamicsBlocks;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.HolderLookup.Provider;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.data.BlockTagsProvider;
@@ -28,6 +33,12 @@ public class ElectrodynamicsBlockTagsProvider extends BlockTagsProvider {
     public ElectrodynamicsBlockTagsProvider(PackOutput output,
 	    CompletableFuture<HolderLookup.Provider> lookupProvider) {
 	super(output, lookupProvider, Electrodynamics.ID);
+    }
+
+    @Override
+    protected ValueTagAppender<Block> tag(TagKey<Block> tag) {
+	return new ValueTagAppender<>(super.tag(tag),
+		value -> ResourceKey.create(Registries.BLOCK, BuiltInRegistries.BLOCK.getKey(value)));
     }
 
     @Override

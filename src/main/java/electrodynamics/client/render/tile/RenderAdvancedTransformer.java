@@ -4,10 +4,11 @@ import org.joml.Matrix4f;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 
+import electrodynamics.client.render.ElectroWorldText;
 import electrodynamics.common.tile.electricitygrid.transformer.TileAdvancedTransformer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.renderer.MultiBufferSource;
+import voltaic.client.render.GeometryBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -24,7 +25,7 @@ public abstract class RenderAdvancedTransformer extends AbstractTileRenderer<Til
 
     @Override
     public void render(TileAdvancedTransformer tile, float partialTick, PoseStack poseStack,
-	    MultiBufferSource bufferSource, int packedLight, int packedOverlay, Vec3 cameraPos) {
+	    GeometryBufferSource bufferSource, int packedLight, int packedOverlay, Vec3 cameraPos) {
 
 	Direction facing = tile.getFacing();
 
@@ -49,8 +50,7 @@ public abstract class RenderAdvancedTransformer extends AbstractTileRenderer<Til
 
 	Matrix4f matrix4f = poseStack.last().pose();
 
-	font.drawInBatch(transfer, textX, 0, Color.WHITE.color(), false, matrix4f, bufferSource,
-		Font.DisplayMode.NORMAL, 0, packedLight);
+	ElectroWorldText.drawInBatch(font, transfer, textX, 0, Color.WHITE.color(), matrix4f, bufferSource, packedLight);
 
 	poseStack.popPose();
 
@@ -67,8 +67,7 @@ public abstract class RenderAdvancedTransformer extends AbstractTileRenderer<Til
 
 	matrix4f = poseStack.last().pose();
 
-	font.drawInBatch(transfer, textX, 0, Color.WHITE.color(), false, matrix4f, bufferSource,
-		Font.DisplayMode.NORMAL, 0, packedLight);
+	ElectroWorldText.drawInBatch(font, transfer, textX, 0, Color.WHITE.color(), matrix4f, bufferSource, packedLight);
 
 	poseStack.popPose();
 

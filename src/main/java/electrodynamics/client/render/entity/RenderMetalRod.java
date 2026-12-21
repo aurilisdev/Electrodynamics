@@ -3,9 +3,8 @@ package electrodynamics.client.render.entity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 
+import electrodynamics.client.render.RecordedBuffers;
 import electrodynamics.common.entity.projectile.types.EntityMetalRod;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider.Context;
@@ -85,11 +84,13 @@ public class RenderMetalRod extends EntityRenderer<EntityMetalRod, RenderMetalRo
 	// RenderTypes.solid() was removed; entitySolid on the blocks atlas keeps the
 	// white sprite's UVs valid, and the packed light now comes from the render state.
 	RenderType rodType = RenderTypes.entitySolid(TextureAtlas.LOCATION_BLOCKS);
-	MultiBufferSource.BufferSource buffers = Minecraft.getInstance().renderBuffers().bufferSource();
+	// MC 26.2: Minecraft#renderBuffers and BufferSource are removed; the box is recorded
+	// and replayed through the collector's custom geometry submit instead.
+	RecordedBuffers buffers = new RecordedBuffers();
 	RenderingUtils.renderFilledBoxNoOverlay(matrixStack, buffers.getBuffer(rodType), ROD, color[0], color[1],
 		color[2], 1.0F, sprite.getU0(), sprite.getV0(), sprite.getU1(), sprite.getV1(), state.lightCoords,
 		RenderingUtils.ALL_FACES);
-	buffers.endBatch(rodType);
+	buffers.submit(collector, matrixStack);
 	// RenderingUtils.renderFilledBoxNoOverlay(matrixStack,
 	// bufferIn.getBuffer(RenderTypes.lightning()), new AABB(0, 0, 0, 1, 1, 1),
 	// color[0], color[1], color[2], 1.0F, sprite.getU0(), sprite.getV0(),

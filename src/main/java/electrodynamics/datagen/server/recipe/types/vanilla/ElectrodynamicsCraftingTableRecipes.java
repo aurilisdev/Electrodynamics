@@ -30,6 +30,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -755,9 +756,9 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.addPattern("ICI")
 		//
-		.addKey('B', Items.BLUE_STAINED_GLASS_PANE)
+		.addKey('B', Items.STAINED_GLASS_PANE.pick(DyeColor.BLUE))
 		//
-		.addKey('G', Items.GRAY_STAINED_GLASS_PANE)
+		.addKey('G', Items.STAINED_GLASS_PANE.pick(DyeColor.GRAY))
 		//
 		.addKey('R', Tags.Items.DUSTS_REDSTONE)
 		//
@@ -2932,7 +2933,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.addKey('L', Tags.Items.LEATHERS)
 		//
-		.addKey('P', Items.LIME_STAINED_GLASS_PANE)
+		.addKey('P', Items.STAINED_GLASS_PANE.pick(DyeColor.LIME))
 		//
 		.addKey('C', VoltaicTags.Items.CIRCUITS_ADVANCED)
 		//

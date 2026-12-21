@@ -58,7 +58,7 @@ public class TileCoalGenerator extends GenericGeneratorTile {
 		.setDirectionsBySlot(0, BlockEntityUtils.MachineDirection.TOP, BlockEntityUtils.MachineDirection.BOTTOM,
 			BlockEntityUtils.MachineDirection.FRONT, BlockEntityUtils.MachineDirection.LEFT,
 			BlockEntityUtils.MachineDirection.RIGHT)
-		.valid((index, stack, inventory) -> getValidItems().contains(stack.getItem())));
+		.valid((index, stack, inventory) -> CoalGeneratorFuelRegister.INSTANCE.isFuel(stack.getItem())));
 	addComponent(new ComponentContainerProvider(SubtypeMachine.coalgenerator.tag(), this)
 		.createMenu((id, player) -> new ContainerCoalGenerator(id, player,
 			requireComponent(IComponentType.Inventory), getCoordsArray())));
@@ -71,10 +71,14 @@ public class TileCoalGenerator extends GenericGeneratorTile {
 	    return;
 	ComponentInventory inventory = requireComponent(IComponentType.Inventory);
 	ItemStack fuel = inventory.getItem(0);
-	if (burnTime.getValue() <= 0 && !fuel.isEmpty()) {
-	    burnTime.setValue(fuel.getBurnTime(null, level.fuelValues()));
-	    fuel.shrink(1);
-	    maxBurnTime.setValue(Math.max(burnTime.getValue(), 1));
+	// A reload can change the allowlist or burn duration after insertion.
+	if (burnTime.getValue() <= 0 && !fuel.isEmpty() && inventory.canPlaceItem(0, fuel)) {
+	    int duration = fuel.getBurnTime(null, level.fuelValues());
+	    if (duration > 0) {
+		burnTime.setValue(duration);
+		maxBurnTime.setValue(duration);
+		inventory.removeItem(0, 1);
+	    }
 	}
 	boolean burning = burnTime.getValue() > 0;
 	if (BlockEntityUtils.isLit(this) ^ burning)

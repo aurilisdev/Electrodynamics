@@ -23,10 +23,16 @@ import electrodynamics.common.item.subtype.SubtypePlate;
 import electrodynamics.common.item.subtype.SubtypeRawOre;
 import electrodynamics.common.item.subtype.SubtypeRod;
 import electrodynamics.datagen.DataGenerators;
+import electrodynamics.datagen.server.tags.ValueTagAppender;
 import electrodynamics.registers.ElectrodynamicsItems;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.HolderLookup.Provider;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
 import net.neoforged.neoforge.common.data.ItemTagsProvider;
 import voltaic.common.tags.VoltaicTags;
 
@@ -34,6 +40,12 @@ public class ElectrodynamicsItemTagsProvider extends ItemTagsProvider {
 
     public ElectrodynamicsItemTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
 	super(output, lookupProvider, Electrodynamics.ID);
+    }
+
+    @Override
+    protected ValueTagAppender<Item> tag(TagKey<Item> tag) {
+	return new ValueTagAppender<>(super.tag(tag),
+		value -> ResourceKey.create(Registries.ITEM, BuiltInRegistries.ITEM.getKey(value)));
     }
 
     @Override

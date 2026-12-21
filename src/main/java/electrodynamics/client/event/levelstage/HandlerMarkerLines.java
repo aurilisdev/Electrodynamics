@@ -6,20 +6,17 @@ import java.util.List;
 import org.joml.Matrix4f;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 
 import net.minecraft.client.Camera;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LevelRenderer;
-import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.culling.Frustum;
-import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.core.BlockPos;
+import net.minecraft.gizmos.GizmoStyle;
+import net.minecraft.gizmos.Gizmos;
 import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.Vec3;
 import voltaic.client.event.AbstractLevelStageHandler;
-import voltaic.prefab.utilities.RenderingUtils;
 
 public class HandlerMarkerLines extends AbstractLevelStageHandler {
 
@@ -37,20 +34,15 @@ public class HandlerMarkerLines extends AbstractLevelStageHandler {
     public void render(Camera camera, Frustum frustum, LevelRenderer renderer, PoseStack stack,
 	    Matrix4f projectionMatrix, Minecraft minecraft, int renderTick, DeltaTracker deltaTracker) {
 
-	MultiBufferSource.BufferSource buffer = minecraft.renderBuffers().bufferSource();
-	RenderType beaconType = RenderingUtils.beaconType();
-	VertexConsumer sheetBuilder = buffer.getBuffer(beaconType);
-	Vec3 camPos = camera.position();
-
-	markerLines.forEach((pos, list) -> list.forEach(aabb -> {
-	    stack.pushPose();
-	    stack.translate(-camPos.x, -camPos.y, -camPos.z);
-	    RenderingUtils.renderSolidColorBox(stack, minecraft, sheetBuilder, aabb, 1.0F, 0F, 0F, 1.0F, 255, 0,
-		    RenderingUtils.ALL_FACES);
-	    stack.popPose();
-	}));
-	buffer.endBatch(beaconType);
-
+	// MC 26.2: MultiBufferSource/BufferSource is removed and the level stage event no longer
+	// exposes a submit collector, so marker volumes are drawn through the per-frame gizmo
+	// pipeline instead. The old beacon-sheet solid-colour box becomes a stroked and filled
+	// cuboid in the same red; exact beam blending is not expressible with gizmos. Gizmos are
+	// world-space, dropping the old camera-relative pose translation.
+	try (var ignored = renderer.collectPerFrameRenderThreadGizmos()) {
+	    markerLines.forEach((pos, list) -> list.forEach(aabb -> Gizmos.cuboid(aabb,
+		    GizmoStyle.strokeAndFill(0xFFFF0000, 2.0F, 0x66FF0000))));
+	}
     }
 
     @Override

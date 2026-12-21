@@ -4,7 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 
 import electrodynamics.client.ElectrodynamicsClientRegister;
 import electrodynamics.common.tile.machines.mineralcrusher.TileMineralCrusher;
-import net.minecraft.client.renderer.MultiBufferSource;
+import voltaic.client.render.GeometryBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
 import net.minecraft.client.resources.model.SimpleModelWrapper;
@@ -27,7 +27,7 @@ public class RenderMineralCrusher extends AbstractTileRenderer<TileMineralCrushe
     }
 
     @Override
-    public void render(TileMineralCrusher tile, float partialTicks, PoseStack matrixStackIn, MultiBufferSource bufferIn,
+    public void render(TileMineralCrusher tile, float partialTicks, PoseStack matrixStackIn, GeometryBufferSource bufferIn,
 	    int combinedLightIn, int combinedOverlayIn, Vec3 cameraPos) {
 	matrixStackIn.pushPose();
 	RenderingUtils.prepareRotationalTileModel(tile, matrixStackIn);

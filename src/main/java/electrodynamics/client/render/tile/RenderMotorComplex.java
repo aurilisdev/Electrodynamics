@@ -4,7 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 
 import electrodynamics.client.ElectrodynamicsClientRegister;
 import electrodynamics.common.tile.machines.quarry.TileMotorComplex;
-import net.minecraft.client.renderer.MultiBufferSource;
+import voltaic.client.render.GeometryBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
 import net.minecraft.client.resources.model.SimpleModelWrapper;
@@ -23,7 +23,7 @@ public class RenderMotorComplex extends AbstractTileRenderer<TileMotorComplex> {
     }
 
     @Override
-    public void render(TileMotorComplex tile, float ticks, PoseStack stack, MultiBufferSource source, int light,
+    public void render(TileMotorComplex tile, float ticks, PoseStack stack, GeometryBufferSource source, int light,
 	    int overlay, Vec3 cameraPos) {
 
 	stack.pushPose();

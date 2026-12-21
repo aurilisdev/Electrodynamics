@@ -13,7 +13,9 @@ import electrodynamics.registers.ElectrodynamicsItems;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
@@ -1260,23 +1262,25 @@ public enum SubtypeWire implements ISubtype, IWire {
 	if (!(color instanceof WireColor wireColor))
 	    return ElectrodynamicsItems.ITEM_INSULATION.get();
 
+	// MC 26.2: the per-colour block/item constants collapsed into ColorCollection
+	// records (Blocks.WOOL.pick(DyeColor)), so the switch resolves through pick()
 	return switch (wireColor) {
-	case BLACK -> Items.BLACK_WOOL;
-	case RED -> Items.RED_WOOL;
-	case WHITE -> Items.WHITE_WOOL;
-	case GREEN -> Items.GREEN_WOOL;
-	case BLUE -> Items.BLUE_WOOL;
-	case YELLOW -> Items.YELLOW_WOOL;
-	case BROWN -> Items.BROWN_WOOL;
-	case ORANGE -> Items.ORANGE_WOOL;
-	case LIME -> Items.LIME_WOOL;
-	case LIGHTBLUE -> Items.LIGHT_BLUE_WOOL;
-	case CYAN -> Items.CYAN_WOOL;
-	case PURPLE -> Items.PURPLE_WOOL;
-	case MAGENTA -> Items.MAGENTA_WOOL;
-	case PINK -> Items.PINK_WOOL;
-	case LIGHTGRAY -> Items.LIGHT_GRAY_WOOL;
-	case GRAY -> Items.GRAY_WOOL;
+	case BLACK -> Blocks.WOOL.pick(DyeColor.BLACK).asItem();
+	case RED -> Blocks.WOOL.pick(DyeColor.RED).asItem();
+	case WHITE -> Blocks.WOOL.pick(DyeColor.WHITE).asItem();
+	case GREEN -> Blocks.WOOL.pick(DyeColor.GREEN).asItem();
+	case BLUE -> Blocks.WOOL.pick(DyeColor.BLUE).asItem();
+	case YELLOW -> Blocks.WOOL.pick(DyeColor.YELLOW).asItem();
+	case BROWN -> Blocks.WOOL.pick(DyeColor.BROWN).asItem();
+	case ORANGE -> Blocks.WOOL.pick(DyeColor.ORANGE).asItem();
+	case LIME -> Blocks.WOOL.pick(DyeColor.LIME).asItem();
+	case LIGHTBLUE -> Blocks.WOOL.pick(DyeColor.LIGHT_BLUE).asItem();
+	case CYAN -> Blocks.WOOL.pick(DyeColor.CYAN).asItem();
+	case PURPLE -> Blocks.WOOL.pick(DyeColor.PURPLE).asItem();
+	case MAGENTA -> Blocks.WOOL.pick(DyeColor.MAGENTA).asItem();
+	case PINK -> Blocks.WOOL.pick(DyeColor.PINK).asItem();
+	case LIGHTGRAY -> Blocks.WOOL.pick(DyeColor.LIGHT_GRAY).asItem();
+	case GRAY -> Blocks.WOOL.pick(DyeColor.GRAY).asItem();
 	case NONE -> ElectrodynamicsItems.ITEM_INSULATION.get();
 	};
     }

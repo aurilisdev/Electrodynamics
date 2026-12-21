@@ -4,12 +4,12 @@ import org.joml.Matrix4f;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 
+import electrodynamics.client.render.ElectroWorldText;
 import electrodynamics.common.tile.electricitygrid.TileMultimeterBlock;
 import electrodynamics.prefab.utilities.ElectroTextUtils;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.Font.DisplayMode;
-import net.minecraft.client.renderer.MultiBufferSource;
+import voltaic.client.render.GeometryBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -30,7 +30,7 @@ public class RenderMultimeterBlock extends AbstractTileRenderer<TileMultimeterBl
     }
 
     @Override
-    public void render(TileMultimeterBlock multimeter, float partialTicks, PoseStack stack, MultiBufferSource buffer,
+    public void render(TileMultimeterBlock multimeter, float partialTicks, PoseStack stack, GeometryBufferSource buffer,
 	    int combinedLight, int combinedOverlay, Vec3 cameraPos) {
 
 	for (Direction dir : DIRS_TO_CHECK) {
@@ -60,7 +60,7 @@ public class RenderMultimeterBlock extends AbstractTileRenderer<TileMultimeterBl
 
 	    float textX = -font.width(transfer) / 2.0f;
 
-	    font.drawInBatch(transfer, textX, 0, Color.WHITE.color(), false, matrix4f, buffer, DisplayMode.NORMAL, 0,
+	    ElectroWorldText.drawInBatch(font, transfer, textX, 0, Color.WHITE.color(), matrix4f, buffer,
 		    combinedLight);
 
 	    stack.popPose();
@@ -84,7 +84,7 @@ public class RenderMultimeterBlock extends AbstractTileRenderer<TileMultimeterBl
 
 	    textX = -font.width(voltage) / 2.0f;
 
-	    font.drawInBatch(voltage, textX, 0, Color.WHITE.color(), false, matrix4f, buffer, DisplayMode.NORMAL, 0,
+	    ElectroWorldText.drawInBatch(font, voltage, textX, 0, Color.WHITE.color(), matrix4f, buffer,
 		    combinedLight);
 
 	    stack.popPose();
@@ -113,7 +113,7 @@ public class RenderMultimeterBlock extends AbstractTileRenderer<TileMultimeterBl
 
 	    textX = -font.width(minVoltage) / 2.0f;
 
-	    font.drawInBatch(minVoltage, textX, 0, Color.WHITE.color(), false, matrix4f, buffer, DisplayMode.NORMAL, 0,
+	    ElectroWorldText.drawInBatch(font, minVoltage, textX, 0, Color.WHITE.color(), matrix4f, buffer,
 		    combinedLight);
 
 	    stack.popPose();
@@ -137,7 +137,7 @@ public class RenderMultimeterBlock extends AbstractTileRenderer<TileMultimeterBl
 
 	    textX = -font.width(resistance) / 2.0f;
 
-	    font.drawInBatch(resistance, textX, 0, Color.WHITE.color(), false, matrix4f, buffer, DisplayMode.NORMAL, 0,
+	    ElectroWorldText.drawInBatch(font, resistance, textX, 0, Color.WHITE.color(), matrix4f, buffer,
 		    combinedLight);
 
 	    stack.popPose();
@@ -161,7 +161,7 @@ public class RenderMultimeterBlock extends AbstractTileRenderer<TileMultimeterBl
 
 	    textX = -font.width(loss) / 2.0f;
 
-	    font.drawInBatch(loss, textX, 0, Color.WHITE.color(), false, matrix4f, buffer, DisplayMode.NORMAL, 0,
+	    ElectroWorldText.drawInBatch(font, loss, textX, 0, Color.WHITE.color(), matrix4f, buffer,
 		    combinedLight);
 
 	    stack.popPose();

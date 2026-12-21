@@ -5,7 +5,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import electrodynamics.common.item.gear.tools.electric.ItemElectricChainsaw;
 import electrodynamics.common.item.gear.tools.electric.ItemElectricDrill;
 import electrodynamics.common.tile.machines.charger.GenericTileCharger;
-import net.minecraft.client.renderer.MultiBufferSource;
+import voltaic.client.render.GeometryBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.ItemDisplayContext;
@@ -25,7 +25,7 @@ public class RenderChargerGeneric extends AbstractTileRenderer<GenericTileCharge
 
     @Override
     public void render(GenericTileCharger tileEntityIn, float partialTicks, PoseStack matrixStackIn,
-	    MultiBufferSource bufferIn, int combinedLightIn, int combinedOverlayIn, Vec3 cameraPos) {
+	    GeometryBufferSource bufferIn, int combinedLightIn, int combinedOverlayIn, Vec3 cameraPos) {
 	Direction dir = tileEntityIn.getFacing();
 	ComponentInventory inv = tileEntityIn.requireComponent(IComponentType.Inventory);
 	ItemStack chargingItem = inv.getItem(0);

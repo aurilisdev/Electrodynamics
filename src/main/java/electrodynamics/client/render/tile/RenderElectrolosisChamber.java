@@ -4,7 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.datafixers.util.Pair;
 
 import electrodynamics.common.tile.machines.TileElectrolosisChamber;
-import net.minecraft.client.renderer.MultiBufferSource;
+import voltaic.client.render.GeometryBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.texture.TextureAtlas;
@@ -143,7 +143,7 @@ public class RenderElectrolosisChamber extends AbstractTileRenderer<TileElectrol
 
     @Override
     public void render(TileElectrolosisChamber tile, float partialTick, PoseStack poseStack,
-	    MultiBufferSource bufferSource, int packedLight, int packedOverlay, Vec3 cameraPos) {
+	    GeometryBufferSource bufferSource, int packedLight, int packedOverlay, Vec3 cameraPos) {
 	Level level = level();
 	if (level == null || !tile.isFormed.getValue())
 	    return;

@@ -4,7 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 
 import electrodynamics.client.ElectrodynamicsClientRegister;
 import electrodynamics.common.tile.machines.TileLathe;
-import net.minecraft.client.renderer.MultiBufferSource;
+import voltaic.client.render.GeometryBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
 import net.minecraft.client.resources.model.SimpleModelWrapper;
@@ -26,7 +26,7 @@ public class RenderLathe extends AbstractTileRenderer<TileLathe> {
     }
 
     @Override
-    public void render(TileLathe tile, float partialTicks, PoseStack poseStack, MultiBufferSource bufferIn,
+    public void render(TileLathe tile, float partialTicks, PoseStack poseStack, GeometryBufferSource bufferIn,
 	    int combinedLightIn, int combinedOverlayIn, Vec3 cameraPos) {
 
 	poseStack.pushPose();

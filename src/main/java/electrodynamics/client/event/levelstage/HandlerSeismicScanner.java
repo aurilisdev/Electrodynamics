@@ -7,22 +7,18 @@ import java.util.Map.Entry;
 import org.joml.Matrix4f;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 
 import net.minecraft.client.Camera;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.LevelRenderer;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.ShapeRenderer;
 import net.minecraft.client.renderer.culling.Frustum;
-import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.core.BlockPos;
+import net.minecraft.gizmos.GizmoStyle;
+import net.minecraft.gizmos.Gizmos;
 import net.minecraft.util.ARGB;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.Vec3;
 import voltaic.client.event.AbstractLevelStageHandler;
 
 public class HandlerSeismicScanner extends AbstractLevelStageHandler {
@@ -44,29 +40,23 @@ public class HandlerSeismicScanner extends AbstractLevelStageHandler {
 	if (level == null)
 	    return;
 
-	MultiBufferSource.BufferSource buffer = minecraft.renderBuffers().bufferSource();
-	VertexConsumer builder = buffer.getBuffer(RenderTypes.LINES);
-	Vec3 camPos = camera.position();
+	// MC 26.2: MultiBufferSource/BufferSource and ShapeRenderer are removed and the level
+	// stage event no longer exposes a submit collector, so pinged blocks are drawn through
+	// the per-frame gizmo pipeline instead. Gizmos are world-space, which drops the old
+	// camera-relative pose translation; they are collected here and submitted by
+	// LevelRenderer (one frame later at worst).
+	try (var ignored = renderer.collectPerFrameRenderThreadGizmos()) {
+	    Iterator<Entry<BlockPos, Long>> it = pingedBlocks.entrySet().iterator();
+	    while (it.hasNext()) {
+		Entry<BlockPos, Long> entry = it.next();
+		AABB box = new AABB(entry.getKey());
+		Gizmos.cuboid(box, GizmoStyle.stroke(ARGB.colorFromFloat(1.0F, 1.0F, 1.0F, 1.0F), 1.0F));
 
-	Iterator<Entry<BlockPos, Long>> it = pingedBlocks.entrySet().iterator();
-	while (it.hasNext()) {
-	    Entry<BlockPos, Long> entry = it.next();
-	    AABB box = new AABB(entry.getKey());
-	    stack.pushPose();
-	    stack.translate(-camPos.x, -camPos.y, -camPos.z);
-	    // MC 1.21.9 removed ShapeRenderer.renderLineBox; Block.box reproduces the same
-// edges and the colour/width arguments replace the old float colour (width 1.0
-// matches the old default of no explicit line width).
-ShapeRenderer.renderShape(stack, builder,
-        Block.box(box.minX, box.minY, box.minZ, box.maxX, box.maxY, box.maxZ), 0.0, 0.0, 0.0,
-        ARGB.colorFromFloat(1.0F, 1.0F, 1.0F, 1.0F), 1.0F);
-	    stack.popPose();
-
-	    if (System.currentTimeMillis() - entry.getValue() > 10000 || level.getBlockState(entry.getKey()).isAir()) {
-		it.remove();
+		if (System.currentTimeMillis() - entry.getValue() > 10000 || level.getBlockState(entry.getKey()).isAir()) {
+		    it.remove();
+		}
 	    }
 	}
-	buffer.endBatch(RenderTypes.LINES);
     }
 
     @Override

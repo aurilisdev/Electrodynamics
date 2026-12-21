@@ -5,7 +5,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import electrodynamics.common.tile.electricitygrid.TileLogisticalWire;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.client.renderer.MultiBufferSource;
+import voltaic.client.render.GeometryBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider.Context;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.DustParticleOptions;
@@ -21,7 +21,7 @@ public class RenderLogisticalWire extends AbstractTileRenderer<TileLogisticalWir
     }
 
     @Override
-    public void render(TileLogisticalWire tile, float partialTick, PoseStack poseStack, MultiBufferSource bufferSource,
+    public void render(TileLogisticalWire tile, float partialTick, PoseStack poseStack, GeometryBufferSource bufferSource,
 	    int packedLight, int packedOverlay, Vec3 cameraPos) {
 	if (!tile.getBlockState().getValue(VoltaicBlockStates.LIT))
 	    return;
