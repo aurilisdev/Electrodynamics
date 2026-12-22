@@ -5,8 +5,8 @@ import electrodynamics.common.fluid.subtype.SubtypeRoyalMineralFluid;
 import electrodynamics.common.fluid.subtype.SubtypeSulfateFluid;
 import electrodynamics.common.recipe.categories.fluiditem2fluid.specificmachines.MineralWasherRecipe;
 import electrodynamics.registers.ElectrodynamicsFluids;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.data.recipes.RecipeOutput;
+import net.minecraft.data.worldgen.BootstrapContextAccess;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -33,7 +33,7 @@ public class ElectrodynamicsMineralWasherRecipes extends AbstractRecipeGenerator
     }
 
     @Override
-    public void addRecipes(RecipeOutput output, HolderLookup.Provider registries) {
+    public void addRecipes(RecipeOutput output, BootstrapContextAccess registries) {
 	newRecipe(new FluidStack(Fluids.LAVA, 1500), 0, 200, 400.0, "lava_from_magma_block", modID, registries)
 		.addFluidTagInput(FluidTags.LAVA, 1000).addItemStackInput(new ItemStack(Items.MAGMA_BLOCK))
 		.save(output);
@@ -50,7 +50,7 @@ public class ElectrodynamicsMineralWasherRecipes extends AbstractRecipeGenerator
     }
 
     public FluidItem2FluidBuilder<MineralWasherRecipe> newRecipe(FluidStack stack, float xp, int ticks,
-	    double usagePerTick, String name, String group, HolderLookup.Provider registries) {
+	    double usagePerTick, String name, String group, BootstrapContextAccess registries) {
 	return new FluidItem2FluidBuilder<>(MineralWasherRecipe::new, stack,
 		BaseRecipeBuilder.RecipeCategory.FLUID_ITEM_2_FLUID, modID, "mineral_washer/" + name, group, xp, ticks,
 		usagePerTick, registries);

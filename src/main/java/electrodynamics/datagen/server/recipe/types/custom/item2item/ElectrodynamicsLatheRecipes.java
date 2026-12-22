@@ -5,8 +5,8 @@ import electrodynamics.common.item.subtype.SubtypeNugget;
 import electrodynamics.common.item.subtype.SubtypeRod;
 import electrodynamics.common.recipe.categories.item2item.specificmachines.LatheRecipe;
 import electrodynamics.registers.ElectrodynamicsItems;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.data.recipes.RecipeOutput;
+import net.minecraft.data.worldgen.BootstrapContextAccess;
 import net.minecraft.world.item.ItemStack;
 import voltaic.common.recipe.recipeutils.ProbableItem;
 import voltaic.common.tags.VoltaicTags;
@@ -30,7 +30,7 @@ public class ElectrodynamicsLatheRecipes extends AbstractRecipeGenerator {
     }
 
     @Override
-    public void addRecipes(RecipeOutput output, HolderLookup.Provider registries) {
+    public void addRecipes(RecipeOutput output, BootstrapContextAccess registries) {
 
 	newRecipe(new ItemStack(ElectrodynamicsItems.ITEMS_ROD.getValue(SubtypeRod.hslasteel), 1), 0.1F, 200, 350.0,
 		"hsla_steel_rod", modID, registries)
@@ -75,7 +75,7 @@ public class ElectrodynamicsLatheRecipes extends AbstractRecipeGenerator {
     }
 
     public Item2ItemBuilder<LatheRecipe> newRecipe(ItemStack stack, float xp, int ticks, double usagePerTick,
-	    String name, String group, HolderLookup.Provider registries) {
+	    String name, String group, BootstrapContextAccess registries) {
 	return new Item2ItemBuilder<>(LatheRecipe::new, stack, BaseRecipeBuilder.RecipeCategory.ITEM_2_ITEM, modID,
 		"lathe/" + name, group, xp, ticks, usagePerTick, registries);
     }

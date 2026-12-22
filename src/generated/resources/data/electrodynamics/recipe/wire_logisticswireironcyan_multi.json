@@ -1,6 +1,5 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "key": {
     "D": "#c:dyes/cyan",
     "W": "#c:wires/logistical_iron"

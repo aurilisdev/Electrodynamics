@@ -14,14 +14,9 @@ import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.advancements.AdvancementRewards.Builder;
 import net.minecraft.advancements.AdvancementType;
 import net.minecraft.advancements.triggers.InventoryChangeTrigger;
-import net.minecraft.advancements.triggers.PlayerTrigger;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Items;
-import voltaic.Voltaic;
-import voltaic.common.condition.ConfigCondition;
 import voltaic.datagen.utils.server.advancement.AdvancementBuilder;
 import voltaic.datagen.utils.server.advancement.BaseAdvancementProvider;
 
@@ -33,15 +28,6 @@ public class ElectrodynamicsAdvancementProvider extends BaseAdvancementProvider 
 
     @Override
     public void generate(HolderLookup.Provider registries) {
-
-	advancement("dispenseguidebook")
-		//
-		.addCriterion("SpawnIn", PlayerTrigger.TriggerInstance.tick())
-		//
-		.rewards(Builder.loot(ResourceKey.create(Registries.LOOT_TABLE,
-			Voltaic.vanillarl("advancement_reward/electroguidebook"))))
-		//
-		.condition(new ConfigCondition());
 
 	AdvancementHolder root = advancement("root")
 		//

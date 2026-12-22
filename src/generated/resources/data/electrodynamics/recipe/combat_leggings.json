@@ -1,6 +1,5 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "key": {
     "L": "electrodynamics:compositearmorleggings",
     "M": "electrodynamics:servoleggings",

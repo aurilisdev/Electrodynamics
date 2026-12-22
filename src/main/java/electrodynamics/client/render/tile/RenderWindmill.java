@@ -30,7 +30,7 @@ public class RenderWindmill extends AbstractTileRenderer<TileWindmill> {
 	float partial = (float) (partialTicks * tileEntityIn.rotationSpeed
 		* (tileEntityIn.directionFlag.getValue() ? 1 : -1));
 
-	matrixStackIn.mulPose(MathUtils.rotQuaternionDeg(
+	matrixStackIn.rotate(MathUtils.rotQuaternionDeg(
 		(float) ((tileEntityIn.savedTickRotation + partial) * tileEntityIn.generating.getValue() * 1.5), 0, 0));
 	RenderingUtils.renderModel(ibakedmodel, ChunkSectionLayer.SOLID, matrixStackIn, bufferIn, combinedLightIn,
 		combinedOverlayIn);

@@ -165,9 +165,4 @@ public class BlockLogisticalManager extends GenericEntityBlockWaterloggable {
 	tile.writeConnection(facing, connection);
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-	throw new UnsupportedOperationException("Need to implement CODEC");
-    }
-
 }

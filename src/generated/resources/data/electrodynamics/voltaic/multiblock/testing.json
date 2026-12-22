@@ -9,19 +9,14 @@
           0
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "east",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "minecraft:oak_log",
-          "Properties": {
-            "axis": "y"
-          }
-        },
-        "tag": "minecraft:acacia_logs",
+        "replacestate": "minecraft:oak_log",
+        "tag": "minecraft:logs",
         "voxelshape": {
           "aabbs": [
             {
@@ -45,19 +40,14 @@
           1
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "north",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "minecraft:oak_log",
-          "Properties": {
-            "axis": "y"
-          }
-        },
-        "tag": "minecraft:acacia_logs",
+        "replacestate": "minecraft:oak_log",
+        "tag": "minecraft:logs",
         "voxelshape": {
           "aabbs": [
             {
@@ -81,19 +71,14 @@
           -1
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "south",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "minecraft:oak_log",
-          "Properties": {
-            "axis": "y"
-          }
-        },
-        "tag": "minecraft:acacia_logs",
+        "replacestate": "minecraft:oak_log",
+        "tag": "minecraft:logs",
         "voxelshape": {
           "aabbs": [
             {
@@ -117,19 +102,14 @@
           0
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "west",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "minecraft:oak_log",
-          "Properties": {
-            "axis": "y"
-          }
-        },
-        "tag": "minecraft:acacia_logs",
+        "replacestate": "minecraft:oak_log",
+        "tag": "minecraft:logs",
         "voxelshape": {
           "aabbs": [
             {

@@ -3,8 +3,8 @@ package electrodynamics.datagen.server.recipe.types.custom.fluiditem2fluid;
 import electrodynamics.Electrodynamics;
 import electrodynamics.common.recipe.categories.fluiditem2fluid.specificmachines.FermentationPlantRecipe;
 import electrodynamics.registers.ElectrodynamicsFluids;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.data.recipes.RecipeOutput;
+import net.minecraft.data.worldgen.BootstrapContextAccess;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -30,7 +30,7 @@ public class ElectrodynamicsFermentationPlantRecipes extends AbstractRecipeGener
     }
 
     @Override
-    public void addRecipes(RecipeOutput output, HolderLookup.Provider registries) {
+    public void addRecipes(RecipeOutput output, BootstrapContextAccess registries) {
 
 	newRecipe(new FluidStack(ElectrodynamicsFluids.FLUID_ETHANOL, 100), 0, 2000, 20.0, "ethanol_from_carrots",
 		modID, registries)
@@ -107,7 +107,7 @@ public class ElectrodynamicsFermentationPlantRecipes extends AbstractRecipeGener
     }
 
     public FluidItem2FluidBuilder<FermentationPlantRecipe> newRecipe(FluidStack stack, float xp, int ticks,
-	    double usagePerTick, String name, String group, HolderLookup.Provider registries) {
+	    double usagePerTick, String name, String group, BootstrapContextAccess registries) {
 	return new FluidItem2FluidBuilder<>(FermentationPlantRecipe::new, stack,
 		BaseRecipeBuilder.RecipeCategory.FLUID_ITEM_2_FLUID, modID, "fermentation_plant/" + name, group, xp,
 		ticks, usagePerTick, registries);

@@ -100,7 +100,7 @@ public class ItemHydraulicBoots extends ItemVoltaicArmor {
 
     @Override
     public <T extends LivingEntity> int damageItem(ItemStack stack, int amount, @Nullable T entity,
-	    Consumer<Item> onBroken) {
+	    Consumer<ItemStack> onBroken) {
 	return 0;
     }
 

@@ -55,7 +55,7 @@ public class ItemElectricChainsaw extends Item implements IItemElectric, Creativ
 
     @Override
     public <T extends LivingEntity> int damageItem(ItemStack stack, int amount, @Nullable T entity,
-	    Consumer<Item> onBroken) {
+	    Consumer<ItemStack> onBroken) {
 	return 0;
     }
 
@@ -172,7 +172,7 @@ public class ItemElectricChainsaw extends Item implements IItemElectric, Creativ
 	// energy check reads components off the concrete stack, which in practice is
 	// always the case (ItemStack implements ItemInstance).
 	return stack instanceof ItemStack itemStack && getJoulesStored(itemStack) >= properties.extract.getJoules()
-		&& (ItemAbilities.DEFAULT_AXE_ACTIONS.contains(ability)
+		&& (ability == ItemAbilities.AXE_DIG
 			|| ItemAbilities.DEFAULT_SHEARS_ACTIONS.contains(ability));
     }
 

@@ -172,11 +172,11 @@ public class RenderMultimeterBlock extends AbstractTileRenderer<TileMultimeterBl
 
     private static void rotateMatrix(PoseStack stack, Direction dir) {
 	switch (dir) {
-	case EAST -> stack.mulPose(MathUtils.rotQuaternionDeg(0, -90, 0));// stack.mulPose(new Quaternion(0, -90, 0,
+	case EAST -> stack.rotate(MathUtils.rotQuaternionDeg(0, -90, 0));// stack.mulPose(new Quaternion(0, -90, 0,
 									  // true));
-	case SOUTH -> stack.mulPose(MathUtils.rotQuaternionDeg(0, 180, 0));// stack.mulPose(new Quaternion(0, 180, 0,
+	case SOUTH -> stack.rotate(MathUtils.rotQuaternionDeg(0, 180, 0));// stack.mulPose(new Quaternion(0, 180, 0,
 									   // true));
-	case WEST -> stack.mulPose(MathUtils.rotQuaternionDeg(0, 90, 0));// stack.mulPose(new Quaternion(0, 90, 0,
+	case WEST -> stack.rotate(MathUtils.rotQuaternionDeg(0, 90, 0));// stack.mulPose(new Quaternion(0, 90, 0,
 									 // true));
 	default -> {
 	}

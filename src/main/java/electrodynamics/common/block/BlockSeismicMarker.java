@@ -53,7 +53,7 @@ public class BlockSeismicMarker extends GenericMachineBlock {
     }
 
     @Override
-    public boolean canConnectRedstone(BlockState state, BlockGetter world, BlockPos pos,
+    protected boolean shouldRedstoneWireConnectTo(BlockState state, BlockGetter world, BlockPos pos,
 	    @Nullable Direction direction) {
 	return true;
     }
@@ -68,11 +68,6 @@ public class BlockSeismicMarker extends GenericMachineBlock {
 	    BlockPos currentPos, Direction dir, BlockPos facingPos, BlockState facingState, RandomSource random) {
 	return dir == Direction.DOWN && !canSurvive(state, level, currentPos) ? Blocks.AIR.defaultBlockState()
 		: super.updateShape(state, level, tickAccess, currentPos, dir, facingPos, facingState, random);
-    }
-
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-	throw new UnsupportedOperationException("Need to implement CODEC");
     }
 
 }

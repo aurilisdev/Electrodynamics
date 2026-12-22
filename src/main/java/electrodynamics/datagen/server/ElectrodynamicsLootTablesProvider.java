@@ -15,15 +15,18 @@ import electrodynamics.common.block.subtype.SubtypeResourceBlock;
 import electrodynamics.common.block.subtype.SubtypeWire;
 import electrodynamics.registers.ElectrodynamicsBlocks;
 import electrodynamics.registers.ElectrodynamicsTiles;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.data.loot.LootTableSubProvider;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import voltaic.datagen.utils.server.loottable.BaseLootTablesProvider;
 
 public class ElectrodynamicsLootTablesProvider extends BaseLootTablesProvider {
 
-    public ElectrodynamicsLootTablesProvider(HolderLookup.Provider provider) {
-	super(Electrodynamics.ID, provider);
+    // MC 26.3: the loot sub provider receives the LootTableSubProvider.Context directly
+    // (wired via GatherDataRegistryEntriesEvent.lootTable(...) in DataGenerators); Volt's
+    // BaseLootTablesProvider keeps the (modID, context) external contract.
+    public ElectrodynamicsLootTablesProvider(LootTableSubProvider.Context context) {
+	super(Electrodynamics.ID, context);
     }
 
     @Override

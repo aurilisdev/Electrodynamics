@@ -1,6 +1,5 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "key": {
     "B": "#c:storage_blocks/stainlesssteel",
     "C": "#c:circuits/elite",

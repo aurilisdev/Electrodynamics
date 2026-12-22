@@ -34,7 +34,7 @@ public final class ElectroWorldText {
 		    @Override
 		    public void acceptRenderable(TextRenderable renderable) {
 			VertexConsumer consumer = bufferSource
-				.getBuffer(renderable.renderType(Font.DisplayMode.NORMAL, false));
+				.getBuffer(renderable.renderType(Font.DisplayMode.NORMAL));
 			renderable.render(pose, consumer, packedLight, false);
 		    }
 		});

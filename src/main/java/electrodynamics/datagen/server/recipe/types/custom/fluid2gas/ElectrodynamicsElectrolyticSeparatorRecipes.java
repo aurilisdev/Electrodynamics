@@ -3,8 +3,8 @@ package electrodynamics.datagen.server.recipe.types.custom.fluid2gas;
 import electrodynamics.Electrodynamics;
 import electrodynamics.common.recipe.categories.fluid2gas.specificmachines.ElectrolyticSeparatorRecipe;
 import electrodynamics.registers.ElectrodynamicsGases;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.data.recipes.RecipeOutput;
+import net.minecraft.data.worldgen.BootstrapContextAccess;
 import net.minecraft.tags.FluidTags;
 import voltaic.api.gas.Gas;
 import voltaic.api.gas.GasStack;
@@ -29,7 +29,7 @@ public class ElectrodynamicsElectrolyticSeparatorRecipes extends AbstractRecipeG
     }
 
     @Override
-    public void addRecipes(RecipeOutput output, HolderLookup.Provider registries) {
+    public void addRecipes(RecipeOutput output, BootstrapContextAccess registries) {
 
 	newRecipe(new GasStack(ElectrodynamicsGases.OXYGEN.value(), 1, Gas.ROOM_TEMPERATURE, Gas.PRESSURE_AT_SEA_LEVEL),
 		0, 1, 250.0, "water_to_hydrogen_and_oxygen", modID, registries)
@@ -44,7 +44,7 @@ public class ElectrodynamicsElectrolyticSeparatorRecipes extends AbstractRecipeG
     }
 
     public Fluid2GasBuilder<ElectrolyticSeparatorRecipe> newRecipe(GasStack stack, float xp, int ticks,
-	    double usagePerTick, String name, String group, HolderLookup.Provider registries) {
+	    double usagePerTick, String name, String group, BootstrapContextAccess registries) {
 	return new Fluid2GasBuilder<>(ElectrolyticSeparatorRecipe::new, stack,
 		BaseRecipeBuilder.RecipeCategory.FLUID_2_GAS, modID, "electrolytic_separator/" + name, group, xp, ticks,
 		usagePerTick, registries);

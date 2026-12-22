@@ -73,7 +73,7 @@ public class RenderMineralCrusherTriple extends AbstractTileRenderer<TileMineral
 
 	    if (!(stack.getItem() instanceof BlockItem)) {
 
-		matrixStackIn.mulPose(MathUtils.rotVectorQuaternionDeg(90, MathUtils.XN));
+		matrixStackIn.rotate(MathUtils.rotVectorQuaternionDeg(90, MathUtils.XN));
 		// matrixStackIn.mulPose(Vector3f.XN.rotationDegrees(90));
 
 	    } else {
@@ -105,7 +105,7 @@ public class RenderMineralCrusherTriple extends AbstractTileRenderer<TileMineral
 
 	    if (!(stack.getItem() instanceof BlockItem)) {
 
-		matrixStackIn.mulPose(MathUtils.rotVectorQuaternionDeg(90, MathUtils.XN));
+		matrixStackIn.rotate(MathUtils.rotVectorQuaternionDeg(90, MathUtils.XN));
 		// matrixStackIn.mulPose(Vector3f.XN.rotationDegrees(90));
 
 	    } else {
@@ -138,7 +138,7 @@ public class RenderMineralCrusherTriple extends AbstractTileRenderer<TileMineral
 
 	    if (!(stack.getItem() instanceof BlockItem)) {
 
-		matrixStackIn.mulPose(MathUtils.rotVectorQuaternionDeg(90, MathUtils.XN));
+		matrixStackIn.rotate(MathUtils.rotVectorQuaternionDeg(90, MathUtils.XN));
 		// matrixStackIn.mulPose(Vector3f.XN.rotationDegrees(90));
 
 	    } else {

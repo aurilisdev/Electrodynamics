@@ -4,8 +4,8 @@ import electrodynamics.Electrodynamics;
 import electrodynamics.common.fluid.subtype.SubtypeSulfateFluid;
 import electrodynamics.common.recipe.categories.fluiditem2fluid.specificmachines.ChemicalMixerRecipe;
 import electrodynamics.registers.ElectrodynamicsFluids;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.data.recipes.RecipeOutput;
+import net.minecraft.data.worldgen.BootstrapContextAccess;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.tags.ItemTags;
 import net.neoforged.neoforge.common.Tags;
@@ -31,7 +31,7 @@ public class ElectrodynamicsChemicalMixerRecipes extends AbstractRecipeGenerator
     }
 
     @Override
-    public void addRecipes(RecipeOutput output, HolderLookup.Provider registries) {
+    public void addRecipes(RecipeOutput output, BootstrapContextAccess registries) {
 
 	newRecipe(new FluidStack(ElectrodynamicsFluids.FLUID_HYDRAULIC, 1000), 0, 200, 400.0, "hydraulic_fluid", modID,
 		registries)
@@ -108,7 +108,7 @@ public class ElectrodynamicsChemicalMixerRecipes extends AbstractRecipeGenerator
     }
 
     public FluidItem2FluidBuilder<ChemicalMixerRecipe> newRecipe(FluidStack stack, float xp, int ticks,
-	    double usagePerTick, String name, String group, HolderLookup.Provider registries) {
+	    double usagePerTick, String name, String group, BootstrapContextAccess registries) {
 	return new FluidItem2FluidBuilder<>(ChemicalMixerRecipe::new, stack,
 		BaseRecipeBuilder.RecipeCategory.FLUID_ITEM_2_FLUID, modID, "chemical_mixer/" + name, group, xp, ticks,
 		usagePerTick, registries);

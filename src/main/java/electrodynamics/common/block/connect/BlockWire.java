@@ -267,9 +267,10 @@ public class BlockWire extends AbstractRefreshingConnectBlock<GenericTileWire> {
     }
 
     @Override
+    // MC 26.3: IBlockExtension#onCaughtFire gained the ignition item parameter.
     public boolean onCaughtFire(BlockState state, Level world, BlockPos pos, @Nullable Direction face,
-	    @Nullable LivingEntity igniter) {
-	boolean caughtFire = super.onCaughtFire(state, world, pos, face, igniter);
+	    @Nullable LivingEntity igniter, @Nullable ItemStack ignitionItem) {
+	boolean caughtFire = super.onCaughtFire(state, world, pos, face, igniter, ignitionItem);
 	Scheduler.schedule(5, () -> {
 
 	    BlockWire wire = SubtypeWire.getWire(this.wire.getWireMaterial(), InsulationMaterial.BARE, WireClass.BARE,
@@ -428,11 +429,6 @@ public class BlockWire extends AbstractRefreshingConnectBlock<GenericTileWire> {
 		    List.<BlockTintSource>of(state -> ((BlockWire) block).wire.getWireColor().getColor().color()),
 		    block));
 	}
-    }
-
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-	throw new UnsupportedOperationException("Need to implement CODEC");
     }
 
 }

@@ -43,14 +43,14 @@ public class RenderChargerGeneric extends AbstractTileRenderer<GenericTileCharge
 		case NORTH -> {
 		    matrixStackIn.translate(0.5f, 1.25f, 0.47f);
 		    matrixStackIn.scale(0.5f, 0.5f, 0.5f);
-		    matrixStackIn.mulPose(MathUtils.rotVectorQuaternionDeg(180, MathUtils.YP));
+		    matrixStackIn.rotate(MathUtils.rotVectorQuaternionDeg(180, MathUtils.YP));
 		    // matrixStackIn.mulPose(new Quaternion(new Vector3f(0.0F, 1.0F, 0.0F), 180,
 		    // true));
 		}
 		case EAST -> {
 		    matrixStackIn.translate(0.53f, 1.25f, 0.5f);
 		    matrixStackIn.scale(0.5f, 0.5f, 0.5f);
-		    matrixStackIn.mulPose(MathUtils.rotVectorQuaternionDeg(90, MathUtils.YP));
+		    matrixStackIn.rotate(MathUtils.rotVectorQuaternionDeg(90, MathUtils.YP));
 		    // matrixStackIn.mulPose(new Quaternion(new Vector3f(0.0F, 1.0F, 0.0F), 90,
 		    // true));
 		}
@@ -61,7 +61,7 @@ public class RenderChargerGeneric extends AbstractTileRenderer<GenericTileCharge
 		case WEST -> {
 		    matrixStackIn.translate(0.47f, 1.25f, 0.5f);
 		    matrixStackIn.scale(0.5f, 0.5f, 0.5f);
-		    matrixStackIn.mulPose(MathUtils.rotVectorQuaternionDeg(270, MathUtils.YP));
+		    matrixStackIn.rotate(MathUtils.rotVectorQuaternionDeg(270, MathUtils.YP));
 		    // matrixStackIn.mulPose(new Quaternion(new Vector3f(0.0F, 1.0F, 0.0F), 270,
 		    // true));
 		}
@@ -73,21 +73,21 @@ public class RenderChargerGeneric extends AbstractTileRenderer<GenericTileCharge
 		case NORTH -> {
 		    matrixStackIn.translate(0.5f, 1.15f, 0.47f);
 		    matrixStackIn.scale(0.28f, 0.28f, 0.28f);
-		    matrixStackIn.mulPose(MathUtils.rotVectorQuaternionDeg(270, MathUtils.YP));
+		    matrixStackIn.rotate(MathUtils.rotVectorQuaternionDeg(270, MathUtils.YP));
 		    // matrixStackIn.mulPose(new Quaternion(new Vector3f(0.0F, 1.0F, 0.0F), 270,
 		    // true));
 		}
 		case EAST -> {
 		    matrixStackIn.translate(0.53f, 1.15f, 0.5f);
 		    matrixStackIn.scale(0.28f, 0.28f, 0.28f);
-		    matrixStackIn.mulPose(MathUtils.rotVectorQuaternionDeg(180, MathUtils.YP));
+		    matrixStackIn.rotate(MathUtils.rotVectorQuaternionDeg(180, MathUtils.YP));
 		    // matrixStackIn.mulPose(new Quaternion(new Vector3f(0.0F, 1.0F, 0.0F), 180,
 		    // true));
 		}
 		case SOUTH -> {
 		    matrixStackIn.translate(0.5f, 1.15f, 0.53f);
 		    matrixStackIn.scale(0.28f, 0.28f, 0.28f);
-		    matrixStackIn.mulPose(MathUtils.rotVectorQuaternionDeg(90, MathUtils.YP));
+		    matrixStackIn.rotate(MathUtils.rotVectorQuaternionDeg(90, MathUtils.YP));
 		    // matrixStackIn.mulPose(new Quaternion(new Vector3f(0.0F, 1.0F, 0.0F), 90,
 		    // true));
 		}

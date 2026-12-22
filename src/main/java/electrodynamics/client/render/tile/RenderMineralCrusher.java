@@ -60,7 +60,7 @@ public class RenderMineralCrusher extends AbstractTileRenderer<TileMineralCrushe
 		0.5 + dir.getStepZ() / scale);
 	matrixStackIn.scale(0.35f, 0.35f, 0.35f);
 	if (!(stack.getItem() instanceof BlockItem)) {
-	    matrixStackIn.mulPose(MathUtils.rotVectorQuaternionDeg(90, MathUtils.XN));
+	    matrixStackIn.rotate(MathUtils.rotVectorQuaternionDeg(90, MathUtils.XN));
 	    // matrixStackIn.mulPose(Vector3f.XN.rotationDegrees(90));
 	} else {
 	    matrixStackIn.scale(0.3f, 0.3f, 0.3f);

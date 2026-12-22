@@ -51,9 +51,4 @@ public class BlockAdvancedThermoelectricManipulator extends BlockGenericAdvanced
 	builder.add(ElectrodynamicsBlockStates.MANIPULATOR_HEATING_STATUS);
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-	throw new UnsupportedOperationException("Need to implement CODEC");
-    }
-
 }

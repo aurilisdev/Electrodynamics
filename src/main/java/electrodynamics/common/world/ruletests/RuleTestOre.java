@@ -11,6 +11,7 @@ import electrodynamics.common.block.subtype.SubtypeOreDeepslate;
 import electrodynamics.common.settings.ElectrodynamicsConfig;
 import electrodynamics.registers.ElectrodynamicsBlocks;
 import electrodynamics.registers.ElectrodynamicsRuleTestTypes;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.TagKey;
@@ -49,8 +50,10 @@ public class RuleTestOre extends RuleTest {
 	this.canSpawnIn = canSpawnIn;
     }
 
+    // MC 26.3: RuleTest#test gained the candidate position parameter (pos is unused here,
+    // matching the old two-arg behaviour).
     @Override
-    public boolean test(BlockState state, RandomSource random) {
+    public boolean test(BlockState state, BlockPos pos, RandomSource random) {
 
 	return isEnabled() && state.is(canSpawnIn);
 

@@ -57,6 +57,7 @@ import electrodynamics.compatibility.jei.recipecategories.modfurnace.ElectricFur
 import electrodynamics.compatibility.jei.recipecategories.thermomanipulator.CondensingGasRecipeCategory;
 import electrodynamics.compatibility.jei.recipecategories.thermomanipulator.EvaporatingFluidRecipeCategory;
 import electrodynamics.compatibility.jei.recipecategories.utils.psuedorecipes.ElectrodynamicsPsuedoRecipes;
+import electrodynamics.prefab.utilities.ElectroFuels;
 import electrodynamics.prefab.utilities.ElectroTextUtils;
 import electrodynamics.prefab.utilities.RecipeUtils;
 import electrodynamics.prefab.utilities.object.CombustionFuelSource;
@@ -84,7 +85,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeType;
-import net.minecraft.world.level.block.entity.FuelValues;
 import net.minecraft.world.level.material.Fluid;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -285,7 +285,7 @@ public class ElectrodynamicsJEIPlugin implements IModPlugin {
 		RecipeUtils.getAllRecipes(world, ElectrodynamicsRecipes.ELECTROLOSIS_CHAMBER_TYPE.get()).stream()
 			.map(RecipeHolder::value).toList());
 
-	electrodynamicsInfoTabs(registration, world.fuelValues());
+	electrodynamicsInfoTabs(registration);
 
     }
 
@@ -374,13 +374,15 @@ public class ElectrodynamicsJEIPlugin implements IModPlugin {
 		ReinforcedAlloyerRecipeCategory.RECIPE_TYPE);
     }
 
-    private static void electrodynamicsInfoTabs(IRecipeRegistration registration, FuelValues fuelValues) {
+    private static void electrodynamicsInfoTabs(IRecipeRegistration registration) {
 	// Items
 	for (Item item : TileCoalGenerator.getValidItems()) {
 	    ItemStack fuelStack = new ItemStack(item);
+	    // MC 26.3: FuelValues removed; burn times come from the server-synced COOKING_FUEL
+	    // resolution (see ElectroFuels).
 	    registration.addIngredientInfo(fuelStack, VanillaTypes.ITEM_STACK,
 		    ElectroTextUtils.jeiItemTranslated("coalgeneratorfuelsource", ChatFormatter.getChatDisplayShort(
-			    fuelStack.getBurnTime(null, fuelValues) / 20.0, DisplayUnits.TIME_SECONDS)));
+			    ElectroFuels.getDisplayBurnTicks(item) / 20.0, DisplayUnits.TIME_SECONDS)));
 	}
 
 	// Fluids

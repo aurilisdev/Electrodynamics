@@ -62,8 +62,8 @@ public class RenderMetalRod extends EntityRenderer<EntityMetalRod, RenderMetalRo
 
 	TextureAtlasSprite sprite = VoltaicClientRegister.whiteSprite();
 
-	matrixStack.mulPose(Axis.YP.rotationDegrees(state.yRot - 90.0F));
-	matrixStack.mulPose(Axis.ZP.rotationDegrees(state.xRot));
+	matrixStack.rotate(Axis.YP.rotationDegrees(state.yRot - 90.0F));
+	matrixStack.rotate(Axis.ZP.rotationDegrees(state.xRot));
 
 	matrixStack.translate(-0.5, -0.5, -0.5);
 

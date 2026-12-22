@@ -6,8 +6,8 @@ import electrodynamics.Electrodynamics;
 import electrodynamics.common.fluid.subtype.SubtypePureMineralFluid;
 import electrodynamics.common.recipe.categories.fluid2item.specificmachines.ChemicalCrystalizerRecipe;
 import electrodynamics.registers.ElectrodynamicsItems;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.data.recipes.RecipeOutput;
+import net.minecraft.data.worldgen.BootstrapContextAccess;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -33,7 +33,7 @@ public class ElectrodynamicsChemicalCrystallizerRecipes extends AbstractRecipeGe
     }
 
     @Override
-    public void addRecipes(RecipeOutput output, HolderLookup.Provider registries) {
+    public void addRecipes(RecipeOutput output, BootstrapContextAccess registries) {
 
 	newRecipe(new ItemStack(Items.CLAY_BALL), 0, 200, 800.0, "clay_ball", modID, registries)
 		//
@@ -69,7 +69,7 @@ public class ElectrodynamicsChemicalCrystallizerRecipes extends AbstractRecipeGe
     }
 
     public Fluid2ItemBuilder<ChemicalCrystalizerRecipe> newRecipe(ItemStack stack, float xp, int ticks,
-	    double usagePerTick, String name, String group, HolderLookup.Provider registries) {
+	    double usagePerTick, String name, String group, BootstrapContextAccess registries) {
 	return new Fluid2ItemBuilder<>(ChemicalCrystalizerRecipe::new, stack,
 		BaseRecipeBuilder.RecipeCategory.FLUID_2_ITEM, modID, "chemical_crystallizer/" + name, group, xp, ticks,
 		usagePerTick, registries);

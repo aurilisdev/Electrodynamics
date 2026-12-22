@@ -45,7 +45,7 @@ public class RenderLathe extends AbstractTileRenderer<TileLathe> {
 
 	}
 
-	poseStack.mulPose(MathUtils.rotVectorQuaternionDeg(progressDegrees, MathUtils.YP));
+	poseStack.rotate(MathUtils.rotVectorQuaternionDeg(progressDegrees, MathUtils.YP));
 	// matrixStackIn.mulPose(new Quaternion(new Vector3f(0.0F, 1.0F, 0.0F),
 	// progressDegrees, true));
 
@@ -77,7 +77,7 @@ public class RenderLathe extends AbstractTileRenderer<TileLathe> {
 
 	}
 
-	poseStack.mulPose(MathUtils.rotVectorQuaternionDeg(progressDegrees, MathUtils.YP));
+	poseStack.rotate(MathUtils.rotVectorQuaternionDeg(progressDegrees, MathUtils.YP));
 	// matrixStackIn.mulPose(new Quaternion(new Vector3f(0.0F, 1.0F, 0.0F),
 	// progressDegrees, true));
 

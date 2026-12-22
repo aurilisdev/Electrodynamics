@@ -1,6 +1,5 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "key": {
     "C": "electrodynamics:canisterreinforced",
     "P": "minecraft:piston",

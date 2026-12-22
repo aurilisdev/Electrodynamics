@@ -55,7 +55,7 @@ public class HandlerQuarryArm extends AbstractLevelStageHandler {
 	// sampled every part colour from the same arm-texture pixel, so one colour feeds all
 	// part groups here as well.
 	Color colorFrame = new Color(ElectrodynamicsClientRegister
-		.getSprite(ElectrodynamicsClientRegister.TEXTURE_QUARRYARM).getPixelRGBA(0, 10, 10));
+		.getSprite(ElectrodynamicsClientRegister.TEXTURE_QUARRYARM).getPixelARGB(0, 10, 10));
 
 	try (var ignored = renderer.collectPerFrameRenderThreadGizmos()) {
 

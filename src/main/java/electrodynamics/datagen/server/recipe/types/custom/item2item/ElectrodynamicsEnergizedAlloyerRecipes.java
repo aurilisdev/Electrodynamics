@@ -5,8 +5,8 @@ import electrodynamics.common.block.subtype.SubtypeGlass;
 import electrodynamics.common.item.subtype.SubtypeIngot;
 import electrodynamics.common.recipe.categories.item2item.specificmachines.EnergizedAlloyerRecipe;
 import electrodynamics.registers.ElectrodynamicsItems;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.data.recipes.RecipeOutput;
+import net.minecraft.data.worldgen.BootstrapContextAccess;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.common.Tags;
@@ -32,7 +32,7 @@ public class ElectrodynamicsEnergizedAlloyerRecipes extends AbstractRecipeGenera
     }
 
     @Override
-    public void addRecipes(RecipeOutput output, HolderLookup.Provider registries) {
+    public void addRecipes(RecipeOutput output, BootstrapContextAccess registries) {
 
 	newRecipe(new ItemStack(ElectrodynamicsItems.ITEMS_CUSTOMGLASS.getValue(SubtypeGlass.aluminum), 4), 0.5F, 50,
 		50.0, "aluminum_glass", modID, registries)
@@ -110,7 +110,7 @@ public class ElectrodynamicsEnergizedAlloyerRecipes extends AbstractRecipeGenera
     }
 
     public Item2ItemBuilder<EnergizedAlloyerRecipe> newRecipe(ItemStack stack, float xp, int ticks, double usagePerTick,
-	    String name, String group, HolderLookup.Provider registries) {
+	    String name, String group, BootstrapContextAccess registries) {
 	return new Item2ItemBuilder<>(EnergizedAlloyerRecipe::new, stack, BaseRecipeBuilder.RecipeCategory.ITEM_2_ITEM,
 		modID, "energized_alloyer/" + name, group, xp, ticks, usagePerTick, registries);
     }

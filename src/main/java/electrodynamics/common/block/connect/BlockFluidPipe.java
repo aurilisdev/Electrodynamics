@@ -61,9 +61,4 @@ public class BlockFluidPipe extends AbstractRefreshingConnectBlock<GenericTileFl
 	return null;
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-	throw new UnsupportedOperationException("Need to implement CODEC");
-    }
-
 }

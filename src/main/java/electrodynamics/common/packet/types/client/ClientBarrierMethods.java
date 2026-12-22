@@ -2,6 +2,7 @@ package electrodynamics.common.packet.types.client;
 
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Map;
 import java.util.UUID;
 
 import electrodynamics.client.event.levelstage.HandlerSeismicScanner;
@@ -85,11 +86,11 @@ public class ClientBarrierMethods {
 	CombustionFuelRegister.INSTANCE.setClientValues(fuels);
     }
 
-    public static void handlerClientCoalGenFuels(HashSet<Item> fuels) {
+    public static void handlerClientCoalGenFuels(Map<Item, Integer> fuelsWithBurnTicks) {
 	Minecraft minecraft = Minecraft.getInstance();
 	if (minecraft.level == null || minecraft.player == null)
 	    return;
-	CoalGeneratorFuelRegister.INSTANCE.setClientValues(fuels);
+	CoalGeneratorFuelRegister.INSTANCE.setClientValues(fuelsWithBurnTicks);
     }
 
     public static void handlerClientThermoGenHeatSources(HashMap<Fluid, Double> heatSources) {

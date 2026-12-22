@@ -86,9 +86,4 @@ public class BlockGasTransformerAddonTank extends GenericMachineBlock {
 	return true;
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-	throw new UnsupportedOperationException("Need to implement CODEC");
-    }
-
 }

@@ -8,8 +8,10 @@ import java.io.Reader;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Map.Entry;
 import java.util.function.Consumer;
 
@@ -21,9 +23,11 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 
 import electrodynamics.common.packet.types.client.PacketSetClientCoalGenFuels;
+import electrodynamics.prefab.utilities.ElectroFuels;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.server.packs.resources.ResourceManager;
@@ -52,6 +56,10 @@ public class CoalGeneratorFuelRegister extends SimplePreparableReloadListener<Js
     private static final Gson GSON = new Gson();
 
     private final HashSet<Item> fuels = new HashSet<>();
+
+    // MC 26.3: burn times are resolved server-side (COOKING_FUEL component + loot context)
+    // and synced with the fuel list, because clients cannot build a real loot context.
+    private final Map<Item, Integer> clientBurnTicks = new HashMap<>();
 
     private final HashSet<TagKey<Item>> tags = new HashSet<>();
 
@@ -114,9 +122,15 @@ public class CoalGeneratorFuelRegister extends SimplePreparableReloadListener<Js
 	tags.clear();
     }
 
-    public void setClientValues(HashSet<Item> fuels) {
+    public void setClientValues(Map<Item, Integer> fuelsWithBurnTicks) {
 	this.fuels.clear();
-	this.fuels.addAll(fuels);
+	this.fuels.addAll(fuelsWithBurnTicks.keySet());
+	this.clientBurnTicks.clear();
+	this.clientBurnTicks.putAll(fuelsWithBurnTicks);
+    }
+
+    public Map<Item, Integer> getClientBurnTicks() {
+	return clientBurnTicks;
     }
 
     public CoalGeneratorFuelRegister subscribeAsSyncable() {
@@ -135,8 +149,10 @@ public class CoalGeneratorFuelRegister extends SimplePreparableReloadListener<Js
     private Consumer<OnDatapackSyncEvent> getDatapackSyncListener() {
 	return event -> {
 	    generateTagValues();
+        ServerLevel serverLevel = event.getPlayerList().getServer().overworld();
+        HashMap<Item, Integer> fuelsWithBurnTicks = new HashMap<>(ElectroFuels.resolveBurnTimes(serverLevel, fuels));
 	    ServerPlayer player = event.getPlayer();
-	    PacketSetClientCoalGenFuels packet = new PacketSetClientCoalGenFuels(fuels);
+        PacketSetClientCoalGenFuels packet = new PacketSetClientCoalGenFuels(fuelsWithBurnTicks);
 	    if (player == null) {
 		PacketDistributor.sendToAllPlayers(packet);
 	    } else {

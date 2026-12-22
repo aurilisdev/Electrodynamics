@@ -51,11 +51,6 @@ public class BlockOre extends DropExperienceBlock {
     }
 
     @Override
-    public MapCodec<? extends DropExperienceBlock> codec() {
-	throw new UnsupportedOperationException("Need to implement CODEC");
-    }
-
-    @Override
     protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
 	super.randomTick(state, level, pos, random);
 

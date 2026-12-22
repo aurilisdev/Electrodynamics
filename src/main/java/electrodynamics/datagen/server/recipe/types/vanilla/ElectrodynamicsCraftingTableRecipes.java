@@ -26,8 +26,8 @@ import electrodynamics.common.item.subtype.SubtypeOxide;
 import electrodynamics.common.item.subtype.SubtypePlate;
 import electrodynamics.datagen.DataGenerators;
 import electrodynamics.registers.ElectrodynamicsItems;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.data.recipes.RecipeOutput;
+import net.minecraft.data.worldgen.BootstrapContextAccess;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.DyeColor;
@@ -46,7 +46,7 @@ import voltaic.registers.VoltaicItems;
 public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator {
 
     @Override
-    public void addRecipes(RecipeOutput output, HolderLookup.Provider registries) {
+    public void addRecipes(RecipeOutput output, BootstrapContextAccess registries) {
 
 	addMachine(output, registries);
 	addGear(output, registries);
@@ -1151,7 +1151,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		.complete(Electrodynamics.ID, "pressure_gauge", output);
     }
 
-    private static void addMachine(RecipeOutput output, HolderLookup.Provider registries) {
+    private static void addMachine(RecipeOutput output, BootstrapContextAccess registries) {
 
 	ShapedCraftingRecipeBuilder
 		.start(ElectrodynamicsItems.ITEMS_MACHINE.getValue(SubtypeMachine.advanceddowngradetransformer), 1,
@@ -2631,7 +2631,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 
     }
 
-    private static void addGear(RecipeOutput output, HolderLookup.Provider registries) {
+    private static void addGear(RecipeOutput output, BootstrapContextAccess registries) {
 
 	ShapedCraftingRecipeBuilder.start(ElectrodynamicsItems.ITEM_CANISTERREINFORCED.get(), 1, registries)
 		//
@@ -3055,7 +3055,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 
     }
 
-    private static void addWires(RecipeOutput output, HolderLookup.Provider registries) {
+    private static void addWires(RecipeOutput output, BootstrapContextAccess registries) {
 	// Insulated Wires
 	for (SubtypeWire wire : DataGenerators.getWires(WireMaterial.values(), InsulationMaterial.WOOL,
 		WireClass.INSULATED, WireColor.BLACK)) {

@@ -35,7 +35,7 @@ public class RenderAdvancedSolarPanel extends AbstractTileRenderer<TileAdvancedS
 
 	matrixStackIn.translate(0.5, 2, 0.5);
 
-	matrixStackIn.mulPose(MathUtils.rotVectorQuaternionDeg(90, MathUtils.YP));
+	matrixStackIn.rotate(MathUtils.rotVectorQuaternionDeg(90, MathUtils.YP));
 	// matrixStackIn.mulPose(new Quaternion(new Vector3f(0, 1, 0), 90, true));
 
 	// MC 26.1 removed Level#getDayTime(); the mod-24000 gameTime is the same day time.
@@ -46,7 +46,7 @@ public class RenderAdvancedSolarPanel extends AbstractTileRenderer<TileAdvancedS
 		    + (time / 24000.0 * Math.PI * 2 - Math.PI / 2.0 - solarPanel.currentRotation.getValue()) / 40.0);
 	}
 
-	matrixStackIn.mulPose(
+	matrixStackIn.rotate(
 		MathUtils.rotVectorQuaternionDeg((float) -solarPanel.currentRotation.getValue(), MathUtils.XP));
 	// matrixStackIn.mulPose(new Quaternion(new Vector3f(1, 0, 0), (float)
 	// -solarPanel.currentRotation.getValue(), false));

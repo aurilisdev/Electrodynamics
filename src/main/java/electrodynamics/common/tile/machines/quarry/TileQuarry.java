@@ -362,7 +362,7 @@ public class TileQuarry extends GenericTile implements IPlayerStorable {
 			getPlayer((ServerLevel) level));
 	    }
 	}
-	prevMiningPos.setValue(new BlockPos(miningPos.getValue()));
+	prevMiningPos.setValue(new BlockPos(miningPos.getValue().getX(), miningPos.getValue().getY(), miningPos.getValue().getZ()));
 
 	miningPos.setValue(new BlockPos(cornerStart.getX() - widthShiftMiner - deltaW,
 		cornerStart.getY() - heightShiftMiner, cornerStart.getZ() - lengthShiftMiner - deltaL));
@@ -465,7 +465,7 @@ public class TileQuarry extends GenericTile implements IPlayerStorable {
 		lengthShiftMiner = newLengthShift;
 		widthShiftMaintainMining = 0;
 		heightShiftMiner = startPos.getY() - pos.getY() - 1;
-		prevMiningPos.setValue(new BlockPos(miningPos.getValue()));
+		prevMiningPos.setValue(new BlockPos(miningPos.getValue().getX(), miningPos.getValue().getY(), miningPos.getValue().getZ()));
 		miningPos.setValue(pos);
 		widthReverse = false;
 		lengthReverse = false;
@@ -695,7 +695,7 @@ public class TileQuarry extends GenericTile implements IPlayerStorable {
 	brokenFrames.forEach((pos, state) -> {
 	    level.setBlockAndUpdate(pos, state);
 	    level.playSound(null, pos, SoundEvents.ANVIL_PLACE, SoundSource.BLOCKS, 0.5F, 1.0F);
-	    repairedFrames.add(new BlockPos(pos));
+	    repairedFrames.add(new BlockPos(pos.getX(), pos.getY(), pos.getZ()));
 	});
 	brokenFrames.clear();
 	isChanged = true;
@@ -747,7 +747,7 @@ public class TileQuarry extends GenericTile implements IPlayerStorable {
 		int deltaL = (int) Math.signum(cornerStart.getZ() - cornerEnd.getZ());
 		miningPos.setValue(new BlockPos(cornerStart.getX() - deltaW, cornerStart.getY() - heightShiftMiner,
 			cornerStart.getZ() - deltaL));
-		prevMiningPos.setValue(new BlockPos(miningPos.getValue()));
+		prevMiningPos.setValue(new BlockPos(miningPos.getValue().getX(), miningPos.getValue().getY(), miningPos.getValue().getZ()));
 	    }
 	}
 	switch (facing) {

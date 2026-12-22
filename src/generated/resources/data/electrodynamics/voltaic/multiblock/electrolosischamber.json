@@ -9,15 +9,13 @@
           -2
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "east",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -39,15 +37,13 @@
           -1
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "east",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -69,15 +65,13 @@
           0
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "east",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -99,15 +93,13 @@
           1
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "east",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -129,15 +121,13 @@
           2
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "east",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -159,15 +149,13 @@
           -2
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "east",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -189,15 +177,13 @@
           -1
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "east",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:glassaluminum"
-        },
+        "replacestate": "electrodynamics:glassaluminum",
         "voxelshape": {
           "aabbs": [
             {
@@ -219,15 +205,13 @@
           0
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "east",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "minecraft:gold_block"
-        },
+        "replacestate": "minecraft:gold_block",
         "voxelshape": {
           "aabbs": [
             {
@@ -249,15 +233,13 @@
           1
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "east",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:glassaluminum"
-        },
+        "replacestate": "electrodynamics:glassaluminum",
         "voxelshape": {
           "aabbs": [
             {
@@ -279,15 +261,13 @@
           2
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "east",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -309,15 +289,13 @@
           -2
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "east",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -339,15 +317,13 @@
           -1
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "east",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -369,15 +345,13 @@
           0
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "east",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -399,15 +373,13 @@
           1
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "east",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -429,15 +401,13 @@
           2
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "east",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -459,15 +429,13 @@
           -2
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "east",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -489,15 +457,13 @@
           -1
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "east",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -519,15 +485,13 @@
           0
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "east",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -549,15 +513,13 @@
           1
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "east",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -579,15 +541,13 @@
           2
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "east",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -609,15 +569,13 @@
           -2
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "east",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:glassaluminum"
-        },
+        "replacestate": "electrodynamics:glassaluminum",
         "voxelshape": {
           "aabbs": [
             {
@@ -639,15 +597,15 @@
           -1
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "east",
             "waterlogged": "false"
           }
         },
         "replacestate": {
-          "Name": "electrodynamics:tanksteel",
-          "Properties": {
+          "id": "electrodynamics:tanksteel",
+          "properties": {
             "facing": "east",
             "lit": "false",
             "waterlogged": "false"
@@ -674,15 +632,13 @@
           0
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "east",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "minecraft:gold_block"
-        },
+        "replacestate": "minecraft:gold_block",
         "voxelshape": {
           "aabbs": [
             {
@@ -704,15 +660,15 @@
           1
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "east",
             "waterlogged": "false"
           }
         },
         "replacestate": {
-          "Name": "electrodynamics:tanksteel",
-          "Properties": {
+          "id": "electrodynamics:tanksteel",
+          "properties": {
             "facing": "east",
             "lit": "false",
             "waterlogged": "false"
@@ -739,15 +695,13 @@
           2
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "east",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:glassaluminum"
-        },
+        "replacestate": "electrodynamics:glassaluminum",
         "voxelshape": {
           "aabbs": [
             {
@@ -769,15 +723,13 @@
           -2
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "east",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -799,15 +751,13 @@
           -1
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "east",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:glassaluminum"
-        },
+        "replacestate": "electrodynamics:glassaluminum",
         "voxelshape": {
           "aabbs": [
             {
@@ -829,15 +779,13 @@
           0
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "east",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:glassaluminum"
-        },
+        "replacestate": "electrodynamics:glassaluminum",
         "voxelshape": {
           "aabbs": [
             {
@@ -859,15 +807,13 @@
           1
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "east",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:glassaluminum"
-        },
+        "replacestate": "electrodynamics:glassaluminum",
         "voxelshape": {
           "aabbs": [
             {
@@ -889,15 +835,13 @@
           2
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "east",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -919,15 +863,13 @@
           -2
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "east",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -949,15 +891,13 @@
           -1
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "east",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -979,15 +919,13 @@
           0
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "east",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -1009,15 +947,13 @@
           1
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "east",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -1039,15 +975,13 @@
           2
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "east",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -1069,15 +1003,15 @@
           -2
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "east",
             "waterlogged": "false"
           }
         },
         "replacestate": {
-          "Name": "electrodynamics:tanksteel",
-          "Properties": {
+          "id": "electrodynamics:tanksteel",
+          "properties": {
             "facing": "east",
             "lit": "false",
             "waterlogged": "false"
@@ -1104,15 +1038,15 @@
           -1
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "east",
             "waterlogged": "false"
           }
         },
         "replacestate": {
-          "Name": "electrodynamics:tanksteel",
-          "Properties": {
+          "id": "electrodynamics:tanksteel",
+          "properties": {
             "facing": "east",
             "lit": "false",
             "waterlogged": "false"
@@ -1138,15 +1072,15 @@
           0
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "east",
             "waterlogged": "false"
           }
         },
         "replacestate": {
-          "Name": "electrodynamics:electrolyticseparator",
-          "Properties": {
+          "id": "electrodynamics:electrolyticseparator",
+          "properties": {
             "facing": "east",
             "lit": "false",
             "waterlogged": "false"
@@ -1173,15 +1107,15 @@
           1
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "east",
             "waterlogged": "false"
           }
         },
         "replacestate": {
-          "Name": "electrodynamics:tanksteel",
-          "Properties": {
+          "id": "electrodynamics:tanksteel",
+          "properties": {
             "facing": "east",
             "lit": "false",
             "waterlogged": "false"
@@ -1208,15 +1142,15 @@
           2
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "east",
             "waterlogged": "false"
           }
         },
         "replacestate": {
-          "Name": "electrodynamics:tanksteel",
-          "Properties": {
+          "id": "electrodynamics:tanksteel",
+          "properties": {
             "facing": "east",
             "lit": "false",
             "waterlogged": "false"
@@ -1243,15 +1177,13 @@
           -2
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "east",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -1273,15 +1205,13 @@
           -1
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "east",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:glassaluminum"
-        },
+        "replacestate": "electrodynamics:glassaluminum",
         "voxelshape": {
           "aabbs": [
             {
@@ -1302,15 +1232,13 @@
           0
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "east",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:glassaluminum"
-        },
+        "replacestate": "electrodynamics:glassaluminum",
         "voxelshape": {
           "aabbs": [
             {
@@ -1332,15 +1260,13 @@
           1
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "east",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:glassaluminum"
-        },
+        "replacestate": "electrodynamics:glassaluminum",
         "voxelshape": {
           "aabbs": [
             {
@@ -1362,15 +1288,13 @@
           2
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "east",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -1392,15 +1316,13 @@
           -2
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "east",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -1422,15 +1344,13 @@
           -1
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "east",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -1452,15 +1372,13 @@
           0
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "east",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -1482,15 +1400,13 @@
           1
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "east",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -1512,15 +1428,13 @@
           2
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "east",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -1542,15 +1456,13 @@
           -2
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "east",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:glassaluminum"
-        },
+        "replacestate": "electrodynamics:glassaluminum",
         "voxelshape": {
           "aabbs": [
             {
@@ -1572,15 +1484,15 @@
           -1
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "east",
             "waterlogged": "false"
           }
         },
         "replacestate": {
-          "Name": "electrodynamics:tanksteel",
-          "Properties": {
+          "id": "electrodynamics:tanksteel",
+          "properties": {
             "facing": "east",
             "lit": "false",
             "waterlogged": "false"
@@ -1607,15 +1519,13 @@
           0
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "east",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "minecraft:gold_block"
-        },
+        "replacestate": "minecraft:gold_block",
         "voxelshape": {
           "aabbs": [
             {
@@ -1637,15 +1547,15 @@
           1
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "east",
             "waterlogged": "false"
           }
         },
         "replacestate": {
-          "Name": "electrodynamics:tanksteel",
-          "Properties": {
+          "id": "electrodynamics:tanksteel",
+          "properties": {
             "facing": "east",
             "lit": "false",
             "waterlogged": "false"
@@ -1672,15 +1582,13 @@
           2
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "east",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:glassaluminum"
-        },
+        "replacestate": "electrodynamics:glassaluminum",
         "voxelshape": {
           "aabbs": [
             {
@@ -1702,15 +1610,13 @@
           -2
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "east",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -1732,15 +1638,13 @@
           -1
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "east",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:glassaluminum"
-        },
+        "replacestate": "electrodynamics:glassaluminum",
         "voxelshape": {
           "aabbs": [
             {
@@ -1762,15 +1666,13 @@
           0
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "east",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:glassaluminum"
-        },
+        "replacestate": "electrodynamics:glassaluminum",
         "voxelshape": {
           "aabbs": [
             {
@@ -1792,15 +1694,13 @@
           1
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "east",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:glassaluminum"
-        },
+        "replacestate": "electrodynamics:glassaluminum",
         "voxelshape": {
           "aabbs": [
             {
@@ -1822,15 +1722,13 @@
           2
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "east",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -1852,15 +1750,13 @@
           -2
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "east",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -1882,15 +1778,13 @@
           -1
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "east",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -1912,15 +1806,13 @@
           0
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "east",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -1942,15 +1834,13 @@
           1
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "east",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -1972,15 +1862,13 @@
           2
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "east",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -2002,15 +1890,13 @@
           -2
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "east",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -2032,15 +1918,13 @@
           -1
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "east",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:glassaluminum"
-        },
+        "replacestate": "electrodynamics:glassaluminum",
         "voxelshape": {
           "aabbs": [
             {
@@ -2062,15 +1946,13 @@
           1
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "east",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:glassaluminum"
-        },
+        "replacestate": "electrodynamics:glassaluminum",
         "voxelshape": {
           "aabbs": [
             {
@@ -2092,15 +1974,13 @@
           2
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "east",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -2122,15 +2002,13 @@
           -2
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "east",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -2152,15 +2030,13 @@
           -1
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "east",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -2182,15 +2058,13 @@
           0
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "east",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -2212,15 +2086,13 @@
           1
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "east",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -2242,15 +2114,13 @@
           2
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "east",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -2274,15 +2144,13 @@
           -4
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "north",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -2304,15 +2172,13 @@
           -4
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "north",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -2334,15 +2200,13 @@
           -4
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "north",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -2364,15 +2228,13 @@
           -4
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "north",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -2394,15 +2256,13 @@
           -4
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "north",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -2424,15 +2284,13 @@
           -4
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "north",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -2454,15 +2312,13 @@
           -4
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "north",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:glassaluminum"
-        },
+        "replacestate": "electrodynamics:glassaluminum",
         "voxelshape": {
           "aabbs": [
             {
@@ -2484,15 +2340,13 @@
           -4
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "north",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "minecraft:gold_block"
-        },
+        "replacestate": "minecraft:gold_block",
         "voxelshape": {
           "aabbs": [
             {
@@ -2514,15 +2368,13 @@
           -4
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "north",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:glassaluminum"
-        },
+        "replacestate": "electrodynamics:glassaluminum",
         "voxelshape": {
           "aabbs": [
             {
@@ -2544,15 +2396,13 @@
           -4
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "north",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -2574,15 +2424,13 @@
           -4
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "north",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -2604,15 +2452,13 @@
           -4
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "north",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -2634,15 +2480,13 @@
           -4
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "north",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -2664,15 +2508,13 @@
           -4
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "north",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -2694,15 +2536,13 @@
           -4
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "north",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -2724,15 +2564,13 @@
           -3
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "north",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -2754,15 +2592,13 @@
           -3
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "north",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -2784,15 +2620,13 @@
           -3
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "north",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -2814,15 +2648,13 @@
           -3
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "north",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -2844,15 +2676,13 @@
           -3
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "north",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -2874,15 +2704,13 @@
           -3
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "north",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:glassaluminum"
-        },
+        "replacestate": "electrodynamics:glassaluminum",
         "voxelshape": {
           "aabbs": [
             {
@@ -2904,15 +2732,15 @@
           -3
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "north",
             "waterlogged": "false"
           }
         },
         "replacestate": {
-          "Name": "electrodynamics:tanksteel",
-          "Properties": {
+          "id": "electrodynamics:tanksteel",
+          "properties": {
             "facing": "north",
             "lit": "false",
             "waterlogged": "false"
@@ -2939,15 +2767,13 @@
           -3
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "north",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "minecraft:gold_block"
-        },
+        "replacestate": "minecraft:gold_block",
         "voxelshape": {
           "aabbs": [
             {
@@ -2969,15 +2795,15 @@
           -3
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "north",
             "waterlogged": "false"
           }
         },
         "replacestate": {
-          "Name": "electrodynamics:tanksteel",
-          "Properties": {
+          "id": "electrodynamics:tanksteel",
+          "properties": {
             "facing": "north",
             "lit": "false",
             "waterlogged": "false"
@@ -3004,15 +2830,13 @@
           -3
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "north",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:glassaluminum"
-        },
+        "replacestate": "electrodynamics:glassaluminum",
         "voxelshape": {
           "aabbs": [
             {
@@ -3034,15 +2858,13 @@
           -3
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "north",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -3064,15 +2886,13 @@
           -3
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "north",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:glassaluminum"
-        },
+        "replacestate": "electrodynamics:glassaluminum",
         "voxelshape": {
           "aabbs": [
             {
@@ -3094,15 +2914,13 @@
           -3
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "north",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:glassaluminum"
-        },
+        "replacestate": "electrodynamics:glassaluminum",
         "voxelshape": {
           "aabbs": [
             {
@@ -3124,15 +2942,13 @@
           -3
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "north",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:glassaluminum"
-        },
+        "replacestate": "electrodynamics:glassaluminum",
         "voxelshape": {
           "aabbs": [
             {
@@ -3154,15 +2970,13 @@
           -3
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "north",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -3184,15 +2998,13 @@
           -2
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "north",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -3214,15 +3026,13 @@
           -2
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "north",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -3244,15 +3054,13 @@
           -2
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "north",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -3274,15 +3082,13 @@
           -2
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "north",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -3304,15 +3110,13 @@
           -2
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "north",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -3334,15 +3138,15 @@
           -2
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "north",
             "waterlogged": "false"
           }
         },
         "replacestate": {
-          "Name": "electrodynamics:tanksteel",
-          "Properties": {
+          "id": "electrodynamics:tanksteel",
+          "properties": {
             "facing": "north",
             "lit": "false",
             "waterlogged": "false"
@@ -3369,15 +3173,15 @@
           -2
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "north",
             "waterlogged": "false"
           }
         },
         "replacestate": {
-          "Name": "electrodynamics:tanksteel",
-          "Properties": {
+          "id": "electrodynamics:tanksteel",
+          "properties": {
             "facing": "north",
             "lit": "false",
             "waterlogged": "false"
@@ -3403,15 +3207,15 @@
           -2
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "north",
             "waterlogged": "false"
           }
         },
         "replacestate": {
-          "Name": "electrodynamics:electrolyticseparator",
-          "Properties": {
+          "id": "electrodynamics:electrolyticseparator",
+          "properties": {
             "facing": "north",
             "lit": "false",
             "waterlogged": "false"
@@ -3438,15 +3242,15 @@
           -2
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "north",
             "waterlogged": "false"
           }
         },
         "replacestate": {
-          "Name": "electrodynamics:tanksteel",
-          "Properties": {
+          "id": "electrodynamics:tanksteel",
+          "properties": {
             "facing": "north",
             "lit": "false",
             "waterlogged": "false"
@@ -3473,15 +3277,15 @@
           -2
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "north",
             "waterlogged": "false"
           }
         },
         "replacestate": {
-          "Name": "electrodynamics:tanksteel",
-          "Properties": {
+          "id": "electrodynamics:tanksteel",
+          "properties": {
             "facing": "north",
             "lit": "false",
             "waterlogged": "false"
@@ -3508,15 +3312,13 @@
           -2
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "north",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -3538,15 +3340,13 @@
           -2
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "north",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:glassaluminum"
-        },
+        "replacestate": "electrodynamics:glassaluminum",
         "voxelshape": {
           "aabbs": [
             {
@@ -3567,15 +3367,13 @@
           -2
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "north",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:glassaluminum"
-        },
+        "replacestate": "electrodynamics:glassaluminum",
         "voxelshape": {
           "aabbs": [
             {
@@ -3597,15 +3395,13 @@
           -2
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "north",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:glassaluminum"
-        },
+        "replacestate": "electrodynamics:glassaluminum",
         "voxelshape": {
           "aabbs": [
             {
@@ -3627,15 +3423,13 @@
           -2
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "north",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -3657,15 +3451,13 @@
           -1
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "north",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -3687,15 +3479,13 @@
           -1
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "north",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -3717,15 +3507,13 @@
           -1
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "north",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -3747,15 +3535,13 @@
           -1
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "north",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -3777,15 +3563,13 @@
           -1
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "north",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -3807,15 +3591,13 @@
           -1
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "north",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:glassaluminum"
-        },
+        "replacestate": "electrodynamics:glassaluminum",
         "voxelshape": {
           "aabbs": [
             {
@@ -3837,15 +3619,15 @@
           -1
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "north",
             "waterlogged": "false"
           }
         },
         "replacestate": {
-          "Name": "electrodynamics:tanksteel",
-          "Properties": {
+          "id": "electrodynamics:tanksteel",
+          "properties": {
             "facing": "north",
             "lit": "false",
             "waterlogged": "false"
@@ -3872,15 +3654,13 @@
           -1
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "north",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "minecraft:gold_block"
-        },
+        "replacestate": "minecraft:gold_block",
         "voxelshape": {
           "aabbs": [
             {
@@ -3902,15 +3682,15 @@
           -1
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "north",
             "waterlogged": "false"
           }
         },
         "replacestate": {
-          "Name": "electrodynamics:tanksteel",
-          "Properties": {
+          "id": "electrodynamics:tanksteel",
+          "properties": {
             "facing": "north",
             "lit": "false",
             "waterlogged": "false"
@@ -3937,15 +3717,13 @@
           -1
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "north",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:glassaluminum"
-        },
+        "replacestate": "electrodynamics:glassaluminum",
         "voxelshape": {
           "aabbs": [
             {
@@ -3967,15 +3745,13 @@
           -1
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "north",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -3997,15 +3773,13 @@
           -1
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "north",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:glassaluminum"
-        },
+        "replacestate": "electrodynamics:glassaluminum",
         "voxelshape": {
           "aabbs": [
             {
@@ -4027,15 +3801,13 @@
           -1
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "north",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:glassaluminum"
-        },
+        "replacestate": "electrodynamics:glassaluminum",
         "voxelshape": {
           "aabbs": [
             {
@@ -4057,15 +3829,13 @@
           -1
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "north",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:glassaluminum"
-        },
+        "replacestate": "electrodynamics:glassaluminum",
         "voxelshape": {
           "aabbs": [
             {
@@ -4087,15 +3857,13 @@
           -1
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "north",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -4117,15 +3885,13 @@
           0
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "north",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -4147,15 +3913,13 @@
           0
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "north",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -4177,15 +3941,13 @@
           0
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "north",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -4207,15 +3969,13 @@
           0
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "north",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -4237,15 +3997,13 @@
           0
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "north",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -4267,15 +4025,13 @@
           0
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "north",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -4297,15 +4053,13 @@
           0
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "north",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:glassaluminum"
-        },
+        "replacestate": "electrodynamics:glassaluminum",
         "voxelshape": {
           "aabbs": [
             {
@@ -4327,15 +4081,13 @@
           0
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "north",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:glassaluminum"
-        },
+        "replacestate": "electrodynamics:glassaluminum",
         "voxelshape": {
           "aabbs": [
             {
@@ -4357,15 +4109,13 @@
           0
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "north",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -4387,15 +4137,13 @@
           0
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "north",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -4417,15 +4165,13 @@
           0
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "north",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -4447,15 +4193,13 @@
           0
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "north",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -4477,15 +4221,13 @@
           0
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "north",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -4507,15 +4249,13 @@
           0
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "north",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -4539,15 +4279,13 @@
           4
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "south",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -4569,15 +4307,13 @@
           4
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "south",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -4599,15 +4335,13 @@
           4
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "south",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -4629,15 +4363,13 @@
           4
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "south",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -4659,15 +4391,13 @@
           4
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "south",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -4689,15 +4419,13 @@
           4
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "south",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -4719,15 +4447,13 @@
           4
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "south",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:glassaluminum"
-        },
+        "replacestate": "electrodynamics:glassaluminum",
         "voxelshape": {
           "aabbs": [
             {
@@ -4749,15 +4475,13 @@
           4
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "south",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "minecraft:gold_block"
-        },
+        "replacestate": "minecraft:gold_block",
         "voxelshape": {
           "aabbs": [
             {
@@ -4779,15 +4503,13 @@
           4
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "south",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:glassaluminum"
-        },
+        "replacestate": "electrodynamics:glassaluminum",
         "voxelshape": {
           "aabbs": [
             {
@@ -4809,15 +4531,13 @@
           4
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "south",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -4839,15 +4559,13 @@
           4
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "south",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -4869,15 +4587,13 @@
           4
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "south",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -4899,15 +4615,13 @@
           4
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "south",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -4929,15 +4643,13 @@
           4
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "south",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -4959,15 +4671,13 @@
           4
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "south",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -4989,15 +4699,13 @@
           3
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "south",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -5019,15 +4727,13 @@
           3
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "south",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -5049,15 +4755,13 @@
           3
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "south",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -5079,15 +4783,13 @@
           3
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "south",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -5109,15 +4811,13 @@
           3
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "south",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -5139,15 +4839,13 @@
           3
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "south",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:glassaluminum"
-        },
+        "replacestate": "electrodynamics:glassaluminum",
         "voxelshape": {
           "aabbs": [
             {
@@ -5169,15 +4867,15 @@
           3
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "south",
             "waterlogged": "false"
           }
         },
         "replacestate": {
-          "Name": "electrodynamics:tanksteel",
-          "Properties": {
+          "id": "electrodynamics:tanksteel",
+          "properties": {
             "facing": "south",
             "lit": "false",
             "waterlogged": "false"
@@ -5204,15 +4902,13 @@
           3
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "south",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "minecraft:gold_block"
-        },
+        "replacestate": "minecraft:gold_block",
         "voxelshape": {
           "aabbs": [
             {
@@ -5234,15 +4930,15 @@
           3
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "south",
             "waterlogged": "false"
           }
         },
         "replacestate": {
-          "Name": "electrodynamics:tanksteel",
-          "Properties": {
+          "id": "electrodynamics:tanksteel",
+          "properties": {
             "facing": "south",
             "lit": "false",
             "waterlogged": "false"
@@ -5269,15 +4965,13 @@
           3
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "south",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:glassaluminum"
-        },
+        "replacestate": "electrodynamics:glassaluminum",
         "voxelshape": {
           "aabbs": [
             {
@@ -5299,15 +4993,13 @@
           3
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "south",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -5329,15 +5021,13 @@
           3
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "south",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:glassaluminum"
-        },
+        "replacestate": "electrodynamics:glassaluminum",
         "voxelshape": {
           "aabbs": [
             {
@@ -5359,15 +5049,13 @@
           3
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "south",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:glassaluminum"
-        },
+        "replacestate": "electrodynamics:glassaluminum",
         "voxelshape": {
           "aabbs": [
             {
@@ -5389,15 +5077,13 @@
           3
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "south",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:glassaluminum"
-        },
+        "replacestate": "electrodynamics:glassaluminum",
         "voxelshape": {
           "aabbs": [
             {
@@ -5419,15 +5105,13 @@
           3
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "south",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -5449,15 +5133,13 @@
           2
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "south",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -5479,15 +5161,13 @@
           2
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "south",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -5509,15 +5189,13 @@
           2
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "south",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -5539,15 +5217,13 @@
           2
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "south",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -5569,15 +5245,13 @@
           2
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "south",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -5599,15 +5273,15 @@
           2
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "south",
             "waterlogged": "false"
           }
         },
         "replacestate": {
-          "Name": "electrodynamics:tanksteel",
-          "Properties": {
+          "id": "electrodynamics:tanksteel",
+          "properties": {
             "facing": "south",
             "lit": "false",
             "waterlogged": "false"
@@ -5634,15 +5308,15 @@
           2
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "south",
             "waterlogged": "false"
           }
         },
         "replacestate": {
-          "Name": "electrodynamics:tanksteel",
-          "Properties": {
+          "id": "electrodynamics:tanksteel",
+          "properties": {
             "facing": "south",
             "lit": "false",
             "waterlogged": "false"
@@ -5668,15 +5342,15 @@
           2
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "south",
             "waterlogged": "false"
           }
         },
         "replacestate": {
-          "Name": "electrodynamics:electrolyticseparator",
-          "Properties": {
+          "id": "electrodynamics:electrolyticseparator",
+          "properties": {
             "facing": "south",
             "lit": "false",
             "waterlogged": "false"
@@ -5703,15 +5377,15 @@
           2
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "south",
             "waterlogged": "false"
           }
         },
         "replacestate": {
-          "Name": "electrodynamics:tanksteel",
-          "Properties": {
+          "id": "electrodynamics:tanksteel",
+          "properties": {
             "facing": "south",
             "lit": "false",
             "waterlogged": "false"
@@ -5738,15 +5412,15 @@
           2
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "south",
             "waterlogged": "false"
           }
         },
         "replacestate": {
-          "Name": "electrodynamics:tanksteel",
-          "Properties": {
+          "id": "electrodynamics:tanksteel",
+          "properties": {
             "facing": "south",
             "lit": "false",
             "waterlogged": "false"
@@ -5773,15 +5447,13 @@
           2
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "south",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -5803,15 +5475,13 @@
           2
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "south",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:glassaluminum"
-        },
+        "replacestate": "electrodynamics:glassaluminum",
         "voxelshape": {
           "aabbs": [
             {
@@ -5832,15 +5502,13 @@
           2
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "south",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:glassaluminum"
-        },
+        "replacestate": "electrodynamics:glassaluminum",
         "voxelshape": {
           "aabbs": [
             {
@@ -5862,15 +5530,13 @@
           2
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "south",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:glassaluminum"
-        },
+        "replacestate": "electrodynamics:glassaluminum",
         "voxelshape": {
           "aabbs": [
             {
@@ -5892,15 +5558,13 @@
           2
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "south",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -5922,15 +5586,13 @@
           1
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "south",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -5952,15 +5614,13 @@
           1
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "south",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -5982,15 +5642,13 @@
           1
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "south",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -6012,15 +5670,13 @@
           1
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "south",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -6042,15 +5698,13 @@
           1
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "south",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -6072,15 +5726,13 @@
           1
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "south",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:glassaluminum"
-        },
+        "replacestate": "electrodynamics:glassaluminum",
         "voxelshape": {
           "aabbs": [
             {
@@ -6102,15 +5754,15 @@
           1
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "south",
             "waterlogged": "false"
           }
         },
         "replacestate": {
-          "Name": "electrodynamics:tanksteel",
-          "Properties": {
+          "id": "electrodynamics:tanksteel",
+          "properties": {
             "facing": "south",
             "lit": "false",
             "waterlogged": "false"
@@ -6137,15 +5789,13 @@
           1
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "south",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "minecraft:gold_block"
-        },
+        "replacestate": "minecraft:gold_block",
         "voxelshape": {
           "aabbs": [
             {
@@ -6167,15 +5817,15 @@
           1
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "south",
             "waterlogged": "false"
           }
         },
         "replacestate": {
-          "Name": "electrodynamics:tanksteel",
-          "Properties": {
+          "id": "electrodynamics:tanksteel",
+          "properties": {
             "facing": "south",
             "lit": "false",
             "waterlogged": "false"
@@ -6202,15 +5852,13 @@
           1
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "south",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:glassaluminum"
-        },
+        "replacestate": "electrodynamics:glassaluminum",
         "voxelshape": {
           "aabbs": [
             {
@@ -6232,15 +5880,13 @@
           1
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "south",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -6262,15 +5908,13 @@
           1
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "south",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:glassaluminum"
-        },
+        "replacestate": "electrodynamics:glassaluminum",
         "voxelshape": {
           "aabbs": [
             {
@@ -6292,15 +5936,13 @@
           1
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "south",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:glassaluminum"
-        },
+        "replacestate": "electrodynamics:glassaluminum",
         "voxelshape": {
           "aabbs": [
             {
@@ -6322,15 +5964,13 @@
           1
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "south",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:glassaluminum"
-        },
+        "replacestate": "electrodynamics:glassaluminum",
         "voxelshape": {
           "aabbs": [
             {
@@ -6352,15 +5992,13 @@
           1
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "south",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -6382,15 +6020,13 @@
           0
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "south",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -6412,15 +6048,13 @@
           0
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "south",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -6442,15 +6076,13 @@
           0
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "south",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -6472,15 +6104,13 @@
           0
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "south",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -6502,15 +6132,13 @@
           0
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "south",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -6532,15 +6160,13 @@
           0
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "south",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -6562,15 +6188,13 @@
           0
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "south",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:glassaluminum"
-        },
+        "replacestate": "electrodynamics:glassaluminum",
         "voxelshape": {
           "aabbs": [
             {
@@ -6592,15 +6216,13 @@
           0
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "south",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:glassaluminum"
-        },
+        "replacestate": "electrodynamics:glassaluminum",
         "voxelshape": {
           "aabbs": [
             {
@@ -6622,15 +6244,13 @@
           0
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "south",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -6652,15 +6272,13 @@
           0
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "south",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -6682,15 +6300,13 @@
           0
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "south",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -6712,15 +6328,13 @@
           0
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "south",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -6742,15 +6356,13 @@
           0
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "south",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -6772,15 +6384,13 @@
           0
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "south",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -6804,15 +6414,13 @@
           2
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "west",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -6834,15 +6442,13 @@
           1
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "west",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -6864,15 +6470,13 @@
           0
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "west",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -6894,15 +6498,13 @@
           -1
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "west",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -6924,15 +6526,13 @@
           -2
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "west",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -6954,15 +6554,13 @@
           2
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "west",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -6984,15 +6582,13 @@
           1
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "west",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:glassaluminum"
-        },
+        "replacestate": "electrodynamics:glassaluminum",
         "voxelshape": {
           "aabbs": [
             {
@@ -7014,15 +6610,13 @@
           0
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "west",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "minecraft:gold_block"
-        },
+        "replacestate": "minecraft:gold_block",
         "voxelshape": {
           "aabbs": [
             {
@@ -7044,15 +6638,13 @@
           -1
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "west",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:glassaluminum"
-        },
+        "replacestate": "electrodynamics:glassaluminum",
         "voxelshape": {
           "aabbs": [
             {
@@ -7074,15 +6666,13 @@
           -2
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "west",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -7104,15 +6694,13 @@
           2
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "west",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -7134,15 +6722,13 @@
           1
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "west",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -7164,15 +6750,13 @@
           0
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "west",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -7194,15 +6778,13 @@
           -1
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "west",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -7224,15 +6806,13 @@
           -2
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "west",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -7254,15 +6834,13 @@
           2
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "west",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -7284,15 +6862,13 @@
           1
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "west",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -7314,15 +6890,13 @@
           0
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "west",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -7344,15 +6918,13 @@
           -1
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "west",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -7374,15 +6946,13 @@
           -2
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "west",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -7404,15 +6974,13 @@
           2
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "west",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:glassaluminum"
-        },
+        "replacestate": "electrodynamics:glassaluminum",
         "voxelshape": {
           "aabbs": [
             {
@@ -7434,15 +7002,15 @@
           1
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "west",
             "waterlogged": "false"
           }
         },
         "replacestate": {
-          "Name": "electrodynamics:tanksteel",
-          "Properties": {
+          "id": "electrodynamics:tanksteel",
+          "properties": {
             "facing": "west",
             "lit": "false",
             "waterlogged": "false"
@@ -7469,15 +7037,13 @@
           0
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "west",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "minecraft:gold_block"
-        },
+        "replacestate": "minecraft:gold_block",
         "voxelshape": {
           "aabbs": [
             {
@@ -7499,15 +7065,15 @@
           -1
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "west",
             "waterlogged": "false"
           }
         },
         "replacestate": {
-          "Name": "electrodynamics:tanksteel",
-          "Properties": {
+          "id": "electrodynamics:tanksteel",
+          "properties": {
             "facing": "west",
             "lit": "false",
             "waterlogged": "false"
@@ -7534,15 +7100,13 @@
           -2
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "west",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:glassaluminum"
-        },
+        "replacestate": "electrodynamics:glassaluminum",
         "voxelshape": {
           "aabbs": [
             {
@@ -7564,15 +7128,13 @@
           2
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "west",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -7594,15 +7156,13 @@
           1
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "west",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:glassaluminum"
-        },
+        "replacestate": "electrodynamics:glassaluminum",
         "voxelshape": {
           "aabbs": [
             {
@@ -7624,15 +7184,13 @@
           0
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "west",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:glassaluminum"
-        },
+        "replacestate": "electrodynamics:glassaluminum",
         "voxelshape": {
           "aabbs": [
             {
@@ -7654,15 +7212,13 @@
           -1
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "west",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:glassaluminum"
-        },
+        "replacestate": "electrodynamics:glassaluminum",
         "voxelshape": {
           "aabbs": [
             {
@@ -7684,15 +7240,13 @@
           -2
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "west",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -7714,15 +7268,13 @@
           2
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "west",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -7744,15 +7296,13 @@
           1
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "west",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -7774,15 +7324,13 @@
           0
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "west",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -7804,15 +7352,13 @@
           -1
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "west",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -7834,15 +7380,13 @@
           -2
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "west",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -7864,15 +7408,15 @@
           2
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "west",
             "waterlogged": "false"
           }
         },
         "replacestate": {
-          "Name": "electrodynamics:tanksteel",
-          "Properties": {
+          "id": "electrodynamics:tanksteel",
+          "properties": {
             "facing": "west",
             "lit": "false",
             "waterlogged": "false"
@@ -7899,15 +7443,15 @@
           1
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "west",
             "waterlogged": "false"
           }
         },
         "replacestate": {
-          "Name": "electrodynamics:tanksteel",
-          "Properties": {
+          "id": "electrodynamics:tanksteel",
+          "properties": {
             "facing": "west",
             "lit": "false",
             "waterlogged": "false"
@@ -7933,15 +7477,15 @@
           0
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "west",
             "waterlogged": "false"
           }
         },
         "replacestate": {
-          "Name": "electrodynamics:electrolyticseparator",
-          "Properties": {
+          "id": "electrodynamics:electrolyticseparator",
+          "properties": {
             "facing": "west",
             "lit": "false",
             "waterlogged": "false"
@@ -7968,15 +7512,15 @@
           -1
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "west",
             "waterlogged": "false"
           }
         },
         "replacestate": {
-          "Name": "electrodynamics:tanksteel",
-          "Properties": {
+          "id": "electrodynamics:tanksteel",
+          "properties": {
             "facing": "west",
             "lit": "false",
             "waterlogged": "false"
@@ -8003,15 +7547,15 @@
           -2
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "west",
             "waterlogged": "false"
           }
         },
         "replacestate": {
-          "Name": "electrodynamics:tanksteel",
-          "Properties": {
+          "id": "electrodynamics:tanksteel",
+          "properties": {
             "facing": "west",
             "lit": "false",
             "waterlogged": "false"
@@ -8038,15 +7582,13 @@
           2
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "west",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -8068,15 +7610,13 @@
           1
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "west",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:glassaluminum"
-        },
+        "replacestate": "electrodynamics:glassaluminum",
         "voxelshape": {
           "aabbs": [
             {
@@ -8097,15 +7637,13 @@
           0
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "west",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:glassaluminum"
-        },
+        "replacestate": "electrodynamics:glassaluminum",
         "voxelshape": {
           "aabbs": [
             {
@@ -8127,15 +7665,13 @@
           -1
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "west",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:glassaluminum"
-        },
+        "replacestate": "electrodynamics:glassaluminum",
         "voxelshape": {
           "aabbs": [
             {
@@ -8157,15 +7693,13 @@
           -2
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "west",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -8187,15 +7721,13 @@
           2
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "west",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -8217,15 +7749,13 @@
           1
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "west",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -8247,15 +7777,13 @@
           0
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "west",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -8277,15 +7805,13 @@
           -1
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "west",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -8307,15 +7833,13 @@
           -2
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "west",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -8337,15 +7861,13 @@
           2
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "west",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:glassaluminum"
-        },
+        "replacestate": "electrodynamics:glassaluminum",
         "voxelshape": {
           "aabbs": [
             {
@@ -8367,15 +7889,15 @@
           1
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "west",
             "waterlogged": "false"
           }
         },
         "replacestate": {
-          "Name": "electrodynamics:tanksteel",
-          "Properties": {
+          "id": "electrodynamics:tanksteel",
+          "properties": {
             "facing": "west",
             "lit": "false",
             "waterlogged": "false"
@@ -8402,15 +7924,13 @@
           0
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "west",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "minecraft:gold_block"
-        },
+        "replacestate": "minecraft:gold_block",
         "voxelshape": {
           "aabbs": [
             {
@@ -8432,15 +7952,15 @@
           -1
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "west",
             "waterlogged": "false"
           }
         },
         "replacestate": {
-          "Name": "electrodynamics:tanksteel",
-          "Properties": {
+          "id": "electrodynamics:tanksteel",
+          "properties": {
             "facing": "west",
             "lit": "false",
             "waterlogged": "false"
@@ -8467,15 +7987,13 @@
           -2
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "west",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:glassaluminum"
-        },
+        "replacestate": "electrodynamics:glassaluminum",
         "voxelshape": {
           "aabbs": [
             {
@@ -8497,15 +8015,13 @@
           2
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "west",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -8527,15 +8043,13 @@
           1
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "west",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:glassaluminum"
-        },
+        "replacestate": "electrodynamics:glassaluminum",
         "voxelshape": {
           "aabbs": [
             {
@@ -8557,15 +8071,13 @@
           0
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "west",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:glassaluminum"
-        },
+        "replacestate": "electrodynamics:glassaluminum",
         "voxelshape": {
           "aabbs": [
             {
@@ -8587,15 +8099,13 @@
           -1
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "west",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:glassaluminum"
-        },
+        "replacestate": "electrodynamics:glassaluminum",
         "voxelshape": {
           "aabbs": [
             {
@@ -8617,15 +8127,13 @@
           -2
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "west",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -8647,15 +8155,13 @@
           2
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "west",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -8677,15 +8183,13 @@
           1
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "west",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -8707,15 +8211,13 @@
           0
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "west",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -8737,15 +8239,13 @@
           -1
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "west",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -8767,15 +8267,13 @@
           -2
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "west",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -8797,15 +8295,13 @@
           2
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "west",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -8827,15 +8323,13 @@
           1
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "west",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:glassaluminum"
-        },
+        "replacestate": "electrodynamics:glassaluminum",
         "voxelshape": {
           "aabbs": [
             {
@@ -8857,15 +8351,13 @@
           -1
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "west",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:glassaluminum"
-        },
+        "replacestate": "electrodynamics:glassaluminum",
         "voxelshape": {
           "aabbs": [
             {
@@ -8887,15 +8379,13 @@
           -2
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "west",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -8917,15 +8407,13 @@
           2
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "west",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -8947,15 +8435,13 @@
           1
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "west",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -8977,15 +8463,13 @@
           0
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "west",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -9007,15 +8491,13 @@
           -1
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "west",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {
@@ -9037,15 +8519,13 @@
           -2
         ],
         "placestate": {
-          "Name": "voltaic:multiblockslave",
-          "Properties": {
+          "id": "voltaic:multiblockslave",
+          "properties": {
             "facing": "west",
             "waterlogged": "false"
           }
         },
-        "replacestate": {
-          "Name": "electrodynamics:steelscaffold"
-        },
+        "replacestate": "electrodynamics:steelscaffold",
         "voxelshape": {
           "aabbs": [
             {

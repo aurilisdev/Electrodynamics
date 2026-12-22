@@ -24,11 +24,12 @@ import voltaic.client.render.GeometryBufferSource;
  */
 public class RecordedBuffers implements GeometryBufferSource {
 
-    private static final int STRIDE = 16;
+    // 26.3: STRIDE widened for UV3 (slots 15-16); slot 17 reserved to keep the stride even.
+    private static final int STRIDE = 18;
     private static final int OFF_X = 0, OFF_NX = 3, OFF_COLOR = 6, OFF_UV0 = 7, OFF_UV1 = 9, OFF_UV2 = 11,
-	    OFF_FLAGS = 13, OFF_WIDTH = 14;
+	    OFF_FLAGS = 13, OFF_WIDTH = 14, OFF_UV3 = 15;
     private static final int FLAG_COLOR = 1, FLAG_UV0 = 2, FLAG_UV1 = 4, FLAG_UV2 = 8, FLAG_NORMAL = 16,
-	    FLAG_WIDTH = 32;
+	    FLAG_WIDTH = 32, FLAG_UV3 = 64;
 
     private final Map<RenderType, RecordedGeometry> geometries = new LinkedHashMap<>();
 
@@ -86,6 +87,9 @@ public class RecordedBuffers implements GeometryBufferSource {
 		}
 		if ((flags & FLAG_UV2) != 0) {
 		    out.setUv2((int) data[base + OFF_UV2], (int) data[base + OFF_UV2 + 1]);
+		}
+		if ((flags & FLAG_UV3) != 0) {
+		    out.setUv3(data[base + OFF_UV3], data[base + OFF_UV3 + 1]);
 		}
 		if ((flags & FLAG_NORMAL) != 0) {
 		    out.setNormal(data[base + OFF_NX], data[base + OFF_NX + 1], data[base + OFF_NX + 2]);
@@ -156,6 +160,16 @@ public class RecordedBuffers implements GeometryBufferSource {
 		geometry.data[base + OFF_UV2] = u;
 		geometry.data[base + OFF_UV2 + 1] = v;
 		geometry.data[base + OFF_FLAGS] = (int) geometry.data[base + OFF_FLAGS] | FLAG_UV2;
+	    }
+	    return this;
+	}
+
+	@Override
+	public VertexConsumer setUv3(float u, float v) {
+	    if (base >= 0) {
+		geometry.data[base + OFF_UV3] = u;
+		geometry.data[base + OFF_UV3 + 1] = v;
+		geometry.data[base + OFF_FLAGS] = (int) geometry.data[base + OFF_FLAGS] | FLAG_UV3;
 	    }
 	    return this;
 	}

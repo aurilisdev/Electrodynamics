@@ -8,10 +8,12 @@ import electrodynamics.common.inventory.container.tile.ContainerCoalGenerator;
 import electrodynamics.common.reloadlistener.CoalGeneratorFuelRegister;
 import electrodynamics.common.settings.ElectrodynamicsConfig;
 import electrodynamics.prefab.utilities.ElectricityUtils;
+import electrodynamics.prefab.utilities.ElectroFuels;
 import electrodynamics.registers.ElectrodynamicsTiles;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.item.Item;
@@ -73,7 +75,10 @@ public class TileCoalGenerator extends GenericGeneratorTile {
 	ItemStack fuel = inventory.getItem(0);
 	// A reload can change the allowlist or burn duration after insertion.
 	if (burnTime.getValue() <= 0 && !fuel.isEmpty() && inventory.canPlaceItem(0, fuel)) {
-	    int duration = fuel.getBurnTime(null, level.fuelValues());
+	    // MC 26.3: burn time comes from the COOKING_FUEL component resolved with a
+	    // loot context; tickServer only runs on the logical server, so this always
+	    // holds a ServerLevel.
+	    int duration = ElectroFuels.getBurnTicks((ServerLevel) level, worldPosition, getBlockState(), fuel);
 	    if (duration > 0) {
 		burnTime.setValue(duration);
 		maxBurnTime.setValue(duration);

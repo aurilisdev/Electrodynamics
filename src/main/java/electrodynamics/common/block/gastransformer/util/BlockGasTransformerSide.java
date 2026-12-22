@@ -70,9 +70,4 @@ public class BlockGasTransformerSide extends GenericMachineBlock {
 	return super.getLightEmission(state, level, pos);
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-	throw new UnsupportedOperationException("Need to implement CODEC");
-    }
-
 }

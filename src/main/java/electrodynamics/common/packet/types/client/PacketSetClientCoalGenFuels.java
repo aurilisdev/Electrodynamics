@@ -1,6 +1,8 @@
 package electrodynamics.common.packet.types.client;
 
+import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Map;
 
 import electrodynamics.common.packet.NetworkHandler;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -18,27 +20,30 @@ public class PacketSetClientCoalGenFuels implements CustomPacketPayload {
     public static final Type<PacketSetClientCoalGenFuels> TYPE = new Type<>(PACKET_SETCLIENTCOALGENFUELS_PACKETID);
     public static final StreamCodec<RegistryFriendlyByteBuf, PacketSetClientCoalGenFuels> CODEC = new StreamCodec<>() {
 
+	// MC 26.3: entries now carry the server-resolved burn time next to the stack,
+	// since clients cannot resolve COOKING_FUEL providers without a loot context.
 	@Override
 	public void encode(RegistryFriendlyByteBuf buf, PacketSetClientCoalGenFuels packet) {
 	    buf.writeInt(packet.fuels.size());
-	    for (Item item : packet.fuels) {
-		ItemStack.STREAM_CODEC.encode(buf, new ItemStack(item));
+	    for (Map.Entry<Item, Integer> entry : packet.fuels.entrySet()) {
+		ItemStack.STREAM_CODEC.encode(buf, new ItemStack(entry.getKey()));
+		buf.writeInt(entry.getValue());
 	    }
 	}
 
 	@Override
 	public PacketSetClientCoalGenFuels decode(RegistryFriendlyByteBuf buf) {
 	    int count = buf.readInt();
-	    HashSet<Item> fuels = new HashSet<>();
+	    HashMap<Item, Integer> fuels = new HashMap<>();
 	    for (int i = 0; i < count; i++) {
-		fuels.add(ItemStack.STREAM_CODEC.decode(buf).getItem());
+		fuels.put(ItemStack.STREAM_CODEC.decode(buf).getItem(), buf.readInt());
 	    }
 	    return new PacketSetClientCoalGenFuels(fuels);
 	}
     };
-    private final HashSet<Item> fuels;
+    private final Map<Item, Integer> fuels;
 
-    public PacketSetClientCoalGenFuels(HashSet<Item> fuels) {
+    public PacketSetClientCoalGenFuels(Map<Item, Integer> fuels) {
 	this.fuels = fuels;
     }
 

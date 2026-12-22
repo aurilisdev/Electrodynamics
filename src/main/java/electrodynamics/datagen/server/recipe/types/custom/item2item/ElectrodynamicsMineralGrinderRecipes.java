@@ -10,8 +10,8 @@ import electrodynamics.common.item.subtype.SubtypeIngot;
 import electrodynamics.common.item.subtype.SubtypeRawOre;
 import electrodynamics.common.recipe.categories.item2item.specificmachines.MineralGrinderRecipe;
 import electrodynamics.registers.ElectrodynamicsItems;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.data.recipes.RecipeOutput;
+import net.minecraft.data.worldgen.BootstrapContextAccess;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -39,7 +39,7 @@ public class ElectrodynamicsMineralGrinderRecipes extends AbstractRecipeGenerato
     }
 
     @Override
-    public void addRecipes(RecipeOutput output, HolderLookup.Provider registries) {
+    public void addRecipes(RecipeOutput output, BootstrapContextAccess registries) {
 
 	for (SubtypeIngot ingot : SubtypeIngot.values()) {
 	    Supplier<Item> grindedDust = ingot.grindedDust;
@@ -344,7 +344,7 @@ public class ElectrodynamicsMineralGrinderRecipes extends AbstractRecipeGenerato
     }
 
     public Item2ItemBuilder<MineralGrinderRecipe> newRecipe(ItemStack stack, float xp, int ticks, double usagePerTick,
-	    String name, String group, HolderLookup.Provider registries) {
+	    String name, String group, BootstrapContextAccess registries) {
 	return new Item2ItemBuilder<>(MineralGrinderRecipe::new, stack, BaseRecipeBuilder.RecipeCategory.ITEM_2_ITEM,
 		modID, "mineral_grinder/" + name, group, xp, ticks, usagePerTick, registries);
     }

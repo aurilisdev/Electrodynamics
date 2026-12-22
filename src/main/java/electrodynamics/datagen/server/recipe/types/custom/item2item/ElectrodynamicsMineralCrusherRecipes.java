@@ -11,8 +11,8 @@ import electrodynamics.common.item.subtype.SubtypePlate;
 import electrodynamics.common.item.subtype.SubtypeRawOre;
 import electrodynamics.common.recipe.categories.item2item.specificmachines.MineralCrusherRecipe;
 import electrodynamics.registers.ElectrodynamicsItems;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.data.recipes.RecipeOutput;
+import net.minecraft.data.worldgen.BootstrapContextAccess;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -41,7 +41,7 @@ public class ElectrodynamicsMineralCrusherRecipes extends AbstractRecipeGenerato
     }
 
     @Override
-    public void addRecipes(RecipeOutput output, HolderLookup.Provider registries) {
+    public void addRecipes(RecipeOutput output, BootstrapContextAccess registries) {
 
 	for (SubtypePlate plate : SubtypePlate.values()) {
 	    newRecipe(new ItemStack(ElectrodynamicsItems.ITEMS_PLATE.getValue(plate)), 0.1F, 200, 450.0,
@@ -317,7 +317,7 @@ public class ElectrodynamicsMineralCrusherRecipes extends AbstractRecipeGenerato
     }
 
     public Item2ItemBuilder<MineralCrusherRecipe> newRecipe(ItemStack stack, float xp, int ticks, double usagePerTick,
-	    String name, String group, HolderLookup.Provider registries) {
+	    String name, String group, BootstrapContextAccess registries) {
 	return new Item2ItemBuilder<>(MineralCrusherRecipe::new, stack, BaseRecipeBuilder.RecipeCategory.ITEM_2_ITEM,
 		modID, "mineral_crusher/" + name, group, xp, ticks, usagePerTick, registries);
     }

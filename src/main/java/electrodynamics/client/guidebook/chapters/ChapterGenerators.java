@@ -9,6 +9,7 @@ import electrodynamics.common.reloadlistener.CoalGeneratorFuelRegister;
 import electrodynamics.common.reloadlistener.CombustionFuelRegister;
 import electrodynamics.common.reloadlistener.ThermoelectricGeneratorHeatRegister;
 import electrodynamics.common.settings.ElectrodynamicsConfig;
+import electrodynamics.prefab.utilities.ElectroFuels;
 import electrodynamics.prefab.utilities.ElectroTextUtils;
 import electrodynamics.prefab.utilities.object.CombustionFuelSource;
 import electrodynamics.registers.ElectrodynamicsItems;
@@ -19,7 +20,6 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.block.entity.FuelValues;
 import voltaic.api.electricity.formatting.ChatFormatter;
 import voltaic.api.electricity.formatting.DisplayUnits;
 import voltaic.client.guidebook.ScreenGuidebook;
@@ -314,14 +314,14 @@ public class ChapterGenerators extends Chapter {
 	pageData.add(new TextWrapperObject(
 		ElectroTextUtils.guidebook("chapter.generators.fuels").withStyle(ChatFormatting.UNDERLINE))
 		.setSeparateStart());
-	// The guidebook only opens in-game, so the client level and its synced fuel
-	// values always exist at this point (1.21.4 sources burn times from the level).
-	FuelValues fuelValues = Minecraft.getInstance().level.fuelValues();
+	// MC 26.3: FuelValues removed; burn times are resolved server-side and synced
+	// with the fuel list (see ElectroFuels). The guidebook only opens in-game, so
+	// the sync has normally arrived; inline constants cover any race window.
 	for (Item item : CoalGeneratorFuelRegister.INSTANCE.getFuels()) {
 	    pageData.add(new TextWrapperObject(ElectroTextUtils.itemName(item)).setSeparateStart());
 	    pageData.add(new TextWrapperObject(
 		    ElectroTextUtils.guidebook("chapter.generators.burntime", ChatFormatter.getChatDisplayShort(
-			    new ItemStack(item).getBurnTime(null, fuelValues) / 20.0, DisplayUnits.TIME_SECONDS)))
+			    ElectroFuels.getDisplayBurnTicks(item) / 20.0, DisplayUnits.TIME_SECONDS)))
 		    .setIndentions(1).setSeparateStart());
 	}
 

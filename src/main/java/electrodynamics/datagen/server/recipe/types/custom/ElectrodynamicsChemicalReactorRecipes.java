@@ -12,8 +12,8 @@ import electrodynamics.datagen.utils.ChemicalReactorBuilder;
 import electrodynamics.registers.ElectrodynamicsFluids;
 import electrodynamics.registers.ElectrodynamicsGases;
 import electrodynamics.registers.ElectrodynamicsItems;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.data.recipes.RecipeOutput;
+import net.minecraft.data.worldgen.BootstrapContextAccess;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -40,7 +40,7 @@ public class ElectrodynamicsChemicalReactorRecipes extends AbstractRecipeGenerat
     }
 
     @Override
-    public void addRecipes(RecipeOutput output, HolderLookup.Provider registries) {
+    public void addRecipes(RecipeOutput output, BootstrapContextAccess registries) {
 
 	for (SubtypeSulfateFluid fluid : SubtypeSulfateFluid.values()) {
 	    Supplier<Fluid> result = fluid.result;
@@ -179,7 +179,7 @@ public class ElectrodynamicsChemicalReactorRecipes extends AbstractRecipeGenerat
     }
 
     public ChemicalReactorBuilder newRecipe(float xp, int ticks, double usagePerTick, String name, String group,
-	    HolderLookup.Provider registries) {
+	    BootstrapContextAccess registries) {
 	return new ChemicalReactorBuilder(BaseRecipeBuilder.RecipeCategory.CHEMICAL_REACTOR, modID, name, group, xp,
 		ticks, usagePerTick, registries);
     }

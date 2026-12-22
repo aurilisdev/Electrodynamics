@@ -49,15 +49,15 @@ public class RenderChemicalReactor extends AbstractTileRenderer<TileChemicalReac
 
 	switch (tile.getFacing()) {
 	case NORTH -> {
-	    poseStack.mulPose(MathUtils.rotQuaternionDeg(0, 90, 0));
+	    poseStack.rotate(MathUtils.rotQuaternionDeg(0, 90, 0));
 	    poseStack.translate(-1, 0, 0);
 	}
 	case SOUTH -> {
-	    poseStack.mulPose(MathUtils.rotQuaternionDeg(0, 270, 0));
+	    poseStack.rotate(MathUtils.rotQuaternionDeg(0, 270, 0));
 	    poseStack.translate(0, 0, -1);
 	}
 	case WEST -> {
-	    poseStack.mulPose(MathUtils.rotQuaternionDeg(0, 180, 0));
+	    poseStack.rotate(MathUtils.rotQuaternionDeg(0, 180, 0));
 	    poseStack.translate(-1, 0, -1);
 	}
 	default -> {
@@ -73,7 +73,7 @@ public class RenderChemicalReactor extends AbstractTileRenderer<TileChemicalReac
 
 	float progress = (float) (processor.operatingTicks.getValue()[0] / processor.requiredTicks.getValue()[0]);
 
-	poseStack.mulPose(MathUtils.rotVectorQuaternionDeg(progress * 90.0F, MathUtils.YP));
+	poseStack.rotate(MathUtils.rotVectorQuaternionDeg(progress * 90.0F, MathUtils.YP));
 
 	RenderingUtils.renderModel(
 		minecraft().getModelManager()
@@ -136,21 +136,21 @@ public class RenderChemicalReactor extends AbstractTileRenderer<TileChemicalReac
 			    .getAtlasOrThrow(AtlasIds.BLOCKS)
 			    .getSprite(FluidClientInfo.getStillTexture(stack2.getFluid()));
 
-		    color = new Color(sprite.getPixelRGBA(0, 5, 5))
+		    color = new Color(sprite.getPixelARGB(0, 5, 5))
 			    .multiply(new Color(FluidClientInfo.getTintColor(stack2)));
 		} else if (stack2.isEmpty() && !stack1.isEmpty() || Voltaic.RANDOM.nextBoolean() && !stack1.isEmpty()) {
 		    TextureAtlasSprite sprite = minecraft().getAtlasManager()
 			    .getAtlasOrThrow(AtlasIds.BLOCKS)
 			    .getSprite(FluidClientInfo.getStillTexture(stack1.getFluid()));
 
-		    color = new Color(sprite.getPixelRGBA(0, 5, 5))
+		    color = new Color(sprite.getPixelARGB(0, 5, 5))
 			    .multiply(new Color(FluidClientInfo.getTintColor(stack1)));
 		} else if (!stack2.isEmpty()) {
 		    TextureAtlasSprite sprite = minecraft().getAtlasManager()
 			    .getAtlasOrThrow(AtlasIds.BLOCKS)
 			    .getSprite(FluidClientInfo.getStillTexture(stack2.getFluid()));
 
-		    color = new Color(sprite.getPixelRGBA(0, 5, 5))
+		    color = new Color(sprite.getPixelARGB(0, 5, 5))
 			    .multiply(new Color(FluidClientInfo.getTintColor(stack2)));
 		}
 

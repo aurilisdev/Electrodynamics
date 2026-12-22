@@ -37,7 +37,7 @@ public class RenderMineralGrinderTriple extends AbstractTileRenderer<TileMineral
 
 	RenderingUtils.prepareRotationalTileModel(tile, matrixStackIn);
 	matrixStackIn.translate(0.0, 7.0 / 16.0, 2.5 / 16.0);
-	matrixStackIn.mulPose(MathUtils.rotQuaternionDeg((float) -progress, 0, 0));
+	matrixStackIn.rotate(MathUtils.rotQuaternionDeg((float) -progress, 0, 0));
 	// matrixStackIn.mulPose(new Quaternion((float) -progress, 0, 0, true));
 	RenderingUtils.renderModel(ibakedmodel, ChunkSectionLayer.SOLID, matrixStackIn, bufferIn, combinedLightIn,
 		combinedOverlayIn);
@@ -48,7 +48,7 @@ public class RenderMineralGrinderTriple extends AbstractTileRenderer<TileMineral
 
 	RenderingUtils.prepareRotationalTileModel(tile, matrixStackIn);
 	matrixStackIn.translate(0.0, 7.0 / 16.0, -2.5 / 16.0);
-	matrixStackIn.mulPose(MathUtils.rotQuaternionDeg((float) progress, 0, 0));
+	matrixStackIn.rotate(MathUtils.rotQuaternionDeg((float) progress, 0, 0));
 	// matrixStackIn.mulPose(new Quaternion((float) progress, 0, 0, true));
 	RenderingUtils.renderModel(ibakedmodel, ChunkSectionLayer.SOLID, matrixStackIn, bufferIn, combinedLightIn,
 		combinedOverlayIn);

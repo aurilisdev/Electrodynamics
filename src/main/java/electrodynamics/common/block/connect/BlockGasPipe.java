@@ -117,9 +117,4 @@ public class BlockGasPipe extends AbstractRefreshingConnectBlock<GenericTileGasP
 	return new TileGasPipe(pos, state);
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-	throw new UnsupportedOperationException("Need to implement CODEC");
-    }
-
 }

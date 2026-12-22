@@ -6,11 +6,14 @@ import java.util.List;
 import com.mojang.datafixers.util.Pair;
 
 import electrodynamics.common.recipe.categories.chemicalreactor.ChemicalReactorRecipe;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.tags.TagKey;
+import net.minecraft.data.worldgen.BootstrapContextAccess;
 import net.minecraft.world.item.Item;
+import net.minecraft.data.worldgen.BootstrapContextAccess;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.data.worldgen.BootstrapContextAccess;
 import net.minecraft.world.level.material.Fluid;
+import net.minecraft.data.worldgen.BootstrapContextAccess;
 import net.neoforged.neoforge.fluids.FluidStack;
 import voltaic.api.gas.Gas;
 import voltaic.api.gas.GasStack;
@@ -34,7 +37,7 @@ public class ChemicalReactorBuilder extends BaseRecipeBuilder<ChemicalReactorRec
     private final List<Pair<TagKey<Gas>, GasIngWrapper>> tagGasIngredients = new ArrayList<>();
 
     public ChemicalReactorBuilder(RecipeCategory category, String parent, String name, String group, double experience,
-	    int processTime, double usagePerTick, HolderLookup.Provider registries) {
+	    int processTime, double usagePerTick, BootstrapContextAccess registries) {
 	super(category, parent, name, group, experience, processTime, usagePerTick, registries);
     }
 

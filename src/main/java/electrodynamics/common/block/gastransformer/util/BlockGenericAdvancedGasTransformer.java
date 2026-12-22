@@ -51,9 +51,4 @@ public abstract class BlockGenericAdvancedGasTransformer extends GenericMachineB
 			.setValue(VoltaicBlockStates.WATERLOGGED, false).setValue(VoltaicBlockStates.FACING, facing));
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-	throw new UnsupportedOperationException("Need to implement CODEC");
-    }
-
 }

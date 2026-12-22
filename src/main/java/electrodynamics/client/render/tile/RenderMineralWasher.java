@@ -79,7 +79,7 @@ public class RenderMineralWasher extends AbstractTileRenderer<TileMineralWasher>
 	TextureAtlasSprite sp = minecraft().getAtlasManager().getAtlasOrThrow(AtlasIds.BLOCKS)
 		.getSprite(FluidClientInfo.getStillTexture(fluid.getFluid()));
 
-	int color = new Color(FluidClientInfo.getTintColor(fluid)).multiply(Color.fromABGR(sp.getPixelRGBA(1,
+	int color = new Color(FluidClientInfo.getTintColor(fluid)).multiply(Color.fromABGR(sp.getPixelARGB(1,
 		level.getRandom().nextIntBetweenInclusive(0, 15), level.getRandom().nextIntBetweenInclusive(0, 15))))
 		.color();
 

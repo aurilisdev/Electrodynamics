@@ -29,7 +29,7 @@ public class RenderHydroelectricGenerator extends AbstractTileRenderer<TileHydro
 	RenderingUtils.prepareRotationalTileModel(tileEntityIn, matrixStackIn);
 	float partial = (float) (partialTicks * tileEntityIn.rotationSpeed);
 	matrixStackIn
-		.mulPose(MathUtils.rotQuaternionDeg((float) (-(tileEntityIn.savedTickRotation + partial) * 5f), 0, 0));
+		.rotate(MathUtils.rotQuaternionDeg((float) (-(tileEntityIn.savedTickRotation + partial) * 5f), 0, 0));
 	RenderingUtils.renderModel(ibakedmodel, ChunkSectionLayer.SOLID, matrixStackIn, bufferIn, combinedLightIn,
 		combinedOverlayIn);
     }

@@ -1,6 +1,5 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "key": {
     "B": "voltaic:upgradebasiccapacity",
     "C": "#c:circuits/advanced",

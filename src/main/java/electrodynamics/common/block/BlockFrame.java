@@ -182,9 +182,4 @@ public class BlockFrame extends BaseEntityBlock {
 	return state;
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-	throw new UnsupportedOperationException("Need to implement CODEC");
-    }
-
 }

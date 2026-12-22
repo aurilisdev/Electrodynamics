@@ -39,7 +39,8 @@ public final class Electrodynamics {
     public static final String NAME = "Electrodynamics";
 
     public Electrodynamics(IEventBus bus, ModContainer container) {
-	container.registerConfig(ModConfig.Type.COMMON, ElectrodynamicsConfig.INSTANCE.SPEC);
+	// 26.3: COMMON removed; LOCAL keeps both-sides loading without sync. Historical filename preserved on purpose (same as Voltaic).
+	container.registerConfig(ModConfig.Type.LOCAL, ElectrodynamicsConfig.INSTANCE.SPEC, "electrodynamics-local.toml");
 	// MC 1.21.9 turned the FMLEnvironment.dist field into a getter.
 	if (FMLEnvironment.getDist() == Dist.CLIENT) {
 	    container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);

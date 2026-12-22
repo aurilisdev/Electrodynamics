@@ -48,7 +48,7 @@ public class RenderChemicalMixer extends AbstractTileRenderer<TileChemicalMixer>
 		    * proc.operatingSpeed.getValue().floatValue() * 2.0F;
 	}
 
-	matrixStackIn.mulPose(MathUtils.rotQuaternionDeg(0, degrees, 0));
+	matrixStackIn.rotate(MathUtils.rotQuaternionDeg(0, degrees, 0));
 	// matrixStackIn.mulPose(new Quaternion(0, degrees, 0, true));
 	RenderingUtils.renderModel(blades, ChunkSectionLayer.SOLID, matrixStackIn, bufferIn, combinedLightIn,
 		combinedOverlayIn);

@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:ore",
+  "discard_chance_on_air_exposure": 0.0,
+  "size": 8,
+  "targets": [
+    {
+      "state": "electrodynamics:oremonazite",
+      "target": {
+        "block": "electrodynamics:oremonazite",
+        "canspawnintag": "minecraft:stone_ore_replaceables",
+        "predicate_type": "electrodynamics:configorespawn"
+      }
+    },
+    {
+      "state": "electrodynamics:deepslateoremonazite",
+      "target": {
+        "block": "electrodynamics:deepslateoremonazite",
+        "canspawnintag": "minecraft:deepslate_ore_replaceables",
+        "predicate_type": "electrodynamics:configorespawn"
+      }
+    }
+  ]
+}

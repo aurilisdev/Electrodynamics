@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:ore",
+  "discard_chance_on_air_exposure": 0.0,
+  "size": 6,
+  "targets": [
+    {
+      "state": "electrodynamics:orelead",
+      "target": {
+        "block": "electrodynamics:orelead",
+        "canspawnintag": "minecraft:stone_ore_replaceables",
+        "predicate_type": "electrodynamics:configorespawn"
+      }
+    },
+    {
+      "state": "electrodynamics:deepslateorelead",
+      "target": {
+        "block": "electrodynamics:deepslateorelead",
+        "canspawnintag": "minecraft:deepslate_ore_replaceables",
+        "predicate_type": "electrodynamics:configorespawn"
+      }
+    }
+  ]
+}

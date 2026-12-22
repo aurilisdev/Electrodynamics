@@ -54,7 +54,7 @@ public abstract class GenericTileWire extends GenericRefreshingConnectTile<IWire
 			return TransferPack.EMPTY;
 
 		    ArrayList<BlockEntity> ignored = new ArrayList<>();
-		    BlockEntity entity = llevel.getBlockEntity(new BlockPos(worldPosition).relative(dir));
+		    BlockEntity entity = llevel.getBlockEntity(new BlockPos(worldPosition.getX(), worldPosition.getY(), worldPosition.getZ()).relative(dir));
 		    if (entity == null)
 			return TransferPack.EMPTY;
 

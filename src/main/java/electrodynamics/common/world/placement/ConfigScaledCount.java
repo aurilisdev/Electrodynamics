@@ -8,10 +8,12 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.util.valueproviders.ConstantInt;
 import net.minecraft.util.valueproviders.IntProvider;
 import net.minecraft.util.valueproviders.IntProviders;
-import net.minecraft.world.level.levelgen.placement.PlacementModifierType;
 import net.minecraft.world.level.levelgen.placement.RepeatingPlacement;
 
-public class ConfigScaledCount extends RepeatingPlacement {
+// MC 26.3: RepeatingPlacement became an interface and PlacementModifierType is gone -
+// placement modifiers now self-describe via codec(), dispatched through the
+// PLACEMENT_MODIFIER_TYPE registry of MapCodec entries.
+public class ConfigScaledCount implements RepeatingPlacement {
     // Keep the JSON field name "count" so your generated JSON stays tiny and
     // familiar. MC 26.1 moved the bounded int-provider factory from IntProvider to
     // IntProviders; the returned Codec feeds fieldOf exactly like the old one.
@@ -33,7 +35,7 @@ public class ConfigScaledCount extends RepeatingPlacement {
     }
 
     @Override
-    protected int count(RandomSource random, BlockPos pos) {
+    public int count(RandomSource random, BlockPos pos) {
 	// runs at worldgen time (not during runData)
 	double mult = ElectrodynamicsConfig.INSTANCE.ORE_GENERATION_MULTIPLIER.get();
 	int raw = base.sample(random);
@@ -42,7 +44,7 @@ public class ConfigScaledCount extends RepeatingPlacement {
     }
 
     @Override
-    public PlacementModifierType<?> type() {
-	return electrodynamics.registers.ElectrodynamicsPlacementTypes.CONFIG_SCALED_COUNT.get();
+    public MapCodec<ConfigScaledCount> codec() {
+	return CODEC;
     }
 }

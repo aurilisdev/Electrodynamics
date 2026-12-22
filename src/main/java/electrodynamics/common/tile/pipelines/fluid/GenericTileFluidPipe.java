@@ -72,7 +72,7 @@ public abstract class GenericTileFluidPipe
 		    return getNetwork()
 			    .emit(resource.toStack(amount),
 				    Lists.newArrayList(
-					    llevel.getBlockEntity(new BlockPos(worldPosition).relative(dir))),
+					    llevel.getBlockEntity(new BlockPos(worldPosition.getX(), worldPosition.getY(), worldPosition.getZ()).relative(dir))),
 				    false)
 			    .getAmount();
 		}

@@ -1,6 +1,5 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "key": {
     "H": "electrodynamics:compositearmorhelmet",
     "N": "electrodynamics:nightvisiongoggles",
