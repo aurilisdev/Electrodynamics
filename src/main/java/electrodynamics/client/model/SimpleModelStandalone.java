@@ -34,7 +34,8 @@ public record SimpleModelStandalone(Identifier modelId) implements UnbakedStanda
     // baked alongside the baker; these models are addressed by their own modelId.
     @Override
     public SimpleModelWrapper bake(@NonNull ModelBaker baker, @NonNull ModelDebugName name) {
-	// MC 1.21.9+ widens SimpleModelWrapper.bake to return BlockStateModelPart, with a
+	// MC 1.21.9+ widens SimpleModelWrapper.bake to return BlockStateModelPart, with
+	// a
 	// missing-model fallback for unsupported atlases. These standalone models are
 	// plain block-texture files that always bake to the wrapper; keeping the
 	// instanceof preserves the existing StandaloneModelKey<SimpleModelWrapper>
@@ -42,7 +43,7 @@ public record SimpleModelStandalone(Identifier modelId) implements UnbakedStanda
 	// at render time.
 	BlockStateModelPart part = SimpleModelWrapper.bake(baker, modelId, BlockModelRotation.IDENTITY);
 	if (part instanceof SimpleModelWrapper wrapper)
-		return wrapper;
+	    return wrapper;
 	throw new IllegalStateException("Standalone model " + modelId + " baked to " + part.getClass().getName());
     }
 

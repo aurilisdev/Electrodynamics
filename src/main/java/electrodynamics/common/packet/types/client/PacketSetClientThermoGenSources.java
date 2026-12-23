@@ -20,7 +20,7 @@ public class PacketSetClientThermoGenSources implements CustomPacketPayload {
     public static final StreamCodec<RegistryFriendlyByteBuf, PacketSetClientThermoGenSources> CODEC = new StreamCodec<>() {
 
 	@Override
-	public void encode(RegistryFriendlyByteBuf buf, PacketSetClientThermoGenSources packet) {
+	public void encode(@SuppressWarnings("null") RegistryFriendlyByteBuf buf, @SuppressWarnings("null") PacketSetClientThermoGenSources packet) {
 	    buf.writeInt(packet.heatSources.size());
 	    packet.heatSources.forEach((fluid, value) -> {
 		FluidStack.STREAM_CODEC.encode(buf, new FluidStack(fluid, 1));
@@ -29,7 +29,7 @@ public class PacketSetClientThermoGenSources implements CustomPacketPayload {
 	}
 
 	@Override
-	public PacketSetClientThermoGenSources decode(RegistryFriendlyByteBuf buf) {
+	public PacketSetClientThermoGenSources decode(@SuppressWarnings("null") RegistryFriendlyByteBuf buf) {
 	    int count = buf.readInt();
 	    HashMap<Fluid, Double> values = new HashMap<>();
 	    for (int i = 0; i < count; i++) {

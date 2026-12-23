@@ -125,9 +125,12 @@ public abstract class GenericTileCharger extends GenericTile {
 	    inventory.setChanged();
 
 	} else {
-	    // MC 1.21.9+: non-Voltaic energy items expose an EnergyHandler via ItemAccess. There is no
-	    // canReceive()/simulate query any more, so headroom is measured with an uncommitted insert
-	    // (the faithful equivalent of receiveEnergy(MAX, true)); it reports 0 for extract-only or
+	    // MC 1.21.9+: non-Voltaic energy items expose an EnergyHandler via ItemAccess.
+	    // There is no
+	    // canReceive()/simulate query any more, so headroom is measured with an
+	    // uncommitted insert
+	    // (the faithful equivalent of receiveEnergy(MAX, true)); it reports 0 for
+	    // extract-only or
 	    // full handlers, preserving the original early-return and overvoltage guards.
 	    EnergyHandler storage = itemInput.isEmpty() ? null
 		    : ItemAccess.forStack(itemInput).getCapability(Capabilities.Energy.ITEM);

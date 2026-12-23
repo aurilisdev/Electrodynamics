@@ -57,8 +57,10 @@ public class CoalGeneratorFuelRegister extends SimplePreparableReloadListener<Js
 
     private final HashSet<Item> fuels = new HashSet<>();
 
-    // MC 26.3: burn times are resolved server-side (COOKING_FUEL component + loot context)
-    // and synced with the fuel list, because clients cannot build a real loot context.
+    // MC 26.3: burn times are resolved server-side (COOKING_FUEL component + loot
+    // context)
+    // and synced with the fuel list, because clients cannot build a real loot
+    // context.
     private final Map<Item, Integer> clientBurnTicks = new HashMap<>();
 
     private final HashSet<TagKey<Item>> tags = new HashSet<>();
@@ -99,7 +101,7 @@ public class CoalGeneratorFuelRegister extends SimplePreparableReloadListener<Js
     }
 
     @Override
-    protected void apply(JsonObject json, ResourceManager manager, ProfilerFiller profiler) {
+    protected void apply(@SuppressWarnings("null")     JsonObject json, ResourceManager manager, ProfilerFiller profiler) {
 	fuels.clear();
 	tags.clear();
 	ArrayList<String> list = GSON.fromJson(json.get(KEY).getAsJsonArray(), ArrayList.class);
@@ -149,10 +151,11 @@ public class CoalGeneratorFuelRegister extends SimplePreparableReloadListener<Js
     private Consumer<OnDatapackSyncEvent> getDatapackSyncListener() {
 	return event -> {
 	    generateTagValues();
-        ServerLevel serverLevel = event.getPlayerList().getServer().overworld();
-        HashMap<Item, Integer> fuelsWithBurnTicks = new HashMap<>(ElectroFuels.resolveBurnTimes(serverLevel, fuels));
+	    ServerLevel serverLevel = event.getPlayerList().getServer().overworld();
+	    HashMap<Item, Integer> fuelsWithBurnTicks = new HashMap<>(
+		    ElectroFuels.resolveBurnTimes(serverLevel, fuels));
 	    ServerPlayer player = event.getPlayer();
-        PacketSetClientCoalGenFuels packet = new PacketSetClientCoalGenFuels(fuelsWithBurnTicks);
+	    PacketSetClientCoalGenFuels packet = new PacketSetClientCoalGenFuels(fuelsWithBurnTicks);
 	    if (player == null) {
 		PacketDistributor.sendToAllPlayers(packet);
 	    } else {

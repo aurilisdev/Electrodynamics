@@ -1,6 +1,6 @@
 {
   "type": "minecraft:blasting",
-  "cookingtime": 300,
+  "cookingtime": 600,
   "experience": 0.1,
   "group": "electrodynamics",
   "ingredient": "electrodynamics:ceramicwet",

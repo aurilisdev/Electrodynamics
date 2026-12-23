@@ -189,7 +189,8 @@ public class ItemElectricDrill extends Item implements IItemElectric, CreativeTa
 
     public MenuProvider getMenuProvider(Level world, Player player, ItemStack stack, InteractionHand hand) {
 	return new SimpleMenuProvider((id, inv, play) -> {
-	    // MC 1.21.9+: item capabilities resolve through ItemAccess, which rejects empty stacks
+	    // MC 1.21.9+: item capabilities resolve through ItemAccess, which rejects empty
+	    // stacks
 	    CapabilityItemStackHandler handler = stack.isEmpty() ? null
 		    : (CapabilityItemStackHandler) ItemAccess.forStack(stack).getCapability(Capabilities.Item.ITEM);
 	    if (handler == null) {

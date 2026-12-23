@@ -2,8 +2,6 @@ package electrodynamics.common.block.gastransformer.thermoelectricmanipulator;
 
 import org.jspecify.annotations.Nullable;
 
-import com.mojang.serialization.MapCodec;
-
 import electrodynamics.common.block.gastransformer.util.BlockGenericAdvancedGasTransformer;
 import electrodynamics.common.block.states.ElectrodynamicsBlockStates;
 import electrodynamics.common.tile.pipelines.gas.gastransformer.thermoelectricmanipulator.TileAdvancedThermoelectricManipulator;
@@ -11,7 +9,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition.Builder;
@@ -21,7 +18,7 @@ public class BlockAdvancedThermoelectricManipulator extends BlockGenericAdvanced
 
     public BlockAdvancedThermoelectricManipulator(Identifier id) {
 	super(TileAdvancedThermoelectricManipulator::new, id);
-	registerDefaultState(stateDefinition.any().setValue(VoltaicBlockStates.LIT, false).setValue(
+	registerDefaultState(defaultBlockState().setValue(VoltaicBlockStates.LIT, false).setValue(
 		ElectrodynamicsBlockStates.MANIPULATOR_HEATING_STATUS,
 		ElectrodynamicsBlockStates.ManipulatorHeatingStatus.OFF));
     }

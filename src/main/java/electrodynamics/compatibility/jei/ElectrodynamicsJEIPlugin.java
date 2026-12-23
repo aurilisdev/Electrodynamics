@@ -378,7 +378,8 @@ public class ElectrodynamicsJEIPlugin implements IModPlugin {
 	// Items
 	for (Item item : TileCoalGenerator.getValidItems()) {
 	    ItemStack fuelStack = new ItemStack(item);
-	    // MC 26.3: FuelValues removed; burn times come from the server-synced COOKING_FUEL
+	    // MC 26.3: FuelValues removed; burn times come from the server-synced
+	    // COOKING_FUEL
 	    // resolution (see ElectroFuels).
 	    registration.addIngredientInfo(fuelStack, VanillaTypes.ITEM_STACK,
 		    ElectroTextUtils.jeiItemTranslated("coalgeneratorfuelsource", ChatFormatter.getChatDisplayShort(

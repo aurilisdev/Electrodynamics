@@ -4,13 +4,13 @@ import com.mojang.blaze3d.vertex.PoseStack;
 
 import electrodynamics.client.ElectrodynamicsClientRegister;
 import electrodynamics.common.tile.electricitygrid.batteries.TileBatteryBox;
-import voltaic.client.render.GeometryBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
 import net.minecraft.client.resources.model.SimpleModelWrapper;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import voltaic.client.render.AbstractTileRenderer;
+import voltaic.client.render.GeometryBufferSource;
 import voltaic.prefab.tile.components.IComponentType;
 import voltaic.prefab.tile.components.type.ComponentElectrodynamic;
 import voltaic.prefab.utilities.RenderingUtils;
@@ -63,7 +63,7 @@ public class RenderBatteryBox extends AbstractTileRenderer<TileBatteryBox> {
     }
 
     @Override
-    public AABB getRenderBoundingBox(TileBatteryBox blockEntity) {
+    public AABB getRenderBoundingBox(@SuppressWarnings("null")     TileBatteryBox blockEntity) {
 	return super.getRenderBoundingBox(blockEntity).inflate(2);
     }
 }

@@ -95,7 +95,7 @@ public class ThermoelectricGeneratorHeatRegister extends SimplePreparableReloadL
     }
 
     @Override
-    protected void apply(JsonObject json, ResourceManager manager, ProfilerFiller profiler) {
+    protected void apply(@SuppressWarnings("null")     JsonObject json, ResourceManager manager, ProfilerFiller profiler) {
 	heatSources.clear();
 	tags.clear();
 

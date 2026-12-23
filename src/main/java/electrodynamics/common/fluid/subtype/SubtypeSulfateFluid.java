@@ -44,7 +44,7 @@ public enum SubtypeSulfateFluid implements ISubtype {
 	    VoltaicTags.Items.ORE_MOLYBDENUM, Color.WHITE),
     netherite(VoltaicTags.Fluids.NETHERITE_SULFATE,
 	    () -> ElectrodynamicsFluids.FLUIDS_PUREMINERAL.getValue(SubtypePureMineralFluid.netherite),
-	    Tags.Items.ORES_NETHERITE_SCRAP, Color.WHITE);
+	    Tags.BlockItems.ORES_NETHERITE_SCRAP.item(), Color.WHITE);
 
     public final TagKey<Fluid> tag;
 

@@ -8,7 +8,6 @@ import electrodynamics.registers.ElectrodynamicsSounds;
 import electrodynamics.registers.ElectrodynamicsTiles;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -77,7 +76,7 @@ public class TileWindmill extends GenericGeneratorTile implements IMultiblockPar
 	    float height = Math.max(0, level.getHeight());
 	    double heightMultiplier = Math.log10((Math.max(0, worldPosition.getY()) + height / 10.0) * 10.0 / height);
 	    generating.setValue(
-		    ElectrodynamicsConfig.INSTANCE.WINDMILL_MAX_AMPERAGE.get() * Mth.clamp(heightMultiplier, 0, 1));
+		    ElectrodynamicsConfig.INSTANCE.WINDMILL_MAX_AMPERAGE.get() * Math.clamp(heightMultiplier, 0, 1));
 	}
 	if (!isGenerating.getValue())
 	    return;
@@ -88,7 +87,7 @@ public class TileWindmill extends GenericGeneratorTile implements IMultiblockPar
 
     protected void tickCommon(Level level, ComponentTickable tickable) {
 	savedTickRotation += (directionFlag.getValue() ? 1 : -1) * rotationSpeed;
-	rotationSpeed = Mth.clamp(rotationSpeed + 0.05 * (isGenerating.getValue() ? 1 : -1), 0.0, 1.0);
+	rotationSpeed = Math.clamp(rotationSpeed + 0.05 * (isGenerating.getValue() ? 1 : -1), 0.0, 1.0);
     }
 
     protected void tickClient(Level level, ComponentTickable tickable) {

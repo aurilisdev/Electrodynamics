@@ -83,7 +83,7 @@ public class CombustionFuelRegister extends SimplePreparableReloadListener<HashS
     }
 
     @Override
-    protected void apply(HashSet<JsonObject> jsons, ResourceManager manager, ProfilerFiller profiler) {
+    protected void apply(@SuppressWarnings("null")     HashSet<JsonObject> jsons, ResourceManager manager, ProfilerFiller profiler) {
 	fuels.clear();
 	for (JsonObject json : jsons) {
 	    fuels.add(CombustionFuelSource.fromJson(json));

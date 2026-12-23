@@ -33,7 +33,8 @@ public class TileFluidVoid extends GenericMaterialTile {
 	addComponent(new ComponentFluidHandlerSimple(CAPACITY, this, "")
 		.setInputDirections(BlockEntityUtils.MachineDirection.values()));
 	addComponent(new ComponentInventory(this, ComponentInventory.InventoryBuilder.newInv().bucketInputs(1))
-		// MC 1.21.9+: item capabilities resolve through ItemAccess, which rejects empty stacks
+		// MC 1.21.9+: item capabilities resolve through ItemAccess, which rejects empty
+		// stacks
 		.valid((slot, stack, i) -> !stack.isEmpty()
 			&& ItemAccess.forStack(stack).getCapability(Capabilities.Fluid.ITEM) != null));
 	addComponent(new ComponentContainerProvider(SubtypeMachine.fluidvoid.tag(), this)
@@ -58,7 +59,8 @@ public class TileFluidVoid extends GenericMaterialTile {
 	if (handler == null)
 	    return;
 
-	// The void discards whatever the container holds; find it first because extract needs a resource
+	// The void discards whatever the container holds; find it first because extract
+	// needs a resource
 	FluidResource contained = FluidResource.EMPTY;
 	for (int j = 0; j < handler.size(); j++) {
 	    FluidResource resource = handler.getResource(j);

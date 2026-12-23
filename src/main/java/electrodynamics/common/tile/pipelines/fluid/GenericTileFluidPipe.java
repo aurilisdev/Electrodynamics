@@ -35,7 +35,8 @@ public abstract class GenericTileFluidPipe
     protected GenericTileFluidPipe(BlockEntityType<?> tileEntityTypeIn, BlockPos pos, BlockState state) {
 	super(tileEntityTypeIn, pos, state);
 	for (Direction dir : Direction.values()) {
-	    // The pipe stores nothing itself; this side handler routes anything inserted into the network.
+	    // The pipe stores nothing itself; this side handler routes anything inserted
+	    // into the network.
 	    handler[dir.ordinal()] = new ResourceHandler<>() {
 
 		@Override
@@ -54,31 +55,32 @@ public abstract class GenericTileFluidPipe
 		}
 
 		@Override
-		public long getCapacityAsLong(int index, FluidResource resource) {
-		    // Capacity is only a hint for callers; insert() decides what the pipe actually routes.
+		public long getCapacityAsLong(int index, @SuppressWarnings("null") FluidResource resource) {
+		    // Capacity is only a hint for callers; insert() decides what the pipe actually
+		    // routes.
 		    return 0;
 		}
 
 		@Override
-		public boolean isValid(int index, FluidResource resource) {
+		public boolean isValid(int index, @SuppressWarnings("null") FluidResource resource) {
 		    return true;
 		}
 
 		@Override
-		public int insert(int index, FluidResource resource, int amount, TransactionContext context) {
+		public int insert(int index, @SuppressWarnings("null") FluidResource resource, int amount, TransactionContext context) {
 		    Level llevel = level;
 		    if (llevel == null || amount <= 0 || resource.isEmpty())
 			return 0;
 		    return getNetwork()
 			    .emit(resource.toStack(amount),
-				    Lists.newArrayList(
-					    llevel.getBlockEntity(new BlockPos(worldPosition.getX(), worldPosition.getY(), worldPosition.getZ()).relative(dir))),
+				    Lists.newArrayList(llevel.getBlockEntity(new BlockPos(worldPosition.getX(),
+					    worldPosition.getY(), worldPosition.getZ()).relative(dir))),
 				    false)
 			    .getAmount();
 		}
 
 		@Override
-		public int extract(int index, FluidResource resource, int amount, TransactionContext context) {
+		public int extract(int index, @SuppressWarnings("null") FluidResource resource, int amount, TransactionContext context) {
 		    return 0;
 		}
 	    };

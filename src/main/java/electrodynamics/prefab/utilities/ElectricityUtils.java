@@ -90,7 +90,8 @@ public class ElectricityUtils {
 	    int accepted;
 	    try (Transaction transaction = Transaction.openRoot()) {
 		accepted = fe.insert(maxReceive, transaction);
-		// A closed-but-uncommitted root transaction rolls the insert back; debug requests
+		// A closed-but-uncommitted root transaction rolls the insert back; debug
+		// requests
 		// only report what would be accepted.
 		if (!debug)
 		    transaction.commit();

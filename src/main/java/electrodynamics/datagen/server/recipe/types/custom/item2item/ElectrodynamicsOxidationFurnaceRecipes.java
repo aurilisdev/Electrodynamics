@@ -88,7 +88,7 @@ public class ElectrodynamicsOxidationFurnaceRecipes extends AbstractRecipeGenera
 	newRecipe(new ItemStack(ElectrodynamicsItems.ITEMS_DUST.getValue(SubtypeDust.silica), 3), 0.1F, 200, 350.0,
 		"dust_silica", modID, registries)
 		//
-		.addItemTagInput(Tags.Items.SANDS, 1)
+		.addItemTagInput(Tags.BlockItems.SANDS.item(), 1)
 		//
 		.addItemTagInput(VoltaicTags.Items.COAL_COKE, 1)
 		//
@@ -155,7 +155,7 @@ public class ElectrodynamicsOxidationFurnaceRecipes extends AbstractRecipeGenera
 		//
 		.addItemTagInput(VoltaicTags.Items.PLASTIC, 1)
 		//
-		.addItemTagInput(Tags.Items.GLASS_BLOCKS, 1)
+		.addItemTagInput(Tags.BlockItems.GLASS_BLOCKS.item(), 1)
 		//
 		.save(output);
 

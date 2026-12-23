@@ -1,7 +1,6 @@
 package electrodynamics.common.packet.types.client;
 
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.Map;
 
 import electrodynamics.common.packet.NetworkHandler;
@@ -23,7 +22,7 @@ public class PacketSetClientCoalGenFuels implements CustomPacketPayload {
 	// MC 26.3: entries now carry the server-resolved burn time next to the stack,
 	// since clients cannot resolve COOKING_FUEL providers without a loot context.
 	@Override
-	public void encode(RegistryFriendlyByteBuf buf, PacketSetClientCoalGenFuels packet) {
+	public void encode(@SuppressWarnings("null") RegistryFriendlyByteBuf buf, @SuppressWarnings("null") PacketSetClientCoalGenFuels packet) {
 	    buf.writeInt(packet.fuels.size());
 	    for (Map.Entry<Item, Integer> entry : packet.fuels.entrySet()) {
 		ItemStack.STREAM_CODEC.encode(buf, new ItemStack(entry.getKey()));
@@ -32,7 +31,7 @@ public class PacketSetClientCoalGenFuels implements CustomPacketPayload {
 	}
 
 	@Override
-	public PacketSetClientCoalGenFuels decode(RegistryFriendlyByteBuf buf) {
+	public PacketSetClientCoalGenFuels decode(@SuppressWarnings("null") RegistryFriendlyByteBuf buf) {
 	    int count = buf.readInt();
 	    HashMap<Item, Integer> fuels = new HashMap<>();
 	    for (int i = 0; i < count; i++) {

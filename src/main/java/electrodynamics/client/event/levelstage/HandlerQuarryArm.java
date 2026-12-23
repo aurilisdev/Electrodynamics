@@ -46,18 +46,25 @@ public class HandlerQuarryArm extends AbstractLevelStageHandler {
 	if (level == null || armsToRender.isEmpty())
 	    return;
 
-	// MC 26.2: MultiBufferSource/BufferSource is removed and the level stage event no longer
-	// exposes a submit collector, so the arm overlay is drawn through the per-frame gizmo
-	// pipeline instead. Textured solid boxes degrade to coloured stroke-and-fill cuboids and
-	// the rotating wheel models become static placeholder cuboids; visual parity was already
-	// unverified for these overlays as of 26.1 (see PORTING_NOTES_26.1.md handover). Gizmos
-	// are world-space, dropping the old camera-relative pose translation. The original code
-	// sampled every part colour from the same arm-texture pixel, so one colour feeds all
+	// MC 26.2: MultiBufferSource/BufferSource is removed and the level stage event
+	// no longer
+	// exposes a submit collector, so the arm overlay is drawn through the per-frame
+	// gizmo
+	// pipeline instead. Textured solid boxes degrade to coloured stroke-and-fill
+	// cuboids and
+	// the rotating wheel models become static placeholder cuboids; visual parity
+	// was already
+	// unverified for these overlays as of 26.1 (see PORTING_NOTES_26.1.md
+	// handover). Gizmos
+	// are world-space, dropping the old camera-relative pose translation. The
+	// original code
+	// sampled every part colour from the same arm-texture pixel, so one colour
+	// feeds all
 	// part groups here as well.
 	Color colorFrame = new Color(ElectrodynamicsClientRegister
 		.getSprite(ElectrodynamicsClientRegister.TEXTURE_QUARRYARM).getPixelARGB(0, 10, 10));
 
-	try (var ignored = renderer.collectPerFrameRenderThreadGizmos()) {
+	try (var _ = renderer.collectPerFrameRenderThreadGizmos()) {
 
 	    armsToRender.forEach((pos, data) -> {
 		data.lightParts().forEach(pair -> partGizmo(frustum, pair, colorFrame));
@@ -155,7 +162,10 @@ public class HandlerQuarryArm extends AbstractLevelStageHandler {
 	Gizmos.cuboid(world, partStyle(argbOf(color)));
     }
 
-    /** MC 26.2: placeholder for the removed textured wheel models - a small static cuboid at the wheel hub. */
+    /**
+     * MC 26.2: placeholder for the removed textured wheel models - a small static
+     * cuboid at the wheel hub.
+     */
     private static void wheelGizmo(PrecisionVector vec, Color color) {
 	AABB box = new AABB(-0.5, -0.5, -0.5, 0.5, 0.5, 0.5).move(vec.totX(), vec.totY(), vec.totZ());
 	Gizmos.cuboid(box, GizmoStyle.stroke(argbOf(color), 1.5F));

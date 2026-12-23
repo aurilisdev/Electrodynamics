@@ -5,6 +5,7 @@ import java.util.List;
 import electrodynamics.Electrodynamics;
 import electrodynamics.common.block.subtype.SubtypeMachine;
 import electrodynamics.common.settings.ElectrodynamicsConfig;
+import electrodynamics.compatibility.jei.utils.label.types.TimeLabelWrapperCookingRecipe;
 import electrodynamics.prefab.utilities.ElectroTextUtils;
 import electrodynamics.registers.ElectrodynamicsBlocks;
 import mezz.jei.api.gui.drawable.IDrawableAnimated.StartDirection;
@@ -22,7 +23,6 @@ import voltaic.compatibility.jei.utils.gui.types.ArrowAnimatedObject;
 import voltaic.compatibility.jei.utils.gui.types.BackgroundObject;
 import voltaic.compatibility.jei.utils.gui.types.ItemSlotObject;
 import voltaic.compatibility.jei.utils.label.types.PowerLabelWrapperConstant;
-import voltaic.compatibility.jei.utils.label.types.TimeLabelWrapperConstant;
 import voltaic.prefab.screen.component.types.ScreenComponentProgress;
 import voltaic.prefab.screen.component.types.ScreenComponentSlot;
 
@@ -41,8 +41,8 @@ public class ElectricFurnaceRecipeCategory extends AbstractRecipeCategory<Smelti
 
     public static final PowerLabelWrapperConstant POWER_LABEL = new PowerLabelWrapperConstant(2, 48,
 	    ElectrodynamicsConfig.INSTANCE.ELECTRICFURNACE_USAGE_PER_TICK.get(), 120);
-    public static final TimeLabelWrapperConstant TIME_LABEL = new TimeLabelWrapperConstant(130, 48,
-	    ElectrodynamicsConfig.INSTANCE.ELECTRICFURNACE_REQUIRED_TICKS.get());
+    public static final TimeLabelWrapperCookingRecipe TIME_LABEL = new TimeLabelWrapperCookingRecipe(130, 48,
+	    () -> ElectrodynamicsConfig.INSTANCE.ELECTRICFURNACE_TIME_MODIFIER.get());
 
     public static final int ANIM_TIME = 50;
 

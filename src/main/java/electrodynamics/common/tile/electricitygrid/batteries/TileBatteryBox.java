@@ -156,7 +156,7 @@ public class TileBatteryBox extends GenericTile {
 	}
 
 	@Override
-	protected void revertToSnapshot(Double snapshot) {
+	protected void revertToSnapshot(@SuppressWarnings("null") Double snapshot) {
 	    ComponentElectrodynamic electro = requireComponent(IComponentType.Electrodynamic);
 	    electro.setJoulesStored(snapshot);
 	}

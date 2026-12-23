@@ -180,7 +180,7 @@ public class ElectrodynamicsMineralGrinderRecipes extends AbstractRecipeGenerato
 	newRecipe(new ItemStack(ElectrodynamicsItems.ITEMS_DUST.getValue(SubtypeDust.netherite), 2), 1F, 200, 350.0,
 		"dust_netherite_from_ore", modID, registries)
 		//
-		.addItemTagInput(Tags.Items.ORES_NETHERITE_SCRAP, 1)
+		.addItemTagInput(Tags.BlockItems.ORES_NETHERITE_SCRAP.item(), 1)
 		//
 		.addItemBiproduct(new ProbableItem(new ItemStack(Items.COBBLESTONE), 0.1))
 		//
@@ -247,7 +247,7 @@ public class ElectrodynamicsMineralGrinderRecipes extends AbstractRecipeGenerato
 
 	newRecipe(new ItemStack(Items.QUARTZ, 7), 0.7F, 200, 350.0, "gem_quartz_from_ore", modID, registries)
 		//
-		.addItemTagInput(Tags.Items.ORES_QUARTZ, 1)
+		.addItemTagInput(Tags.BlockItems.ORES_QUARTZ.item(), 1)
 		//
 		.addItemBiproduct(new ProbableItem(new ItemStack(Items.COAL), 0.1))
 		//
@@ -293,7 +293,7 @@ public class ElectrodynamicsMineralGrinderRecipes extends AbstractRecipeGenerato
 
 	newRecipe(new ItemStack(Items.COBBLESTONE, 1), 0.01F, 200, 350.0, "cobblestone_from_stone", modID, registries)
 		//
-		.addItemTagInput(Tags.Items.STONES, 1)
+		.addItemTagInput(Tags.BlockItems.STONES.item(), 1)
 		//
 		.addItemBiproduct(new ProbableItem(new ItemStack(Items.GRAVEL), 0.4))
 		//
@@ -301,7 +301,7 @@ public class ElectrodynamicsMineralGrinderRecipes extends AbstractRecipeGenerato
 
 	newRecipe(new ItemStack(Items.GRAVEL, 1), 0.01F, 200, 350.0, "gravel_from_cobblestone", modID, registries)
 		//
-		.addItemTagInput(Tags.Items.COBBLESTONES, 1)
+		.addItemTagInput(Tags.BlockItems.COBBLESTONES.item(), 1)
 		//
 		.addItemBiproduct(new ProbableItem(new ItemStack(Items.SAND), 0.4))
 		//
@@ -309,7 +309,7 @@ public class ElectrodynamicsMineralGrinderRecipes extends AbstractRecipeGenerato
 
 	newRecipe(new ItemStack(Items.SAND, 1), 0.01F, 200, 350.0, "sand_from_gravel", modID, registries)
 		//
-		.addItemTagInput(Tags.Items.GRAVELS, 1)
+		.addItemTagInput(Tags.BlockItems.GRAVELS.item(), 1)
 		//
 		.save(output);
 

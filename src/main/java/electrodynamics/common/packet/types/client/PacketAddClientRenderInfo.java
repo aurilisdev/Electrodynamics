@@ -13,8 +13,7 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 public class PacketAddClientRenderInfo implements CustomPacketPayload {
 
-    public static final Identifier PACKET_ADDCLIENTRENDERINFO_PACKETID = NetworkHandler
-	    .id("packetaddclientrenderinfo");
+    public static final Identifier PACKET_ADDCLIENTRENDERINFO_PACKETID = NetworkHandler.id("packetaddclientrenderinfo");
     public static final Type<PacketAddClientRenderInfo> TYPE = new Type<>(PACKET_ADDCLIENTRENDERINFO_PACKETID);
 
     public static final StreamCodec<FriendlyByteBuf, PacketAddClientRenderInfo> CODEC = StreamCodec.composite(

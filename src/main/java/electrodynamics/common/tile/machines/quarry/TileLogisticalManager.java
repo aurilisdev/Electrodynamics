@@ -66,8 +66,8 @@ public class TileLogisticalManager extends GenericTile implements IConnectTile {
 		continue;
 	    }
 
-	    ResourceHandler<ItemResource> invHandler = level.getCapability(Capabilities.Item.BLOCK, inventory.getBlockPos(),
-		    inventory.getBlockState(), inventory, Direction.values()[i].getOpposite());
+	    ResourceHandler<ItemResource> invHandler = level.getCapability(Capabilities.Item.BLOCK,
+		    inventory.getBlockPos(), inventory.getBlockState(), inventory, Direction.values()[i].getOpposite());
 	    if (invHandler == null) {
 		continue;
 	    }
@@ -163,11 +163,12 @@ public class TileLogisticalManager extends GenericTile implements IConnectTile {
 	    int index = i + quarryInventory.getOutputStartIndex();
 	    ItemStack mined = quarryInventory.getItem(index);
 	    if (!mined.isEmpty()) {
-		for (int j = 0; ; j++) {
+		for (int j = 0;; j++) {
 		    if (j >= handler.size() || mined.isEmpty()) {
 			break;
 		    }
-		    // MC 1.21.9+: insert reports the amount taken, so the remainder is recomputed here
+		    // MC 1.21.9+: insert reports the amount taken, so the remainder is recomputed
+		    // here
 		    ItemResource resource = ItemResource.of(mined);
 		    int amount = mined.getCount();
 		    int inserted;

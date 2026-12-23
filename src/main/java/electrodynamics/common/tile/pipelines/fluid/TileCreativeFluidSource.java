@@ -34,7 +34,8 @@ public class TileCreativeFluidSource extends GenericTile {
 		.setOutputDirections(BlockEntityUtils.MachineDirection.values()));
 	addComponent(new ComponentInventory(this,
 		ComponentInventory.InventoryBuilder.newInv().bucketInputs(1).bucketOutputs(1))
-		// MC 1.21.9+: item capabilities resolve through ItemAccess, which rejects empty stacks
+		// MC 1.21.9+: item capabilities resolve through ItemAccess, which rejects empty
+		// stacks
 		.valid((slot, stack, i) -> !stack.isEmpty()
 			&& ItemAccess.forStack(stack).getCapability(Capabilities.Fluid.ITEM) != null));
 	addComponent(new ComponentContainerProvider(SubtypeMachine.creativefluidsource.tag(), this)
@@ -53,9 +54,9 @@ public class TileCreativeFluidSource extends GenericTile {
 	simple.setFluid(new FluidStack(simple.getFluid().typeHolder(), simple.getCapacity()));
 
 	if (!input.isEmpty()) {
-	    // MC 1.21.9+: read the bucket's contents through ItemAccess instead of a simulated drain
-	    ResourceHandler<FluidResource> handler = ItemAccess.forStack(input)
-		    .getCapability(Capabilities.Fluid.ITEM);
+	    // MC 1.21.9+: read the bucket's contents through ItemAccess instead of a
+	    // simulated drain
+	    ResourceHandler<FluidResource> handler = ItemAccess.forStack(input).getCapability(Capabilities.Fluid.ITEM);
 
 	    if (handler != null && handler.size() > 0) {
 		FluidResource resource = handler.getResource(0);
@@ -67,13 +68,13 @@ public class TileCreativeFluidSource extends GenericTile {
 	}
 
 	if (!output.isEmpty()) {
-	    ResourceHandler<FluidResource> handler = ItemAccess.forStack(output)
-		    .getCapability(Capabilities.Fluid.ITEM);
+	    ResourceHandler<FluidResource> handler = ItemAccess.forStack(output).getCapability(Capabilities.Fluid.ITEM);
 
 	    if (handler != null && !simple.getFluid().isEmpty()) {
 		FluidResource resource = FluidResource.of(simple.getFluid());
 		try (Transaction transaction = Transaction.openRoot()) {
-		    // A creative source never runs dry; the container's own capacity caps the insert
+		    // A creative source never runs dry; the container's own capacity caps the
+		    // insert
 		    handler.insert(resource, simple.getFluidAmount(), transaction);
 		    transaction.commit();
 		}

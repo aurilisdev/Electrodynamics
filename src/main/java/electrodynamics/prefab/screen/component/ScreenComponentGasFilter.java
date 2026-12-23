@@ -9,8 +9,8 @@ import electrodynamics.common.tile.pipelines.gas.TileGasPipeFilter;
 import electrodynamics.registers.ElectrodynamicsSounds;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.item.ItemStack;
@@ -46,7 +46,7 @@ public class ScreenComponentGasFilter extends ScreenComponentGeneric {
 	    ScreenComponentGasGauge.renderMercuryTexture(graphics, guiWidth + xLocation + 1, guiHeight + yLocation + 1,
 		    1);
 	ScreenComponentGasGauge.GasGaugeTextures texture = ScreenComponentGasGauge.GasGaugeTextures.LEVEL_DEFAULT;
-	graphics.blit(RenderPipelines.GUI_TEXTURED, texture.getLocation(), guiWidth + xLocation, guiHeight + yLocation,
+	graphics.blit(GuiPipeline.TEXTURED, texture.getLocation(), guiWidth + xLocation, guiHeight + yLocation,
 		texture.textureU(), texture.textureV(), texture.textureWidth(), texture.textureHeight(),
 		texture.imageWidth(), texture.imageHeight());
     }
@@ -117,6 +117,6 @@ public class ScreenComponentGasFilter extends ScreenComponentGeneric {
 
     private static void playPressureReleaseSound() {
 	Minecraft.getInstance().getSoundManager()
-		.play(SimpleSoundInstance.forUI(ElectrodynamicsSounds.SOUND_PRESSURERELEASE.get(), 1.0F));
+		.play(SimpleSoundInstance.forUI(ElectrodynamicsSounds.SOUND_PRESSURERELEASE));
     }
 }

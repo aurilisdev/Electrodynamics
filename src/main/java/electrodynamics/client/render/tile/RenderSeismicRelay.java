@@ -6,7 +6,6 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import electrodynamics.common.tile.machines.quarry.TileQuarry;
 import electrodynamics.common.tile.machines.quarry.TileSeismicRelay;
 import net.minecraft.client.Minecraft;
-import voltaic.client.render.GeometryBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.Direction;
@@ -16,6 +15,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import voltaic.client.VoltaicClientRegister;
 import voltaic.client.render.AbstractTileRenderer;
+import voltaic.client.render.GeometryBufferSource;
 import voltaic.prefab.utilities.RenderingUtils;
 
 public class RenderSeismicRelay extends AbstractTileRenderer<TileSeismicRelay> {

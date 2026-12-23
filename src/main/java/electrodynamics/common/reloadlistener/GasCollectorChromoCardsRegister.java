@@ -101,15 +101,16 @@ public class GasCollectorChromoCardsRegister extends SimplePreparableReloadListe
     }
 
     @Override
-    protected void apply(HashSet<JsonObject> json, ResourceManager manager, ProfilerFiller profiler) {
+    protected void apply(@SuppressWarnings("null")     HashSet<JsonObject> json, ResourceManager manager, ProfilerFiller profiler) {
 	results.clear();
 	tags.clear();
 
 	json.forEach(set -> {
 
 	    String item = set.get(ITEM_KEY).getAsString();
-	    Gas gas = VoltaicGases.GAS_REGISTRY.get(ResourceKey.create(VoltaicGases.GAS_REGISTRY_KEY,
-		    Identifier.parse(set.get(GAS_KEY).getAsString()))).map(Holder::value).orElse(null);
+	    Gas gas = VoltaicGases.GAS_REGISTRY.get(
+		    ResourceKey.create(VoltaicGases.GAS_REGISTRY_KEY, Identifier.parse(set.get(GAS_KEY).getAsString())))
+		    .map(Holder::value).orElse(null);
 	    int amount = set.get(AMOUNT_KEY).getAsInt();
 	    int temperature = set.get(TEMPERATURE_KEY).getAsInt();
 	    int pressure = set.get(PRESSURE_KEY).getAsInt();
@@ -147,8 +148,7 @@ public class GasCollectorChromoCardsRegister extends SimplePreparableReloadListe
 
 	    } else {
 
-		BuiltInRegistries.ITEM.get(Identifier.parse(item))
-			.ifPresent(ref -> results.put(ref.value(), result));
+		BuiltInRegistries.ITEM.get(Identifier.parse(item)).ifPresent(ref -> results.put(ref.value(), result));
 
 	    }
 

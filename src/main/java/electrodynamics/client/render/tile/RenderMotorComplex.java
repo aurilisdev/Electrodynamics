@@ -4,13 +4,13 @@ import com.mojang.blaze3d.vertex.PoseStack;
 
 import electrodynamics.client.ElectrodynamicsClientRegister;
 import electrodynamics.common.tile.machines.quarry.TileMotorComplex;
-import voltaic.client.render.GeometryBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
 import net.minecraft.client.resources.model.SimpleModelWrapper;
 import net.minecraft.core.Direction;
 import net.minecraft.world.phys.Vec3;
 import voltaic.client.render.AbstractTileRenderer;
+import voltaic.client.render.GeometryBufferSource;
 import voltaic.prefab.tile.components.IComponentType;
 import voltaic.prefab.tile.components.type.ComponentTickable;
 import voltaic.prefab.utilities.RenderingUtils;

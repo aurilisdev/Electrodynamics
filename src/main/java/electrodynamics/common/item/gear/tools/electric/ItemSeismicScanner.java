@@ -114,7 +114,8 @@ public class ItemSeismicScanner extends ItemElectric {
 
     public MenuProvider getMenuProvider(Level world, Player player, ItemStack stack, InteractionHand hand) {
 	return new SimpleMenuProvider((id, inv, play) -> {
-	    // MC 1.21.9+: item capabilities resolve through ItemAccess, which rejects empty stacks
+	    // MC 1.21.9+: item capabilities resolve through ItemAccess, which rejects empty
+	    // stacks
 	    CapabilityItemStackHandler handler = stack.isEmpty() ? null
 		    : (CapabilityItemStackHandler) ItemAccess.forStack(stack).getCapability(Capabilities.Item.ITEM);
 	    if (handler == null) {
@@ -167,7 +168,8 @@ public class ItemSeismicScanner extends ItemElectric {
 	Block toScanFor = Blocks.AIR;
 
 	if (pattern == Blocks.AIR || patternIntegrity < PATTERN_PER_SCAN) {
-	    // MC 1.21.9+: item capabilities resolve through ItemAccess, which rejects empty stacks
+	    // MC 1.21.9+: item capabilities resolve through ItemAccess, which rejects empty
+	    // stacks
 	    ResourceHandler<ItemResource> handler = stack.isEmpty() ? null
 		    : ItemAccess.forStack(stack).getCapability(Capabilities.Item.ITEM);
 	    if (handler != null && handler.size() > 0) {

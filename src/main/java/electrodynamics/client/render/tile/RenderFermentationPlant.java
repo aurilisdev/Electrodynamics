@@ -5,7 +5,6 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 
 import electrodynamics.common.tile.machines.TileFermentationPlant;
 import net.minecraft.client.Minecraft;
-import voltaic.client.render.GeometryBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.texture.TextureAtlas;
@@ -15,6 +14,7 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.fluids.FluidStack;
 import voltaic.api.fluid.PropertyFluidTank;
 import voltaic.client.render.AbstractTileRenderer;
+import voltaic.client.render.GeometryBufferSource;
 import voltaic.prefab.tile.components.IComponentType;
 import voltaic.prefab.tile.components.type.ComponentFluidHandlerMulti;
 import voltaic.prefab.utilities.RenderingUtils;
@@ -83,7 +83,7 @@ public class RenderFermentationPlant extends AbstractTileRenderer<TileFermentati
     }
 
     @Override
-    public AABB getRenderBoundingBox(TileFermentationPlant blockEntity) {
+    public AABB getRenderBoundingBox(@SuppressWarnings("null")     TileFermentationPlant blockEntity) {
 	return super.getRenderBoundingBox(blockEntity).inflate(1);
     }
 

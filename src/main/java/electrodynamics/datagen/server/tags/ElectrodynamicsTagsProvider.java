@@ -8,23 +8,20 @@ import electrodynamics.datagen.server.tags.types.ElectrodynamicsFluidTagsProvide
 import electrodynamics.datagen.server.tags.types.ElectrodynamicsGasTagsProvider;
 import electrodynamics.datagen.server.tags.types.ElectrodynamicsItemTagsProvider;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.data.PackOutput;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 
 public class ElectrodynamicsTagsProvider {
 
-    // 1.21.4: must go through the event's addProvider(T). DataGenerator.addProvider
-    // still
-    // requires the leading boolean and is not what GatherDataEvent exposes. The
-    // ExistingFileHelper parameter is gone along with the helper itself.
-    public static void addTagProviders(GatherDataEvent.Client event, PackOutput output,
+    // MC 26.4: addProvider takes a Factory lambda that receives the mod-bound
+    // PackOutput,
+    // so no shared output is held here and the ExistingFileHelper era stays gone.
+    public static void addTagProviders(GatherDataEvent.Client event,
 	    CompletableFuture<HolderLookup.Provider> lookupProvider) {
-	ElectrodynamicsBlockTagsProvider blockProvider = new ElectrodynamicsBlockTagsProvider(output, lookupProvider);
-	event.addProvider(blockProvider);
-	event.addProvider(new ElectrodynamicsItemTagsProvider(output, lookupProvider));
-	event.addProvider(new ElectrodynamicsFluidTagsProvider(output, lookupProvider));
-	event.addProvider(new ElectrodynamicsGasTagsProvider(output, lookupProvider));
-	event.addProvider(new ElectrodynamicsDamageTagsProvider(output, lookupProvider));
+	event.addProvider(tagOutput -> new ElectrodynamicsBlockTagsProvider(tagOutput, lookupProvider));
+	event.addProvider(tagOutput -> new ElectrodynamicsItemTagsProvider(tagOutput, lookupProvider));
+	event.addProvider(tagOutput -> new ElectrodynamicsFluidTagsProvider(tagOutput, lookupProvider));
+	event.addProvider(tagOutput -> new ElectrodynamicsGasTagsProvider(tagOutput, lookupProvider));
+	event.addProvider(tagOutput -> new ElectrodynamicsDamageTagsProvider(tagOutput, lookupProvider));
     }
 
 }

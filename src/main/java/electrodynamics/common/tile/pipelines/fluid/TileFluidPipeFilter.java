@@ -100,9 +100,12 @@ public class TileFluidPipeFilter extends GenericTile {
 	return fluids;
     }
 
-    // MC 1.21.9+: adapted from the legacy IFluidHandler wrapper to ResourceHandler<FluidResource>.
-    // The whitelist/blacklist semantics and the re-entrancy lock are preserved; note the
-    // original fill() validity check ignored the tank index, so the transfer API's index is
+    // MC 1.21.9+: adapted from the legacy IFluidHandler wrapper to
+    // ResourceHandler<FluidResource>.
+    // The whitelist/blacklist semantics and the re-entrancy lock are preserved;
+    // note the
+    // original fill() validity check ignored the tank index, so the transfer API's
+    // index is
     // likewise not consulted here.
     private class FilteredFluidCap implements ResourceHandler<FluidResource> {
 
@@ -147,7 +150,7 @@ public class TileFluidPipeFilter extends GenericTile {
 	}
 
 	@Override
-	public long getCapacityAsLong(int index, FluidResource resource) {
+	public long getCapacityAsLong(int index, @SuppressWarnings("null") FluidResource resource) {
 	    if (isLocked)
 		return 0;
 	    isLocked = true;
@@ -157,7 +160,7 @@ public class TileFluidPipeFilter extends GenericTile {
 	}
 
 	@Override
-	public boolean isValid(int index, FluidResource resource) {
+	public boolean isValid(int index, @SuppressWarnings("null") FluidResource resource) {
 
 	    if (isLocked)
 		return false;
@@ -189,7 +192,7 @@ public class TileFluidPipeFilter extends GenericTile {
 	}
 
 	@Override
-	public int insert(int index, FluidResource resource, int amount, TransactionContext transaction) {
+	public int insert(int index, @SuppressWarnings("null") FluidResource resource, int amount, TransactionContext transaction) {
 
 	    if (isLocked)
 		return 0;
@@ -205,7 +208,7 @@ public class TileFluidPipeFilter extends GenericTile {
 	}
 
 	@Override
-	public int extract(int index, FluidResource resource, int amount, TransactionContext transaction) {
+	public int extract(int index, @SuppressWarnings("null") FluidResource resource, int amount, TransactionContext transaction) {
 	    isLocked = true;
 	    int extracted = outputCap.extract(index, resource, amount, transaction);
 	    isLocked = false;

@@ -10,7 +10,6 @@ import electrodynamics.common.block.subtype.SubtypeOre;
 import electrodynamics.common.block.subtype.SubtypeOreDeepslate;
 import electrodynamics.common.settings.ElectrodynamicsConfig;
 import electrodynamics.registers.ElectrodynamicsBlocks;
-import electrodynamics.registers.ElectrodynamicsRuleTestTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -20,9 +19,8 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.templatesystem.RuleTest;
-import net.minecraft.world.level.levelgen.structure.templatesystem.RuleTestType;
 
-public class RuleTestOre extends RuleTest {
+public class RuleTestOre implements RuleTest {
 
     private final @Nullable SubtypeOre thisOre;
     private final @Nullable SubtypeOreDeepslate thisDeepOre;
@@ -50,7 +48,8 @@ public class RuleTestOre extends RuleTest {
 	this.canSpawnIn = canSpawnIn;
     }
 
-    // MC 26.3: RuleTest#test gained the candidate position parameter (pos is unused here,
+    // MC 26.3: RuleTest#test gained the candidate position parameter (pos is unused
+    // here,
     // matching the old two-arg behaviour).
     @Override
     public boolean test(BlockState state, BlockPos pos, RandomSource random) {
@@ -122,8 +121,8 @@ public class RuleTestOre extends RuleTest {
     }
 
     @Override
-    protected RuleTestType<?> getType() {
-	return ElectrodynamicsRuleTestTypes.TEST_CONFIG_ORESPAWN.get();
+    public MapCodec<? extends RuleTest> codec() {
+	return CODEC;
     }
 
 }

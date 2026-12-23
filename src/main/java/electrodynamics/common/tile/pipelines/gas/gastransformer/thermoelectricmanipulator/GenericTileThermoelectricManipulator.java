@@ -132,7 +132,7 @@ public abstract class GenericTileThermoelectricManipulator extends GenericTileGa
 
 	    Fluid condensedFluid = inputTank.getGas().getGas().getCondensedFluid();
 
-	    if (!outputTank.isEmpty() && !outputTank.getFluid().getFluid().isSame(condensedFluid))
+	    if (!outputTank.isEmpty() && outputTank.getFluid().getFluid() != condensedFluid)
 		return new ManipulatorStatusCheckWrapper(false, ElectrodynamicsBlockStates.ManipulatorHeatingStatus.OFF,
 			false);
 
@@ -330,8 +330,8 @@ public abstract class GenericTileThermoelectricManipulator extends GenericTileGa
     public BiConsumer<GasTank, GenericTile> getCondensedHandler() {
 	return (tank, tile) -> {
 
-	    PropertyFluidTank outputTank = tile.<ComponentFluidHandlerMulti>requireComponent(IComponentType.FluidHandler)
-		    .getOutputTanks()[0];
+	    PropertyFluidTank outputTank = tile
+		    .<ComponentFluidHandlerMulti>requireComponent(IComponentType.FluidHandler).getOutputTanks()[0];
 
 	    GasStack tankGas = tank.getGas().copy();
 
@@ -342,7 +342,7 @@ public abstract class GenericTileThermoelectricManipulator extends GenericTileGa
 
 	    Fluid fluid = tankGas.getGas().getCondensedFluid();
 
-	    if (fluid.isSame(Fluids.EMPTY))
+	    if (fluid == Fluids.EMPTY)
 		return;
 
 	    tankGas.bringPressureTo(Gas.PRESSURE_AT_SEA_LEVEL);

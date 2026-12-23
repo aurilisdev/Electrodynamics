@@ -139,7 +139,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.addPattern("SCS")
 		//
-		.addKey('S', Tags.Items.SANDS)
+		.addKey('S', Tags.BlockItems.SANDS.item())
 		//
 		.addKey('C', Items.CLAY_BALL)
 		//
@@ -194,7 +194,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.addKey('C', VoltaicTags.Items.CIRCUITS_ADVANCED)
 		//
-		.addKey('B', Tags.Items.STORAGE_BLOCKS_LAPIS)
+		.addKey('B', Tags.BlockItems.STORAGE_BLOCKS_LAPIS.item())
 		//
 		.complete(Electrodynamics.ID, "circuit_elite", output);
 
@@ -1138,7 +1138,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.addKey('I', VoltaicTags.Items.PLATE_IRON)
 		//
-		.addKey('P', Tags.Items.GLASS_PANES)
+		.addKey('P', Tags.BlockItems.GLASS_PANES.item())
 		//
 		.addKey('C', ElectrodynamicsItems.ITEM_COIL.get())
 		//
@@ -2147,7 +2147,7 @@ public class ElectrodynamicsCraftingTableRecipes extends AbstractRecipeGenerator
 		//
 		.addKey('S', VoltaicTags.Items.PLATE_STEEL)
 		//
-		.addKey('G', Tags.Items.GLASS_BLOCKS)
+		.addKey('G', Tags.BlockItems.GLASS_BLOCKS.item())
 		//
 		.addKey('C', Items.CAULDRON)
 		//

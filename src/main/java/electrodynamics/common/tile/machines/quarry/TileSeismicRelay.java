@@ -79,7 +79,7 @@ public class TileSeismicRelay extends GenericTile {
 	cornerMarker.ifPresent(markerLocs::addValue);
 	if (markerLocs.getValue().size() > 3) {
 	    collectMarkers(level);
-	    level.playSound(null, getBlockPos(), SoundEvents.ANVIL_PLACE, SoundSource.BLOCKS, 1.0F, 1.0F);
+	    level.playSound(null, getBlockPos(), SoundEvents.ANVIL_LAND, SoundSource.BLOCKS, 1.0F, 1.0F);
 	}
     }
 

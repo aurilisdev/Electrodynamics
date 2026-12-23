@@ -127,8 +127,8 @@ public class TileElectricFurnace extends GenericTile implements ITickableSound {
 	}
 
 	component.usage.setValue(ElectrodynamicsConfig.INSTANCE.ELECTRICFURNACE_USAGE_PER_TICK.get(), procNumber);
-	component.requiredTicks.setValue((double) ElectrodynamicsConfig.INSTANCE.ELECTRICFURNACE_REQUIRED_TICKS.get(),
-		procNumber);
+	component.requiredTicks.setValue(RecipeUtils.getDefaultCookTicks(pCachedRecipe[procNumber])
+		* ElectrodynamicsConfig.INSTANCE.ELECTRICFURNACE_TIME_MODIFIER.get(), procNumber);
 
 	ComponentElectrodynamic electro = requireComponent(IComponentType.Electrodynamic);
 	if (electro.getJoulesStored() < component.getUsage(procNumber) * component.operatingSpeed.getValue())

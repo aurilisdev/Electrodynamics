@@ -57,7 +57,11 @@ import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.CookingFuel;
 import net.minecraft.world.item.equipment.ArmorType;
+import net.minecraft.world.level.storage.loot.providers.number.floats.ContextFloatProviders;
+import net.minecraft.world.level.storage.loot.providers.number.floats.ResolvableFloat;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ResolvableInt;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModList;
@@ -257,8 +261,14 @@ public class ElectrodynamicsItems {
     public static final BulkDeferredHolder<Item, ItemDrillHead, SubtypeDrillHead> ITEMS_DRILLHEAD = new BulkDeferredHolder<>(
 	    SubtypeDrillHead.values(), subtype -> ITEMS.register(subtype.tag(), () -> new ItemDrillHead(subtype)));
 
-    public static final DeferredHolder<Item, ItemVoltaic> ITEM_COAL_COKE = ITEMS.register("coalcoke",
-	    () -> new ItemVoltaic(itemProps("coalcoke"), ElectrodynamicsCreativeTabs.MAIN));
+    public static final DeferredHolder<Item, ItemVoltaic> ITEM_COAL_COKE = ITEMS
+	    .register("coalcoke",
+		    () -> new ItemVoltaic(
+			    itemProps("coalcoke").component(DataComponents.COOKING_FUEL,
+				    new CookingFuel(new ResolvableInt.Constant(3200),
+					    ResolvableFloat
+						    .fromKey(ContextFloatProviders.COOKING_DEFAULT_SPEED_MULTIPLIER))),
+			    ElectrodynamicsCreativeTabs.MAIN));
     public static final DeferredHolder<Item, ItemVoltaic> ITEM_SLAG = ITEMS.register("slag",
 	    () -> new ItemVoltaic(itemProps("slag"), ElectrodynamicsCreativeTabs.MAIN));
     public static final DeferredHolder<Item, ItemVoltaic> ITEM_SHEETPLASTIC = ITEMS.register("sheetplastic",

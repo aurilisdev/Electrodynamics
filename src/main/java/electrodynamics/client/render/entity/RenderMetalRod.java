@@ -44,7 +44,7 @@ public class RenderMetalRod extends EntityRenderer<EntityMetalRod, RenderMetalRo
     }
 
     @Override
-    public void extractRenderState(EntityMetalRod entity, RenderMetalRodState state, float partialTick) {
+    public void extractRenderState(@SuppressWarnings("null")     EntityMetalRod entity, @SuppressWarnings("null")     RenderMetalRodState state, float partialTick) {
 	super.extractRenderState(entity, state, partialTick);
 	state.xRot = Mth.lerp(partialTick, entity.xRotO, entity.getXRot());
 	state.yRot = Mth.lerp(partialTick, entity.yRotO, entity.getYRot());
@@ -52,7 +52,7 @@ public class RenderMetalRod extends EntityRenderer<EntityMetalRod, RenderMetalRo
     }
 
     @Override
-    public void submit(RenderMetalRodState state, PoseStack matrixStack, SubmitNodeCollector collector,
+    public void submit(@SuppressWarnings("null")     RenderMetalRodState state, PoseStack matrixStack, SubmitNodeCollector collector,
 	    CameraRenderState camera) {
 	// MC 1.21.11 replaced render(...) with submit(...); the super call keeps the
 	// vanilla leash and name-tag handling that used to happen around the old hook.
@@ -82,9 +82,11 @@ public class RenderMetalRod extends EntityRenderer<EntityMetalRod, RenderMetalRo
 	float[] color = getColor(state.number);
 
 	// RenderTypes.solid() was removed; entitySolid on the blocks atlas keeps the
-	// white sprite's UVs valid, and the packed light now comes from the render state.
+	// white sprite's UVs valid, and the packed light now comes from the render
+	// state.
 	RenderType rodType = RenderTypes.entitySolid(TextureAtlas.LOCATION_BLOCKS);
-	// MC 26.2: Minecraft#renderBuffers and BufferSource are removed; the box is recorded
+	// MC 26.2: Minecraft#renderBuffers and BufferSource are removed; the box is
+	// recorded
 	// and replayed through the collector's custom geometry submit instead.
 	RecordedBuffers buffers = new RecordedBuffers();
 	RenderingUtils.renderFilledBoxNoOverlay(matrixStack, buffers.getBuffer(rodType), ROD, color[0], color[1],

@@ -34,7 +34,7 @@ public enum SubtypeRoyalMineralFluid implements ISubtype {
     molybdenum(() -> ElectrodynamicsFluids.FLUIDS_CRUDEMINERAL.getValue(SubtypeCrudeMineralFluid.molybdenum),
 	    VoltaicTags.Items.ORE_MOLYBDENUM, Color.WHITE),
     netherite(() -> ElectrodynamicsFluids.FLUIDS_CRUDEMINERAL.getValue(SubtypeCrudeMineralFluid.netherite),
-	    Tags.Items.ORES_NETHERITE_SCRAP, Color.WHITE),
+	    Tags.BlockItems.ORES_NETHERITE_SCRAP.item(), Color.WHITE),
     aluminum(() -> ElectrodynamicsFluids.FLUIDS_DIRTYMINERAL.getValue(SubtypeDirtyMineralFluid.aluminum),
 	    VoltaicTags.Items.ORE_ALUMINUM, Color.WHITE),
     titanium(() -> ElectrodynamicsFluids.FLUIDS_DIRTYMINERAL.getValue(SubtypeDirtyMineralFluid.titanium),

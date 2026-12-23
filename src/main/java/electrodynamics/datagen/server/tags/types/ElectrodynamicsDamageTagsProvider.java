@@ -2,7 +2,6 @@ package electrodynamics.datagen.server.tags.types;
 
 import java.util.concurrent.CompletableFuture;
 
-import electrodynamics.Electrodynamics;
 import electrodynamics.registers.ElectrodynamicsDamageTypes;
 import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.data.PackOutput;
@@ -12,7 +11,7 @@ import net.minecraft.tags.DamageTypeTags;
 public class ElectrodynamicsDamageTagsProvider extends DamageTypeTagsProvider {
 
     public ElectrodynamicsDamageTagsProvider(PackOutput output, CompletableFuture<Provider> lookupProvider) {
-	super(output, lookupProvider, Electrodynamics.ID);
+	super(output, lookupProvider);
     }
 
     @Override

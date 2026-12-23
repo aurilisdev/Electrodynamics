@@ -65,7 +65,8 @@ public class HandlerRailgunTemperature extends AbstractPostGuiOverlayHandler {
 	if (maximumTemperature != null)
 	    graphics.text(minecraft.font, maximumTemperature, X, Y0 + LINE, 0xFF000000);
 	int lineIndex = 2;
-	// MC 1.21.9+: item capabilities resolve through ItemAccess, which rejects empty stacks
+	// MC 1.21.9+: item capabilities resolve through ItemAccess, which rejects empty
+	// stacks
 	var fluidHandler = item.isEmpty() ? null : ItemAccess.forStack(item).getCapability(Capabilities.Fluid.ITEM);
 	if (fluidHandler != null) {
 	    Component fluid = FLUID.get((int) fluidHandler.getAmountAsLong(0));

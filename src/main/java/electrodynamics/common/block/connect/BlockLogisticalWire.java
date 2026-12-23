@@ -5,15 +5,12 @@ import java.util.List;
 
 import org.jspecify.annotations.Nullable;
 
-import com.mojang.serialization.MapCodec;
-
 import electrodynamics.Electrodynamics;
 import electrodynamics.common.tile.electricitygrid.TileLogisticalWire;
 import net.minecraft.client.color.block.BlockTintSource;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.context.BlockPlaceContext;
-import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -63,14 +60,16 @@ public class BlockLogisticalWire extends BlockWire {
     @EventBusSubscriber(value = Dist.CLIENT, modid = Electrodynamics.ID)
     private static class ColorHandler {
 
-	// MC 26.1: block color handlers are per-block layer lists of BlockTintSource now;
-	// the old tintIndex dispatch becomes one source per layer (layer 0: wire colour,
+	// MC 26.1: block color handlers are per-block layer lists of BlockTintSource
+	// now;
+	// the old tintIndex dispatch becomes one source per layer (layer 0: wire
+	// colour,
 	// layer 1: lit indicator; further layers render untinted, as before).
 	@SubscribeEvent
 	public static void registerColoredBlocks(RegisterColorHandlersEvent.BlockTintSources event) {
-	    WIRES.forEach(block -> event.register(
-		    List.<BlockTintSource>of(state -> ((BlockLogisticalWire) block).wire.getWireColor().getColor().color(),
-			    state -> state.getValue(VoltaicBlockStates.LIT) ? REDSTONE_ON.color() : REDSTONE_OFF.color()),
+	    WIRES.forEach(block -> event.register(List.<BlockTintSource>of(
+		    state -> ((BlockLogisticalWire) block).wire.getWireColor().getColor().color(),
+		    state -> state.getValue(VoltaicBlockStates.LIT) ? REDSTONE_ON.color() : REDSTONE_OFF.color()),
 		    block));
 	}
     }

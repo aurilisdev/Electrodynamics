@@ -33,7 +33,7 @@ public class RenderEnergyBlast extends EntityRenderer<EntityEnergyBlast, RenderE
     }
 
     @Override
-    public void extractRenderState(EntityEnergyBlast entity, RenderEnergyBlastState state, float partialTick) {
+    public void extractRenderState(@SuppressWarnings("null")     EntityEnergyBlast entity, @SuppressWarnings("null")     RenderEnergyBlastState state, float partialTick) {
 	super.extractRenderState(entity, state, partialTick);
 	state.partialTick = partialTick;
 	state.tickCount = entity.tickCount;
@@ -42,7 +42,7 @@ public class RenderEnergyBlast extends EntityRenderer<EntityEnergyBlast, RenderE
     }
 
     @Override
-    public void submit(RenderEnergyBlastState state, PoseStack matrixStack, SubmitNodeCollector collector,
+    public void submit(@SuppressWarnings("null")     RenderEnergyBlastState state, PoseStack matrixStack, SubmitNodeCollector collector,
 	    CameraRenderState camera) {
 	// MC 1.21.11 replaced render(...) with submit(...); the super call keeps the
 	// vanilla leash and name-tag handling that used to happen around the old hook.
@@ -88,7 +88,8 @@ public class RenderEnergyBlast extends EntityRenderer<EntityEnergyBlast, RenderE
 	float blue = (245 - b) / 256.0F;
 	float alpha = 0.1F;
 
-	// MC 26.2: Minecraft#renderBuffers and BufferSource are removed; the stars are recorded
+	// MC 26.2: Minecraft#renderBuffers and BufferSource are removed; the stars are
+	// recorded
 	// and replayed through the collector's custom geometry submit instead.
 	RecordedBuffers buffers = new RecordedBuffers();
 

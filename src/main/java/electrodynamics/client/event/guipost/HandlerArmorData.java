@@ -73,7 +73,8 @@ public class HandlerArmorData extends AbstractPostGuiOverlayHandler {
 	    handleHelmet(armor.get(3), graphics, minecraft, heightOffset);
     }
 
-    private boolean handleHelmet(ItemStack helmet, GuiGraphicsExtractor graphics, Minecraft minecraft, int heightOffset) {
+    private boolean handleHelmet(ItemStack helmet, GuiGraphicsExtractor graphics, Minecraft minecraft,
+	    int heightOffset) {
 	if (!ItemUtils.testItems(helmet.getItem(), ElectrodynamicsItems.ITEM_NIGHTVISIONGOGGLES.get(),
 		ElectrodynamicsItems.ITEM_COMBATHELMET.get()))
 	    return false;
@@ -131,7 +132,8 @@ public class HandlerArmorData extends AbstractPostGuiOverlayHandler {
 	return false;
     }
 
-    private boolean handleLeggings(ItemStack leggings, GuiGraphicsExtractor graphics, Minecraft minecraft, int heightOffset) {
+    private boolean handleLeggings(ItemStack leggings, GuiGraphicsExtractor graphics, Minecraft minecraft,
+	    int heightOffset) {
 	if (!ItemUtils.testItems(leggings.getItem(), ElectrodynamicsItems.ITEM_SERVOLEGGINGS.get(),
 		ElectrodynamicsItems.ITEM_COMBATLEGGINGS.get()))
 	    return false;
@@ -152,17 +154,18 @@ public class HandlerArmorData extends AbstractPostGuiOverlayHandler {
 	return true;
     }
 
-    private static boolean handleBoots(ItemStack boots, GuiGraphicsExtractor graphics, Minecraft minecraft, int heightOffset) {
+    private static boolean handleBoots(ItemStack boots, GuiGraphicsExtractor graphics, Minecraft minecraft,
+	    int heightOffset) {
 	if (!ItemUtils.testItems(boots.getItem(), ElectrodynamicsItems.ITEM_HYDRAULICBOOTS.get(),
 		ElectrodynamicsItems.ITEM_COMBATBOOTS.get()))
 	    return false;
-	// MC 1.21.9+: item capabilities resolve through ItemAccess and return transfer types
+	// MC 1.21.9+: item capabilities resolve through ItemAccess and return transfer
+	// types
 	ResourceHandler<FluidResource> handler = boots.isEmpty() ? null
 		: ItemAccess.forStack(boots).getCapability(Capabilities.Fluid.ITEM);
 	if (handler != null)
-	    graphics.text(minecraft.font,
-		    ChatFormatter.formatFluidMilibuckets((int) handler.getAmountAsLong(0)), TEXT_X,
-		    heightOffset - 25, Color.WHITE.color());
+	    graphics.text(minecraft.font, ChatFormatter.formatFluidMilibuckets((int) handler.getAmountAsLong(0)),
+		    TEXT_X, heightOffset - 25, Color.WHITE.color());
 	RenderingUtils.renderItemScaled(graphics, boots.getItem(), ICON_X, heightOffset - 30, 1.5F);
 	return true;
     }
@@ -173,14 +176,14 @@ public class HandlerArmorData extends AbstractPostGuiOverlayHandler {
 		ChatFormatter.formatFluidMilibuckets(ItemJetpack.MAX_CAPACITY));
     }
 
-    private static void drawNullableString(GuiGraphicsExtractor graphics, Minecraft minecraft, @Nullable Component text, int x,
-	    int y, int colour) {
+    private static void drawNullableString(GuiGraphicsExtractor graphics, Minecraft minecraft, @Nullable Component text,
+	    int x, int y, int colour) {
 	if (text != null)
 	    graphics.text(minecraft.font, text, x, y, colour);
     }
 
-    private static void drawNullableString(GuiGraphicsExtractor graphics, Minecraft minecraft, @Nullable Component text, int x,
-	    int y, int colour, boolean shadow) {
+    private static void drawNullableString(GuiGraphicsExtractor graphics, Minecraft minecraft, @Nullable Component text,
+	    int x, int y, int colour, boolean shadow) {
 	if (text != null)
 	    graphics.text(minecraft.font, text, x, y, colour, shadow);
     }

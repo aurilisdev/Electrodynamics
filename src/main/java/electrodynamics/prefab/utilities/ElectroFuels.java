@@ -21,10 +21,11 @@ import net.minecraft.world.level.storage.loot.providers.number.ints.ResolvableIn
 import net.minecraft.world.phys.Vec3;
 
 /**
- * MC 26.3 removed {@code FuelValues} and {@code ItemStack#getBurnTime}. Burn times now
- * come from the item's {@link DataComponents#COOKING_FUEL} component, resolved through
- * the CONTEXT_INT_PROVIDER loot registry with a loot context - the same path the vanilla
- * furnace uses in AbstractFurnaceBlockEntity#getBurnDuration.
+ * MC 26.3 removed {@code FuelValues} and {@code ItemStack#getBurnTime}. Burn
+ * times now come from the item's {@link DataComponents#COOKING_FUEL} component,
+ * resolved through the CONTEXT_INT_PROVIDER loot registry with a loot context -
+ * the same path the vanilla furnace uses in
+ * AbstractFurnaceBlockEntity#getBurnDuration.
  */
 public final class ElectroFuels {
 
@@ -32,9 +33,9 @@ public final class ElectroFuels {
     }
 
     /**
-     * Resolves the burn time of {@code stack} with normal-furnace semantics. The block
-     * state matters because vanilla providers dispatch on the fast-cooking condition
-     * (smoker/blast furnace); anything else yields the standard value.
+     * Resolves the burn time of {@code stack} with normal-furnace semantics. The
+     * block state matters because vanilla providers dispatch on the fast-cooking
+     * condition (smoker/blast furnace); anything else yields the standard value.
      */
     public static int getBurnTicks(ServerLevel level, BlockPos pos, BlockState state, ItemStack stack) {
 	return ResolvableInt.getFromItem(stack, DataComponents.COOKING_FUEL, CookingFuel::burnTime,
@@ -42,10 +43,10 @@ public final class ElectroFuels {
     }
 
     /**
-     * Resolves burn times for every item in {@code items}; used when syncing the coal
-     * generator fuel list to clients so the guidebook and JEI can display it. Clients
-     * cannot build a real loot context (LootParams requires a ServerLevel), so display
-     * values travel with the existing fuel-list sync packet instead.
+     * Resolves burn times for every item in {@code items}; used when syncing the
+     * coal generator fuel list to clients so the guidebook and JEI can display it.
+     * Clients cannot build a real loot context (LootParams requires a ServerLevel),
+     * so display values travel with the existing fuel-list sync packet instead.
      */
     public static Map<Item, Integer> resolveBurnTimes(ServerLevel level, Iterable<Item> items) {
 	BlockState neutral = Blocks.STONE.defaultBlockState();
@@ -57,9 +58,10 @@ public final class ElectroFuels {
     }
 
     /**
-     * Display lookup for client code: prefers the server-synced value and falls back to
-     * an inline constant when the sync has not arrived yet. Reference-based providers
-     * cannot be resolved without a server context, so those read 0 until synced.
+     * Display lookup for client code: prefers the server-synced value and falls
+     * back to an inline constant when the sync has not arrived yet. Reference-based
+     * providers cannot be resolved without a server context, so those read 0 until
+     * synced.
      */
     public static int getDisplayBurnTicks(Item item) {
 	Map<Item, Integer> synced = CoalGeneratorFuelRegister.INSTANCE.getClientBurnTicks();

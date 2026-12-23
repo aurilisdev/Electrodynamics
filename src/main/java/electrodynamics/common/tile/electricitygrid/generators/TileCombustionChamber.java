@@ -58,7 +58,8 @@ public class TileCombustionChamber extends GenericMaterialTile implements IElect
 	addComponent(new ComponentElectrodynamic(this, true, false)
 		.setOutputDirections(BlockEntityUtils.MachineDirection.RIGHT));
 	addComponent(new ComponentInventory(this, ComponentInventory.InventoryBuilder.newInv().bucketInputs(1))
-		// MC 1.21.9+: item capabilities resolve through ItemAccess, which rejects empty stacks
+		// MC 1.21.9+: item capabilities resolve through ItemAccess, which rejects empty
+		// stacks
 		.valid((slot, stack, inventory) -> !stack.isEmpty()
 			&& ItemAccess.forStack(stack).getCapability(Capabilities.Fluid.ITEM) != null));
 	addComponent(new ComponentFluidHandlerMulti(this).setInputTanks(1, TANK_CAPACITY)
@@ -106,8 +107,8 @@ public class TileCombustionChamber extends GenericMaterialTile implements IElect
 	    return;
 	if (level.getRandom().nextDouble() < 0.15)
 	    level.addParticle(ParticleTypes.SMOKE, worldPosition.getX() + level.getRandom().nextDouble(),
-		    worldPosition.getY() + level.getRandom().nextDouble(), worldPosition.getZ() + level.getRandom().nextDouble(),
-		    0.0D, 0.0D, 0.0D);
+		    worldPosition.getY() + level.getRandom().nextDouble(),
+		    worldPosition.getZ() + level.getRandom().nextDouble(), 0.0D, 0.0D, 0.0D);
 	if (!isSoundPlaying) {
 	    isSoundPlaying = true;
 	    SoundBarrierMethods.playTileSound(ElectrodynamicsSounds.SOUND_COMBUSTIONCHAMBER.get(), this, true);

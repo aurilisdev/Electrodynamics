@@ -4,7 +4,6 @@ import com.mojang.blaze3d.vertex.PoseStack;
 
 import electrodynamics.client.ElectrodynamicsClientRegister;
 import electrodynamics.common.tile.electricitygrid.generators.TileAdvancedSolarPanel;
-import voltaic.client.render.GeometryBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
 import net.minecraft.client.resources.model.SimpleModelWrapper;
@@ -12,6 +11,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import voltaic.client.render.AbstractTileRenderer;
+import voltaic.client.render.GeometryBufferSource;
 import voltaic.prefab.utilities.RenderingUtils;
 import voltaic.prefab.utilities.math.MathUtils;
 
@@ -22,7 +22,7 @@ public class RenderAdvancedSolarPanel extends AbstractTileRenderer<TileAdvancedS
     }
 
     @Override
-    public AABB getRenderBoundingBox(TileAdvancedSolarPanel blockEntity) {
+    public AABB getRenderBoundingBox(@SuppressWarnings("null")     TileAdvancedSolarPanel blockEntity) {
 	return new AABB(blockEntity.getBlockPos()).inflate(1);
     }
 
@@ -38,7 +38,8 @@ public class RenderAdvancedSolarPanel extends AbstractTileRenderer<TileAdvancedS
 	matrixStackIn.rotate(MathUtils.rotVectorQuaternionDeg(90, MathUtils.YP));
 	// matrixStackIn.mulPose(new Quaternion(new Vector3f(0, 1, 0), 90, true));
 
-	// MC 26.1 removed Level#getDayTime(); the mod-24000 gameTime is the same day time.
+	// MC 26.1 removed Level#getDayTime(); the mod-24000 gameTime is the same day
+	// time.
 	long time = level.getLevelData().getGameTime() % 24000L;
 
 	if (time < 13000 || time > 23000) {
@@ -46,8 +47,8 @@ public class RenderAdvancedSolarPanel extends AbstractTileRenderer<TileAdvancedS
 		    + (time / 24000.0 * Math.PI * 2 - Math.PI / 2.0 - solarPanel.currentRotation.getValue()) / 40.0);
 	}
 
-	matrixStackIn.rotate(
-		MathUtils.rotVectorQuaternionDeg((float) -solarPanel.currentRotation.getValue(), MathUtils.XP));
+	matrixStackIn
+		.rotate(MathUtils.rotVectorQuaternionDeg((float) -solarPanel.currentRotation.getValue(), MathUtils.XP));
 	// matrixStackIn.mulPose(new Quaternion(new Vector3f(1, 0, 0), (float)
 	// -solarPanel.currentRotation.getValue(), false));
 

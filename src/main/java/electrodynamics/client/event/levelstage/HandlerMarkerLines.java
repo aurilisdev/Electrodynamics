@@ -15,6 +15,7 @@ import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gizmos.GizmoStyle;
 import net.minecraft.gizmos.Gizmos;
+import net.minecraft.gizmos.Gizmos.TemporaryCollection;
 import net.minecraft.world.phys.AABB;
 import voltaic.client.event.AbstractLevelStageHandler;
 
@@ -34,14 +35,18 @@ public class HandlerMarkerLines extends AbstractLevelStageHandler {
     public void render(Camera camera, Frustum frustum, LevelRenderer renderer, PoseStack stack,
 	    Matrix4f projectionMatrix, Minecraft minecraft, int renderTick, DeltaTracker deltaTracker) {
 
-	// MC 26.2: MultiBufferSource/BufferSource is removed and the level stage event no longer
-	// exposes a submit collector, so marker volumes are drawn through the per-frame gizmo
-	// pipeline instead. The old beacon-sheet solid-colour box becomes a stroked and filled
-	// cuboid in the same red; exact beam blending is not expressible with gizmos. Gizmos are
+	// MC 26.2: MultiBufferSource/BufferSource is removed and the level stage event
+	// no longer
+	// exposes a submit collector, so marker volumes are drawn through the per-frame
+	// gizmo
+	// pipeline instead. The old beacon-sheet solid-colour box becomes a stroked and
+	// filled
+	// cuboid in the same red; exact beam blending is not expressible with gizmos.
+	// Gizmos are
 	// world-space, dropping the old camera-relative pose translation.
-	try (var ignored = renderer.collectPerFrameRenderThreadGizmos()) {
-	    markerLines.forEach((pos, list) -> list.forEach(aabb -> Gizmos.cuboid(aabb,
-		    GizmoStyle.strokeAndFill(0xFFFF0000, 2.0F, 0x66FF0000))));
+	try (TemporaryCollection _ = renderer.collectPerFrameRenderThreadGizmos()) {
+	    markerLines.forEach((pos, list) -> list
+		    .forEach(aabb -> Gizmos.cuboid(aabb, GizmoStyle.strokeAndFill(0xFFFF0000, 2.0F, 0x66FF0000))));
 	}
     }
 

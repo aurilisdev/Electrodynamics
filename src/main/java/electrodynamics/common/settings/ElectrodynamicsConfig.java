@@ -19,9 +19,9 @@ public class ElectrodynamicsConfig {
     public ModConfigSpec.DoubleValue ELECTRICPUMP_USAGE_PER_TICK;
     public ModConfigSpec.DoubleValue ADVANCEDSOLARPANEL_AMPERAGE;
     public ModConfigSpec.DoubleValue ELECTRICFURNACE_USAGE_PER_TICK;
-    public ModConfigSpec.IntValue ELECTRICFURNACE_REQUIRED_TICKS;
+    public ModConfigSpec.DoubleValue ELECTRICFURNACE_TIME_MODIFIER;
     public ModConfigSpec.DoubleValue ELECTRICARCFURNACE_USAGE_PER_TICK;
-    public ModConfigSpec.IntValue ELECTRICARCFURNACE_REQUIRED_TICKS;
+    public ModConfigSpec.DoubleValue ELECTRICARCFURNACE_TIME_MODIFIER;
     public ModConfigSpec.DoubleValue WIREMILL_USAGE_PER_TICK;
     public ModConfigSpec.DoubleValue ROTARY_UNIFIER_USAGE;
     public ModConfigSpec.IntValue ROTARY_UNIFIER_CONVERSION_RATE;
@@ -126,10 +126,12 @@ public class ElectrodynamicsConfig {
 	ELECTRICPUMP_USAGE_PER_TICK = builder.defineInRange("electricpump_usage", 50.0, 0, Double.MAX_VALUE);
 	ADVANCEDSOLARPANEL_AMPERAGE = builder.defineInRange("adv_solarpanel_amperage", 25.0, 0, Double.MAX_VALUE);
 	ELECTRICFURNACE_USAGE_PER_TICK = builder.defineInRange("electricfurnace_usage", 175.0, 0, Double.MAX_VALUE);
-	ELECTRICFURNACE_REQUIRED_TICKS = builder.defineInRange("electricfurnace_ticks", 100, 1, Integer.MAX_VALUE);
+	ELECTRICFURNACE_TIME_MODIFIER = builder.defineInRange("electricfurnace_time_modifier", 0.8, 0.01,
+		Double.MAX_VALUE);
 	ELECTRICARCFURNACE_USAGE_PER_TICK = builder.defineInRange("electricarcfurnace_usage", 175.0, 0,
 		Double.MAX_VALUE);
-	ELECTRICARCFURNACE_REQUIRED_TICKS = builder.defineInRange("electricarcfurnace_ticks", 50, 1, Integer.MAX_VALUE);
+	ELECTRICARCFURNACE_TIME_MODIFIER = builder.defineInRange("electricarcfurnace_time_modifier", 0.8, 0.01,
+		Double.MAX_VALUE);
 	WIREMILL_USAGE_PER_TICK = builder.defineInRange("wiremill_usage", 125.0, 0, Double.MAX_VALUE);
 	ROTARY_UNIFIER_USAGE = builder.defineInRange("rotaryunifier_usage", 1000, 0, Double.MAX_VALUE);
 	ROTARY_UNIFIER_CONVERSION_RATE = builder.defineInRange("rotaryunifier_conversion", 1, 1, Integer.MAX_VALUE);

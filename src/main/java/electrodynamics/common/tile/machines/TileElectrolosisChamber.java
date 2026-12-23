@@ -155,8 +155,7 @@ public class TileElectrolosisChamber extends TileMultiblockController {
 	}
 	operatingTicks.setValue(0.0);
 	inputTank.drain(amountToProcess, false);
-	outputTank.fill(new FluidStack(recipe.getFluidRecipeOutput().typeHolder(), amountToProcess),
-		false);
+	outputTank.fill(new FluidStack(recipe.getFluidRecipeOutput().typeHolder(), amountToProcess), false);
     }
 
     private void resetProcessing() {
@@ -224,7 +223,8 @@ public class TileElectrolosisChamber extends TileMultiblockController {
     }
 
     @Override
-    public @Nullable ResourceHandler<FluidResource> getSlaveFluidHandlerCapability(TileMultiblockSlave slave, @Nullable Direction side) {
+    public @Nullable ResourceHandler<FluidResource> getSlaveFluidHandlerCapability(TileMultiblockSlave slave,
+	    @Nullable Direction side) {
 	if (slave.index.getValue() != 35 && slave.index.getValue() != 39)
 	    return null;
 	return this.<IComponentFluidHandler>requireComponent(IComponentType.FluidHandler).getCapability(side,

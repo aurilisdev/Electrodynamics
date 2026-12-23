@@ -61,7 +61,7 @@ public class ElectrodynamicsReinforcedAlloyerRecipes extends AbstractRecipeGener
 		//
 		.addItemTagInput(VoltaicTags.Items.COAL_COKE, 1)
 		//
-		.addItemTagInput(Tags.Items.SANDS, 16)
+		.addItemTagInput(Tags.BlockItems.SANDS.item(), 16)
 		//
 		.save(output);
 
@@ -90,7 +90,7 @@ public class ElectrodynamicsReinforcedAlloyerRecipes extends AbstractRecipeGener
 		//
 		.addItemTagInput(Tags.Items.INGOTS, 1)
 		//
-		.addItemTagInput(Tags.Items.SANDS, 1)
+		.addItemTagInput(Tags.BlockItems.SANDS.item(), 1)
 		//
 		.save(output);
 

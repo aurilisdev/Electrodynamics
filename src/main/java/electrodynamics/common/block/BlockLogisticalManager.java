@@ -2,8 +2,6 @@ package electrodynamics.common.block;
 
 import org.jspecify.annotations.Nullable;
 
-import com.mojang.serialization.MapCodec;
-
 import electrodynamics.common.tile.machines.quarry.TileLogisticalManager;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -15,12 +13,12 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ScheduledTickAccess;
-import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.redstone.Orientation;
 import net.minecraft.world.phys.shapes.BooleanOp;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
@@ -29,7 +27,6 @@ import voltaic.common.block.connect.AbstractConnectBlock;
 import voltaic.common.block.connect.EnumConnectType;
 import voltaic.prefab.block.GenericEntityBlockWaterloggable;
 import voltaic.prefab.tile.types.IConnectTile;
-import voltaic.prefab.utilities.BlockEntityUtils;
 
 /**
  * INVENTORY corresponds to a chest WIRE corresponds to a Quarry
@@ -45,7 +42,7 @@ public class BlockLogisticalManager extends GenericEntityBlockWaterloggable {
     protected VoxelShape[] shapestates = new VoxelShape[maxValue];
 
     public BlockLogisticalManager(Identifier id) {
-	super(Properties.ofFullCopy(Blocks.IRON_BLOCK).strength(3.5F).sound(SoundType.METAL).noOcclusion()
+	super(Properties.ofFullCopy(Blocks.IRON_BLOCK).strength(3.5F).sound(BlockSoundSets.METAL).noOcclusion()
 		.requiresCorrectToolForDrops().setId(ResourceKey.create(Registries.BLOCK, id)));
 	generateBoundingBoxes(3);
     }
@@ -144,25 +141,27 @@ public class BlockLogisticalManager extends GenericEntityBlockWaterloggable {
     }
 
     @Override
-    public void onNeighborChange(BlockState state, LevelReader world, BlockPos pos, BlockPos neighbor) {
-	super.onNeighborChange(state, world, pos, neighbor);
-	if (world.isClientSide())
+    protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block block,
+	    @Nullable Orientation orientation, boolean movedByPiston) {
+	super.neighborChanged(state, level, pos, block, orientation, movedByPiston);
+	if (level.isClientSide())
 	    return;
-	TileLogisticalManager tile = (TileLogisticalManager) world.getBlockEntity(pos);
-	EnumConnectType connection = EnumConnectType.NONE;
+	TileLogisticalManager tile = (TileLogisticalManager) level.getBlockEntity(pos);
 	if (tile == null)
 	    return;
 
-	Direction facing = BlockEntityUtils.directionFromPos(pos, neighbor);
-	if (facing == null)
-	    return;
-
-	if (TileLogisticalManager.isQuarry(neighbor, world)) {
-	    connection = EnumConnectType.WIRE;
-	} else if (TileLogisticalManager.isValidInventory(neighbor, world, facing.getOpposite())) {
-	    connection = EnumConnectType.INVENTORY;
+	// MC 26.4: the changed neighbour's position no longer reaches this hook, so
+	// every side is recomputed; untouched sides resolve to the same value.
+	for (Direction dir : Direction.values()) {
+	    BlockPos neighbor = pos.relative(dir);
+	    EnumConnectType connection = EnumConnectType.NONE;
+	    if (TileLogisticalManager.isQuarry(neighbor, level)) {
+		connection = EnumConnectType.WIRE;
+	    } else if (TileLogisticalManager.isValidInventory(neighbor, level, dir.getOpposite())) {
+		connection = EnumConnectType.INVENTORY;
+	    }
+	    tile.writeConnection(dir, connection);
 	}
-	tile.writeConnection(facing, connection);
     }
 
 }

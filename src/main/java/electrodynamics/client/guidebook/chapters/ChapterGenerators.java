@@ -14,7 +14,6 @@ import electrodynamics.prefab.utilities.ElectroTextUtils;
 import electrodynamics.prefab.utilities.object.CombustionFuelSource;
 import electrodynamics.registers.ElectrodynamicsItems;
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.Minecraft;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.util.FormattedCharSequence;
@@ -51,7 +50,6 @@ public class ChapterGenerators extends Chapter {
 	return ElectroTextUtils.guidebook("chapter.generators");
     }
 
-    @SuppressWarnings("null")
     @Override
     public void addData() {
 
@@ -104,7 +102,7 @@ public class ChapterGenerators extends Chapter {
 	ThermoelectricGeneratorHeatRegister.INSTANCE.getHeatSources().forEach((fluid, multiplier) -> {
 	    if (BuiltInRegistries.FLUID.getKey(fluid).toString().toLowerCase(Locale.ROOT).contains("flow"))
 		return;
-	    pageData.add(new TextWrapperObject(fluid.getFluidType().getDescription()).setSeparateStart());
+	    pageData.add(new TextWrapperObject(fluid.getDescription()).setSeparateStart());
 	    pageData.add(new TextWrapperObject(ElectroTextUtils.guidebook("chapter.generators.multiplier", multiplier))
 		    .setSeparateStart().setIndentions(1));
 	});
@@ -319,9 +317,8 @@ public class ChapterGenerators extends Chapter {
 	// the sync has normally arrived; inline constants cover any race window.
 	for (Item item : CoalGeneratorFuelRegister.INSTANCE.getFuels()) {
 	    pageData.add(new TextWrapperObject(ElectroTextUtils.itemName(item)).setSeparateStart());
-	    pageData.add(new TextWrapperObject(
-		    ElectroTextUtils.guidebook("chapter.generators.burntime", ChatFormatter.getChatDisplayShort(
-			    ElectroFuels.getDisplayBurnTicks(item) / 20.0, DisplayUnits.TIME_SECONDS)))
+	    pageData.add(new TextWrapperObject(ElectroTextUtils.guidebook("chapter.generators.burntime", ChatFormatter
+		    .getChatDisplayShort(ElectroFuels.getDisplayBurnTicks(item) / 20.0, DisplayUnits.TIME_SECONDS)))
 		    .setIndentions(1).setSeparateStart());
 	}
 
@@ -410,8 +407,7 @@ public class ChapterGenerators extends Chapter {
 		ElectroTextUtils.guidebook("chapter.generators.fuels").withStyle(ChatFormatting.UNDERLINE))
 		.setSeparateStart());
 	for (CombustionFuelSource fuel : CombustionFuelRegister.INSTANCE.getFuels()) {
-	    pageData.add(new TextWrapperObject(fuel.getFuels().get(0).getFluid().getFluidType().getDescription())
-		    .setSeparateStart());
+	    pageData.add(new TextWrapperObject(fuel.getFuels().get(0).getFluid().getDescription()).setSeparateStart());
 	    pageData.add(new TextWrapperObject(
 		    ElectroTextUtils.guidebook("chapter.generators.combustionchamberburn", fuel.getFuelUsage()))
 		    .setIndentions(1).setSeparateStart());

@@ -172,8 +172,7 @@ public class ItemElectricChainsaw extends Item implements IItemElectric, Creativ
 	// energy check reads components off the concrete stack, which in practice is
 	// always the case (ItemStack implements ItemInstance).
 	return stack instanceof ItemStack itemStack && getJoulesStored(itemStack) >= properties.extract.getJoules()
-		&& (ability == ItemAbilities.AXE_DIG
-			|| ItemAbilities.DEFAULT_SHEARS_ACTIONS.contains(ability));
+		&& (ability == ItemAbilities.AXE_DIG || ItemAbilities.DEFAULT_SHEARS_ACTIONS.contains(ability));
     }
 
 }

@@ -2,8 +2,6 @@ package electrodynamics.common.block.gastransformer.util;
 
 import org.jspecify.annotations.Nullable;
 
-import com.mojang.serialization.MapCodec;
-
 import electrodynamics.registers.ElectrodynamicsBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -12,7 +10,6 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
-import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType.BlockEntitySupplier;
 import net.minecraft.world.level.block.state.BlockState;
@@ -23,8 +20,7 @@ import voltaic.prefab.utilities.BlockEntityUtils;
 
 public abstract class BlockGenericAdvancedGasTransformer extends GenericMachineBlock {
 
-    public BlockGenericAdvancedGasTransformer(BlockEntitySupplier<BlockEntity> blockEntitySupplier,
-	    Identifier id) {
+    public BlockGenericAdvancedGasTransformer(BlockEntitySupplier<BlockEntity> blockEntitySupplier, Identifier id) {
 	super(blockEntitySupplier, VoxelShapeProvider.DEFAULT, id);
     }
 

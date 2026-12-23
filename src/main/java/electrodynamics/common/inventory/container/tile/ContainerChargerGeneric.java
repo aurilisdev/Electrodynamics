@@ -33,11 +33,13 @@ public class ContainerChargerGeneric extends GenericContainerBlockEntity<Generic
 		if (super.mayPlace(stack)) {
 		    return true;
 		}
-		// MC 1.21.9+: the item energy capability is an EnergyHandler resolved through ItemAccess.
-		// IEnergyStorage.canReceive() no longer exists; a present handler means the item exposes
-		// an energy capability (first-party electric items are registered as receivable).
-		return !stack.isEmpty()
-			&& ItemAccess.forStack(stack).getCapability(Capabilities.Energy.ITEM) != null;
+		// MC 1.21.9+: the item energy capability is an EnergyHandler resolved through
+		// ItemAccess.
+		// IEnergyStorage.canReceive() no longer exists; a present handler means the
+		// item exposes
+		// an energy capability (first-party electric items are registered as
+		// receivable).
+		return !stack.isEmpty() && ItemAccess.forStack(stack).getCapability(Capabilities.Energy.ITEM) != null;
 	    }
 	}.setIOColor(new Color(0, 240, 255, 255)));
 	addSlot(new SlotCharging(inv, nextIndex(), 95, 54));

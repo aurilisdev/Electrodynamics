@@ -45,8 +45,8 @@ public class TileFluidValve extends GenericTileValve {
 
 	    isLocked = true;
 
-	    ResourceHandler<FluidResource> fluid = level.getCapability(Capabilities.Fluid.BLOCK,
-		    relative.getBlockPos(), relative.getBlockState(), relative, side);
+	    ResourceHandler<FluidResource> fluid = level.getCapability(Capabilities.Fluid.BLOCK, relative.getBlockPos(),
+		    relative.getBlockState(), relative, side);
 
 	    isLocked = false;
 
@@ -56,10 +56,14 @@ public class TileFluidValve extends GenericTileValve {
 	return null;
     }
 
-    // MC 1.21.9+: the fluid capability is a ResourceHandler<FluidResource>; the legacy
-    // IFluidHandler surface (getTanks/fill/drain with FluidAction) no longer exists.
-    // The re-entrancy guards are preserved one-for-one: queries answer with an empty
-    // or single-slot sentinel while locked, and mutations pass the caller's transaction
+    // MC 1.21.9+: the fluid capability is a ResourceHandler<FluidResource>; the
+    // legacy
+    // IFluidHandler surface (getTanks/fill/drain with FluidAction) no longer
+    // exists.
+    // The re-entrancy guards are preserved one-for-one: queries answer with an
+    // empty
+    // or single-slot sentinel while locked, and mutations pass the caller's
+    // transaction
     // through so simulation stays a non-committed transaction.
     private class CapDispatcher implements ResourceHandler<FluidResource> {
 
@@ -100,7 +104,7 @@ public class TileFluidValve extends GenericTileValve {
 	}
 
 	@Override
-	public long getCapacityAsLong(int index, FluidResource resource) {
+	public long getCapacityAsLong(int index, @SuppressWarnings("null") FluidResource resource) {
 	    if (isClosed || isLocked)
 		return 0;
 	    isLocked = true;
@@ -110,7 +114,7 @@ public class TileFluidValve extends GenericTileValve {
 	}
 
 	@Override
-	public boolean isValid(int index, FluidResource resource) {
+	public boolean isValid(int index, @SuppressWarnings("null") FluidResource resource) {
 	    if (isClosed || isLocked)
 		return false;
 	    isLocked = true;
@@ -120,7 +124,7 @@ public class TileFluidValve extends GenericTileValve {
 	}
 
 	@Override
-	public int insert(int index, FluidResource resource, int amount, TransactionContext transaction) {
+	public int insert(int index, @SuppressWarnings("null") FluidResource resource, int amount, TransactionContext transaction) {
 	    if (isClosed || isLocked)
 		return 0;
 	    isLocked = true;
@@ -130,7 +134,7 @@ public class TileFluidValve extends GenericTileValve {
 	}
 
 	@Override
-	public int extract(int index, FluidResource resource, int amount, TransactionContext transaction) {
+	public int extract(int index, @SuppressWarnings("null") FluidResource resource, int amount, TransactionContext transaction) {
 	    if (isClosed || isLocked)
 		return 0;
 	    isLocked = true;

@@ -186,8 +186,8 @@ public class ScreenQuarry extends GenericScreen<ContainerQuarry> {
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor graphics, int x, int y) {
-	super.extractLabels(graphics, x, y);
+    protected void extractLabels(GuiGraphicsExtractor graphics) {
+	super.extractLabels(graphics);
 	Optional<TileQuarry> host = menu.getSafeHost();
 	if (host.isEmpty())
 	    return;

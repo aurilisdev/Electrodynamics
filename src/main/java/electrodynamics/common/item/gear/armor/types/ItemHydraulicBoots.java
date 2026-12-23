@@ -46,8 +46,7 @@ public class ItemHydraulicBoots extends ItemVoltaicArmor {
     });
     public static final int MAX_CAPACITY = 2000;
 
-    public static final Identifier TEXTURE_LOCATION = Electrodynamics
-	    .rl("textures/model/armor/hydraulicboots.png");
+    public static final Identifier TEXTURE_LOCATION = Electrodynamics.rl("textures/model/armor/hydraulicboots.png");
 
     public ItemHydraulicBoots(String name) {
 	// MC 1.21.4: items need their registry key on the properties for description
@@ -64,10 +63,14 @@ public class ItemHydraulicBoots extends ItemVoltaicArmor {
 
 	ItemStack full = new ItemStack(this);
 
-	// MC 1.21.9+: ItemAccess.forStack(...).getCapability(...) hands the fluid handler a copy of the
-	// stack (ItemResource.toStack()), so setFluid never mutated `full`; it then collided with the empty
-	// entry from super under NeoForge 21.11's duplicate creative-tab check. Set the fluid component
-	// directly, exactly as RestrictedFluidHandlerItemStack.setFluid does, mirroring ItemCompositeArmor.
+	// MC 1.21.9+: ItemAccess.forStack(...).getCapability(...) hands the fluid
+	// handler a copy of the
+	// stack (ItemResource.toStack()), so setFluid never mutated `full`; it then
+	// collided with the empty
+	// entry from super under NeoForge 21.11's duplicate creative-tab check. Set the
+	// fluid component
+	// directly, exactly as RestrictedFluidHandlerItemStack.setFluid does, mirroring
+	// ItemCompositeArmor.
 	full.set(VoltaicDataComponentTypes.FLUID_STACK,
 		new FluidStackComponent(new FluidStack(ElectrodynamicsFluids.FLUID_HYDRAULIC, MAX_CAPACITY)));
 
@@ -79,7 +82,8 @@ public class ItemHydraulicBoots extends ItemVoltaicArmor {
     public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display,
 	    Consumer<Component> tooltip, TooltipFlag flagIn) {
 
-	// ItemAccess.forStack throws on empty stacks; the old stack.getCapability tolerated them
+	// ItemAccess.forStack throws on empty stacks; the old stack.getCapability
+	// tolerated them
 	ResourceHandler<FluidResource> handler = stack.isEmpty() ? null
 		: ItemAccess.forStack(stack).getCapability(Capabilities.Fluid.ITEM);
 
@@ -91,9 +95,8 @@ public class ItemHydraulicBoots extends ItemVoltaicArmor {
 
 	}
 
-	tooltip.accept(
-		VoltaicTextUtils.ratio(ChatFormatter.formatFluidMilibuckets((int) handler.getAmountAsLong(0)),
-			ChatFormatter.formatFluidMilibuckets(MAX_CAPACITY)).withStyle(ChatFormatting.GRAY));
+	tooltip.accept(VoltaicTextUtils.ratio(ChatFormatter.formatFluidMilibuckets((int) handler.getAmountAsLong(0)),
+		ChatFormatter.formatFluidMilibuckets(MAX_CAPACITY)).withStyle(ChatFormatting.GRAY));
 
 	super.appendHoverText(stack, context, display, tooltip, flagIn);
     }

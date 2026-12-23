@@ -8,6 +8,7 @@ import electrodynamics.compatibility.jei.recipecategories.utils.psuedorecipes.ty
 import electrodynamics.compatibility.jei.recipecategories.utils.psuedorecipes.types.PsuedoGas2FluidRecipe;
 import electrodynamics.compatibility.jei.recipecategories.utils.psuedorecipes.types.PsuedoGasCollectorRecipe;
 import electrodynamics.registers.ElectrodynamicsItems;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.capabilities.Capabilities;
@@ -37,7 +38,7 @@ public class ElectrodynamicsPsuedoRecipes {
 
 	for (Gas gas : VoltaicGases.GAS_REGISTRY.stream().toList()) {
 
-	    if (gas.isEmpty() || gas.getCondensedFluid().isSame(Fluids.EMPTY)) {
+	    if (gas.isEmpty() || gas.getCondensedFluid() == Fluids.EMPTY) {
 		continue;
 	    }
 
@@ -50,10 +51,12 @@ public class ElectrodynamicsPsuedoRecipes {
 	    inputHandler.fill(new GasStack(gas, 1000, gas.getCondensationTemp() + 1, Gas.PRESSURE_AT_SEA_LEVEL),
 		    GasAction.EXECUTE);
 
-	    ItemStack outputBucket = new ItemStack(gas.getCondensedFluid().getBucket());
+	    ItemStack outputBucket = new ItemStack(
+		    BuiltInRegistries.ITEM.getOrThrow(gas.getCondensedFluid().getBucket()).value());
 
 	    // MC 1.21.9+: item fluid handlers resolve through ItemAccess; the committed
-	    // transaction mutates outputBucket in place, so there is no getContainer() to reassign.
+	    // transaction mutates outputBucket in place, so there is no getContainer() to
+	    // reassign.
 	    ResourceHandler<FluidResource> outputHandler = ItemAccess.forStack(outputBucket)
 		    .getCapability(Capabilities.Fluid.ITEM);
 	    if (outputHandler == null)
@@ -72,10 +75,10 @@ public class ElectrodynamicsPsuedoRecipes {
 
 	VoltaicGases.MAPPED_GASSES.forEach((fluid, gas) -> {
 
-	    if (fluid.value().isSame(Fluids.EMPTY))
+	    if (fluid.value() == Fluids.EMPTY)
 		return;
 
-	    ItemStack inputBucket = new ItemStack(fluid.value().getBucket());
+	    ItemStack inputBucket = new ItemStack(BuiltInRegistries.ITEM.getOrThrow(fluid.value().getBucket()).value());
 
 	    ResourceHandler<FluidResource> inputHandler = ItemAccess.forStack(inputBucket)
 		    .getCapability(Capabilities.Fluid.ITEM);

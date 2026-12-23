@@ -57,7 +57,7 @@ public class TileSolarPanel extends GenericGeneratorTile {
 	    return;
 	}
 	if (tickable.getTicks() % 40 == 0)
-	    generating.setValue(level.canSeeSky(worldPosition.above()));
+	    generating.setValue(level.canSeeSky(getSkyCheckPos()));
 	if (!level.isBrightOutside() || !generating.getValue())
 	    return;
 	BlockEntity target = level.getBlockEntity(worldPosition.below());
@@ -70,17 +70,28 @@ public class TileSolarPanel extends GenericGeneratorTile {
 	Level level = this.level;
 	if (level == null)
 	    return TransferPack.EMPTY;
-	// MC 1.21.9 removed Level#getTimeOfDay(float) and MC 26.1 removed Level#getDayTime();
-	// levelData.getGameTime() % 24000 is the same day time the old call returned.
-	double sunlight = 1.0F - Mth.clamp(
-		1.0F - (Mth.cos(((level.getLevelData().getGameTime() % 24000L) / 24000.0F) * ((float) Math.PI * 2.0F)) * 2.0F + 0.2F),
-		0.0F, 1.0F);
-	double temperature = level.getBiomeManager().getBiome(getBlockPos()).value().getBaseTemperature();
+	double sunlight = getSunlightFactor();
+	double temperature = level.getBiome(getBlockPos()).value().getBaseTemperature();
 	double temperatureMultiplier = Mth.lerp((temperature + 1) / 3.0, 1.5, 3) / 3.0;
 	double weatherMultiplier = level.isRaining() || level.isThundering() ? 0.8 : 1.0;
 	ComponentElectrodynamic electro = requireComponent(IComponentType.Electrodynamic);
 	return TransferPack.ampsVoltage(getMultiplier() * ElectrodynamicsConfig.INSTANCE.SOLARPANEL_AMPERAGE.get()
 		* temperatureMultiplier * sunlight * weatherMultiplier, electro.getVoltage());
+    }
+
+    protected BlockPos getSkyCheckPos() {
+	return worldPosition.above();
+    }
+
+    // Day time markers per Timelines: dawn at tick 0, noon at 6000, sunset at 12000
+    // and midnight at 18000.
+    // Sun height follows a sine over the 24000 tick cycle, peaking at noon and
+    // staying zero through the night.
+    protected double getSunlightFactor() {
+	if (level == null)
+	    return 0.0D;
+	double dayFraction = (level.getLevelData().getGameTime() % 24000L) / 24000.0D;
+	return Math.clamp(Math.sin(dayFraction * Math.PI * 2.0D), 0.0D, 1.0D);
     }
 
     @Override

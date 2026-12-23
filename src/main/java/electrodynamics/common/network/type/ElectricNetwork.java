@@ -444,7 +444,8 @@ public class ElectricNetwork extends AbstractNetwork<GenericTileWire, IWire, Tra
 		    if (fe == null) {
 			capLoad = TransferPack.EMPTY;
 		    } else {
-			// MC 1.21.9+: pure headroom query replaces receiveEnergy(MAX, true); acceptors are
+			// MC 1.21.9+: pure headroom query replaces receiveEnergy(MAX, true); acceptors
+			// are
 			// receivers by construction, so capacity minus stored is the absorbable amount.
 			capLoad = TransferPack.joulesVoltage(fe.getCapacityAsLong() - fe.getAmountAsLong(),
 				VoltaicCapabilities.DEFAULT_VOLTAGE);

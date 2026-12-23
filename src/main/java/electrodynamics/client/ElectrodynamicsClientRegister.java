@@ -35,7 +35,6 @@ import electrodynamics.client.render.tile.RenderGasPipePump;
 import electrodynamics.client.render.tile.RenderHydroelectricGenerator;
 import electrodynamics.client.render.tile.RenderLathe;
 import electrodynamics.client.render.tile.RenderLithiumBatteryBox;
-import electrodynamics.client.render.tile.RenderLogisticalWire;
 import electrodynamics.client.render.tile.RenderMineralCrusher;
 import electrodynamics.client.render.tile.RenderMineralCrusherDouble;
 import electrodynamics.client.render.tile.RenderMineralCrusherTriple;
@@ -117,7 +116,6 @@ import electrodynamics.common.item.gear.armor.types.ItemJetpack;
 import electrodynamics.common.item.gear.armor.types.ItemNightVisionGoggles;
 import electrodynamics.common.item.gear.armor.types.ItemServoLeggings;
 import electrodynamics.registers.ElectrodynamicsEntities;
-import electrodynamics.registers.ElectrodynamicsFluids;
 import electrodynamics.registers.ElectrodynamicsItems;
 import electrodynamics.registers.ElectrodynamicsMenuTypes;
 import electrodynamics.registers.ElectrodynamicsTiles;
@@ -135,21 +133,19 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.ClientHooks;
-import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.ModelEvent.RegisterStandalone;
 import net.neoforged.neoforge.client.event.RegisterItemDecorationsEvent;
-import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.event.TextureAtlasStitchedEvent;
 import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import net.neoforged.neoforge.client.model.standalone.StandaloneModelKey;
+import net.neoforged.neoforge.client.registries.DependentDeferredRegister;
 import voltaic.client.VoltaicClientRegister;
 import voltaic.client.guidebook.ScreenGuidebook;
-import voltaic.client.misc.SWBFClientExtensions;
-import voltaic.common.fluid.SimpleWaterBasedFluidType;
 import voltaic.common.item.gear.ItemVoltaicArmor;
 import voltaic.registers.VoltaicDataComponentTypes;
 
@@ -256,8 +252,29 @@ public class ElectrodynamicsClientRegister {
 
     private static final HashMap<Identifier, TextureAtlasSprite> CACHED_TEXTUREATLASSPRITES = new HashMap<>();
     // for registration purposes only!
-    private static final List<Identifier> CUSTOM_TEXTURES = List
-	    .of(ElectrodynamicsClientRegister.TEXTURE_QUARRYARM, ElectrodynamicsClientRegister.TEXTURE_QUARRYARM_DARK);
+    private static final List<Identifier> CUSTOM_TEXTURES = List.of(ElectrodynamicsClientRegister.TEXTURE_QUARRYARM,
+	    ElectrodynamicsClientRegister.TEXTURE_QUARRYARM_DARK);
+
+    // MC 26.4: the registration events for menu screens and entity/BER renderers
+    // were removed; these
+    // deferred registers replace them and are bound to the mod bus from the
+    // Electrodynamics constructor.
+    private static final DependentDeferredRegister.MenuScreen MENUS = DependentDeferredRegister
+	    .createMenuScreens(Electrodynamics.ID);
+    private static final DependentDeferredRegister.EntityRenderers ENTITY_RENDERERS = DependentDeferredRegister
+	    .createEntityRenderers(Electrodynamics.ID);
+    private static final DependentDeferredRegister.BlockEntityRenderers BLOCK_ENTITY_RENDERERS = DependentDeferredRegister
+	    .createBlockEntityRenderers(Electrodynamics.ID);
+
+    public static void registerClientRegistries(IEventBus bus) {
+	MENUS.register(bus);
+	ENTITY_RENDERERS.register(bus);
+	BLOCK_ENTITY_RENDERERS.register(bus);
+
+	registerScreens();
+	registerEntityRenderers();
+	registerBlockEntityRenderers();
+    }
 
     public static void setup() {
 	ElectrodynamicsClientEvents.init();
@@ -339,77 +356,76 @@ public class ElectrodynamicsClientRegister {
 		new SimpleModelStandalone(Electrodynamics.rl("block/chemicalreactormodelrotor")));
     }
 
-    @SubscribeEvent
-    public static void registerMenus(RegisterMenuScreensEvent event) {
-	event.register(ElectrodynamicsMenuTypes.CONTAINER_COALGENERATOR.get(), ScreenCoalGenerator::new);
-	event.register(ElectrodynamicsMenuTypes.CONTAINER_LATHE.get(), ScreenLathe::new);
-	event.register(ElectrodynamicsMenuTypes.CONTAINER_WIREMILL.get(), ScreenWireMill::new);
-	event.register(ElectrodynamicsMenuTypes.CONTAINER_WIREMILLDOUBLE.get(), ScreenWireMillDouble::new);
-	event.register(ElectrodynamicsMenuTypes.CONTAINER_WIREMILLTRIPLE.get(), ScreenWireMillTriple::new);
-	event.register(ElectrodynamicsMenuTypes.CONTAINER_MINERALCRUSHER.get(), ScreenMineralCrusher::new);
-	event.register(ElectrodynamicsMenuTypes.CONTAINER_MINERALCRUSHERDOUBLE.get(), ScreenMineralCrusherDouble::new);
-	event.register(ElectrodynamicsMenuTypes.CONTAINER_MINERALCRUSHERTRIPLE.get(), ScreenMineralCrusherTriple::new);
-	event.register(ElectrodynamicsMenuTypes.CONTAINER_MINERALGRINDER.get(), ScreenMineralGrinder::new);
-	event.register(ElectrodynamicsMenuTypes.CONTAINER_MINERALGRINDERDOUBLE.get(), ScreenMineralGrinderDouble::new);
-	event.register(ElectrodynamicsMenuTypes.CONTAINER_MINERALGRINDERTRIPLE.get(), ScreenMineralGrinderTriple::new);
-	event.register(ElectrodynamicsMenuTypes.CONTAINER_OXIDATIONFURNACE.get(), ScreenOxidationFurnace::new);
-	event.register(ElectrodynamicsMenuTypes.CONTAINER_ENERGIZEDALLOYER.get(), ScreenEnergizedAlloyer::new);
-	event.register(ElectrodynamicsMenuTypes.CONTAINER_REINFORCEDALLOYER.get(), ScreenReinforcedAlloyer::new);
-	event.register(ElectrodynamicsMenuTypes.CONTAINER_ELECTRICFURNACE.get(), ScreenElectricFurnace::new);
-	event.register(ElectrodynamicsMenuTypes.CONTAINER_ELECTRICFURNACEDOUBLE.get(),
+    private static void registerScreens() {
+	MENUS.registerScreen(ElectrodynamicsMenuTypes.CONTAINER_COALGENERATOR, ScreenCoalGenerator::new);
+	MENUS.registerScreen(ElectrodynamicsMenuTypes.CONTAINER_LATHE, ScreenLathe::new);
+	MENUS.registerScreen(ElectrodynamicsMenuTypes.CONTAINER_WIREMILL, ScreenWireMill::new);
+	MENUS.registerScreen(ElectrodynamicsMenuTypes.CONTAINER_WIREMILLDOUBLE, ScreenWireMillDouble::new);
+	MENUS.registerScreen(ElectrodynamicsMenuTypes.CONTAINER_WIREMILLTRIPLE, ScreenWireMillTriple::new);
+	MENUS.registerScreen(ElectrodynamicsMenuTypes.CONTAINER_MINERALCRUSHER, ScreenMineralCrusher::new);
+	MENUS.registerScreen(ElectrodynamicsMenuTypes.CONTAINER_MINERALCRUSHERDOUBLE, ScreenMineralCrusherDouble::new);
+	MENUS.registerScreen(ElectrodynamicsMenuTypes.CONTAINER_MINERALCRUSHERTRIPLE, ScreenMineralCrusherTriple::new);
+	MENUS.registerScreen(ElectrodynamicsMenuTypes.CONTAINER_MINERALGRINDER, ScreenMineralGrinder::new);
+	MENUS.registerScreen(ElectrodynamicsMenuTypes.CONTAINER_MINERALGRINDERDOUBLE, ScreenMineralGrinderDouble::new);
+	MENUS.registerScreen(ElectrodynamicsMenuTypes.CONTAINER_MINERALGRINDERTRIPLE, ScreenMineralGrinderTriple::new);
+	MENUS.registerScreen(ElectrodynamicsMenuTypes.CONTAINER_OXIDATIONFURNACE, ScreenOxidationFurnace::new);
+	MENUS.registerScreen(ElectrodynamicsMenuTypes.CONTAINER_ENERGIZEDALLOYER, ScreenEnergizedAlloyer::new);
+	MENUS.registerScreen(ElectrodynamicsMenuTypes.CONTAINER_REINFORCEDALLOYER, ScreenReinforcedAlloyer::new);
+	MENUS.registerScreen(ElectrodynamicsMenuTypes.CONTAINER_ELECTRICFURNACE, ScreenElectricFurnace::new);
+	MENUS.registerScreen(ElectrodynamicsMenuTypes.CONTAINER_ELECTRICFURNACEDOUBLE,
 		ScreenElectricFurnaceDouble::new);
-	event.register(ElectrodynamicsMenuTypes.CONTAINER_ELECTRICFURNACETRIPLE.get(),
+	MENUS.registerScreen(ElectrodynamicsMenuTypes.CONTAINER_ELECTRICFURNACETRIPLE,
 		ScreenElectricFurnaceTriple::new);
-	event.register(ElectrodynamicsMenuTypes.CONTAINER_ELECTRICARCFURNACE.get(), ScreenElectricArcFurnace::new);
-	event.register(ElectrodynamicsMenuTypes.CONTAINER_ELECTRICARCFURNACEDOUBLE.get(),
+	MENUS.registerScreen(ElectrodynamicsMenuTypes.CONTAINER_ELECTRICARCFURNACE, ScreenElectricArcFurnace::new);
+	MENUS.registerScreen(ElectrodynamicsMenuTypes.CONTAINER_ELECTRICARCFURNACEDOUBLE,
 		ScreenElectricArcFurnaceDouble::new);
-	event.register(ElectrodynamicsMenuTypes.CONTAINER_ELECTRICARCFURNACETRIPLE.get(),
+	MENUS.registerScreen(ElectrodynamicsMenuTypes.CONTAINER_ELECTRICARCFURNACETRIPLE,
 		ScreenElectricArcFurnaceTriple::new);
-	event.register(ElectrodynamicsMenuTypes.CONTAINER_BATTERYBOX.get(), ScreenBatteryBox::new);
-	event.register(ElectrodynamicsMenuTypes.CONTAINER_FERMENTATIONPLANT.get(), ScreenFermentationPlant::new);
-	event.register(ElectrodynamicsMenuTypes.CONTAINER_MINERALWASHER.get(), ScreenMineralWasher::new);
-	event.register(ElectrodynamicsMenuTypes.CONTAINER_CHEMICALMIXER.get(), ScreenChemicalMixer::new);
-	event.register(ElectrodynamicsMenuTypes.CONTAINER_CHEMICALCRYSTALLIZER.get(), ScreenChemicalCrystallizer::new);
-	event.register(ElectrodynamicsMenuTypes.CONTAINER_CHARGER.get(), ScreenChargerGeneric::new);
-	event.register(ElectrodynamicsMenuTypes.CONTAINER_TANK.get(), ScreenFluidTankGeneric::new);
-	event.register(ElectrodynamicsMenuTypes.CONTAINER_COMBUSTION_CHAMBER.get(), ScreenCombustionChamber::new);
-	event.register(ElectrodynamicsMenuTypes.CONTAINER_SOLARPANEL.get(), ScreenSolarPanel::new);
-	event.register(ElectrodynamicsMenuTypes.CONTAINER_WINDMILL.get(), ScreenWindmill::new);
-	event.register(ElectrodynamicsMenuTypes.CONTAINER_HYDROELECTRICGENERATOR.get(),
+	MENUS.registerScreen(ElectrodynamicsMenuTypes.CONTAINER_BATTERYBOX, ScreenBatteryBox::new);
+	MENUS.registerScreen(ElectrodynamicsMenuTypes.CONTAINER_FERMENTATIONPLANT, ScreenFermentationPlant::new);
+	MENUS.registerScreen(ElectrodynamicsMenuTypes.CONTAINER_MINERALWASHER, ScreenMineralWasher::new);
+	MENUS.registerScreen(ElectrodynamicsMenuTypes.CONTAINER_CHEMICALMIXER, ScreenChemicalMixer::new);
+	MENUS.registerScreen(ElectrodynamicsMenuTypes.CONTAINER_CHEMICALCRYSTALLIZER, ScreenChemicalCrystallizer::new);
+	MENUS.registerScreen(ElectrodynamicsMenuTypes.CONTAINER_CHARGER, ScreenChargerGeneric::new);
+	MENUS.registerScreen(ElectrodynamicsMenuTypes.CONTAINER_TANK, ScreenFluidTankGeneric::new);
+	MENUS.registerScreen(ElectrodynamicsMenuTypes.CONTAINER_COMBUSTION_CHAMBER, ScreenCombustionChamber::new);
+	MENUS.registerScreen(ElectrodynamicsMenuTypes.CONTAINER_SOLARPANEL, ScreenSolarPanel::new);
+	MENUS.registerScreen(ElectrodynamicsMenuTypes.CONTAINER_WINDMILL, ScreenWindmill::new);
+	MENUS.registerScreen(ElectrodynamicsMenuTypes.CONTAINER_HYDROELECTRICGENERATOR,
 		ScreenHydroelectricGenerator::new);
-	event.register(ElectrodynamicsMenuTypes.CONTAINER_CREATIVEPOWERSOURCE.get(), ScreenCreativePowerSource::new);
-	event.register(ElectrodynamicsMenuTypes.CONTAINER_CREATIVEFLUIDSOURCE.get(), ScreenCreativeFluidSource::new);
-	event.register(ElectrodynamicsMenuTypes.CONTAINER_FLUIDVOID.get(), ScreenFluidVoid::new);
-	event.register(ElectrodynamicsMenuTypes.CONTAINER_SEISMICSCANNER.get(), ScreenSeismicScanner::new);
-	event.register(ElectrodynamicsMenuTypes.CONTAINER_ELECTROLYTICSEPARATOR.get(),
+	MENUS.registerScreen(ElectrodynamicsMenuTypes.CONTAINER_CREATIVEPOWERSOURCE, ScreenCreativePowerSource::new);
+	MENUS.registerScreen(ElectrodynamicsMenuTypes.CONTAINER_CREATIVEFLUIDSOURCE, ScreenCreativeFluidSource::new);
+	MENUS.registerScreen(ElectrodynamicsMenuTypes.CONTAINER_FLUIDVOID, ScreenFluidVoid::new);
+	MENUS.registerScreen(ElectrodynamicsMenuTypes.CONTAINER_SEISMICSCANNER, ScreenSeismicScanner::new);
+	MENUS.registerScreen(ElectrodynamicsMenuTypes.CONTAINER_ELECTROLYTICSEPARATOR,
 		ScreenElectrolyticSeparator::new);
-	event.register(ElectrodynamicsMenuTypes.CONTAINER_SEISMICRELAY.get(), ScreenSeismicRelay::new);
-	event.register(ElectrodynamicsMenuTypes.CONTAINER_COOLANTRESAVOIR.get(), ScreenCoolantResavoir::new);
-	event.register(ElectrodynamicsMenuTypes.CONTAINER_MOTORCOMPLEX.get(), ScreenMotorComplex::new);
-	event.register(ElectrodynamicsMenuTypes.CONTAINER_QUARRY.get(), ScreenQuarry::new);
-	event.register(ElectrodynamicsMenuTypes.CONTAINER_GASTANK.get(), ScreenGasTankGeneric::new);
-	event.register(ElectrodynamicsMenuTypes.CONTAINER_COMPRESSOR.get(), ScreenCompressor::new);
-	event.register(ElectrodynamicsMenuTypes.CONTAINER_DECOMPRESSOR.get(), ScreenDecompressor::new);
-	event.register(ElectrodynamicsMenuTypes.CONTAINER_ADVANCEDCOMPRESSOR.get(), ScreenAdvancedCompressor::new);
-	event.register(ElectrodynamicsMenuTypes.CONTAINER_ADVANCEDDECOMPRESSOR.get(), ScreenAdvancedDecompressor::new);
-	event.register(ElectrodynamicsMenuTypes.CONTAINER_GASVENT.get(), ScreenGasVent::new);
-	event.register(ElectrodynamicsMenuTypes.CONTAINER_THERMOELECTRICMANIPULATOR.get(),
+	MENUS.registerScreen(ElectrodynamicsMenuTypes.CONTAINER_SEISMICRELAY, ScreenSeismicRelay::new);
+	MENUS.registerScreen(ElectrodynamicsMenuTypes.CONTAINER_COOLANTRESAVOIR, ScreenCoolantResavoir::new);
+	MENUS.registerScreen(ElectrodynamicsMenuTypes.CONTAINER_MOTORCOMPLEX, ScreenMotorComplex::new);
+	MENUS.registerScreen(ElectrodynamicsMenuTypes.CONTAINER_QUARRY, ScreenQuarry::new);
+	MENUS.registerScreen(ElectrodynamicsMenuTypes.CONTAINER_GASTANK, ScreenGasTankGeneric::new);
+	MENUS.registerScreen(ElectrodynamicsMenuTypes.CONTAINER_COMPRESSOR, ScreenCompressor::new);
+	MENUS.registerScreen(ElectrodynamicsMenuTypes.CONTAINER_DECOMPRESSOR, ScreenDecompressor::new);
+	MENUS.registerScreen(ElectrodynamicsMenuTypes.CONTAINER_ADVANCEDCOMPRESSOR, ScreenAdvancedCompressor::new);
+	MENUS.registerScreen(ElectrodynamicsMenuTypes.CONTAINER_ADVANCEDDECOMPRESSOR, ScreenAdvancedDecompressor::new);
+	MENUS.registerScreen(ElectrodynamicsMenuTypes.CONTAINER_GASVENT, ScreenGasVent::new);
+	MENUS.registerScreen(ElectrodynamicsMenuTypes.CONTAINER_THERMOELECTRICMANIPULATOR,
 		ScreenThermoelectricManipulator::new);
-	event.register(ElectrodynamicsMenuTypes.CONTAINER_GASPIPEPUMP.get(), ScreenGasPipePump::new);
-	event.register(ElectrodynamicsMenuTypes.CONTAINER_FLUIDPIPEPUMP.get(), ScreenFluidPipePump::new);
-	event.register(ElectrodynamicsMenuTypes.CONTAINER_GASPIPEFILTER.get(), ScreenGasPipeFilter::new);
-	event.register(ElectrodynamicsMenuTypes.CONTAINER_FLUIDPIPEFILTER.get(), ScreenFluidPipeFilter::new);
-	event.register(ElectrodynamicsMenuTypes.CONTAINER_ELECTRICDRILL.get(), ScreenElectricDrill::new);
-	event.register(ElectrodynamicsMenuTypes.CONTAINER_POTENTIOMETER.get(), ScreenPotentiometer::new);
-	event.register(ElectrodynamicsMenuTypes.CONTAINER_ADVANCEDDOWNGRADETRANSFORMER.get(),
+	MENUS.registerScreen(ElectrodynamicsMenuTypes.CONTAINER_GASPIPEPUMP, ScreenGasPipePump::new);
+	MENUS.registerScreen(ElectrodynamicsMenuTypes.CONTAINER_FLUIDPIPEPUMP, ScreenFluidPipePump::new);
+	MENUS.registerScreen(ElectrodynamicsMenuTypes.CONTAINER_GASPIPEFILTER, ScreenGasPipeFilter::new);
+	MENUS.registerScreen(ElectrodynamicsMenuTypes.CONTAINER_FLUIDPIPEFILTER, ScreenFluidPipeFilter::new);
+	MENUS.registerScreen(ElectrodynamicsMenuTypes.CONTAINER_ELECTRICDRILL, ScreenElectricDrill::new);
+	MENUS.registerScreen(ElectrodynamicsMenuTypes.CONTAINER_POTENTIOMETER, ScreenPotentiometer::new);
+	MENUS.registerScreen(ElectrodynamicsMenuTypes.CONTAINER_ADVANCEDDOWNGRADETRANSFORMER,
 		ScreenAdvancedDowngradeTransformer::new);
-	event.register(ElectrodynamicsMenuTypes.CONTAINER_ADVANCEDUPGRADETRANSFORMER.get(),
+	MENUS.registerScreen(ElectrodynamicsMenuTypes.CONTAINER_ADVANCEDUPGRADETRANSFORMER,
 		ScreenAdvancedUpgradeTransformer::new);
-	event.register(ElectrodynamicsMenuTypes.CONTAINER_CIRCUITMONITOR.get(), ScreenCircuitMonitor::new);
-	event.register(ElectrodynamicsMenuTypes.CONTAINER_GASCOLLECTOR.get(), ScreenGasCollector::new);
-	event.register(ElectrodynamicsMenuTypes.CONTAINER_CHEMICALREACTOR.get(), ScreenChemicalReactor::new);
-	event.register(ElectrodynamicsMenuTypes.CONTAINER_CREATIVEGASSOURCE.get(), ScreenCreativeGasSource::new);
-	event.register(ElectrodynamicsMenuTypes.CONTAINER_ELECTROLOSISCHAMBER.get(), ScreenElectrolosisChamber::new);
+	MENUS.registerScreen(ElectrodynamicsMenuTypes.CONTAINER_CIRCUITMONITOR, ScreenCircuitMonitor::new);
+	MENUS.registerScreen(ElectrodynamicsMenuTypes.CONTAINER_GASCOLLECTOR, ScreenGasCollector::new);
+	MENUS.registerScreen(ElectrodynamicsMenuTypes.CONTAINER_CHEMICALREACTOR, ScreenChemicalReactor::new);
+	MENUS.registerScreen(ElectrodynamicsMenuTypes.CONTAINER_CREATIVEGASSOURCE, ScreenCreativeGasSource::new);
+	MENUS.registerScreen(ElectrodynamicsMenuTypes.CONTAINER_ELECTROLOSISCHAMBER, ScreenElectrolosisChamber::new);
 
 	// PARKED: Mekanism - no 1.21.4+ build available. Restored with the dependency.
 	// if (ModList.get().isLoaded(Voltaic.MEKANISM_ID)) {
@@ -417,67 +433,71 @@ public class ElectrodynamicsClientRegister {
 	// }
     }
 
-    @SubscribeEvent
-    public static void registerEntities(EntityRenderersEvent.RegisterRenderers event) {
-	event.registerEntityRenderer(ElectrodynamicsEntities.ENTITY_ENERGYBLAST.get(), RenderEnergyBlast::new);
-	event.registerEntityRenderer(ElectrodynamicsEntities.ENTITY_METALROD.get(), RenderMetalRod::new);
+    private static void registerEntityRenderers() {
+	ENTITY_RENDERERS.registerRenderer(ElectrodynamicsEntities.ENTITY_ENERGYBLAST, RenderEnergyBlast::new);
+	ENTITY_RENDERERS.registerRenderer(ElectrodynamicsEntities.ENTITY_METALROD, RenderMetalRod::new);
+    }
 
-	event.registerBlockEntityRenderer(ElectrodynamicsTiles.TILE_ADVANCEDSOLARPANEL.get(),
+    private static void registerBlockEntityRenderers() {
+	BLOCK_ENTITY_RENDERERS.registerRenderer(ElectrodynamicsTiles.TILE_ADVANCEDSOLARPANEL,
 		RenderAdvancedSolarPanel::new);
-	event.registerBlockEntityRenderer(ElectrodynamicsTiles.TILE_BATTERYBOX.get(), RenderBatteryBox::new);
-	event.registerBlockEntityRenderer(ElectrodynamicsTiles.TILE_LITHIUMBATTERYBOX.get(),
+	BLOCK_ENTITY_RENDERERS.registerRenderer(ElectrodynamicsTiles.TILE_BATTERYBOX, RenderBatteryBox::new);
+	BLOCK_ENTITY_RENDERERS.registerRenderer(ElectrodynamicsTiles.TILE_LITHIUMBATTERYBOX,
 		RenderLithiumBatteryBox::new);
-	event.registerBlockEntityRenderer(ElectrodynamicsTiles.TILE_CARBYNEBATTERYBOX.get(),
+	BLOCK_ENTITY_RENDERERS.registerRenderer(ElectrodynamicsTiles.TILE_CARBYNEBATTERYBOX,
 		RenderCarbyneBatteryBox::new);
-	event.registerBlockEntityRenderer(ElectrodynamicsTiles.TILE_HYDROELECTRICGENERATOR.get(),
+	BLOCK_ENTITY_RENDERERS.registerRenderer(ElectrodynamicsTiles.TILE_HYDROELECTRICGENERATOR,
 		RenderHydroelectricGenerator::new);
-	event.registerBlockEntityRenderer(ElectrodynamicsTiles.TILE_WINDMILL.get(), RenderWindmill::new);
-	event.registerBlockEntityRenderer(ElectrodynamicsTiles.TILE_MINERALCRUSHER.get(), RenderMineralCrusher::new);
-	event.registerBlockEntityRenderer(ElectrodynamicsTiles.TILE_MINERALCRUSHERDOUBLE.get(),
+	BLOCK_ENTITY_RENDERERS.registerRenderer(ElectrodynamicsTiles.TILE_WINDMILL, RenderWindmill::new);
+	BLOCK_ENTITY_RENDERERS.registerRenderer(ElectrodynamicsTiles.TILE_MINERALCRUSHER, RenderMineralCrusher::new);
+	BLOCK_ENTITY_RENDERERS.registerRenderer(ElectrodynamicsTiles.TILE_MINERALCRUSHERDOUBLE,
 		RenderMineralCrusherDouble::new);
-	event.registerBlockEntityRenderer(ElectrodynamicsTiles.TILE_MINERALCRUSHERTRIPLE.get(),
+	BLOCK_ENTITY_RENDERERS.registerRenderer(ElectrodynamicsTiles.TILE_MINERALCRUSHERTRIPLE,
 		RenderMineralCrusherTriple::new);
-	event.registerBlockEntityRenderer(ElectrodynamicsTiles.TILE_MINERALGRINDER.get(), RenderMineralGrinder::new);
-	event.registerBlockEntityRenderer(ElectrodynamicsTiles.TILE_MINERALGRINDERDOUBLE.get(),
+	BLOCK_ENTITY_RENDERERS.registerRenderer(ElectrodynamicsTiles.TILE_MINERALGRINDER, RenderMineralGrinder::new);
+	BLOCK_ENTITY_RENDERERS.registerRenderer(ElectrodynamicsTiles.TILE_MINERALGRINDERDOUBLE,
 		RenderMineralGrinderDouble::new);
-	event.registerBlockEntityRenderer(ElectrodynamicsTiles.TILE_MINERALGRINDERTRIPLE.get(),
+	BLOCK_ENTITY_RENDERERS.registerRenderer(ElectrodynamicsTiles.TILE_MINERALGRINDERTRIPLE,
 		RenderMineralGrinderTriple::new);
-	event.registerBlockEntityRenderer(ElectrodynamicsTiles.TILE_FERMENTATIONPLANT.get(),
+	BLOCK_ENTITY_RENDERERS.registerRenderer(ElectrodynamicsTiles.TILE_FERMENTATIONPLANT,
 		RenderFermentationPlant::new);
-	event.registerBlockEntityRenderer(ElectrodynamicsTiles.TILE_COMBUSTIONCHAMBER.get(),
+	BLOCK_ENTITY_RENDERERS.registerRenderer(ElectrodynamicsTiles.TILE_COMBUSTIONCHAMBER,
 		RenderCombustionChamber::new);
-	event.registerBlockEntityRenderer(ElectrodynamicsTiles.TILE_MINERALWASHER.get(), RenderMineralWasher::new);
-	event.registerBlockEntityRenderer(ElectrodynamicsTiles.TILE_CHEMICALMIXER.get(), RenderChemicalMixer::new);
-	event.registerBlockEntityRenderer(ElectrodynamicsTiles.TILE_MULTIMETERBLOCK.get(), RenderMultimeterBlock::new);
-	event.registerBlockEntityRenderer(ElectrodynamicsTiles.TILE_LATHE.get(), RenderLathe::new);
-	event.registerBlockEntityRenderer(ElectrodynamicsTiles.TILE_CHARGERLV.get(), RenderChargerGeneric::new);
-	event.registerBlockEntityRenderer(ElectrodynamicsTiles.TILE_CHARGERMV.get(), RenderChargerGeneric::new);
-	event.registerBlockEntityRenderer(ElectrodynamicsTiles.TILE_CHARGERHV.get(), RenderChargerGeneric::new);
-	event.registerBlockEntityRenderer(ElectrodynamicsTiles.TILE_SEISMICRELAY.get(), RenderSeismicRelay::new);
-	event.registerBlockEntityRenderer(ElectrodynamicsTiles.TILE_COOLANTRESAVOIR.get(), RenderCoolantResavoir::new);
-	event.registerBlockEntityRenderer(ElectrodynamicsTiles.TILE_TANKHSLA.get(), RenderTankGeneric::new);
-	event.registerBlockEntityRenderer(ElectrodynamicsTiles.TILE_TANKREINFORCED.get(), RenderTankGeneric::new);
-	event.registerBlockEntityRenderer(ElectrodynamicsTiles.TILE_TANKSTEEL.get(), RenderTankGeneric::new);
-	event.registerBlockEntityRenderer(ElectrodynamicsTiles.TILE_MOTORCOMPLEX.get(), RenderMotorComplex::new);
-	event.registerBlockEntityRenderer(ElectrodynamicsTiles.TILE_ELECTROLYTICSEPARATOR.get(),
+	BLOCK_ENTITY_RENDERERS.registerRenderer(ElectrodynamicsTiles.TILE_MINERALWASHER, RenderMineralWasher::new);
+	BLOCK_ENTITY_RENDERERS.registerRenderer(ElectrodynamicsTiles.TILE_CHEMICALMIXER, RenderChemicalMixer::new);
+	BLOCK_ENTITY_RENDERERS.registerRenderer(ElectrodynamicsTiles.TILE_MULTIMETERBLOCK, RenderMultimeterBlock::new);
+	BLOCK_ENTITY_RENDERERS.registerRenderer(ElectrodynamicsTiles.TILE_LATHE, RenderLathe::new);
+	BLOCK_ENTITY_RENDERERS.registerRenderer(ElectrodynamicsTiles.TILE_CHARGERLV, RenderChargerGeneric::new);
+	BLOCK_ENTITY_RENDERERS.registerRenderer(ElectrodynamicsTiles.TILE_CHARGERMV, RenderChargerGeneric::new);
+	BLOCK_ENTITY_RENDERERS.registerRenderer(ElectrodynamicsTiles.TILE_CHARGERHV, RenderChargerGeneric::new);
+	BLOCK_ENTITY_RENDERERS.registerRenderer(ElectrodynamicsTiles.TILE_SEISMICRELAY, RenderSeismicRelay::new);
+	BLOCK_ENTITY_RENDERERS.registerRenderer(ElectrodynamicsTiles.TILE_COOLANTRESAVOIR, RenderCoolantResavoir::new);
+	BLOCK_ENTITY_RENDERERS.registerRenderer(ElectrodynamicsTiles.TILE_TANKHSLA, RenderTankGeneric::new);
+	BLOCK_ENTITY_RENDERERS.registerRenderer(ElectrodynamicsTiles.TILE_TANKREINFORCED, RenderTankGeneric::new);
+	BLOCK_ENTITY_RENDERERS.registerRenderer(ElectrodynamicsTiles.TILE_TANKSTEEL, RenderTankGeneric::new);
+	BLOCK_ENTITY_RENDERERS.registerRenderer(ElectrodynamicsTiles.TILE_MOTORCOMPLEX, RenderMotorComplex::new);
+	BLOCK_ENTITY_RENDERERS.registerRenderer(ElectrodynamicsTiles.TILE_ELECTROLYTICSEPARATOR,
 		RenderElectrolyticSeparator::new);
-	event.registerBlockEntityRenderer(ElectrodynamicsTiles.TILE_GASPIPEPUMP.get(), RenderGasPipePump::new);
-	event.registerBlockEntityRenderer(ElectrodynamicsTiles.TILE_FLUIDPIPEPUMP.get(), RenderFluidPipePump::new);
-	event.registerBlockEntityRenderer(ElectrodynamicsTiles.TILE_LOGISTICALWIRE.get(), RenderLogisticalWire::new);
-	event.registerBlockEntityRenderer(ElectrodynamicsTiles.TILE_ELECTROLOSISCHAMBER.get(),
+	BLOCK_ENTITY_RENDERERS.registerRenderer(ElectrodynamicsTiles.TILE_GASPIPEPUMP, RenderGasPipePump::new);
+	BLOCK_ENTITY_RENDERERS.registerRenderer(ElectrodynamicsTiles.TILE_FLUIDPIPEPUMP, RenderFluidPipePump::new);
+// MC 26.4: the old event API silently overwrote duplicate keys (last put won), so 26.3
+	// effectively rendered TILE_LOGISTICALWIRE with RenderConnectBlock below; the
+	// deferred
+	// register rejects duplicates, so only the effective one is registered.
+	BLOCK_ENTITY_RENDERERS.registerRenderer(ElectrodynamicsTiles.TILE_ELECTROLOSISCHAMBER,
 		RenderElectrolosisChamber::new);
 
-	event.registerBlockEntityRenderer(ElectrodynamicsTiles.TILE_WIRE.get(), RenderConnectBlock::new);
-	event.registerBlockEntityRenderer(ElectrodynamicsTiles.TILE_LOGISTICALWIRE.get(), RenderConnectBlock::new);
-	event.registerBlockEntityRenderer(ElectrodynamicsTiles.TILE_PIPE.get(), RenderConnectBlock::new);
-	event.registerBlockEntityRenderer(ElectrodynamicsTiles.TILE_GAS_PIPE.get(), RenderConnectBlock::new);
+	BLOCK_ENTITY_RENDERERS.registerRenderer(ElectrodynamicsTiles.TILE_WIRE, RenderConnectBlock::new);
+	BLOCK_ENTITY_RENDERERS.registerRenderer(ElectrodynamicsTiles.TILE_LOGISTICALWIRE, RenderConnectBlock::new);
+	BLOCK_ENTITY_RENDERERS.registerRenderer(ElectrodynamicsTiles.TILE_PIPE, RenderConnectBlock::new);
+	BLOCK_ENTITY_RENDERERS.registerRenderer(ElectrodynamicsTiles.TILE_GAS_PIPE, RenderConnectBlock::new);
 
-	event.registerBlockEntityRenderer(ElectrodynamicsTiles.TILE_ADVANCEDUPGRADETRANSFORMER.get(),
+	BLOCK_ENTITY_RENDERERS.registerRenderer(ElectrodynamicsTiles.TILE_ADVANCEDUPGRADETRANSFORMER,
 		RenderAdvancedTransformer.RenderAdvancedUpgradeTransformer::new);
-	event.registerBlockEntityRenderer(ElectrodynamicsTiles.TILE_ADVANCEDDOWNGRADETRANSFORMER.get(),
+	BLOCK_ENTITY_RENDERERS.registerRenderer(ElectrodynamicsTiles.TILE_ADVANCEDDOWNGRADETRANSFORMER,
 		RenderAdvancedTransformer.RenderAdvancedDowngradeTransformer::new);
 
-	event.registerBlockEntityRenderer(ElectrodynamicsTiles.TILE_CHEMICALREACTOR.get(), RenderChemicalReactor::new);
+	BLOCK_ENTITY_RENDERERS.registerRenderer(ElectrodynamicsTiles.TILE_CHEMICALREACTOR, RenderChemicalReactor::new);
     }
 
     @SubscribeEvent
@@ -697,13 +717,6 @@ public class ElectrodynamicsClientRegister {
 		return ItemHydraulicBoots.TEXTURE_LOCATION;
 	    }
 	}, ElectrodynamicsItems.ITEM_HYDRAULICBOOTS);
-	/* FLUIDS */
-
-	ElectrodynamicsFluids.FLUIDS.getEntries().forEach(fluid -> {
-	    event.registerFluidType(new SWBFClientExtensions((SimpleWaterBasedFluidType) fluid.get().getFluidType()),
-		    fluid.get().getFluidType());
-	});
-
     }
 
     public static TextureAtlasSprite getSprite(Identifier sprite) {

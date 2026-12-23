@@ -29,7 +29,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.InputEvent.Key;
-import net.neoforged.neoforge.client.event.RenderGuiEvent;
+import net.neoforged.neoforge.client.event.RenderHudEvent;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import voltaic.client.event.AbstractKeyPressHandler;
 import voltaic.client.event.AbstractLevelStageHandler;
@@ -59,18 +59,20 @@ public class ElectrodynamicsClientEvents {
     }
 
     @SubscribeEvent
-    public static void handlerGuiOverlays(RenderGuiEvent.Post event) {
+    public static void handlerGuiOverlays(RenderHudEvent.Post event) {
 	POST_GUI_OVERLAY_HANDLERS.forEach(handler -> handler.renderToScreen(event.getGuiGraphics(),
-		event.getPartialTick(), Minecraft.getInstance()));
+		Minecraft.getInstance().getDeltaTracker(), Minecraft.getInstance()));
     }
 
     // 1.21.8: RenderLevelStageEvent became abstract and lost getStage(); each
     // render stage is now its own event subclass. Stage gating therefore moved
     // from shouldRender(Stage) into per-subclass subscription: each handler is
-    // invoked only at the stage it previously targeted. HandlerQuarryArm rendered at
+    // invoked only at the stage it previously targeted. HandlerQuarryArm rendered
+    // at
     // AFTER_TRANSLUCENT_BLOCKS; HandlerMarkerLines and HandlerSeismicScanner both
     // rendered at AFTER_TRIPWIRE_BLOCKS. See PORTING_NOTES_1.21.8.md.
-    // MC 26.1: the tripwire stage was dropped; AfterTranslucentParticles is the next
+    // MC 26.1: the tripwire stage was dropped; AfterTranslucentParticles is the
+    // next
     // stage after translucent blocks, keeping the original handler order.
     @SubscribeEvent
     public static void handleRenderAfterTranslucentBlocks(RenderLevelStageEvent.AfterTranslucentBlocks event) {
@@ -96,7 +98,7 @@ public class ElectrodynamicsClientEvents {
 	Minecraft minecraft = Minecraft.getInstance();
 	Camera camera = minecraft.gameRenderer.mainCamera();
 	Frustum frustum = new Frustum(new Matrix4f().rotation(camera.rotation().conjugate(new Quaternionf())),
-			new Matrix4f(event.getLevelRenderState().cameraRenderState.projectionMatrix));
+		new Matrix4f(event.getLevelRenderState().cameraRenderState.projectionMatrix));
 	Vec3 cameraPosition = camera.position();
 	frustum.prepare(cameraPosition.x, cameraPosition.y, cameraPosition.z);
 	for (AbstractLevelStageHandler handler : handlers) {
@@ -106,8 +108,8 @@ public class ElectrodynamicsClientEvents {
 		// MC 26.1: getModelViewMatrix() returns the immutable Matrix4fc; the handler
 		// contract takes a mutable Matrix4f, so copy the snapshot.
 		handler.render(camera, frustum, event.getLevelRenderer(), poseStack,
-			new Matrix4f(event.getModelViewMatrix()), minecraft,
-			(int) event.getLevelRenderState().gameTime, minecraft.getDeltaTracker());
+			new Matrix4f(event.getModelViewMatrix()), minecraft, (int) event.getLevelRenderState().gameTime,
+			minecraft.getDeltaTracker());
 	    }
 	}
     }

@@ -70,8 +70,7 @@ public class ItemCombatArmor extends ItemVoltaicArmor implements IItemElectric {
 	map.put(ArmorType.BOOTS, 6);
     });
 
-    public static final Identifier ARMOR_TEXTURE_LOCATION = Electrodynamics
-	    .rl("textures/model/armor/combatarmor.png");
+    public static final Identifier ARMOR_TEXTURE_LOCATION = Electrodynamics.rl("textures/model/armor/combatarmor.png");
 
     private final ElectricItemProperties properties;
 
@@ -137,12 +136,16 @@ public class ItemCombatArmor extends ItemVoltaicArmor implements IItemElectric {
 
 	    full = new ItemStack(this);
 
-	    // MC 1.21.9+: ItemAccess.forStack(...).getCapability(...) hands the handler a copy of the stack
-	    // (ItemResource.toStack()), so setFluid never mutated `full`; it then collided with the empty entry
-	    // added above under NeoForge 21.11's duplicate creative-tab check. Set the fluid component
-	    // directly, exactly as RestrictedFluidHandlerItemStack.setFluid does (mirrors ItemHydraulicBoots).
-	    full.set(VoltaicDataComponentTypes.FLUID_STACK, new FluidStackComponent(new FluidStack(
-		        ElectrodynamicsFluids.FLUID_HYDRAULIC, ItemHydraulicBoots.MAX_CAPACITY)));
+	    // MC 1.21.9+: ItemAccess.forStack(...).getCapability(...) hands the handler a
+	    // copy of the stack
+	    // (ItemResource.toStack()), so setFluid never mutated `full`; it then collided
+	    // with the empty entry
+	    // added above under NeoForge 21.11's duplicate creative-tab check. Set the
+	    // fluid component
+	    // directly, exactly as RestrictedFluidHandlerItemStack.setFluid does (mirrors
+	    // ItemHydraulicBoots).
+	    full.set(VoltaicDataComponentTypes.FLUID_STACK, new FluidStackComponent(
+		    new FluidStack(ElectrodynamicsFluids.FLUID_HYDRAULIC, ItemHydraulicBoots.MAX_CAPACITY)));
 
 	    items.add(full);
 

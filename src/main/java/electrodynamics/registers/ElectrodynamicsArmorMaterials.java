@@ -30,11 +30,10 @@ public class ElectrodynamicsArmorMaterials {
     // instead,
     // so every material simply reuses a vanilla non-dyeable equipment asset for
     // layer/tint.
-    // Repair tags: an unknown tag resolves to no items, matching the old
-    // Ingredient.EMPTY /
-    // setNoRepair() behaviour (the armor was unrepairable before 1.21.4 as well).
     private static final ResourceKey<EquipmentAsset> LAYER_ASSET = EquipmentAssets.IRON;
 
+    // 26.4 resolves repair tags during component binding. Ship an empty tag rather
+    // than omitting it.
     private static final TagKey<net.minecraft.world.item.Item> NO_REPAIR = TagKey
 	    .create(net.minecraft.core.registries.Registries.ITEM, Electrodynamics.rl("no_repair"));
 
@@ -70,15 +69,8 @@ public class ElectrodynamicsArmorMaterials {
     public static final ArmorMaterial HYDRAULIC_BOOTS = register("hydraulic_boots", ItemHydraulicBoots.DEFENSE_MAP, 0,
 	    1, 0, 0, SoundEvents.ARMOR_EQUIP_IRON);
 
-    // Rubber armor used insulation as a repair ingredient; the dedicated tag is
-    // emitted by
-    // datagen (see the repair tag pass) so anvil behaviour stays equivalent. Rubber
-    // boots
-    // were registered with durability(100000); ArmorType.BOOTS multiplies by 13, so
-    // the
-    // closest base is 7692 (99996). The per-item properties value can no longer
-    // override
-    // the material in 1.21.4.
+    // Rubber boots use insulation for repairs. The boots multiplier of 13 gives
+    // 99996 durability from a base of 7692, close to the original 100000.
     private static final TagKey<net.minecraft.world.item.Item> RUBBER_REPAIR = TagKey
 	    .create(net.minecraft.core.registries.Registries.ITEM, Electrodynamics.rl("insulation_repair"));
 

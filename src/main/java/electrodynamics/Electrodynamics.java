@@ -12,6 +12,7 @@ import electrodynamics.common.reloadlistener.CombustionFuelRegister;
 import electrodynamics.common.reloadlistener.GasCollectorChromoCardsRegister;
 import electrodynamics.common.reloadlistener.ThermoelectricGeneratorHeatRegister;
 import electrodynamics.common.settings.ElectrodynamicsConfig;
+import electrodynamics.gametest.ElectrodynamicsGameTests;
 import electrodynamics.registers.ElectrodynamicsBlocks;
 import electrodynamics.registers.ElectrodynamicsRecipes;
 import electrodynamics.registers.UnifiedElectrodynamicsRegister;
@@ -30,6 +31,8 @@ import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import net.neoforged.neoforge.event.OnDatapackSyncEvent;
+import net.neoforged.neoforge.event.RegisterGameTestsEvent;
+import net.neoforged.neoforge.server.loading.ServerModLoader;
 
 @Mod(Electrodynamics.ID)
 @EventBusSubscriber(modid = Electrodynamics.ID)
@@ -39,8 +42,10 @@ public final class Electrodynamics {
     public static final String NAME = "Electrodynamics";
 
     public Electrodynamics(IEventBus bus, ModContainer container) {
-	// 26.3: COMMON removed; LOCAL keeps both-sides loading without sync. Historical filename preserved on purpose (same as Voltaic).
-	container.registerConfig(ModConfig.Type.LOCAL, ElectrodynamicsConfig.INSTANCE.SPEC, "electrodynamics-local.toml");
+	// 26.3: COMMON removed; LOCAL keeps both-sides loading without sync. Historical
+	// filename preserved on purpose (same as Voltaic).
+	container.registerConfig(ModConfig.Type.LOCAL, ElectrodynamicsConfig.INSTANCE.SPEC,
+		"electrodynamics-local.toml");
 	// MC 1.21.9 turned the FMLEnvironment.dist field into a getter.
 	if (FMLEnvironment.getDist() == Dist.CLIENT) {
 	    container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
@@ -48,6 +53,11 @@ public final class Electrodynamics {
 	ElectrodynamicsBlockStates.init();
 	ElectrodynamicsVoxelShapes.init();
 	UnifiedElectrodynamicsRegister.register(bus);
+	// MC 26.4: menu screens and entity/BER renderers are deferred registers that
+	// must bind while mod construction runs.
+	if (FMLEnvironment.getDist() == Dist.CLIENT) {
+	    ElectrodynamicsClientRegister.registerClientRegistries(bus);
+	}
 
 	ElectrodynamicsAttributeModifiers.init();
 
@@ -92,6 +102,18 @@ public final class Electrodynamics {
 	for (BlockWire wire : ElectrodynamicsBlocks.BLOCKS_WIRE.getAllValues()) {
 	    event.registerWire(wire);
 	}
+    }
+
+    // Only fired when the game test framework is enabled (dev/gameTestServer runs),
+    // so this is inert in production.
+    // Lambda-registered instances carry no registered codec identity, so they
+    // cannot survive TEST_INSTANCE
+    // registry sync to a connecting client; register only on the headless game test
+    // server, which never syncs.
+    @SubscribeEvent
+    public static void onRegisterGameTests(RegisterGameTestsEvent event) {
+	if (ServerModLoader.isGameTestServer())
+	    ElectrodynamicsGameTests.register(event);
     }
 
     public static final Identifier rl(String path) {

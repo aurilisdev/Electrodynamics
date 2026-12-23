@@ -44,7 +44,7 @@ public class CoalGeneratorFuelSourceProvider implements DataProvider {
 
 	addTag(ItemTags.COALS, json);
 	addTag(VoltaicTags.Items.COAL_COKE, json);
-	addTag(Tags.Items.STORAGE_BLOCKS_COAL, json);
+	addTag(Tags.BlockItems.STORAGE_BLOCKS_COAL.item(), json);
 
 	object.add(CoalGeneratorFuelRegister.KEY, json);
     }

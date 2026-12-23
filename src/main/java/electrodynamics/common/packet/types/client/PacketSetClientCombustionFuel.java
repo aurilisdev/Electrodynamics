@@ -19,7 +19,7 @@ public class PacketSetClientCombustionFuel implements CustomPacketPayload {
     public static final StreamCodec<RegistryFriendlyByteBuf, PacketSetClientCombustionFuel> CODEC = new StreamCodec<>() {
 
 	@Override
-	public void encode(RegistryFriendlyByteBuf buf, PacketSetClientCombustionFuel packet) {
+	public void encode(@SuppressWarnings("null") RegistryFriendlyByteBuf buf, @SuppressWarnings("null") PacketSetClientCombustionFuel packet) {
 	    buf.writeInt(packet.fuels.size());
 	    for (CombustionFuelSource source : packet.fuels) {
 		source.writeToBuffer(buf);
@@ -27,7 +27,7 @@ public class PacketSetClientCombustionFuel implements CustomPacketPayload {
 	}
 
 	@Override
-	public PacketSetClientCombustionFuel decode(RegistryFriendlyByteBuf buf) {
+	public PacketSetClientCombustionFuel decode(@SuppressWarnings("null") RegistryFriendlyByteBuf buf) {
 	    int count = buf.readInt();
 	    HashSet<CombustionFuelSource> fuels = new HashSet<>();
 	    for (int i = 0; i < count; i++) {

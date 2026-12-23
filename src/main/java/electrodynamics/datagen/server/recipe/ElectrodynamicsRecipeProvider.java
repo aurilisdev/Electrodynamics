@@ -24,34 +24,36 @@ import voltaic.datagen.utils.server.recipe.BaseRecipeProvider;
 /**
  * MC 26.3 port.
  *
- * RecipeProvider.Runner is gone and providers are no longer DataProviders - the datapack
- * registry gatherer builds this one via .recipe(...) with the recipe and advancement
- * bootstrap contexts, wired in electrodynamics.datagen.DataGenerators. The generator list
- * lives directly in addRecipes(), exactly like Voltaic's port (VoltaicRecipeProvider).
+ * RecipeProvider.Runner is gone and providers are no longer DataProviders - the
+ * datapack registry gatherer builds this one via .recipe(...) with the recipe
+ * and advancement bootstrap contexts, wired in
+ * electrodynamics.datagen.DataGenerators. The generator list lives directly in
+ * addRecipes(), exactly like Voltaic's port (VoltaicRecipeProvider).
  */
 public class ElectrodynamicsRecipeProvider extends BaseRecipeProvider {
 
-	public ElectrodynamicsRecipeProvider(BootstrapContext<Recipe<?>> recipes, BootstrapContext<Advancement> advancements) {
-		super(recipes, advancements);
-	}
+    public ElectrodynamicsRecipeProvider(BootstrapContext<Recipe<?>> recipes,
+	    BootstrapContext<Advancement> advancements) {
+	super(recipes, advancements);
+    }
 
-	@Override
-	public void addRecipes() {
-		generators.add(new ElectrodynamicsCraftingTableRecipes());
-		generators.add(new ElectrodynamicsSmeltingRecipes());
-		generators.add(new ElectrodynamicsElectrolyticSeparatorRecipes());
-		generators.add(new ElectrodynamicsChemicalCrystallizerRecipes());
-		generators.add(new ElectrodynamicsMineralWasherRecipes());
-		generators.add(new ElectrodynamicsFermentationPlantRecipes());
-		generators.add(new ElectrodynamicsChemicalMixerRecipes());
-		generators.add(new ElectrodynamicsEnergizedAlloyerRecipes());
-		generators.add(new ElectrodynamicsLatheRecipes());
-		generators.add(new ElectrodynamicsMineralCrusherRecipes());
-		generators.add(new ElectrodynamicsMineralGrinderRecipes());
-		generators.add(new ElectrodynamicsOxidationFurnaceRecipes());
-		generators.add(new ElectrodynamicsReinforcedAlloyerRecipes());
-		generators.add(new ElectrodynamicsWireMillRecipes());
-		generators.add(new ElectrodynamicsChemicalReactorRecipes());
-		generators.add(new ElectrodynamicsElectrolosisChamberRecipes());
-	}
+    @Override
+    public void addRecipes() {
+	generators.add(new ElectrodynamicsCraftingTableRecipes());
+	generators.add(new ElectrodynamicsSmeltingRecipes());
+	generators.add(new ElectrodynamicsElectrolyticSeparatorRecipes());
+	generators.add(new ElectrodynamicsChemicalCrystallizerRecipes());
+	generators.add(new ElectrodynamicsMineralWasherRecipes());
+	generators.add(new ElectrodynamicsFermentationPlantRecipes());
+	generators.add(new ElectrodynamicsChemicalMixerRecipes());
+	generators.add(new ElectrodynamicsEnergizedAlloyerRecipes());
+	generators.add(new ElectrodynamicsLatheRecipes());
+	generators.add(new ElectrodynamicsMineralCrusherRecipes());
+	generators.add(new ElectrodynamicsMineralGrinderRecipes());
+	generators.add(new ElectrodynamicsOxidationFurnaceRecipes());
+	generators.add(new ElectrodynamicsReinforcedAlloyerRecipes());
+	generators.add(new ElectrodynamicsWireMillRecipes());
+	generators.add(new ElectrodynamicsChemicalReactorRecipes());
+	generators.add(new ElectrodynamicsElectrolosisChamberRecipes());
+    }
 }

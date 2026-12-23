@@ -8,8 +8,7 @@ import electrodynamics.registers.ElectrodynamicsSounds;
 import electrodynamics.registers.ElectrodynamicsTiles;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.util.Mth;
+import net.minecraft.core.particles.BubbleColumnUpParticleOptions;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.LiquidBlock;
@@ -71,15 +70,18 @@ public class TileHydroelectricGenerator extends GenericGeneratorTile implements 
 	if (tickable.getTicks() % 5 == 0) {
 	    BlockPos frontPos = worldPosition.relative(facing);
 	    BlockState frontState = level.getBlockState(frontPos);
-	    boolean generating = frontState.getFluidState().getType() == Fluids.FLOWING_WATER;
+	    boolean generating = !frontState.getFluidState().isSource()
+		    && frontState.getFluidState().getType() == Fluids.WATER;
 	    if (generating) {
 		int frontLevel = frontState.getValue(LiquidBlock.LEVEL);
 		Direction clockwise = facing.getClockWise();
 		Direction counterClockwise = facing.getCounterClockWise();
 		BlockState clockwiseState = level.getBlockState(frontPos.relative(clockwise));
 		BlockState counterClockwiseState = level.getBlockState(frontPos.relative(counterClockwise));
-		boolean clockwiseWater = clockwiseState.getFluidState().getType() == Fluids.FLOWING_WATER;
-		boolean counterClockwiseWater = counterClockwiseState.getFluidState().getType() == Fluids.FLOWING_WATER;
+		boolean clockwiseWater = !clockwiseState.getFluidState().isSource()
+			&& clockwiseState.getFluidState().getType() == Fluids.WATER;
+		boolean counterClockwiseWater = !counterClockwiseState.getFluidState().isSource()
+			&& counterClockwiseState.getFluidState().getType() == Fluids.WATER;
 		boolean flowsFromClockwise = clockwiseWater && clockwiseState.getValue(LiquidBlock.LEVEL) < frontLevel;
 		boolean flowsFromCounterClockwise = counterClockwiseWater
 			&& counterClockwiseState.getValue(LiquidBlock.LEVEL) <= frontLevel;
@@ -107,7 +109,7 @@ public class TileHydroelectricGenerator extends GenericGeneratorTile implements 
 	double targetSpeed = isGenerating.getValue()
 		? directionFlag.getValue() ? -waterLevel.getValue() : waterLevel.getValue()
 		: 0.0;
-	rotationSpeed += Mth.clamp(targetSpeed - rotationSpeed, -0.05, 0.05);
+	rotationSpeed += Math.clamp(targetSpeed - rotationSpeed, -0.05, 0.05);
 	savedTickRotation += rotationSpeed;
     }
 
@@ -124,7 +126,7 @@ public class TileHydroelectricGenerator extends GenericGeneratorTile implements 
 	    double particleZ = direction.getAxis() == Direction.Axis.Z
 		    ? direction.getStepZ() * (direction.getStepZ() == -1 ? 0.2D : 1.2D)
 		    : horizontalOffset;
-	    level.addParticle(ParticleTypes.BUBBLE_COLUMN_UP, worldPosition.getX() + particleX,
+	    level.addParticle(BubbleColumnUpParticleOptions.HALF_POP, worldPosition.getX() + particleX,
 		    worldPosition.getY() + particleY, worldPosition.getZ() + particleZ, 0.0D, 0.0D, 0.0D);
 	}
 	if (!isSoundPlaying) {

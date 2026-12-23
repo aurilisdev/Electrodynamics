@@ -180,7 +180,7 @@ public class ElectrodynamicsMineralCrusherRecipes extends AbstractRecipeGenerato
 	newRecipe(new ItemStack(ElectrodynamicsItems.ITEMS_IMPUREDUST.getValue(SubtypeImpureDust.netherite), 3), 0.3F,
 		200, 450.0, "imp_dust_netherite_from_ore", modID, registries)
 		//
-		.addItemTagInput(Tags.Items.ORES_NETHERITE_SCRAP, 1)
+		.addItemTagInput(Tags.BlockItems.ORES_NETHERITE_SCRAP.item(), 1)
 		//
 		.addItemBiproduct(new ProbableItem(new ItemStack(Items.COAL), 0.3))
 		//
@@ -249,13 +249,13 @@ public class ElectrodynamicsMineralCrusherRecipes extends AbstractRecipeGenerato
 	newRecipe(new ItemStack(ElectrodynamicsItems.ITEMS_DUST.getValue(SubtypeDust.obsidian), 2), 0.1F, 200, 450.0,
 		"dust_obsidian_from_obsidian", modID, registries)
 		//
-		.addItemTagInput(Tags.Items.OBSIDIANS, 1)
+		.addItemTagInput(Tags.BlockItems.OBSIDIANS.item(), 1)
 		//
 		.save(output);
 
 	newRecipe(new ItemStack(Items.FLINT, 1), 0.1F, 200, 450.0, "flint_from_gravel", modID, registries)
 		//
-		.addItemTagInput(Tags.Items.GRAVELS, 1)
+		.addItemTagInput(Tags.BlockItems.GRAVELS.item(), 1)
 		//
 		.addItemBiproduct(new ProbableItem(new ItemStack(Items.SAND), 0.2))
 		//

@@ -125,7 +125,7 @@ configurations {
 
 dependencies {
     // Volt is the shared framework; resolve it against the 26.1 build published to mavenLocal.
-    implementation "voltaic:Voltaic:26.3-1.2.4"
+    implementation "voltaic:Voltaic:26.4-1.2.4"
     // NeoForge is supplied by the ModDevGradle `neoForge { version }` block, not an explicit dep.
     compileOnly libs.bundles.jeiApi
     // PARKED: Mekanism - no 1.21.4+ build available. Will be restored when Mekanism ports.

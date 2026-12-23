@@ -20,8 +20,7 @@ public class ItemRubberArmor extends ItemVoltaicArmor {
 	map.put(ArmorType.BOOTS, 2);
     });
 
-    public static final Identifier ARMOR_TEXTURE_LOCATION = Electrodynamics
-	    .rl("textures/model/armor/rubberarmor.png");
+    public static final Identifier ARMOR_TEXTURE_LOCATION = Electrodynamics.rl("textures/model/armor/rubberarmor.png");
 
     public ItemRubberArmor(ArmorType type, Properties properties, Holder<CreativeModeTab> creativeTab) {
 	super(ElectrodynamicsArmorMaterials.RUBBER_BOOTS, type, properties, creativeTab);

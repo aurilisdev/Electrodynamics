@@ -9,7 +9,6 @@ import electrodynamics.common.tile.electricitygrid.TileMultimeterBlock;
 import electrodynamics.prefab.utilities.ElectroTextUtils;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import voltaic.client.render.GeometryBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -17,6 +16,7 @@ import net.minecraft.world.phys.Vec3;
 import voltaic.api.electricity.formatting.ChatFormatter;
 import voltaic.api.electricity.formatting.DisplayUnits;
 import voltaic.client.render.AbstractTileRenderer;
+import voltaic.client.render.GeometryBufferSource;
 import voltaic.prefab.utilities.math.Color;
 import voltaic.prefab.utilities.math.MathUtils;
 
@@ -84,8 +84,7 @@ public class RenderMultimeterBlock extends AbstractTileRenderer<TileMultimeterBl
 
 	    textX = -font.width(voltage) / 2.0f;
 
-	    ElectroWorldText.drawInBatch(font, voltage, textX, 0, Color.WHITE.color(), matrix4f, buffer,
-		    combinedLight);
+	    ElectroWorldText.drawInBatch(font, voltage, textX, 0, Color.WHITE.color(), matrix4f, buffer, combinedLight);
 
 	    stack.popPose();
 
@@ -161,8 +160,7 @@ public class RenderMultimeterBlock extends AbstractTileRenderer<TileMultimeterBl
 
 	    textX = -font.width(loss) / 2.0f;
 
-	    ElectroWorldText.drawInBatch(font, loss, textX, 0, Color.WHITE.color(), matrix4f, buffer,
-		    combinedLight);
+	    ElectroWorldText.drawInBatch(font, loss, textX, 0, Color.WHITE.color(), matrix4f, buffer, combinedLight);
 
 	    stack.popPose();
 
@@ -173,11 +171,11 @@ public class RenderMultimeterBlock extends AbstractTileRenderer<TileMultimeterBl
     private static void rotateMatrix(PoseStack stack, Direction dir) {
 	switch (dir) {
 	case EAST -> stack.rotate(MathUtils.rotQuaternionDeg(0, -90, 0));// stack.mulPose(new Quaternion(0, -90, 0,
-									  // true));
-	case SOUTH -> stack.rotate(MathUtils.rotQuaternionDeg(0, 180, 0));// stack.mulPose(new Quaternion(0, 180, 0,
-									   // true));
-	case WEST -> stack.rotate(MathUtils.rotQuaternionDeg(0, 90, 0));// stack.mulPose(new Quaternion(0, 90, 0,
 									 // true));
+	case SOUTH -> stack.rotate(MathUtils.rotQuaternionDeg(0, 180, 0));// stack.mulPose(new Quaternion(0, 180, 0,
+									  // true));
+	case WEST -> stack.rotate(MathUtils.rotQuaternionDeg(0, 90, 0));// stack.mulPose(new Quaternion(0, 90, 0,
+									// true));
 	default -> {
 	}
 	}

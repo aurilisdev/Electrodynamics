@@ -5,8 +5,6 @@ import java.util.List;
 
 import org.jspecify.annotations.Nullable;
 
-import com.mojang.serialization.MapCodec;
-
 import electrodynamics.common.block.states.ElectrodynamicsBlockStates;
 import electrodynamics.common.tile.machines.quarry.TileFrame;
 import electrodynamics.registers.ElectrodynamicsBlocks;
@@ -31,8 +29,8 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.Rotation;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition.Builder;
 import net.minecraft.world.level.material.FluidState;
@@ -52,7 +50,7 @@ public class BlockFrame extends BaseEntityBlock {
     private final int type;
 
     public BlockFrame(int type, Identifier id) {
-	super(Properties.ofFullCopy(Blocks.IRON_BLOCK).strength(3.5F).sound(SoundType.METAL).noOcclusion()
+	super(Properties.ofFullCopy(Blocks.IRON_BLOCK).strength(3.5F).sound(BlockSoundSets.METAL).noOcclusion()
 		.requiresCorrectToolForDrops().setId(ResourceKey.create(Registries.BLOCK, id)));
 	registerDefaultState(stateDefinition.any()
 		.setValue(ElectrodynamicsBlockStates.QUARRY_FRAME_DECAY, Boolean.FALSE)
@@ -131,7 +129,7 @@ public class BlockFrame extends BaseEntityBlock {
 
     @Override
     public FluidState getFluidState(BlockState state) {
-	return state.getValue(VoltaicBlockStates.WATERLOGGED) == Boolean.TRUE ? Fluids.WATER.getSource(false)
+	return state.getValue(VoltaicBlockStates.WATERLOGGED) == Boolean.TRUE ? Fluids.WATER.getSource()
 		: super.getFluidState(state);
     }
 

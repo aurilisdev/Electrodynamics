@@ -45,17 +45,20 @@ public class TileAdvancedSolarPanel extends TileSolarPanel implements IMultibloc
 	if (level == null)
 	    return TransferPack.EMPTY;
 
-	// MC 1.21.9 removed Level#getTimeOfDay(float) and MC 26.1 removed Level#getDayTime();
-	// levelData.getGameTime() % 24000 is the same day time the old call returned.
-	double mod = 1.0f - Mth.clamp(1.0F
-		- (Mth.cos(((level.getLevelData().getGameTime() % 24000L) / 24000.0F) * ((float) Math.PI * 2f)) * 2.0f + 0.2f),
-		0.0f, 1.0f);
-	double temp = level.getBiomeManager().getBiome(getBlockPos()).value().getBaseTemperature();
+	double mod = getSunlightFactor();
+	double temp = level.getBiome(getBlockPos()).value().getBaseTemperature();
 	double lerped = Mth.lerp((temp + 1) / 3.0, 1.5, 3) / 3.0;
 	return TransferPack.ampsVoltage(
 		getMultiplier() * ElectrodynamicsConfig.INSTANCE.ADVANCEDSOLARPANEL_AMPERAGE.get() * lerped * mod
 			* (level.isRaining() || level.isThundering() ? 0.8f : 1),
 		this.<ComponentElectrodynamic>requireComponent(IComponentType.Electrodynamic).getVoltage());
+    }
+
+    @Override
+    protected BlockPos getSkyCheckPos() {
+	// The 3x3 panel head sits one block above the parent, so check two blocks up to
+	// clear our own subnodes.
+	return worldPosition.above(2);
     }
 
     @Override

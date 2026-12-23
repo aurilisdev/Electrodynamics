@@ -27,7 +27,7 @@ public class PacketSetClientGasCollectorCards implements CustomPacketPayload {
 
     public static final StreamCodec<RegistryFriendlyByteBuf, PacketSetClientGasCollectorCards> CODEC = new StreamCodec<>() {
 	@Override
-	public void encode(RegistryFriendlyByteBuf buf, PacketSetClientGasCollectorCards packet) {
+	public void encode(@SuppressWarnings("null") RegistryFriendlyByteBuf buf, @SuppressWarnings("null") PacketSetClientGasCollectorCards packet) {
 	    buf.writeInt(packet.results.size());
 
 	    for (Map.Entry<Item, GasCollectorChromoCardsRegister.AtmosphericResult> entry : packet.results.entrySet()) {
@@ -53,7 +53,7 @@ public class PacketSetClientGasCollectorCards implements CustomPacketPayload {
 	}
 
 	@Override
-	public PacketSetClientGasCollectorCards decode(RegistryFriendlyByteBuf buf) {
+	public PacketSetClientGasCollectorCards decode(@SuppressWarnings("null") RegistryFriendlyByteBuf buf) {
 	    int count = buf.readInt();
 	    HashMap<Item, GasCollectorChromoCardsRegister.AtmosphericResult> results = new HashMap<>();
 	    for (int i = 0; i < count; i++) {

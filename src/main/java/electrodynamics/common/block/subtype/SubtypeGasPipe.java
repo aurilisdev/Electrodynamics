@@ -4,8 +4,10 @@ import java.util.Locale;
 
 import electrodynamics.prefab.utilities.ElectroTextUtils;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 import voltaic.api.ISubtype;
 import voltaic.api.gas.Gas;
@@ -17,31 +19,31 @@ public enum SubtypeGasPipe implements ISubtype, IGasPipe {
      * UNINSULATED
      */
     UNINSULATEDCOPPER(PipeMaterial.COPPER, InsulationMaterial.NONE, 10000, 2.5,
-	    Properties.ofFullCopy(Blocks.IRON_BLOCK), SoundType.METAL), //
+	    Properties.ofFullCopy(Blocks.IRON_BLOCK), BlockSoundSets.METAL), //
     UNINSULATEDSTEEL(PipeMaterial.STEEL, InsulationMaterial.NONE, 30000, 2.5, Properties.ofFullCopy(Blocks.IRON_BLOCK),
-	    SoundType.METAL), //
+	    BlockSoundSets.METAL), //
     UNINSULATEDPLASTIC(PipeMaterial.HDPE, InsulationMaterial.NONE, 1000, 2.5, Properties.ofFullCopy(Blocks.IRON_BLOCK),
-	    SoundType.STONE);//
+	    BlockSoundSets.STONE);//
 
     /*
      * CERAMIC INSULATED
      */
     // CERAMICINSULATEDCOPPER(PipeMaterial.COPPER, InsulationMaterial.CERAMIC,
-    // 10000, 3, Material.METAL, SoundType.TUFF),//
+    // 10000, 3, Material.METAL, BlockSoundSets.TUFF),//
     // CERAMICINSULATEDSTEEL(PipeMaterial.STEEL, InsulationMaterial.CERAMIC, 30000,
-    // 3, Material.METAL, SoundType.TUFF),//
+    // 3, Material.METAL, BlockSoundSets.TUFF),//
     // CERAMICINSULATEDPLASTIC(PipeMaterial.HDPE, InsulationMaterial.NONE, 1000, 3,
-    // Material.STONE, SoundType.TUFF),//
+    // Material.STONE, BlockSoundSets.TUFF),//
 
     /*
      * WOOL INSULATED
      */
     // WOOLINSULATEDCOPPER(PipeMaterial.COPPER, InsulationMaterial.WOOL, 10000, 3,
-    // Material.METAL, SoundType.WOOL),
+    // Material.METAL, BlockSoundSets.WOOL),
     // WOOLINSULATEDSTEEL(PipeMaterial.STEEL, InsulationMaterial.WOOL, 30000, 3,
-    // Material.METAL, SoundType.WOOL),
+    // Material.METAL, BlockSoundSets.WOOL),
     // WOOLINSULATEDPLASTIC(PipeMaterial.HDPE, InsulationMaterial.WOOL, 1000, 3,
-    // Material.STONE, SoundType.WOOL);
+    // Material.STONE, BlockSoundSets.WOOL);
 
     private final PipeMaterial pipeMaterial;
     private final InsulationMaterial insulationMaterial;
@@ -50,10 +52,10 @@ public enum SubtypeGasPipe implements ISubtype, IGasPipe {
 
     private final double radius;
     private final Properties material;
-    private final SoundType soundType;
+    private final ResourceKey<BlockSoundSet> soundType;
 
     private SubtypeGasPipe(PipeMaterial pipeMaterial, InsulationMaterial insulationMaterial, long maxTransfer,
-	    double radius, Properties material, SoundType soundType) {
+	    double radius, Properties material, ResourceKey<BlockSoundSet> soundType) {
 	this.pipeMaterial = pipeMaterial;
 	this.insulationMaterial = insulationMaterial;
 	this.maxTransfer = maxTransfer;
@@ -80,7 +82,7 @@ public enum SubtypeGasPipe implements ISubtype, IGasPipe {
     }
 
     @Override
-    public SoundType getSoundType() {
+    public ResourceKey<BlockSoundSet> getSoundsKey() {
 	return soundType;
     }
 

@@ -4,8 +4,6 @@ import java.util.HashSet;
 
 import org.jspecify.annotations.Nullable;
 
-import com.mojang.serialization.MapCodec;
-
 import electrodynamics.common.tile.pipelines.fluid.GenericTileFluidPipe;
 import electrodynamics.common.tile.pipelines.fluid.TileFluidPipe;
 import net.minecraft.core.BlockPos;
@@ -13,11 +11,10 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import voltaic.api.network.cable.type.IFluidPipe;
 import voltaic.common.block.connect.AbstractRefreshingConnectBlock;
@@ -31,7 +28,7 @@ public class BlockFluidPipe extends AbstractRefreshingConnectBlock<GenericTileFl
     public final IFluidPipe pipe;
 
     public BlockFluidPipe(IFluidPipe pipe, Identifier id) {
-	super(Properties.ofFullCopy(Blocks.IRON_BLOCK).sound(SoundType.METAL).strength(0.15f).dynamicShape()
+	super(Properties.ofFullCopy(Blocks.IRON_BLOCK).sound(BlockSoundSets.METAL).strength(0.15f).dynamicShape()
 		.noOcclusion().setId(ResourceKey.create(Registries.BLOCK, id)), 3);
 	this.pipe = pipe;
 	PIPESET.add(this);

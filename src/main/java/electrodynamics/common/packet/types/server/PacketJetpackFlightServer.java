@@ -13,8 +13,7 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 public class PacketJetpackFlightServer implements CustomPacketPayload {
 
-    public static final Identifier PACKET_JETPACKFLIGHTSERVER_PACKETID = NetworkHandler
-	    .id("packetjetpackflightserver");
+    public static final Identifier PACKET_JETPACKFLIGHTSERVER_PACKETID = NetworkHandler.id("packetjetpackflightserver");
     public static final Type<PacketJetpackFlightServer> TYPE = new Type<>(PACKET_JETPACKFLIGHTSERVER_PACKETID);
     public static final StreamCodec<ByteBuf, PacketJetpackFlightServer> CODEC = StreamCodec.composite(
 	    UUIDUtil.STREAM_CODEC, instance -> instance.playerId, ByteBufCodecs.BOOL, instance -> instance.bool,

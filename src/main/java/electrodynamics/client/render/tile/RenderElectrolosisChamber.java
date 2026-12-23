@@ -4,7 +4,6 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.datafixers.util.Pair;
 
 import electrodynamics.common.tile.machines.TileElectrolosisChamber;
-import voltaic.client.render.GeometryBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.texture.TextureAtlas;
@@ -18,6 +17,7 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.fluids.FluidStack;
 import voltaic.Voltaic;
 import voltaic.client.render.AbstractTileRenderer;
+import voltaic.client.render.GeometryBufferSource;
 import voltaic.prefab.tile.components.IComponentType;
 import voltaic.prefab.tile.components.type.ComponentFluidHandlerMulti;
 import voltaic.prefab.utilities.RenderingUtils;
@@ -169,8 +169,8 @@ public class RenderElectrolosisChamber extends AbstractTileRenderer<TileElectrol
 	    // unverified.
 	    // See PORTING_NOTES_1.21.8.md.
 	    RenderingUtils.renderFluidBox(poseStack, minecraft(),
-		    bufferSource.getBuffer(RenderTypes.entityTranslucent(TextureAtlas.LOCATION_BLOCKS)), pair.getFirst(),
-		    new FluidStack(Fluids.WATER, 100), packedLight, packedOverlay, pair.getSecond());
+		    bufferSource.getBuffer(RenderTypes.entityTranslucent(TextureAtlas.LOCATION_BLOCKS)),
+		    pair.getFirst(), new FluidStack(Fluids.WATER, 100), packedLight, packedOverlay, pair.getSecond());
 	}
 	if (!tile.isActive.getValue() || level.getRandom().nextDouble() > 0.5) {
 	    poseStack.popPose();
@@ -191,7 +191,7 @@ public class RenderElectrolosisChamber extends AbstractTileRenderer<TileElectrol
     }
 
     @Override
-    public AABB getRenderBoundingBox(TileElectrolosisChamber tile) {
+    public AABB getRenderBoundingBox(@SuppressWarnings("null")     TileElectrolosisChamber tile) {
 
 	switch (tile.getFacing()) {
 	case WEST:

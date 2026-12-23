@@ -4,7 +4,6 @@ import com.mojang.blaze3d.vertex.PoseStack;
 
 import electrodynamics.client.ElectrodynamicsClientRegister;
 import electrodynamics.common.tile.machines.chemicalreactor.TileChemicalReactor;
-import voltaic.client.render.GeometryBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
@@ -23,6 +22,7 @@ import voltaic.api.fluid.PropertyFluidTank;
 import voltaic.client.misc.FluidClientInfo;
 import voltaic.client.particle.fluiddrop.ParticleOptionFluidDrop;
 import voltaic.client.render.AbstractTileRenderer;
+import voltaic.client.render.GeometryBufferSource;
 import voltaic.prefab.tile.components.IComponentType;
 import voltaic.prefab.tile.components.type.ComponentFluidHandlerMulti;
 import voltaic.prefab.tile.components.type.ComponentInventory;
@@ -37,8 +37,8 @@ public class RenderChemicalReactor extends AbstractTileRenderer<TileChemicalReac
     }
 
     @Override
-    public void render(TileChemicalReactor tile, float partialTick, PoseStack poseStack, GeometryBufferSource bufferSource,
-	    int packedLight, int packedOverlay, Vec3 cameraPos) {
+    public void render(TileChemicalReactor tile, float partialTick, PoseStack poseStack,
+	    GeometryBufferSource bufferSource, int packedLight, int packedOverlay, Vec3 cameraPos) {
 	Level level = tile.getLevel();
 	if (level == null)
 	    return;
@@ -130,24 +130,22 @@ public class RenderChemicalReactor extends AbstractTileRenderer<TileChemicalReac
 		Color color = null;
 
 		if (stack1.isEmpty() && !stack2.isEmpty()) {
-		    // MC 26.1 moved fluid still-texture/tint lookups out of IClientFluidTypeExtensions;
+		    // MC 26.1 moved fluid still-texture/tint lookups out of
+		    // IClientFluidTypeExtensions;
 		    // FluidClientInfo resolves them through the registered FluidModel instead.
-		    TextureAtlasSprite sprite = minecraft().getAtlasManager()
-			    .getAtlasOrThrow(AtlasIds.BLOCKS)
+		    TextureAtlasSprite sprite = minecraft().getAtlasManager().getAtlasOrThrow(AtlasIds.BLOCKS)
 			    .getSprite(FluidClientInfo.getStillTexture(stack2.getFluid()));
 
 		    color = new Color(sprite.getPixelARGB(0, 5, 5))
 			    .multiply(new Color(FluidClientInfo.getTintColor(stack2)));
 		} else if (stack2.isEmpty() && !stack1.isEmpty() || Voltaic.RANDOM.nextBoolean() && !stack1.isEmpty()) {
-		    TextureAtlasSprite sprite = minecraft().getAtlasManager()
-			    .getAtlasOrThrow(AtlasIds.BLOCKS)
+		    TextureAtlasSprite sprite = minecraft().getAtlasManager().getAtlasOrThrow(AtlasIds.BLOCKS)
 			    .getSprite(FluidClientInfo.getStillTexture(stack1.getFluid()));
 
 		    color = new Color(sprite.getPixelARGB(0, 5, 5))
 			    .multiply(new Color(FluidClientInfo.getTintColor(stack1)));
 		} else if (!stack2.isEmpty()) {
-		    TextureAtlasSprite sprite = minecraft().getAtlasManager()
-			    .getAtlasOrThrow(AtlasIds.BLOCKS)
+		    TextureAtlasSprite sprite = minecraft().getAtlasManager().getAtlasOrThrow(AtlasIds.BLOCKS)
 			    .getSprite(FluidClientInfo.getStillTexture(stack2.getFluid()));
 
 		    color = new Color(sprite.getPixelARGB(0, 5, 5))
@@ -222,7 +220,7 @@ public class RenderChemicalReactor extends AbstractTileRenderer<TileChemicalReac
     }
 
     @Override
-    public AABB getRenderBoundingBox(TileChemicalReactor blockEntity) {
+    public AABB getRenderBoundingBox(@SuppressWarnings("null")     TileChemicalReactor blockEntity) {
 	return super.getRenderBoundingBox(blockEntity).expandTowards(0, 2, 0);
     }
 }

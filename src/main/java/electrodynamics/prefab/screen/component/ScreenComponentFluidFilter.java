@@ -8,10 +8,11 @@ import org.jspecify.annotations.Nullable;
 import electrodynamics.common.tile.pipelines.fluid.TileFluidPipeFilter;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.AtlasIds;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -49,14 +50,16 @@ public class ScreenComponentFluidFilter extends ScreenComponentGeneric {
 	    return;
 	FluidStack fluid = (FluidStack) filter.filteredFluids[index].getValue();
 	if (!fluid.isEmpty()) {
-	    // MC 26.1 moved fluid still-texture/tint lookups out of IClientFluidTypeExtensions;
+	    // MC 26.1 moved fluid still-texture/tint lookups out of
+	    // IClientFluidTypeExtensions;
 	    // FluidClientInfo resolves them through the registered FluidModel instead.
 	    Identifier fluidTexture = FluidClientInfo.getStillTexture(fluid.getFluid());
 	    // MC 1.21.9 removed Minecraft#getTextureAtlas; the atlas manager replaces it.
-	    TextureAtlasSprite sprite = Minecraft.getInstance().getAtlasManager()
-		    .getAtlasOrThrow(AtlasIds.BLOCKS).getSprite(fluidTexture);
+	    TextureAtlasSprite sprite = Minecraft.getInstance().getAtlasManager().getAtlasOrThrow(AtlasIds.BLOCKS)
+		    .getSprite(fluidTexture);
 	    int scale = AbstractScreenComponentGauge.GaugeTextures.BACKGROUND_DEFAULT.textureHeight() - 2;
-	    // MC 1.21.8 removed RenderSystem.setShaderColor and GuiGraphicsExtractor has no global
+	    // MC 1.21.8 removed RenderSystem.setShaderColor and GuiGraphicsExtractor has no
+	    // global
 	    // tint state,
 	    // so the fluid tint goes through the colour-taking blitSprite overload per
 	    // blit.
@@ -68,13 +71,12 @@ public class ScreenComponentFluidFilter extends ScreenComponentGeneric {
 		    int drawX = guiWidth + xLocation + 1;
 		    int drawY = guiHeight + yLocation - 1 + texture.textureHeight()
 			    - Math.min(scale - j, texture.textureHeight());
-		    graphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, drawX, drawY, drawWidth, drawHeight,
-			    tint);
+		    graphics.blitSprite(GuiPipeline.TEXTURED, sprite, drawX, drawY, drawWidth, drawHeight, tint);
 		}
 	    }
 	}
 	AbstractScreenComponentGauge.GaugeTextures texture = AbstractScreenComponentGauge.GaugeTextures.LEVEL_DEFAULT;
-	graphics.blit(RenderPipelines.GUI_TEXTURED, texture.getLocation(), guiWidth + xLocation, guiHeight + yLocation,
+	graphics.blit(GuiPipeline.TEXTURED, texture.getLocation(), guiWidth + xLocation, guiHeight + yLocation,
 		texture.textureU(), 0, texture.textureWidth(), texture.textureHeight(), texture.imageWidth(),
 		texture.imageHeight());
     }
@@ -91,7 +93,7 @@ public class ScreenComponentFluidFilter extends ScreenComponentGeneric {
 	if (fluid.isEmpty())
 	    return;
 	List<FormattedCharSequence> tooltips = new ArrayList<>();
-	tooltips.add(Component.translatable(fluid.getFluidType().getDescriptionId()).getVisualOrderText());
+	tooltips.add(Component.translatable(fluid.getDescriptionId()).getVisualOrderText());
 	graphics.setTooltipForNextFrame(screen.getFontRenderer(), tooltips, xAxis + guiWidth, yAxis + guiHeight);
     }
 
@@ -123,11 +125,11 @@ public class ScreenComponentFluidFilter extends ScreenComponentGeneric {
 	    if (!Minecraft.getInstance().hasShiftDown())
 		return;
 	    property.setValue(FluidStack.EMPTY);
-	    Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.BUCKET_EMPTY, 1.0F));
+	    Minecraft.getInstance().getSoundManager().play(
+		    SimpleSoundInstance.forUI(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.BUCKET_EMPTY)));
 	    return;
 	}
-	ResourceHandler<FluidResource> handler = ItemAccess.forStack(holding)
-		.getCapability(Capabilities.Fluid.ITEM);
+	ResourceHandler<FluidResource> handler = ItemAccess.forStack(holding).getCapability(Capabilities.Fluid.ITEM);
 	if (handler == null || handler.size() == 0)
 	    return;
 	// MC 1.21.9+: drain(MAX, simulate) only queried what the item held; reading the
@@ -144,7 +146,8 @@ public class ScreenComponentFluidFilter extends ScreenComponentGeneric {
 	if (taken.isEmpty())
 	    return;
 	property.setValue(taken);
-	Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.BUCKET_FILL, 1.0F));
+	Minecraft.getInstance().getSoundManager()
+		.play(SimpleSoundInstance.forUI(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.BUCKET_FILL)));
     }
 
     private static @Nullable TileFluidPipeFilter getFilter(GenericScreen<?> screen) {

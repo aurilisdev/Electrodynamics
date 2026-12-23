@@ -2,8 +2,6 @@ package electrodynamics.common.block;
 
 import org.jspecify.annotations.Nullable;
 
-import com.mojang.serialization.MapCodec;
-
 import electrodynamics.common.block.subtype.SubtypeOre;
 import electrodynamics.common.block.subtype.SubtypeOreDeepslate;
 import net.minecraft.core.BlockPos;
@@ -17,7 +15,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DropExperienceBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import voltaic.api.radiation.RadiationManager;
@@ -43,7 +41,7 @@ public class BlockOre extends DropExperienceBlock {
 
     public BlockOre(SubtypeOreDeepslate ore, Identifier id) {
 	super(UniformInt.of(ore.minXP, ore.maxXP),
-		Properties.ofFullCopy(Blocks.STONE).sound(SoundType.DEEPSLATE).requiresCorrectToolForDrops()
+		Properties.ofFullCopy(Blocks.STONE).sound(BlockSoundSets.DEEPSLATE).requiresCorrectToolForDrops()
 			.strength(ore.hardness + 1.5f, ore.resistance + 1.5f).randomTicks()
 			.setId(ResourceKey.create(Registries.BLOCK, id)));
 	deepOre = ore;

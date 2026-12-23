@@ -172,7 +172,7 @@ public class ChapterGases extends Chapter {
 		    new TextWrapperObject(ElectroTextUtils.guidebook("chapter.gases.gas", gas.get().getDescription())
 			    .withStyle(ChatFormatting.ITALIC)).setSeparateStart());
 	    pageData.add(new TextWrapperObject(ElectroTextUtils.guidebook("chapter.gases.condensedfluid",
-		    gas.get().getCondensedFluid().getFluidType().getDescription())).setSeparateStart());
+		    gas.get().getCondensedFluid().getDescription())).setSeparateStart());
 	    pageData.add(new TextWrapperObject(ElectroTextUtils.guidebook("chapter.gases.condtemp", ChatFormatter
 		    .getChatDisplayShort(gas.get().getCondensationTemp(), DisplayUnits.TEMPERATURE_KELVIN)))
 		    .setSeparateStart());

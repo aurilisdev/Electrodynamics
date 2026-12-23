@@ -61,14 +61,18 @@ public class ItemCanister extends ItemVoltaic {
 	items.add(new ItemStack(this));
 
 	BuiltInRegistries.FLUID.stream().forEach(fluid -> {
-	    if (fluid.isSame(Fluids.EMPTY))
+	    if (fluid == Fluids.EMPTY)
 		return;
 	    ItemStack temp = new ItemStack(this);
 
-	    // MC 1.21.9+: ItemAccess.forStack(...).getCapability(...) hands the handler a copy of the stack
-	    // (ItemResource.toStack()), so setFluid never mutated `temp`; every fluid variant collapsed to an
-	    // identical empty canister and tripped NeoForge 21.11's duplicate creative-tab check. Set the
-	    // fluid component directly, exactly as RestrictedFluidHandlerItemStack.setFluid does.
+	    // MC 1.21.9+: ItemAccess.forStack(...).getCapability(...) hands the handler a
+	    // copy of the stack
+	    // (ItemResource.toStack()), so setFluid never mutated `temp`; every fluid
+	    // variant collapsed to an
+	    // identical empty canister and tripped NeoForge 21.11's duplicate creative-tab
+	    // check. Set the
+	    // fluid component directly, exactly as RestrictedFluidHandlerItemStack.setFluid
+	    // does.
 	    temp.set(VoltaicDataComponentTypes.FLUID_STACK,
 		    new FluidStackComponent(new FluidStack(fluid, MAX_FLUID_CAPACITY)));
 
@@ -86,7 +90,8 @@ public class ItemCanister extends ItemVoltaic {
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display,
 	    Consumer<Component> tooltip, TooltipFlag flagIn) {
-	// ItemAccess.forStack throws on empty stacks; the old stack.getCapability tolerated them
+	// ItemAccess.forStack throws on empty stacks; the old stack.getCapability
+	// tolerated them
 	ResourceHandler<FluidResource> handler = stack.isEmpty() ? null
 		: ItemAccess.forStack(stack).getCapability(Capabilities.Fluid.ITEM);
 
@@ -99,7 +104,7 @@ public class ItemCanister extends ItemVoltaic {
 	RestrictedFluidHandlerItemStack restricted = (RestrictedFluidHandlerItemStack) handler;
 
 	if (!restricted.getFluid().isEmpty()) {
-	    tooltip.accept(restricted.getFluid().getFluidType().getDescription().copy().withStyle(ChatFormatting.GRAY));
+	    tooltip.accept(restricted.getFluid().getFluid().getDescription().copy().withStyle(ChatFormatting.GRAY));
 	}
 	tooltip.accept(
 		VoltaicTextUtils
@@ -119,7 +124,8 @@ public class ItemCanister extends ItemVoltaic {
 	if (handler == null)
 	    return 13;
 
-	// The canister is a single-slot tank; capacity does not depend on the stored resource
+	// The canister is a single-slot tank; capacity does not depend on the stored
+	// resource
 	long capacity = handler.getCapacityAsLong(0, FluidResource.EMPTY);
 
 	return (int) (13.0 * handler.getAmountAsLong(0) / capacity);
@@ -167,8 +173,10 @@ public class ItemCanister extends ItemVoltaic {
 	if (handler == null)
 	    return;
 
-	// MC 1.21.9+: simulate-then-execute collapses into one root transaction that is only
-	// committed when the full source amount was accepted; an uncommitted close rolls back.
+	// MC 1.21.9+: simulate-then-execute collapses into one root transaction that is
+	// only
+	// committed when the full source amount was accepted; an uncommitted close
+	// rolls back.
 	int accepted;
 	try (Transaction transaction = Transaction.openRoot()) {
 	    accepted = handler.insert(FluidResource.of(state.getFluidState().getType()), 1000, transaction);

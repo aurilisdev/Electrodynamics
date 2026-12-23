@@ -40,19 +40,23 @@ public class HandlerSeismicScanner extends AbstractLevelStageHandler {
 	if (level == null)
 	    return;
 
-	// MC 26.2: MultiBufferSource/BufferSource and ShapeRenderer are removed and the level
-	// stage event no longer exposes a submit collector, so pinged blocks are drawn through
-	// the per-frame gizmo pipeline instead. Gizmos are world-space, which drops the old
+	// MC 26.2: MultiBufferSource/BufferSource and ShapeRenderer are removed and the
+	// level
+	// stage event no longer exposes a submit collector, so pinged blocks are drawn
+	// through
+	// the per-frame gizmo pipeline instead. Gizmos are world-space, which drops the
+	// old
 	// camera-relative pose translation; they are collected here and submitted by
 	// LevelRenderer (one frame later at worst).
-	try (var ignored = renderer.collectPerFrameRenderThreadGizmos()) {
+	try (var _ = renderer.collectPerFrameRenderThreadGizmos()) {
 	    Iterator<Entry<BlockPos, Long>> it = pingedBlocks.entrySet().iterator();
 	    while (it.hasNext()) {
 		Entry<BlockPos, Long> entry = it.next();
 		AABB box = new AABB(entry.getKey());
 		Gizmos.cuboid(box, GizmoStyle.stroke(ARGB.colorFromFloat(1.0F, 1.0F, 1.0F, 1.0F), 1.0F));
 
-		if (System.currentTimeMillis() - entry.getValue() > 10000 || level.getBlockState(entry.getKey()).isAir()) {
+		if (System.currentTimeMillis() - entry.getValue() > 10000
+			|| level.getBlockState(entry.getKey()).isAir()) {
 		    it.remove();
 		}
 	    }

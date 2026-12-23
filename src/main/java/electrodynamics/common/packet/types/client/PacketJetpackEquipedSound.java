@@ -12,8 +12,7 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 public class PacketJetpackEquipedSound implements CustomPacketPayload {
 
-    public static final Identifier PACKET_JETPACKEQUIPEDSOUND_PACKETID = NetworkHandler
-	    .id("packetjetpackequipedsound");
+    public static final Identifier PACKET_JETPACKEQUIPEDSOUND_PACKETID = NetworkHandler.id("packetjetpackequipedsound");
     public static final Type<PacketJetpackEquipedSound> TYPE = new Type<>(PACKET_JETPACKEQUIPEDSOUND_PACKETID);
 
     public static final StreamCodec<FriendlyByteBuf, PacketJetpackEquipedSound> CODEC = StreamCodec.composite(

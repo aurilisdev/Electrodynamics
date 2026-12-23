@@ -62,7 +62,8 @@ public class ElectrodynamicsMultiblockProvider extends BaseMultiblockProvider {
 	Identifier ecCoilS4 = Electrodynamics.rl("multiblockmodels/electrolosischambercoils4");
 
 	addMultiblock(Electrodynamics.rl("testing"),
-		// MC 26.2: the per-species acacia log tag is gone; the generic logs tag replaces it
+		// MC 26.2: the per-species acacia log tag is gone; the generic logs tag
+		// replaces it
 		List.of(new MultiblockSlaveNode(slave, Blocks.OAK_LOG.defaultBlockState(), BlockTags.LOGS,
 			new Vec3i(0, 0, 1), Shapes.block(),
 			// StandaloneModelKey no longer exposes the model id in 1.21.8; reference the

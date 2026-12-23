@@ -1,7 +1,6 @@
 package electrodynamics.client.render;
 
 import java.util.LinkedHashMap;
-import java.util.List;
 import java.util.Map;
 
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -12,20 +11,27 @@ import net.minecraft.client.renderer.rendertype.RenderType;
 import voltaic.client.render.GeometryBufferSource;
 
 /**
- * A {@link GeometryBufferSource} that records vertices per render type instead of drawing them, to be replayed
- * through {@link SubmitNodeCollector#submitCustomGeometry}. It replaces the removed MultiBufferSource/BufferSource
- * flow for renderers that still build geometry through the pose-applying RenderingUtils helpers.
+ * A {@link GeometryBufferSource} that records vertices per render type instead
+ * of drawing them, to be replayed through
+ * {@link SubmitNodeCollector#submitCustomGeometry}. It replaces the removed
+ * MultiBufferSource/BufferSource flow for renderers that still build geometry
+ * through the pose-applying RenderingUtils helpers.
  *
- * Adapted from the recording mechanism in Voltaic's voltaic.client.render.AbstractTileRenderer. The key difference:
- * the RecordingUtils write pre-transformed values through the pose-aware VertexConsumer overloads
- * (addVertex(Matrix4fc, ...), setNormal(PoseStack.Pose, ...)), so replay writes what was recorded verbatim and the
- * submitted pose is only used for node placement, never re-applied to vertices. Light and overlay coordinates ride
- * along in UV2/UV1 because VertexConsumer#setLight/#setOverlay pack into those slots by default.
+ * Adapted from the recording mechanism in Voltaic's
+ * voltaic.client.render.AbstractTileRenderer. The key difference: the
+ * RecordingUtils write pre-transformed values through the pose-aware
+ * VertexConsumer overloads (addVertex(Matrix4fc, ...),
+ * setNormal(PoseStack.Pose, ...)), so replay writes what was recorded verbatim
+ * and the submitted pose is only used for node placement, never re-applied to
+ * vertices. Light and overlay coordinates ride along in UV2/UV1 because
+ * VertexConsumer#setLight/#setOverlay pack into those slots by default.
  */
 public class RecordedBuffers implements GeometryBufferSource {
 
-    // 26.3: STRIDE widened for UV3 (slots 15-16); slot 17 reserved to keep the stride even.
+    // 26.3: STRIDE widened for UV3 (slots 15-16); slot 17 reserved to keep the
+    // stride even.
     private static final int STRIDE = 18;
+    @SuppressWarnings("unused")
     private static final int OFF_X = 0, OFF_NX = 3, OFF_COLOR = 6, OFF_UV0 = 7, OFF_UV1 = 9, OFF_UV2 = 11,
 	    OFF_FLAGS = 13, OFF_WIDTH = 14, OFF_UV3 = 15;
     private static final int FLAG_COLOR = 1, FLAG_UV0 = 2, FLAG_UV1 = 4, FLAG_UV2 = 8, FLAG_NORMAL = 16,
@@ -38,7 +44,10 @@ public class RecordedBuffers implements GeometryBufferSource {
 	return new RecordingVertexConsumer(geometries.computeIfAbsent(type, RecordedGeometry::new));
     }
 
-    /** Submits every recorded geometry through the collector; call while the intended pose is on the stack. */
+    /**
+     * Submits every recorded geometry through the collector; call while the
+     * intended pose is on the stack.
+     */
     public void submit(SubmitNodeCollector collector, PoseStack poseStack) {
 	for (RecordedGeometry geometry : geometries.values()) {
 	    if (geometry.count == 0)

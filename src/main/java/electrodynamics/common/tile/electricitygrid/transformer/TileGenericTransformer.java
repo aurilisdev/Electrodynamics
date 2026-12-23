@@ -8,7 +8,6 @@ import electrodynamics.registers.ElectrodynamicsTiles;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
@@ -84,7 +83,7 @@ public abstract class TileGenericTransformer extends GenericTile implements ITic
 	double efficiency = ElectrodynamicsConfig.INSTANCE.TRANSFORMER_EFFICIENCY.get();
 	double resultVoltage = transfer.getVoltage() * coilRatio;
 	if (resultVoltage != 0)
-	    resultVoltage = Mth.clamp(resultVoltage, MIN_VOLTAGE_CAP, MAX_VOLTAGE_CAP);
+	    resultVoltage = Math.clamp(resultVoltage, MIN_VOLTAGE_CAP, MAX_VOLTAGE_CAP);
 	TransferPack returner;
 	locked = true;
 	try {

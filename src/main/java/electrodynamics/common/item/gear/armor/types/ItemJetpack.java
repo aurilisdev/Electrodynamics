@@ -70,8 +70,7 @@ public class ItemJetpack extends ItemVoltaicArmor {
     public static final int MAX_PRESSURE = 4;
     public static final int MAX_TEMPERATURE = Gas.ROOM_TEMPERATURE;
 
-    public static final Identifier ARMOR_TEXTURE_LOCATION = Electrodynamics
-	    .rl("textures/model/armor/jetpack.png");
+    public static final Identifier ARMOR_TEXTURE_LOCATION = Electrodynamics.rl("textures/model/armor/jetpack.png");
 
     public static final float OFFSET = 0.1F;
 
@@ -363,7 +362,8 @@ public class ItemJetpack extends ItemVoltaicArmor {
 	// TODO(1.21.11-open-question): MC 1.21.11 removed Player#hasImpulse; the new
 	// impulse-context API only tracks explosion knockback. hurtTime > 0 keeps the
 	// "recently struck" half of the old condition (a hit applies both damage and
-	// knockback). Verify in game: take a hit while jetpack-hovering - vertical motion
+	// knockback). Verify in game: take a hit while jetpack-hovering - vertical
+	// motion
 	// should still be suppressed as before.
 	if (player.hurtTime > 0 && wasEntityHurt(jetpack)) {
 	    movement = new Vec3(movement.x, getPrevDeltaY(jetpack), movement.z);

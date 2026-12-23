@@ -107,9 +107,15 @@ public enum SubtypeMachine implements ISubtype, IMachine {
     mineralgrinder(true, TileMineralGrinder::new),
     mineralgrinderdouble(true, TileMineralGrinderDouble::new),
     mineralgrindertriple(true, TileMineralGrinderTriple::new),
-    batterybox(true, TileBatteryBox::new, MachineProperties.builder().setRenderShape(RenderShape.MODEL)),
-    lithiumbatterybox(true, TileLithiumBatteryBox::new, MachineProperties.builder().setRenderShape(RenderShape.MODEL)),
-    carbynebatterybox(true, TileCarbyneBatteryBox::new, MachineProperties.builder().setRenderShape(RenderShape.MODEL)),
+    // Batteries are drawn entirely by their BlockEntityRenderers (charge tier +
+    // facing);
+    // INVISIBLE keeps the generated blockstate model from double-rendering on top
+    // of them.
+    batterybox(true, TileBatteryBox::new, MachineProperties.builder().setRenderShape(RenderShape.INVISIBLE)),
+    lithiumbatterybox(true, TileLithiumBatteryBox::new,
+	    MachineProperties.builder().setRenderShape(RenderShape.INVISIBLE)),
+    carbynebatterybox(true, TileCarbyneBatteryBox::new,
+	    MachineProperties.builder().setRenderShape(RenderShape.INVISIBLE)),
     oxidationfurnace(true, TileOxidationFurnace::new, MachineProperties.builder().setLitBrightness(6)),
     downgradetransformer(true, TileDowngradeTransformer::new,
 	    MachineProperties.builder().setShapeProvider(ElectrodynamicsVoxelShapes.DOWNGRADE_TRANSFORMER)),

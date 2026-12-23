@@ -6,14 +6,11 @@ import java.util.List;
 import com.mojang.datafixers.util.Pair;
 
 import electrodynamics.common.recipe.categories.chemicalreactor.ChemicalReactorRecipe;
+import net.minecraft.data.worldgen.BootstrapContextAccess;
 import net.minecraft.tags.TagKey;
-import net.minecraft.data.worldgen.BootstrapContextAccess;
 import net.minecraft.world.item.Item;
-import net.minecraft.data.worldgen.BootstrapContextAccess;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.data.worldgen.BootstrapContextAccess;
 import net.minecraft.world.level.material.Fluid;
-import net.minecraft.data.worldgen.BootstrapContextAccess;
 import net.neoforged.neoforge.fluids.FluidStack;
 import voltaic.api.gas.Gas;
 import voltaic.api.gas.GasStack;

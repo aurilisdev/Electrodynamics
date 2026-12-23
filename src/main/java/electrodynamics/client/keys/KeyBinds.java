@@ -14,9 +14,12 @@ import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 public class KeyBinds {
 
     // Category
-    // MC 1.21.9+: categories became records resolved through key.category.<namespace>.<path>
-    // lang keys; register via RegisterKeyMappingsEvent instead of the deprecated static
-    // KeyMapping.Category.register(). The lang key was updated to match in all locales.
+    // MC 1.21.9+: categories became records resolved through
+    // key.category.<namespace>.<path>
+    // lang keys; register via RegisterKeyMappingsEvent instead of the deprecated
+    // static
+    // KeyMapping.Category.register(). The lang key was updated to match in all
+    // locales.
     public static final KeyMapping.Category ELECTRODYNAMICS_CATEGORY = new KeyMapping.Category(
 	    Identifier.fromNamespaceAndPath(Electrodynamics.ID, "keybinds"));
 

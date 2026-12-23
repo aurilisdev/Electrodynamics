@@ -4,8 +4,6 @@ import java.util.HashSet;
 
 import org.jspecify.annotations.Nullable;
 
-import com.mojang.serialization.MapCodec;
-
 import electrodynamics.common.network.type.GasNetwork;
 import electrodynamics.common.tile.pipelines.gas.GenericTileGasPipe;
 import electrodynamics.common.tile.pipelines.gas.TileGasPipe;
@@ -17,7 +15,6 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.InsideBlockEffectApplier;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -34,7 +31,7 @@ public class BlockGasPipe extends AbstractRefreshingConnectBlock<GenericTileGasP
     public final IGasPipe pipe;
 
     public BlockGasPipe(IGasPipe pipe, Identifier id) {
-	super(pipe.getProperties().sound(pipe.getSoundType()).strength(0.15f).dynamicShape().noOcclusion()
+	super(pipe.getProperties().sound(pipe.getSoundsKey()).strength(0.15f).dynamicShape().noOcclusion()
 		.setId(ResourceKey.create(Registries.BLOCK, id)), pipe.getRadius());
 
 	this.pipe = pipe;

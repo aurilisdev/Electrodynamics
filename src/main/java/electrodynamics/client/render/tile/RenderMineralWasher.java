@@ -3,7 +3,6 @@ package electrodynamics.client.render.tile;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 import electrodynamics.common.tile.machines.TileMineralWasher;
-import voltaic.client.render.GeometryBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.BlockPos;
@@ -20,6 +19,7 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.fluids.FluidStack;
 import voltaic.client.misc.FluidClientInfo;
 import voltaic.client.render.AbstractTileRenderer;
+import voltaic.client.render.GeometryBufferSource;
 import voltaic.prefab.tile.components.IComponentType;
 import voltaic.prefab.tile.components.type.ComponentFluidHandlerMulti;
 import voltaic.prefab.tile.components.type.ComponentInventory;
@@ -74,7 +74,8 @@ public class RenderMineralWasher extends AbstractTileRenderer<TileMineralWasher>
 
 	matrix.pushPose();
 
-	// MC 26.1 moved fluid still-texture/tint lookups out of IClientFluidTypeExtensions;
+	// MC 26.1 moved fluid still-texture/tint lookups out of
+	// IClientFluidTypeExtensions;
 	// FluidClientInfo resolves them through the registered FluidModel instead.
 	TextureAtlasSprite sp = minecraft().getAtlasManager().getAtlasOrThrow(AtlasIds.BLOCKS)
 		.getSprite(FluidClientInfo.getStillTexture(fluid.getFluid()));
@@ -99,7 +100,7 @@ public class RenderMineralWasher extends AbstractTileRenderer<TileMineralWasher>
     }
 
     @Override
-    public AABB getRenderBoundingBox(TileMineralWasher blockEntity) {
+    public AABB getRenderBoundingBox(@SuppressWarnings("null")     TileMineralWasher blockEntity) {
 	return super.getRenderBoundingBox(blockEntity).inflate(1);
     }
 }

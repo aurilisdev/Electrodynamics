@@ -75,8 +75,7 @@ public class ChapterFluids extends Chapter {
 
 	for (DeferredHolder<Fluid, ? extends Fluid> fluid : ElectrodynamicsFluids.FLUIDS.getEntries()) {
 	    pageData.add(new FluidWrapperObject(0, 0, 32, 32, 36, fluid.get(),
-		    new AbstractGraphicWrapper.GraphicTextDescriptor(36, 11,
-			    fluid.get().getFluidType().getDescription()))
+		    new AbstractGraphicWrapper.GraphicTextDescriptor(36, 11, fluid.get().getDescription()))
 
 		    .onTooltip((graphics, xAxis, yAxis, screen) -> {
 			if (JeiBuffer.isJeiInstalled()) {

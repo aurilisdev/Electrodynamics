@@ -35,9 +35,9 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.RenderShape;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -167,7 +167,7 @@ public class ElectrodynamicsBlocks {
 		    Electrodynamics.rl("advancedthermoelectricmanipulator")));
     public static final DeferredHolder<Block, BlockScaffold> BLOCK_STEELSCAFFOLDING = BLOCKS.register("steelscaffold",
 	    () -> new BlockScaffold(Properties.ofFullCopy(Blocks.IRON_BLOCK).requiresCorrectToolForDrops()
-		    .strength(2.0F, 3.0F).sound(SoundType.METAL).noOcclusion()
+		    .strength(2.0F, 3.0F).sound(BlockSoundSets.METAL).noOcclusion()
 		    .setId(ResourceKey.create(Registries.BLOCK, Electrodynamics.rl("steelscaffold")))));
     public static final DeferredHolder<Block, BlockChemicalReactorExtra> BLOCK_CHEMICALREACTOREXTRA_MIDDLE = BLOCKS
 	    .register("chemicalreactorextramiddle",

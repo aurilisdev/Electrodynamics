@@ -4,7 +4,6 @@ import com.mojang.blaze3d.vertex.PoseStack;
 
 import electrodynamics.client.ElectrodynamicsClientRegister;
 import electrodynamics.common.tile.electricitygrid.generators.TileHydroelectricGenerator;
-import voltaic.client.render.GeometryBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
 import net.minecraft.client.resources.model.SimpleModelWrapper;
@@ -12,6 +11,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import voltaic.client.render.AbstractTileRenderer;
+import voltaic.client.render.GeometryBufferSource;
 import voltaic.prefab.utilities.RenderingUtils;
 import voltaic.prefab.utilities.math.MathUtils;
 
@@ -35,7 +35,7 @@ public class RenderHydroelectricGenerator extends AbstractTileRenderer<TileHydro
     }
 
     @Override
-    public AABB getRenderBoundingBox(TileHydroelectricGenerator blockEntity) {
+    public AABB getRenderBoundingBox(@SuppressWarnings("null")     TileHydroelectricGenerator blockEntity) {
 	Direction facing = blockEntity.getFacing();
 	return super.getRenderBoundingBox(blockEntity).expandTowards(facing.getStepX(), facing.getStepY(),
 		facing.getStepZ());

@@ -1,6 +1,6 @@
 {
   "type": "minecraft:blasting",
-  "cookingtime": 100,
+  "cookingtime": 200,
   "group": "electrodynamics",
   "ingredient": "#c:dusts/silver",
   "result": {

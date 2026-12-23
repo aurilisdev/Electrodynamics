@@ -21,8 +21,7 @@ public class HandlerModeSwitchJetpack extends AbstractKeyPressHandler {
 	if (player == null)
 	    return;
 
-	if (KeyBinds.switchJetpackMode.matches(event.getKeyEvent())
-		&& KeyBinds.switchJetpackMode.isDown()) {
+	if (KeyBinds.switchJetpackMode.matches(event.getKeyEvent()) && KeyBinds.switchJetpackMode.isDown()) {
 	    ItemStack chest = player.getItemBySlot(EquipmentSlot.CHEST);
 	    if (ItemUtils.testItems(chest.getItem(), ElectrodynamicsItems.ITEM_JETPACK.get())
 		    || ItemUtils.testItems(chest.getItem(), ElectrodynamicsItems.ITEM_COMBATCHESTPLATE.get())) {

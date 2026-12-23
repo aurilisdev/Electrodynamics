@@ -26,6 +26,9 @@ public class ElectrodynamicsSmeltingRecipes extends AbstractRecipeGenerator {
     @Override
     public void addRecipes(RecipeOutput output, BootstrapContextAccess registries) {
 
+	// MC 26.x: blasting recipes store the full cook time; the blast furnace applies the 2x speed
+	// multiplier itself, so times are no longer halved here.
+
 	for (SubtypeDust dust : SubtypeDust.values()) {
 
 	    Supplier<Item> smeltedItem = dust.smeltedItem;
@@ -40,7 +43,7 @@ public class ElectrodynamicsSmeltingRecipes extends AbstractRecipeGenerator {
 
 		CustomCookingRecipe
 			.blastingRecipe(Electrodynamics.rl(BLASTING_LOC + dust.name() + "_ingot_from_dust"),
-				Electrodynamics.ID, smeltedItem.get(), 0, dust.smeltTime / 2, registries)
+				Electrodynamics.ID, smeltedItem.get(), 0, dust.smeltTime, registries)
 			//
 			.input(dust.tag)
 			//
@@ -61,7 +64,7 @@ public class ElectrodynamicsSmeltingRecipes extends AbstractRecipeGenerator {
 
 		CustomCookingRecipe
 			.blastingRecipe(Electrodynamics.rl(BLASTING_LOC + ore.name() + "_ingot_from_ore"),
-				Electrodynamics.ID, smeltingItem.get(), (float) ore.smeltingXp, ore.smeltingTime / 2,
+				Electrodynamics.ID, smeltingItem.get(), (float) ore.smeltingXp, ore.smeltingTime,
 				registries)
 			//
 			.input(ore.itemTag)
@@ -82,7 +85,7 @@ public class ElectrodynamicsSmeltingRecipes extends AbstractRecipeGenerator {
 
 	CustomCookingRecipe
 		.blastingRecipe(Electrodynamics.rl(BLASTING_LOC + "coal_coke"), Electrodynamics.ID,
-			ElectrodynamicsItems.ITEM_COAL_COKE.get(), 0.1F, 100, registries)
+			ElectrodynamicsItems.ITEM_COAL_COKE.get(), 0.1F, 200, registries)
 		//
 		.input(ItemTags.COALS)
 		//
@@ -90,7 +93,7 @@ public class ElectrodynamicsSmeltingRecipes extends AbstractRecipeGenerator {
 
 	CustomCookingRecipe
 		.blastingRecipe(Electrodynamics.rl(BLASTING_LOC + "cooked_ceramic"), Electrodynamics.ID,
-			ElectrodynamicsItems.ITEMS_CERAMIC.getValue(SubtypeCeramic.cooked), 0.1F, 300, registries)
+			ElectrodynamicsItems.ITEMS_CERAMIC.getValue(SubtypeCeramic.cooked), 0.1F, 600, registries)
 		//
 		.input(ElectrodynamicsItems.ITEMS_CERAMIC.getValue(SubtypeCeramic.wet))
 		//
@@ -108,7 +111,7 @@ public class ElectrodynamicsSmeltingRecipes extends AbstractRecipeGenerator {
 
 	CustomCookingRecipe
 		.blastingRecipe(Electrodynamics.rl(BLASTING_LOC + "clear_glass"), Electrodynamics.ID,
-			ElectrodynamicsItems.ITEMS_CUSTOMGLASS.getValue(SubtypeGlass.clear), 0.1F, 100, registries)
+			ElectrodynamicsItems.ITEMS_CUSTOMGLASS.getValue(SubtypeGlass.clear), 0.1F, 200, registries)
 		//
 		.input(VoltaicTags.Items.DUST_SILICA)
 		//
@@ -117,7 +120,7 @@ public class ElectrodynamicsSmeltingRecipes extends AbstractRecipeGenerator {
 	// Steel Ingot
 	CustomCookingRecipe
 		.blastingRecipe(Electrodynamics.rl(BLASTING_LOC + "steel_ingot_from_iron_ingot"), Electrodynamics.ID,
-			ElectrodynamicsItems.ITEMS_INGOT.getValue(SubtypeIngot.steel), 0.1F, 100, registries)
+			ElectrodynamicsItems.ITEMS_INGOT.getValue(SubtypeIngot.steel), 0.1F, 200, registries)
 		//
 		.input(Tags.Items.INGOTS_IRON)
 		//
@@ -135,7 +138,7 @@ public class ElectrodynamicsSmeltingRecipes extends AbstractRecipeGenerator {
 
 	CustomCookingRecipe
 		.blastingRecipe(Electrodynamics.rl(BLASTING_LOC + "tin_ingot_from_raw_ore"), Electrodynamics.ID,
-			ElectrodynamicsItems.ITEMS_INGOT.getValue(SubtypeIngot.tin), 0.1F, 100, registries)
+			ElectrodynamicsItems.ITEMS_INGOT.getValue(SubtypeIngot.tin), 0.1F, 200, registries)
 		//
 		.input(VoltaicTags.Items.RAW_ORE_TIN)
 		//
@@ -153,7 +156,7 @@ public class ElectrodynamicsSmeltingRecipes extends AbstractRecipeGenerator {
 
 	CustomCookingRecipe
 		.blastingRecipe(Electrodynamics.rl(BLASTING_LOC + "silver_ingot_from_raw_ore"), Electrodynamics.ID,
-			ElectrodynamicsItems.ITEMS_INGOT.getValue(SubtypeIngot.silver), 0.7F, 100, registries)
+			ElectrodynamicsItems.ITEMS_INGOT.getValue(SubtypeIngot.silver), 0.7F, 200, registries)
 		//
 		.input(VoltaicTags.Items.RAW_ORE_SILVER)
 		//
@@ -171,7 +174,7 @@ public class ElectrodynamicsSmeltingRecipes extends AbstractRecipeGenerator {
 
 	CustomCookingRecipe
 		.blastingRecipe(Electrodynamics.rl(BLASTING_LOC + "lead_ingot_from_raw_ore"), Electrodynamics.ID,
-			ElectrodynamicsItems.ITEMS_INGOT.getValue(SubtypeIngot.lead), 0.7F, 100, registries)
+			ElectrodynamicsItems.ITEMS_INGOT.getValue(SubtypeIngot.lead), 0.7F, 200, registries)
 		//
 		.input(VoltaicTags.Items.RAW_ORE_LEAD)
 		//

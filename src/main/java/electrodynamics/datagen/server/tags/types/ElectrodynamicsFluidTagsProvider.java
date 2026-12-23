@@ -2,7 +2,6 @@ package electrodynamics.datagen.server.tags.types;
 
 import java.util.concurrent.CompletableFuture;
 
-import electrodynamics.Electrodynamics;
 import electrodynamics.common.fluid.subtype.SubtypePureMineralFluid;
 import electrodynamics.common.fluid.subtype.SubtypeSulfateFluid;
 import electrodynamics.datagen.server.tags.ValueTagAppender;
@@ -22,7 +21,7 @@ public class ElectrodynamicsFluidTagsProvider extends FluidTagsProvider {
 
     public ElectrodynamicsFluidTagsProvider(PackOutput output,
 	    CompletableFuture<HolderLookup.Provider> lookupProvider) {
-	super(output, lookupProvider, Electrodynamics.ID);
+	super(output, lookupProvider);
     }
 
     @Override

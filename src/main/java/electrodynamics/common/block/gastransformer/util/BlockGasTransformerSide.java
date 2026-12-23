@@ -2,8 +2,6 @@ package electrodynamics.common.block.gastransformer.util;
 
 import org.jspecify.annotations.Nullable;
 
-import com.mojang.serialization.MapCodec;
-
 import electrodynamics.common.block.states.ElectrodynamicsBlockStates;
 import electrodynamics.common.tile.pipelines.gas.gastransformer.TileGasTransformerSideBlock;
 import electrodynamics.registers.ElectrodynamicsBlocks;
@@ -12,11 +10,10 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.LevelReader;
-import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition.Builder;
+import net.minecraft.world.level.redstone.Orientation;
 import voltaic.common.block.states.VoltaicBlockStates;
 import voltaic.common.block.voxelshapes.VoxelShapeProvider;
 import voltaic.prefab.block.GenericMachineBlock;
@@ -26,7 +23,7 @@ public class BlockGasTransformerSide extends GenericMachineBlock {
 
     public BlockGasTransformerSide(Identifier id) {
 	super(TileGasTransformerSideBlock::new, VoxelShapeProvider.DEFAULT, id);
-	registerDefaultState(stateDefinition.any().setValue(VoltaicBlockStates.LIT, false)
+	registerDefaultState(defaultBlockState().setValue(VoltaicBlockStates.LIT, false)
 		.setValue(ElectrodynamicsBlockStates.COMPRESSORSIDE_HAS_TOPTANK, false));
     }
 
@@ -56,11 +53,10 @@ public class BlockGasTransformerSide extends GenericMachineBlock {
     }
 
     @Override
-    public void onNeighborChange(BlockState state, LevelReader level, BlockPos pos, BlockPos neighbor) {
-	super.onNeighborChange(state, level, pos, neighbor);
-	if (level instanceof Level world) {
-	    world.setBlockAndUpdate(pos, getStatusFromTop(world, pos, state));
-	}
+    protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block block,
+	    @Nullable Orientation orientation, boolean movedByPiston) {
+	super.neighborChanged(state, level, pos, block, orientation, movedByPiston);
+	level.setBlockAndUpdate(pos, getStatusFromTop(level, pos, state));
     }
 
     @Override

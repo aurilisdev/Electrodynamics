@@ -10,13 +10,14 @@ import org.jspecify.annotations.Nullable;
 
 import electrodynamics.common.block.connect.BlockWire;
 import electrodynamics.registers.ElectrodynamicsItems;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.DyeColor;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
@@ -1016,28 +1017,28 @@ public enum SubtypeWire implements ISubtype, IWire {
 
 	BARE(false, true, 0, 1,
 		BlockBehaviour.Properties.of().mapColor(MapColor.METAL).instrument(NoteBlockInstrument.IRON_XYLOPHONE)
-			.strength(5.0F, 6.0F).sound(SoundType.METAL),
-		SoundType.METAL),
+			.strength(5.0F, 6.0F).sound(BlockSoundSets.METAL),
+		BlockSoundSets.METAL),
 	WOOL(true, false, 240, 2,
 		BlockBehaviour.Properties.of().mapColor(MapColor.SNOW).instrument(NoteBlockInstrument.GUITAR)
-			.strength(0.8F).sound(SoundType.WOOL).ignitedByLava(),
-		SoundType.WOOL),
+			.strength(0.8F).sound(BlockSoundSets.WOOL).ignitedByLava(),
+		BlockSoundSets.WOOL),
 	THICK_WOOL(true, false, 960, 3,
 		BlockBehaviour.Properties.of().mapColor(MapColor.SNOW).instrument(NoteBlockInstrument.GUITAR)
-			.strength(0.8F).sound(SoundType.WOOL).ignitedByLava(),
-		SoundType.WOOL),
+			.strength(0.8F).sound(BlockSoundSets.WOOL).ignitedByLava(),
+		BlockSoundSets.WOOL),
 	CERAMIC(true, true, 480, 3, BlockBehaviour.Properties.of().mapColor(MapColor.STONE)
-		.instrument(NoteBlockInstrument.BASEDRUM).strength(1.5F, 6.0F), SoundType.TUFF);
+		.instrument(NoteBlockInstrument.BASEDRUM).strength(1.5F, 6.0F), BlockSoundSets.TUFF);
 
 	private final boolean insulated;
 	private final boolean fireProof;
 	private final int shockVoltage;
 	private final double radius;
 	private final Properties material;
-	private final SoundType soundType;
+	private final ResourceKey<BlockSoundSet> soundType;
 
 	InsulationMaterial(boolean insulated, boolean fireProof, int shockVoltage, double radius, Properties material,
-		SoundType sounndType) {
+		ResourceKey<BlockSoundSet> sounndType) {
 	    this.insulated = insulated;
 	    this.fireProof = fireProof;
 	    this.shockVoltage = shockVoltage;
@@ -1072,7 +1073,7 @@ public enum SubtypeWire implements ISubtype, IWire {
 	}
 
 	@Override
-	public SoundType getSoundType() {
+	public ResourceKey<BlockSoundSet> getSoundsKey() {
 	    return soundType;
 	}
     }

@@ -17,7 +17,6 @@ public class UnifiedElectrodynamicsRegister {
 	ElectrodynamicsTiles.BLOCK_ENTITY_TYPES.register(bus);
 	ElectrodynamicsItems.ITEMS.register(bus);
 	ElectrodynamicsFluids.FLUIDS.register(bus);
-	ElectrodynamicsFluidTypes.FLUID_TYPES.register(bus);
 	ElectrodynamicsEntities.ENTITIES.register(bus);
 	ElectrodynamicsMenuTypes.MENU_TYPES.register(bus);
 	ElectrodynamicsSounds.SOUNDS.register(bus);

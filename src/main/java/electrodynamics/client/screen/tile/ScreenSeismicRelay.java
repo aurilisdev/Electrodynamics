@@ -35,8 +35,8 @@ public class ScreenSeismicRelay extends GenericScreen<ContainerSeismicRelay> {
     }
 
     private void renderCoordinate(GuiGraphicsExtractor graphics, BlockPos pos, int offset, int index) {
-	graphics.text(font, ElectroTextUtils.gui("seismicrelay.posfound", index, pos.toShortString()), 80,
-		30 + offset, Color.TEXT_GRAY.color(), false);
+	graphics.text(font, ElectroTextUtils.gui("seismicrelay.posfound", index, pos.toShortString()), 80, 30 + offset,
+		Color.TEXT_GRAY.color(), false);
     }
 
 }

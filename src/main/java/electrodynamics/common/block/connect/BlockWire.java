@@ -2,10 +2,9 @@ package electrodynamics.common.block.connect;
 
 import java.util.HashSet;
 import java.util.List;
+import java.util.Optional;
 
 import org.jspecify.annotations.Nullable;
-
-import com.mojang.serialization.MapCodec;
 
 import electrodynamics.Electrodynamics;
 import electrodynamics.common.block.subtype.SubtypeWire;
@@ -23,6 +22,8 @@ import electrodynamics.registers.ElectrodynamicsItems;
 import net.minecraft.client.color.block.BlockTintSource;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.Holder;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
@@ -45,7 +46,6 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.BaseFireBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -75,7 +75,7 @@ public class BlockWire extends AbstractRefreshingConnectBlock<GenericTileWire> {
     public final IWire wire;
 
     public BlockWire(IWire wire, Identifier id) {
-	super(wire.getInsulation().getProperties().sound(wire.getInsulation().getSoundType()).strength(0.15f)
+	super(wire.getInsulation().getProperties().sound(wire.getInsulation().getSoundsKey()).strength(0.15f)
 		.dynamicShape().noOcclusion().randomTicks().setId(ResourceKey.create(Registries.BLOCK, id)),
 		wire.getInsulation().wireRadius());
 	this.wire = wire;
@@ -122,7 +122,7 @@ public class BlockWire extends AbstractRefreshingConnectBlock<GenericTileWire> {
 			state, level, pos, player, context, () -> {
 			    handlePlayerItemDrops(player, ElectrodynamicsItems.ITEM_CERAMICINSULATION.get());
 			    damageHeldItem(stack, player, hand);
-			}, SoundEvents.TUFF_BREAK);
+			}, SoundEvents.TUFF.breakSound());
 
 	    if (insulation == InsulationMaterial.WOOL)
 		return replaceWire(
@@ -133,7 +133,7 @@ public class BlockWire extends AbstractRefreshingConnectBlock<GenericTileWire> {
 				handlePlayerItemDrops(player, Items.REDSTONE);
 			    }
 			    damageHeldItem(stack, player, hand);
-			}, SoundEvents.SHEEP_SHEAR);
+			}, heldSound(SoundEvents.SHEEP_SHEAR));
 
 	    return InteractionResult.FAIL;
 	}
@@ -144,7 +144,8 @@ public class BlockWire extends AbstractRefreshingConnectBlock<GenericTileWire> {
 
 	    return replaceWire(
 		    SubtypeWire.getWire(material, InsulationMaterial.WOOL, WireClass.INSULATED, WireColor.BLACK), state,
-		    level, pos, player, context, () -> consumeHeldItem(stack, player, hand), SoundEvents.WOOL_PLACE);
+		    level, pos, player, context, () -> consumeHeldItem(stack, player, hand),
+		    SoundEvents.WOOL.placeSound());
 	}
 
 	if (stack.is(ElectrodynamicsItems.ITEM_CERAMICINSULATION.get()) && insulation == InsulationMaterial.WOOL
@@ -152,26 +153,28 @@ public class BlockWire extends AbstractRefreshingConnectBlock<GenericTileWire> {
 	    return replaceWire(
 		    SubtypeWire.getWire(material, InsulationMaterial.CERAMIC, WireClass.CERAMIC, WireColor.BROWN),
 		    state, level, pos, player, context, () -> consumeHeldItem(stack, player, hand),
-		    SoundEvents.TUFF_PLACE);
+		    SoundEvents.TUFF.placeSound());
 
 	if (stack.is(Tags.Items.DUSTS_REDSTONE) && insulation == InsulationMaterial.WOOL
 		&& wireClass == WireClass.INSULATED)
 	    return replaceWire(
 		    SubtypeWire.getWire(material, InsulationMaterial.WOOL, WireClass.LOGISTICAL, WireColor.BLACK),
 		    state, level, pos, player, context, () -> consumeHeldItem(stack, player, hand),
-		    SoundEvents.STONE_PLACE);
+		    SoundEvents.STONE.placeSound());
 
 	IWire.IWireColor dyeColor = WireColor.getColorFromDye(stack);
 
 	if (dyeColor != null)
 	    return replaceWire(SubtypeWire.getWire(wire.getWireMaterial(), insulation, wireClass, dyeColor), state,
-		    level, pos, player, context, () -> consumeHeldItem(stack, player, hand), SoundEvents.DYE_USE);
+		    level, pos, player, context, () -> consumeHeldItem(stack, player, hand),
+		    heldSound(SoundEvents.DYE_USE));
 
 	return super.useItemOn(stack, state, level, pos, player, hand, hitResult);
     }
 
     private static InteractionResult replaceWire(@Nullable BlockWire newWire, BlockState oldState, Level level,
-	    BlockPos pos, Player player, BlockPlaceContext context, Runnable consume, SoundEvent dyeUse) {
+	    BlockPos pos, Player player, BlockPlaceContext context, Runnable consume,
+	    Optional<Holder<SoundEvent>> sound) {
 	if (!level.isClientSide() && newWire != null) {
 	    BlockState newState = newWire.getStateForPlacement(context);
 
@@ -184,10 +187,14 @@ public class BlockWire extends AbstractRefreshingConnectBlock<GenericTileWire> {
 		consume.run();
 	    }
 
-	    level.playSound(null, pos, dyeUse, SoundSource.BLOCKS, 1.0F, 1.0F);
+	    sound.ifPresent(held -> level.playSound(null, pos, held, SoundSource.BLOCKS, 1.0F, 1.0F));
 	}
 
 	return InteractionResult.CONSUME;
+    }
+
+    private static Optional<Holder<SoundEvent>> heldSound(SoundEvent event) {
+	return Optional.of(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(event));
     }
 
     private static void consumeHeldItem(ItemStack stack, Player player, InteractionHand hand) {
@@ -249,16 +256,7 @@ public class BlockWire extends AbstractRefreshingConnectBlock<GenericTileWire> {
     }
 
     @Override
-    public int getFlammability(BlockState state, BlockGetter world, BlockPos pos, Direction face) {
-	if (wire.getInsulation().fireproof())
-	    return 0;
-
-	return state.hasProperty(VoltaicBlockStates.WATERLOGGED) && state.getValue(VoltaicBlockStates.WATERLOGGED) ? 0
-		: 150;
-    }
-
-    @Override
-    public int getFireSpreadSpeed(BlockState state, BlockGetter world, BlockPos pos, Direction face) {
+    public int getIgniteOdds(BlockState state, BlockGetter world, BlockPos pos, Direction face) {
 	if (wire.getInsulation().fireproof())
 	    return 0;
 
@@ -267,9 +265,18 @@ public class BlockWire extends AbstractRefreshingConnectBlock<GenericTileWire> {
     }
 
     @Override
+    public int getBurnOdds(BlockState state, BlockGetter world, BlockPos pos, Direction face) {
+	if (wire.getInsulation().fireproof())
+	    return 0;
+
+	return state.hasProperty(VoltaicBlockStates.WATERLOGGED) && state.getValue(VoltaicBlockStates.WATERLOGGED) ? 0
+		: 150;
+    }
+
+    @Override
     // MC 26.3: IBlockExtension#onCaughtFire gained the ignition item parameter.
     public boolean onCaughtFire(BlockState state, Level world, BlockPos pos, @Nullable Direction face,
-	    @Nullable LivingEntity igniter, @Nullable ItemStack ignitionItem) {
+	    @Nullable LivingEntity igniter, ItemStack ignitionItem) {
 	boolean caughtFire = super.onCaughtFire(state, world, pos, face, igniter, ignitionItem);
 	Scheduler.schedule(5, () -> {
 
@@ -380,7 +387,7 @@ public class BlockWire extends AbstractRefreshingConnectBlock<GenericTileWire> {
 		    continue;
 		}
 
-		int flamability = relative.getFlammability(level, relativePos, dir);
+		int flamability = relative.getBurnOdds(level, relativePos, dir);
 		if (flamability <= 0) {
 		    continue;
 		}
@@ -420,7 +427,8 @@ public class BlockWire extends AbstractRefreshingConnectBlock<GenericTileWire> {
     @EventBusSubscriber(value = Dist.CLIENT, modid = Electrodynamics.ID)
     private static class ColorHandlerInternal {
 
-	// MC 26.1: block color handlers are per-block layer lists of BlockTintSource now;
+	// MC 26.1: block color handlers are per-block layer lists of BlockTintSource
+	// now;
 	// the old tintIndex dispatch collapses into a single layer for wires (layers
 	// beyond the list render untinted, as before).
 	@SubscribeEvent

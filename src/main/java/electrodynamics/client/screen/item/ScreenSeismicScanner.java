@@ -9,7 +9,7 @@ import electrodynamics.common.packet.types.server.PacketSeismicScanner;
 import electrodynamics.prefab.utilities.ElectroTextUtils;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.InteractionHand;
@@ -107,12 +107,12 @@ public class ScreenSeismicScanner extends GenericScreen<ContainerSeismicScanner>
 	    Location blockLoc = ownerItem.getOrDefault(VoltaicDataComponentTypes.LOCATION_2, new Location(0, 0, 0));
 
 	    if (blockLoc.equals(playerLoc)) {
-		graphics.text(font, ElectroTextUtils.gui("seismicscanner.xcoordna"), 30, 90,
-			Color.TEXT_GRAY.color(), false);
-		graphics.text(font, ElectroTextUtils.gui("seismicscanner.ycoordna"), 30, 100,
-			Color.TEXT_GRAY.color(), false);
-		graphics.text(font, ElectroTextUtils.gui("seismicscanner.zcoordna"), 30, 110,
-			Color.TEXT_GRAY.color(), false);
+		graphics.text(font, ElectroTextUtils.gui("seismicscanner.xcoordna"), 30, 90, Color.TEXT_GRAY.color(),
+			false);
+		graphics.text(font, ElectroTextUtils.gui("seismicscanner.ycoordna"), 30, 100, Color.TEXT_GRAY.color(),
+			false);
+		graphics.text(font, ElectroTextUtils.gui("seismicscanner.zcoordna"), 30, 110, Color.TEXT_GRAY.color(),
+			false);
 	    } else {
 		graphics.text(font, ElectroTextUtils.gui("seismicscanner.xcoord", blockLoc.intX()), 30, 90,
 			Color.TEXT_GRAY.color(), false);
@@ -194,7 +194,7 @@ public class ScreenSeismicScanner extends GenericScreen<ContainerSeismicScanner>
 
 	if (pattern == Blocks.AIR) {
 	    ScreenComponentSlot.IconType icon = ScreenComponentSlot.IconType.CUBE_OUTLINE;
-	    graphics.blit(RenderPipelines.GUI_TEXTURED, icon.getLocation(), x, y, icon.textureU(), icon.textureV(),
+	    graphics.blit(GuiPipeline.TEXTURED, icon.getLocation(), x, y, icon.textureU(), icon.textureV(),
 		    icon.textureWidth(), icon.textureHeight(), icon.imageWidth(), icon.imageHeight());
 	} else {
 	    RenderingUtils.renderItemScaled(graphics, new ItemStack(pattern).getItem(), x, y, 1.0F);
